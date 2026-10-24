@@ -1,0 +1,132 @@
+# DECISIONES
+
+Registro de lo que se decidió en el proyecto y por qué. Las decisiones se numeran y no se borran: si una cambia, se añade otra que la sustituye y se indica en ambas.
+
+## Decididas
+
+| # | Fecha | Decisión | Motivo |
+|---|---|---|---|
+| D-001 | 2026-10-21 | Motor Godot 4 (última estable) con GDScript de tipado estático | Base del proyecto: exporta a Windows y Android, gratuito, buen soporte 2D |
+| D-002 | 2026-10-21 | Reimplementar el juego en Godot. El ActionScript es la especificación; no se emula el SWF | Base del proyecto. Permite crecer (aliens, torneos, Android, LAN) sin depender de Flash |
+| D-003 | 2026-10-21 | Respaldo opcional jugable: el juego original con Ruffle de escritorio, desde `C:\GC_Remake\original\` | Base del proyecto. Sirve también como referencia para comparar la sensación |
+| D-004 | 2026-10-21 | El original es ActionScript 3 (SWF v10, 850 × 550, 30 fps), repartido en 39 SWF; toda la lógica está en `game.swf` | Confirmado al analizar los archivos |
+| D-005 | 2026-10-21 | Referencia de paridad: la versión modificada por RafaSSJ/Mishi (curación de Flashpoint), no la original de Cartoon Network | Es la versión disponible. Confirmado por el director del proyecto; se puede revisar más adelante |
+| D-006 | 2026-10-21 | Los 8 torneos del original forman parte de la Fase 1 (paridad). La Fase 4 pasa a ser "torneos nuevos y reglas ampliadas" | El original ya tiene torneos definidos en datos. Confirmado por el director del proyecto |
+| D-007 | 2026-10-21 | Los 15 aliens definidos solo en datos (sin arte) quedan para la Fase 3 | Tienen stats y habilidades, pero no arte, nombres de habilidades ni sonidos. Confirmado por el director del proyecto |
+| D-008 | 2026-10-21 | Extracción con JPEXS 26.4.0 por línea de comandos (`extraer_gc.bat`). Salida en `C:\GC_Remake\extraccion\`, fuera del proyecto Godot. A `res://assets/` solo se copia lo necesario | Repetible. Evita que Godot importe miles de archivos que no se usan |
+| D-009 | 2026-10-21 | Copia consolidada del código y los datos originales en los archivos del proyecto (`referencia-as3/`, `referencia-datos/`). Se excluyen las librerías externas | Disponible en cualquier chat. Las librerías se sustituyen por equivalentes de Godot |
+| D-010 | 2026-10-23 | **Fórmulas:** se replican exactamente (mismo orden de operaciones y mismo truncamiento a entero que el AS3) en un módulo propio de fórmulas. Las constantes salen de los datos (`balance`) y la fórmula se elige por datos, para poder ajustarla o sustituirla sin tocar el combate | Paridad con el original y, a la vez, escalable y modificable. Se valida con los vectores de DISEÑO §17 (sustituye a P-001) |
+| D-011 | 2026-10-23 | **Datos:** una herramienta del editor importa `config.json`, `config.xml` y `texts-eng.xml` y genera Resources `.tres` y las traducciones. Tras la importación, los `.tres` son la fuente de verdad y se editan en el inspector | Datos tipados, editables y versionables; el contenido nuevo de la Fase 3 se crea igual (sustituye a P-002) |
+| D-012 | 2026-10-23 | **Cambios de stats (B1):** se mantiene el comportamiento original como activo (Valor, Dureza, Adrenalina, Ceguera, Debilitar y Freno duran toda la pelea). La variante "se retiran al terminar el efecto" queda programada pero desactivada, con una opción en datos. Los efectos que no usa ningún contenido jugable (`Defense_Recharge`, y los de los objetos inaccesibles: Invulnerabilidad, Bonus de XP, Bonus de oro, Prototecnología, Galvan-Tec) también se programan y quedan sin uso, disponibles para la Fase 3 | Los cambios de stats sí están en el juego: los usan 36 habilidades de los 11 aliens jugables y 9 objetos de la tienda, así que desactivarlos rompería la paridad. El vídeo de pruebas confirma que no se retiran (DISEÑO §16). Confirmado por el director el 2026-10-23 (sustituye a P-003) |
+| D-013 | 2026-10-23 | **Bonificación de oro (B2):** se corrige; el oro usa su propia bonificación | Fallo del original. Sin efecto visible en este build: ambos objetos son inaccesibles (sustituye a P-004) |
+| D-014 | 2026-10-23 | **Daño mínimo (B4):** se replica: todo golpe que acierta hace al menos 1 de daño, también con Invulnerabilidad. Valor mínimo configurable en datos | Paridad (sustituye a P-006) |
+| D-015 | 2026-10-23 | **IA sin acción válida (B5):** si la IA no puede atacar (Paralizada) ni defender (Indefensa), cambia de alien si puede; si no puede cambiar (Atrapada o sin otro alien vivo), usa Amber Ogía (Purify) sobre su alien activo, lo que le quita esos estados, y vuelve a elegir acción (usar un objeto no gasta el turno). La Amber Ogía de emergencia es ilimitada, solo se usa en ese caso y se define en los datos de la IA. Red de seguridad: si aun así no tuviera acción, pasa el turno | Evita el bucle infinito del original. Con los datos actuales no puede ocurrir (ninguna habilidad aplica Parálisis e Indefenso a la vez y cada uno impide al otro); protege a los aliens nuevos de la Fase 3. La red de seguridad cubre efectos futuros que Purify no quite (sustituye a P-007) |
+| D-016 | 2026-10-23 | **Rivales aleatorios (B9):** se mantienen las reglas originales (sorteo ponderado, sin repetir dentro de un equipo mientras haya candidatos; en torneos, probabilidad dividida por 2 tras cada sorteo y exclusión de los aliens fijos del torneo). Solo cuando se agotan los candidatos se permite repetir. Opción en datos para permitir repetir siempre. En torneos se respetan las 9 posiciones fijas; el resto es aleatorio. Nivel y entrenamiento de cada posición vienen siempre fijados por los datos | Corrige la carga fallida sin cambiar la distribución original. Con los datos actuales solo puede agotarse en pelea rápida (4 aliens con nivel máximo 1–2: hay 3 candidatos); en torneos nunca (sustituye a P-008) |
+| D-017 | 2026-10-23 | **Resolución:** base 1920 × 1080, estiramiento `canvas_items`, aspecto `keep`. El móvil se aborda en la Fase 5 | Decisión del director (sustituye a P-009 en lo que respecta a la resolución; el arte se decide en D-022) |
+| D-018 | 2026-10-23 | **Animaciones:** PNG a escala 2 de los clips enlazados → una hoja de sprites por animación → recurso `SpriteFrames` para `AnimatedSprite2D`, generado por una herramienta. Los fotogramas de impacto y de fin (DISEÑO §14.2) se guardan como datos de cada animación | Formato nativo de Godot; mantiene los tiempos exactos del original (sustituye a P-010) |
+| D-019 | 2026-10-23 | **Fuentes:** se sustituyen por fuentes libres (licencia OFL) parecidas. Se eligen con una hoja comparativa al exportar las fuentes originales en la Fase 1 | DIN Next y Helvetica son comerciales y las extraídas tienen glifos incompletos (sustituye a P-011) |
+| D-020 | 2026-10-23 | **Sistemas secundarios:** las 6 insignias pasan a logros locales (aviso en pantalla y guardados en el perfil); el tutorial se mantiene como en el original; el canje de códigos se rediseña de forma escalable en la Fase 3 | Decisión del director (sustituye a P-012) |
+| D-021 | 2026-10-23 | **Estructura de carpetas:** la de las instrucciones del proyecto con los ajustes descritos abajo (`logic/`, `tools/` y `addons/` nuevas; sin `data/enemies/`; documentación fuera de `res://`) | Aprobada por el director el 2026-10-23, revisable. Detalle y motivos abajo (sustituye a P-013) |
+| D-022 | 2026-10-23 | **Arte a 1920 × 1080:** lo vectorial se exporta a escala 2; el encuadre original 850 × 550 se escala a 1669 × 1080 y se centra, con un marco decorativo en las franjas laterales; lo raster se usa tal cual, con reescalado ×2 opcional por IA; ensanchar los fondos queda para más adelante | Fiel al original sin inventar arte y nítido a 1080p. Aprobada por el director el 2026-10-23, revisable. Detalle abajo (sustituye a P-014) |
+| D-023 | 2026-10-24 | **Cuota del torneo (B3):** se cobra una sola vez, al empezar la primera pelea del torneo; si pierdes y vuelves a entrar, se cobra otra vez. Opción en datos `fee_per_fight` (desactivada) para volver al cobro por pelea del original | El vídeo confirma que el original cobra en cada pelea (DISEÑO §16). La cuota se presenta como requisito de entrada y el código tiene una compra de entrada sin usar, lo que apunta a un cobro único. Cambia la economía: el Torneo 8 cuesta 1500 en vez de hasta 6000. Aprobada con el plan de la Fase 1 (sustituye a P-005) |
+| D-024 | 2026-10-24 | **Guardado en la Fase 1:** una ranura con guardado automático en los mismos momentos que el original, con el formato definitivo (JSON con `save_version: 1`). La Fase 2 añade varias ranuras, exportar e importar y el menú de opciones, sobre el mismo formato | Sin guardado no hay paridad: el original guarda solo y permite continuar la partida. Aprobada con el plan (sustituye a P-015) |
+| D-025 | 2026-10-24 | **Combate: lógica y presentación.** La lógica resuelve cada paso al instante y produce una lista ordenada de eventos que la escena reproduce con los tiempos de DISEÑO §6.4. Las decisiones llegan por `InputProvider` con un contrato de petición y respuesta (detalle abajo) | Principio 2: estado serializable y sin dependencias visuales. Permite simular peleas sin gráficos y prepara la Fase 6, donde el servidor resuelve y los clientes reproducen. Aprobada con el plan (sustituye a P-016) |
+| D-026 | 2026-10-24 | **Versiones de las herramientas:** Godot 4.7.2 estable, edición estándar (sin .NET); durante la Fase 1 solo se instalan parches 4.7.x. **GUT 9.7.1**, incluido en el proyecto en `res://addons/gut/` | La GUT 9.6.1 de AssetLib que proponía P-017 está hecha para Godot 4.6; la versión para Godot 4.7 es la 9.7.1, que solo se publica en GitHub. Aprobada con el plan, con esta corrección (sustituye a P-017) |
+| D-027 | 2026-10-24 | **Renderizador:** Compatibilidad (OpenGL 3), también en móvil | Juego 2D: funciona en más equipos, incluidos PCs antiguos y móviles modestos (Fase 5) |
+| D-028 | 2026-10-24 | **Escenario:** todas las pantallas se construyen en un escenario de 1700 × 1100 unidades (el lienzo original × 2, la escala del arte exportado). `StageFrame` lo escala a 1669 × 1080, lo centra en la pantalla de 1920 × 1080, recorta lo que sale de él y pone el marco en las franjas laterales. Las coordenadas del original se usan multiplicadas por 2 | Aplica D-022: las posiciones de DISEÑO.md y los sprites exportados a escala 2 se usan sin más conversiones |
+| D-029 | 2026-10-24 | **Carpeta de datos del usuario:** `user://` es `%APPDATA%\CampeonesGalacticos\` en Windows; las partidas van en `user://saves/` | Carpeta con el nombre del juego en lugar de `%APPDATA%\Godot\app_userdata\…`; no cambia si se renombra el proyecto |
+| D-030 | 2026-10-24 | **Tipado estático obligatorio:** el aviso de GDScript "declaración sin tipo" se trata como error en todo el proyecto salvo `addons/` | Hace cumplir la decisión base de usar GDScript con tipado estático |
+| D-031 | 2026-10-24 | **Control de versiones:** repositorio Git local en `C:\GC_Remake\` con la documentación, `extraer_gc.bat` y el proyecto de Godot; quedan fuera `original/`, `extraccion/` y la caché de Godot. Si se publica en GitHub, solo como repositorio privado | Permite ver y deshacer cada entrega. El juego original y los assets extraídos tienen derechos de autor de terceros y no deben publicarse |
+| D-032 | 2026-10-24 | **Versión del juego:** cada hito de la Fase 1 sube la versión menor (H1 = 0.1.0 … H6 = 0.6.0) y el cierre de la Fase 1 (H7) será la 1.0.0 | Relaciona cada entrega con su hito en el CHANGELOG |
+
+## Pendientes
+
+| # | Tema | Estado / propuesta | Referencia |
+|---|---|---|---|
+| P-001 | Fórmulas | Resuelto → D-010 | |
+| P-002 | Fuente de datos | Resuelto → D-011 | |
+| P-003 | Cambios de stats permanentes (B1) | Resuelto → D-012 | |
+| P-004 | Bonificación de oro (B2) | Resuelto → D-013 | |
+| P-005 | Cuota del torneo en cada pelea (B3) | Resuelto → D-023 | DISEÑO §10, §15, §16 |
+| P-006 | Daño mínimo (B4) | Resuelto → D-014 | |
+| P-007 | Bucle infinito de la IA (B5) | Resuelto → D-015 | |
+| P-008 | Rivales aleatorios (B9) | Resuelto → D-016 | |
+| P-009 | Resolución | Resuelto → D-017 | |
+| P-010 | Animaciones | Resuelto → D-018 | |
+| P-011 | Fuentes | Resuelto → D-019 | |
+| P-012 | Sistemas secundarios | Resuelto → D-020 | |
+| P-013 | Estructura de carpetas | Resuelto → D-021 | |
+| P-014 | Arte a 1920 × 1080 y proporción 16:9 | Resuelto → D-022 | DISEÑO §14.7 |
+| P-015 | Guardado en la Fase 1 | Resuelto → D-024 | `PLAN-FASE-1.md` |
+| P-016 | Combate: lógica y presentación | Resuelto → D-025 | `PLAN-FASE-1.md` |
+| P-017 | Versión de Godot y de GUT | Resuelto → D-026 | `PLAN-FASE-1.md` |
+
+## Detalle de decisiones
+
+### D-021 · Estructura de carpetas
+
+Parte de la "Estructura de carpetas propuesta" de las instrucciones del proyecto. `res://` es la carpeta del proyecto de Godot; `user://` es la carpeta de datos del usuario (en Windows, `%APPDATA%\CampeonesGalacticos\`, D-029), donde van las partidas.
+
+```
+C:\GC_Remake\
+├─ docs\          DISEÑO.md, DECISIONES.md, CHANGELOG.md, planes de fase
+├─ original\      juego original (referencia y Ruffle)
+├─ extraccion\    salida de JPEXS (no entra en el proyecto)
+└─ godot\         proyecto de Godot = res://
+   ├─ project.godot
+   ├─ main.tscn                 escena de arranque
+   ├─ core\
+   │  ├─ autoload\              GameState, SaveManager, AlienRegistry, EventBus, AudioManager, NetworkManager (vacío)
+   │  └─ util\                  aritmética como AS3 (truncado), aleatorio con semilla, utilidades
+   ├─ data\                     contenido en Resources .tres, sin lógica
+   │  ├─ schema\                clases de los Resources: AlienData, SkillData, EffectData, ItemData, TournamentData…
+   │  ├─ aliens\                un .tres por alien (26: 11 jugables + 15 sin arte)
+   │  ├─ items\  effects\  tournaments\  stages\  shop\
+   │  ├─ balance\               constantes generales, curva de stats, reducción y pesos de la IA
+   │  ├─ tutorial\  badges\
+   │  └─ texts\                 textos del juego (traducciones)
+   ├─ logic\                    reglas del juego sin nodos
+   │  ├─ battle\                modelo del combate y máquina de estados (E1–E4, acciones, fin)
+   │  ├─ effects\               un script por tipo de efecto (24), con interfaz común
+   │  ├─ ai\                    decisión de la IA (pesos del original + regla de emergencia D-015)
+   │  └─ progression\           niveles, stats, entrenamiento, recompensas, rivales, torneos, tienda
+   ├─ abilities\                scripts de habilidades únicas (interfaz común); vacía en la Fase 1
+   ├─ input\                    InputProvider + implementación local (ratón, teclado, mando) + IA
+   ├─ entities\                 escenas de presentación: vista del alien (AnimatedSprite2D) y escenario de combate
+   ├─ ui\                       menú, mapa, tienda, entrenamiento, equipo, torneo, cuadro, HUD de combate, ventanas
+   ├─ saves\                    formato de guardado y migraciones (los archivos van a user://saves/)
+   ├─ assets\
+   │  ├─ sprites\               aliens\<id>\, ui\, stages\
+   │  ├─ audio\                 music\, sfx\
+   │  └─ fonts\
+   ├─ tests\                    pruebas GUT (vectores de DISEÑO §17, combate, importación)
+   ├─ tools\                    importadores del editor (config.json → .tres, PNG → hojas de sprites); no se exporta
+   └─ addons\                   plugins de Godot (GUT)
+```
+
+Ajustes respecto a la propuesta original, con su motivo:
+
+1. **`logic/` (nueva).** La propuesta no tenía sitio para las reglas sin nodos que exige el principio 2. Aquí viven el combate, las fórmulas, los efectos, la IA y la progresión. Se prueban con GUT sin abrir escenas y su estado se puede guardar y, en la Fase 6, sincronizar.
+2. **`data/enemies/` se quita.** Los rivales son los mismos aliens controlados por la IA. Lo que cambia en cada pelea está en `tournaments/` y en las reglas de rivales. Se añaden `items/`, `effects/`, `shop/`, `balance/`, `tutorial/`, `badges/`, `texts/` y `schema/`.
+3. **`entities/` cambia de contenido.** En un juego por turnos no hay escenas de jugador, enemigos ni proyectiles: hay una sola vista de alien (la misma para ambos bandos, reflejada en el rival) y el escenario de combate.
+4. **`abilities/` se mantiene** para habilidades con lógica única (Fase 3). Todas las habilidades del original son solo datos; los 24 tipos de efecto compartidos van en `logic/effects/`.
+5. **`tools/` y `addons/` (nuevas).** Los importadores solo se usan en el editor y se excluyen de la exportación. Godot exige que los plugins (GUT) estén en `res://addons/`.
+6. **La documentación queda fuera de `res://`**, en `C:\GC_Remake\docs\`, porque Godot no la necesita.
+
+### D-022 · Arte a 1920 × 1080 y proporción 16:9
+
+Hechos (DISEÑO §14.7): los aliens y la mayoría de elementos de interfaz son vectoriales; unas 830 imágenes son rasterizadas y solo existen a la resolución original (salvo el fondo 3, que ya viene al doble); y el arte de base de todas las pantallas mide 850 × 550 (proporción 1,55), así que ningún fondo cubre el 16:9.
+
+Para la Fase 1:
+
+1. **Vectorial** (aliens, botones, barras, efectos): exportar a escala 2. A 1080p se ve nítido sin redibujar nada.
+2. **Encuadre:** el diseño original 850 × 550 escalado a la altura completa (1669 × 1080 px) y centrado. Las dos franjas laterales de unos 125 px se cubren con un marco decorativo en el estilo de la interfaz. Es fiel y no inventa arte.
+3. **Raster:** se usa tal cual (a 1080p se ve algo más suave). Pase opcional: reescalar ×2 las imágenes grandes (fondos 1 y 2, mapa, menú, carga, marcos de ventanas, retratos) con una herramienta libre de reescalado por IA (por ejemplo Upscayl), en tu equipo, y sustituir los archivos sin tocar código.
+4. **Más adelante (opcional):** ensanchar los fondos de combate y del mapa para ocupar el 16:9 completo, extendiendo sus bordes o con arte nuevo.
+
+### D-025 · Combate: lógica, eventos y decisiones
+
+- **Lógica** (`res://logic/battle/`): objetos sin nodos con todo el estado de la pelea (equipos, PV, MP, stats, efectos, turno, generador aleatorio con semilla). Cada paso se resuelve al instante.
+- **Eventos:** cada paso produce una lista ordenada de eventos (habilidad anunciada; golpe, crítico o esquiva con su daño; cambios de PV, MP y stats; efecto aplicado o retirado; alien derrotado; cambio de alien; fin de la pelea). La escena de combate los reproduce con los tiempos del original y avisa a la lógica cuando termina. En las pruebas no hay escena: la pelea se juega entera en milisegundos.
+- **Decisiones:** cuando le toca a un participante, la lógica crea un `ActionRequest` con la lista completa de acciones válidas y se lo pasa a su `InputProvider`. El proveedor (jugador local, IA y, más adelante, táctil o red) devuelve una de ellas como `PlayerAction`; la lógica la vuelve a validar. Ningún proveedor necesita conocer las reglas.
+- **En pantalla no cambia nada:** el resultado de un golpe se calcula antes, pero se muestra en el mismo fotograma de impacto que en el original.
