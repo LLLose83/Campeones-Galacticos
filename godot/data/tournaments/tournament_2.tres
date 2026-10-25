@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="TournamentData" format=3 uid="uid://8ds44uldywjk"]
+
+[ext_resource type="Resource" uid="uid://hiucta8mffmc" path="res://data/aliens/aracnochimpance.tres" id="aliens_aracnochimpance"]
+[ext_resource type="Resource" uid="uid://c0xkysngd0gva" path="res://data/items/heal_2.tres" id="items_heal_2"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+[ext_resource type="Script" uid="uid://c2p37cieht4ap" path="res://data/schema/rival_slot_data.gd" id="schema_rival_slot_data"]
+[ext_resource type="Script" uid="uid://lrw201lin3ki" path="res://data/schema/tournament_data.gd" id="schema_tournament_data"]
+[ext_resource type="Script" uid="uid://c1kg2haateg5w" path="res://data/schema/tournament_fight_data.gd" id="schema_tournament_fight_data"]
+[ext_resource type="Resource" uid="uid://umoukynfbpks" path="res://data/stages/background_1.tres" id="stages_background_1"]
+
+[sub_resource type="Resource" id="fight_0_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 3
+
+[sub_resource type="Resource" id="fight_0_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 3
+
+[sub_resource type="Resource" id="fight_0"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_1")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_0_rival_0"), SubResource("fight_0_rival_1")])
+
+[sub_resource type="Resource" id="fight_1_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 4
+
+[sub_resource type="Resource" id="fight_1_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+alien = ExtResource("aliens_aracnochimpance")
+level = 5
+
+[sub_resource type="Resource" id="fight_1"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_1")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_1_rival_0"), SubResource("fight_1_rival_1")])
+
+[resource]
+script = ExtResource("schema_tournament_data")
+name_key = &"Tournament2_Name"
+required_player_level = 3
+entry_fee = 50
+min_team_size = 1
+max_team_size = 2
+card_id = &"Card2"
+card_name_key = &"Card2Name"
+reward_gold = 150
+reward_xp = 60
+reward_item = ExtResource("items_heal_2")
+fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_0"), SubResource("fight_1")])
+id = &"Tournament2"
+sort_order = 1

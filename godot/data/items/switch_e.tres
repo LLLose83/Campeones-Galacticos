@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bou32udc03arl"]
+
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+
+[resource]
+script = ExtResource("schema_item_data")
+name_key = &"Item_SwitchE_Name"
+special = 2
+id = &"SwitchE"
+sort_order = 21

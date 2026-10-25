@@ -1,0 +1,185 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://bbjxorwy3065g"]
+
+[ext_resource type="Resource" uid="uid://hiucta8mffmc" path="res://data/aliens/aracnochimpance.tres" id="aliens_aracnochimpance"]
+[ext_resource type="Resource" uid="uid://blx72eauyt4ca" path="res://data/aliens/insectoid.tres" id="aliens_insectoid"]
+[ext_resource type="Resource" uid="uid://cs0siny0agdbq" path="res://data/aliens/nosedeenian.tres" id="aliens_nosedeenian"]
+[ext_resource type="Resource" uid="uid://b6pa3nw7hrrgq" path="res://data/aliens/pyronite.tres" id="aliens_pyronite"]
+[ext_resource type="Resource" uid="uid://bxyrnjtumj1bj" path="res://data/aliens/splixson.tres" id="aliens_splixson"]
+[ext_resource type="Resource" uid="uid://bva3n1m1rbay0" path="res://data/aliens/vaxasauriano.tres" id="aliens_vaxasauriano"]
+[ext_resource type="Resource" uid="uid://cpns5a3pk4kq0" path="res://data/items/adrenalin_1.tres" id="items_adrenalin_1"]
+[ext_resource type="Resource" uid="uid://dcv8je70q06is" path="res://data/items/adrenalin_2.tres" id="items_adrenalin_2"]
+[ext_resource type="Resource" uid="uid://bh1w5xr0x3om1" path="res://data/items/adrenalin_3.tres" id="items_adrenalin_3"]
+[ext_resource type="Resource" uid="uid://b1gfk56xy0mpq" path="res://data/items/courage_1.tres" id="items_courage_1"]
+[ext_resource type="Resource" uid="uid://dv6o6esqp32cf" path="res://data/items/courage_2.tres" id="items_courage_2"]
+[ext_resource type="Resource" uid="uid://bk8sv826c6u5m" path="res://data/items/courage_3.tres" id="items_courage_3"]
+[ext_resource type="Resource" uid="uid://b8maj265xoojf" path="res://data/items/elixir.tres" id="items_elixir"]
+[ext_resource type="Resource" uid="uid://db3xmemd36qwe" path="res://data/items/hardness_1.tres" id="items_hardness_1"]
+[ext_resource type="Resource" uid="uid://dcralgcebv4xw" path="res://data/items/hardness_2.tres" id="items_hardness_2"]
+[ext_resource type="Resource" uid="uid://djujfgex0x0fb" path="res://data/items/hardness_3.tres" id="items_hardness_3"]
+[ext_resource type="Resource" uid="uid://c7m0sl4vb3u6y" path="res://data/items/heal_1.tres" id="items_heal_1"]
+[ext_resource type="Resource" uid="uid://c0xkysngd0gva" path="res://data/items/heal_2.tres" id="items_heal_2"]
+[ext_resource type="Resource" uid="uid://bawtopboyduqk" path="res://data/items/heal_3.tres" id="items_heal_3"]
+[ext_resource type="Resource" uid="uid://cwxc2lw3aeno6" path="res://data/items/purify.tres" id="items_purify"]
+[ext_resource type="Resource" uid="uid://d3iglrnbtc8mg" path="res://data/items/recharge_1.tres" id="items_recharge_1"]
+[ext_resource type="Resource" uid="uid://c2xu323ijygie" path="res://data/items/recharge_2.tres" id="items_recharge_2"]
+[ext_resource type="Resource" uid="uid://dtmtkgrvf54kx" path="res://data/items/recharge_3.tres" id="items_recharge_3"]
+[ext_resource type="Resource" uid="uid://bcddwf5qgcp5o" path="res://data/items/revive.tres" id="items_revive"]
+[ext_resource type="Resource" uid="uid://edl284rxu03" path="res://data/items/switch.tres" id="items_switch"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+[ext_resource type="Script" uid="uid://x7ub0bib5ggo" path="res://data/schema/shop_data.gd" id="schema_shop_data"]
+[ext_resource type="Script" uid="uid://3v4o5ha833j3" path="res://data/schema/shop_entry_data.gd" id="schema_shop_entry_data"]
+
+[sub_resource type="Resource" id="entry_0"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_heal_1")
+price = 40
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_heal_2")
+price = 70
+required_player_level = 6
+
+[sub_resource type="Resource" id="entry_2"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_heal_3")
+price = 130
+required_player_level = 10
+
+[sub_resource type="Resource" id="entry_3"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_courage_1")
+price = 50
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_4"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_courage_2")
+price = 90
+required_player_level = 6
+
+[sub_resource type="Resource" id="entry_5"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_courage_3")
+price = 180
+required_player_level = 10
+
+[sub_resource type="Resource" id="entry_6"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_hardness_1")
+price = 50
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_7"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_hardness_2")
+price = 90
+required_player_level = 6
+
+[sub_resource type="Resource" id="entry_8"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_hardness_3")
+price = 180
+required_player_level = 10
+
+[sub_resource type="Resource" id="entry_9"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_adrenalin_1")
+price = 50
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_10"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_adrenalin_2")
+price = 90
+required_player_level = 6
+
+[sub_resource type="Resource" id="entry_11"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_adrenalin_3")
+price = 180
+required_player_level = 10
+
+[sub_resource type="Resource" id="entry_12"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_recharge_1")
+price = 40
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_13"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_recharge_2")
+price = 70
+required_player_level = 6
+
+[sub_resource type="Resource" id="entry_14"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_recharge_3")
+price = 140
+required_player_level = 10
+
+[sub_resource type="Resource" id="entry_15"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_purify")
+price = 50
+required_player_level = 4
+
+[sub_resource type="Resource" id="entry_16"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_elixir")
+price = 300
+required_player_level = 10
+
+[sub_resource type="Resource" id="entry_17"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_switch")
+price = 200
+required_player_level = 8
+
+[sub_resource type="Resource" id="entry_18"]
+script = ExtResource("schema_shop_entry_data")
+item = ExtResource("items_revive")
+price = 500
+required_player_level = 12
+
+[sub_resource type="Resource" id="entry_19"]
+script = ExtResource("schema_shop_entry_data")
+alien = ExtResource("aliens_insectoid")
+price = 200
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_20"]
+script = ExtResource("schema_shop_entry_data")
+alien = ExtResource("aliens_nosedeenian")
+price = 200
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_21"]
+script = ExtResource("schema_shop_entry_data")
+alien = ExtResource("aliens_splixson")
+price = 200
+required_player_level = 1
+
+[sub_resource type="Resource" id="entry_22"]
+script = ExtResource("schema_shop_entry_data")
+alien = ExtResource("aliens_aracnochimpance")
+price = 300
+required_player_level = 5
+
+[sub_resource type="Resource" id="entry_23"]
+script = ExtResource("schema_shop_entry_data")
+alien = ExtResource("aliens_pyronite")
+price = 900
+required_player_level = 10
+
+[sub_resource type="Resource" id="entry_24"]
+script = ExtResource("schema_shop_entry_data")
+alien = ExtResource("aliens_vaxasauriano")
+price = 5000
+required_player_level = 22
+
+[resource]
+script = ExtResource("schema_shop_data")
+entries = Array[ExtResource("schema_shop_entry_data")]([SubResource("entry_0"), SubResource("entry_1"), SubResource("entry_2"), SubResource("entry_3"), SubResource("entry_4"), SubResource("entry_5"), SubResource("entry_6"), SubResource("entry_7"), SubResource("entry_8"), SubResource("entry_9"), SubResource("entry_10"), SubResource("entry_11"), SubResource("entry_12"), SubResource("entry_13"), SubResource("entry_14"), SubResource("entry_15"), SubResource("entry_16"), SubResource("entry_17"), SubResource("entry_18"), SubResource("entry_19"), SubResource("entry_20"), SubResource("entry_21"), SubResource("entry_22"), SubResource("entry_23"), SubResource("entry_24")])
+inventory_order = Array[ExtResource("schema_item_data")]([ExtResource("items_heal_1"), ExtResource("items_heal_2"), ExtResource("items_heal_3"), ExtResource("items_courage_1"), ExtResource("items_courage_2"), ExtResource("items_courage_3"), ExtResource("items_hardness_1"), ExtResource("items_hardness_2"), ExtResource("items_hardness_3"), ExtResource("items_adrenalin_1"), ExtResource("items_adrenalin_2"), ExtResource("items_adrenalin_3"), ExtResource("items_recharge_1"), ExtResource("items_recharge_2"), ExtResource("items_recharge_3"), ExtResource("items_purify"), ExtResource("items_elixir"), ExtResource("items_switch"), ExtResource("items_revive")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BadgeData" format=3 uid="uid://c1w35dfd6umvh"]
+
+[ext_resource type="Script" uid="uid://6ur1n2xjbjb5" path="res://data/schema/badge_data.gd" id="schema_badge_data"]
+
+[resource]
+script = ExtResource("schema_badge_data")
+original_name = "Maestro"
+name_key = &"Badge_defeat_1_vs_3_Name"
+description_key = &"Badge_defeat_1_vs_3_Description"
+id = &"defeat_1_vs_3"
+sort_order = 3

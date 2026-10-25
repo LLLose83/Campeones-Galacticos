@@ -1,0 +1,182 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://b6pa3nw7hrrgq"]
+
+[ext_resource type="Resource" uid="uid://cthp7qk6m2txj" path="res://data/effects/adrenalin.tres" id="effects_adrenalin"]
+[ext_resource type="Resource" uid="uid://cw2ju5d5bt3uv" path="res://data/effects/burn.tres" id="effects_burn"]
+[ext_resource type="Resource" uid="uid://dqngwiuoy1wlb" path="res://data/effects/hardness.tres" id="effects_hardness"]
+[ext_resource type="Resource" uid="uid://fwonet0yr60y" path="res://data/effects/heal.tres" id="effects_heal"]
+[ext_resource type="Resource" uid="uid://6t7yygh6s8vd" path="res://data/effects/paralyze.tres" id="effects_paralyze"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://ddcmqkcqacc5l" path="res://data/effects/weakening.tres" id="effects_weakening"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="hit_sound"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"pirodaño"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack1_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Piro1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+name_key = &"PyroniteAttack1"
+power = 7.2
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack1_sound_0")])
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_burn")
+power = 15
+chance = 25
+min_turns = 3
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Attack2_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Piro2"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+name_key = &"PyroniteAttack2"
+required_level = 3
+power = 9.2
+mp_cost = 16
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack2_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_weakening")
+power = 20
+chance = 50
+min_turns = 2
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack3_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Piro1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+name_key = &"PyroniteAttack3"
+required_level = 10
+power = 11.4
+mp_cost = 25
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack3_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack4_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_burn")
+power = 15
+min_turns = 2
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack4_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_paralyze")
+power = 15
+chance = 30
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack4_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Piro2"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack4"]
+script = ExtResource("schema_skill_data")
+id = &"Attack4"
+name_key = &"PyroniteAttack4"
+required_level = 13
+power = 12.8
+mp_cost = 40
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack4_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack4_effect_0"), SubResource("skill_Attack4_effect_1")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 35
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+name_key = &"PyroniteDefense1"
+kind = 2
+power = 35.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_adrenalin")
+power = 15
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+name_key = &"PyroniteDefense2"
+kind = 2
+required_level = 5
+power = 45.0
+mp_cost = 12
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hardness")
+power = 20
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense3_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_heal")
+power = 25
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense3"]
+script = ExtResource("schema_skill_data")
+id = &"Defense3"
+name_key = &"PyroniteDefense3"
+kind = 2
+required_level = 11
+power = 45.0
+mp_cost = 27
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense3_effect_0"), SubResource("skill_Defense3_effect_1")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"PyroniteName"
+available = true
+menu_order = 9
+hp_ratio = 60
+mp_ratio = 56
+strength_ratio = 75
+defense_ratio = 70
+agility_ratio = 80
+money_value = 10
+xp_value = 70
+spawn_weight = 15
+min_level_to_appear = 9
+starting_xp = 583
+hit_sound = SubResource("hit_sound")
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Attack4"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
+id = &"Pyronite"
+sort_order = 3

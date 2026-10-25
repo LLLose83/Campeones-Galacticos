@@ -1,0 +1,200 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://c2nb6fdqggpjf"]
+
+[ext_resource type="Resource" uid="uid://doussi12ettr5" path="res://data/effects/blind.tres" id="effects_blind"]
+[ext_resource type="Resource" uid="uid://crh0ondafthp4" path="res://data/effects/brake.tres" id="effects_brake"]
+[ext_resource type="Resource" uid="uid://btsqyqr0vi082" path="res://data/effects/courage.tres" id="effects_courage"]
+[ext_resource type="Resource" uid="uid://dqngwiuoy1wlb" path="res://data/effects/hardness.tres" id="effects_hardness"]
+[ext_resource type="Resource" uid="uid://d4m2l2tunierm" path="res://data/effects/purify.tres" id="effects_purify"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://b6kynq6634io2" path="res://data/effects/trapped.tres" id="effects_trapped"]
+[ext_resource type="Resource" uid="uid://ddcmqkcqacc5l" path="res://data/effects/weakening.tres" id="effects_weakening"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="hit_sound"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Tetrallora"
+volume = 0.4
+
+[sub_resource type="Resource" id="skill_Attack1_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Tetra1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+name_key = &"TetramandAttack1"
+power = 8.0
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack1_sound_0")])
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_weakening")
+power = 10
+chance = 25
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack2_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Tetra1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+name_key = &"TetramandAttack2"
+required_level = 5
+power = 10.5
+mp_cost = 20
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack2_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 20
+chance = 45
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack3_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Tetra2"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+name_key = &"TetramandAttack3"
+required_level = 15
+power = 12.5
+mp_cost = 30
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack3_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack4_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_trapped")
+power = 25
+chance = 45
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack4_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 15
+chance = 40
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack4_effect_2"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_weakening")
+power = 15
+chance = 40
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack4_effect_3"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_blind")
+power = 15
+chance = 40
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack4_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Tetra2"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack4"]
+script = ExtResource("schema_skill_data")
+id = &"Attack4"
+name_key = &"TetramandAttack4"
+required_level = 17
+power = 14.0
+mp_cost = 45
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack4_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack4_effect_0"), SubResource("skill_Attack4_effect_1"), SubResource("skill_Attack4_effect_2"), SubResource("skill_Attack4_effect_3")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 35
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+name_key = &"TetramandDefense1"
+kind = 2
+power = 35.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_courage")
+power = 15
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+name_key = &"TetramandDefense2"
+kind = 2
+required_level = 8
+power = 35.0
+mp_cost = 17
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hardness")
+power = 25
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense3_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_purify")
+power = 25
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense3"]
+script = ExtResource("schema_skill_data")
+id = &"Defense3"
+name_key = &"TetramandDefense3"
+kind = 2
+required_level = 16
+power = 45.0
+mp_cost = 28
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense3_effect_0"), SubResource("skill_Defense3_effect_1")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"TetramandName"
+available = true
+menu_order = 22
+hp_ratio = 85
+mp_ratio = 65
+strength_ratio = 90
+defense_ratio = 80
+agility_ratio = 60
+money_value = 15
+xp_value = 90
+spawn_weight = 12
+min_level_to_appear = 14
+starting_xp = 2195
+hit_sound = SubResource("hit_sound")
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Attack4"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
+id = &"Tetramand"
+sort_order = 9

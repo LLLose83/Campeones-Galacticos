@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://cyjxyimkwyyx1"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+behavior = &"damage_reduction"
+applies_at = 2
+consumed_at = 1
+consumed_at_from_item = 1
+ignores_chance = true
+id = &"Damage_Reduction"
+sort_order = 5

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Estado | Aprobado por el director el 2026-10-24. En curso: hito 1 comprobado en el equipo del director; falta crear el repositorio Git |
+| Estado | Aprobado por el director el 2026-10-24. En curso: hito 2 entregado, pendiente de comprobar en el equipo del director |
 | Objetivo | El juego original completo en Godot, con el mismo contenido, números y sensación, exportado a `.exe` de Windows |
-| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-032) |
+| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-035) |
 
 ## Alcance
 
@@ -55,7 +55,7 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | Hito | Versión | Estado |
 |---|---|---|
 | H1 · Esqueleto | 0.1.0 | Comprobado el 2026-10-24 en tu equipo: arranca y pasan las 54 pruebas |
-| H2 · Datos | 0.2.0 | Pendiente |
+| H2 · Datos | 0.2.0 | Entregado el 2026-10-24 con los `.tres` ya generados por el importador (D-035); pasan las 112 pruebas. Falta comprobarlo en tu equipo |
 | H3 · Reglas sin gráficos | 0.3.0 | Pendiente |
 | H4 · Assets | 0.4.0 | Pendiente |
 | H5 · Combate jugable | 0.5.0 | Pendiente |

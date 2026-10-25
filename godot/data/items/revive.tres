@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bcddwf5qgcp5o"]
+
+[ext_resource type="Resource" uid="uid://drwfr3fmnq5uh" path="res://data/effects/revive.tres" id="effects_revive"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_revive")
+power = 50
+
+[resource]
+script = ExtResource("schema_item_data")
+name_key = &"Item_Revive_Name"
+description_key = &"ReviveShopDescription"
+targetable = true
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("effect_0")])
+id = &"Revive"
+sort_order = 22

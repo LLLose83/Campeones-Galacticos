@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://bwo082i6edvpr"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+name_key = &"Effect_Drain"
+behavior = &"drain"
+target = 1
+applies_at = 2
+consumed_at = 2
+consumed_at_from_item = 2
+immediate = true
+affected_stat = 2
+lowers_stat = true
+id = &"Drain"
+sort_order = 16

@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://c67rndyfj4llw"]
+
+[ext_resource type="Resource" uid="uid://crh0ondafthp4" path="res://data/effects/brake.tres" id="effects_brake"]
+[ext_resource type="Resource" uid="uid://dqngwiuoy1wlb" path="res://data/effects/hardness.tres" id="effects_hardness"]
+[ext_resource type="Resource" uid="uid://4elyrd0p4bqk" path="res://data/effects/hp_regeneration.tres" id="effects_hp_regeneration"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://b6kynq6634io2" path="res://data/effects/trapped.tres" id="effects_trapped"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+power = 7.8
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 10
+chance = 50
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+required_level = 3
+power = 10.7
+mp_cost = 10
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_trapped")
+power = 10
+chance = 30
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack3_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 15
+chance = 50
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+required_level = 6
+power = 13.5
+mp_cost = 20
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0"), SubResource("skill_Attack3_effect_1")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 35
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+kind = 2
+power = 30.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hardness")
+power = 10
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+kind = 2
+required_level = 3
+power = 35.0
+mp_cost = 12
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hp_regeneration")
+power = 20
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Defense3"]
+script = ExtResource("schema_skill_data")
+id = &"Defense3"
+kind = 2
+required_level = 8
+power = 35.0
+mp_cost = 17
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense3_effect_0")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"ThepKhufanName"
+menu_order = 14
+hp_ratio = 75
+mp_ratio = 46
+strength_ratio = 65
+defense_ratio = 50
+agility_ratio = 79
+money_value = 8
+xp_value = 45
+spawn_weight = 15
+min_level_to_appear = 800000000000
+starting_xp = 70
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
+id = &"ThepKhufan"
+sort_order = 21

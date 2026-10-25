@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<texts>
+	
+	<!--  GENERAL  -->
+	<!--  =======  -->
+	<term key="ContextMenuItems">Purple Tree Studio</term>	<!--  Item de menu contextual customizado (para que no haya menu customizado, borrar esta linea)  -->
+	<term key="frame_label_default">esp</term>
+	<term key="game_title"><![CDATA[<P>GALACTIC</P><P>CHAMPIONS</P>]]></term>
+	
+	<!--  CHEAT CODES  -->
+	<!--  ===========  -->	
+	
+	<term key="codes-alien-Transylian"></term>	
+	<term key="codes-item-Heal_3-10"></term>
+	<term key="codes-item-Courage_3-10"></term>
+	<term key="codes-item-Hardness_3-10"></term>
+	<term key="codes-item-Adrenalin_3-10"></term>
+	<term key="codes-item-Recharge_3-10"></term>
+	<term key="codes-item-Purify-10"></term>
+	<term key="codes-item-Elixir-10"></term>
+	<term key="codes-item-Switch-10"></term>
+	<term key="codes-item-Revive-10"></term>	
+	<term key="codes-gold-500"></term>	
+	<term key="codes-xp-2500"></term>	
+	
+	<!--  SPLASH  -->
+	<!--  ======  -->
+	
+	<term key="code">CÓDIGO</term>
+	<term key="input_code">INGRESE SU CÓDIGO</term>	
+	
+	<!-- POPULAR TEXTS -->
+	
+	<term key="strength">FUERZA</term>
+	<term key="defense">DEFENSA</term>
+	<term key="agility">AGILIDAD</term>
+	<term key="levelLabel">LVL</term>
+	<term key="xpLabel">XP</term>
+	
+	<term key="retry">REINTENTAR</term>
+	<term key="gotomap">IR AL MAPA</term>
+	<term key="accept">ACEPTAR</term>
+	<term key="cancel">CANCELAR</term>
+	<term key="loading">CARGANDO...</term>
+	
+	<!--  BATTLE LOST  -->
+	<!--  ===========  -->
+	
+	<term key="gameLostTitle">HAS PERDIDO</term>
+	<term key="gameLostDescriptionQuickBattle">¡INTENTAR OTRA VEZ!</term>	
+	<term key="gameLostDescriptionTournament">ESTAS FUERA DEL TORNEO</term>	
+	
+	<!--  BATTLE WON  -->
+	<!--  ===========  -->
+	
+	<term key="gameWonTitle">GANASTE LA PELEA</term>
+	<term key="gameWonDescription">Experiencia obtenida</term>	
+	<term key="gameWonLevelUp">¡Mejora!</term>
+	
+	<!--  BUY CONFIRMATION  -->
+	<!--  ================  -->
+	
+	<term key="buyConfirmationTitleTrainining">ENTRENAR</term>
+	<term key="buyConfirmationTitleShop">COMPRAR</term>	
+	
+	<!--  FIRST ALIEN SELECTION -->
+	<!--  =====================  -->
+	
+	<term key="firstAlienSelectionTitle"><![CDATA[<P>SELECCIONA</P><P>TU ALIEN</P>]]></term>
+	<term key="firstAlienSelectionDescription">selecciona un alien para tu aventura</term>
+	
+	<!--  FIRST ALIEN CONFIRMATION  -->
+	<!--  ========================  -->
+	
+	<term key="firstAlienConfirmationTitle">TU SELECCION ES</term>
+	
+	<!--  MAP  -->
+	<!--  ===  -->
+	
+	<term key="mapAreaTraining">ENTRENAR</term>
+	<term key="mapAreaShop">TIENDA</term>
+	<term key="mapAreaTournament">TORNEO</term>
+	<term key="mapAreaQuickBattle">PELEA RÁPIDA</term>
+	
+	<!--  MAP REWARD -->
+	<!--  =========  -->
+	
+	<term key="mapRewardTitle">PREMIO</term>
+	
+	<!--  NEW GAME WARNING -->
+	<!--  ================ -->
+	
+	<term key="newGameTitle">ATENCIÓN</term>
+	<term key="newGameDescription"><![CDATA[<P>SE BORRARA TU AVANCE ACTUAL</P><P>¿Deseas continuar?</P>]]></term>
+	
+	<!--  NO GOLD WARNING -->
+	<!--  =============== -->
+	
+	<term key="noGoldTitle">NECESITAS MÁS ORO</term>
+	<term key="noGoldDescription"><![CDATA[<P>GANA LUCHAS Y TORNEOS</P><P>PARA GANAR MÁS ORO</P>]]></term>
+	
+	<!--  SHOP SCREEN -->
+	<!--  =========== -->
+	
+	<term key="shopTitle">TIENDA</term>
+	<term key="shopItemsTitle">COMPRAR ITEMS</term>
+	<term key="shopInventoryTitle">MIS ITEMS</term>
+	
+	<term key="Heal_1ShopDescription">RECUPERA VIDA</term>	
+	<term key="Heal_2ShopDescription">RECUPERA VIDA</term>	
+	<term key="Heal_3ShopDescription">RECUPERA VIDA</term>	
+	<term key="Courage_1ShopDescription">AUMENTA FUERZA</term>	
+	<term key="Courage_2ShopDescription">AUMENTA FUERZA</term>	
+	<term key="Courage_3ShopDescription">AUMENTA FUERZA</term>	
+	<term key="Hardness_1ShopDescription">AUMENTA DEFENSA</term>	
+	<term key="Hardness_2ShopDescription">AUMENTA DEFENSA</term>	
+	<term key="Hardness_3ShopDescription">AUMENTA DEFENSA</term>	
+	<term key="Adrenalin_1ShopDescription">AUMENTA AGILIDAD</term>	
+	<term key="Adrenalin_2ShopDescription">AUMENTA AGILIDAD</term>	
+	<term key="Adrenalin_3ShopDescription">AUMENTA AGILIDAD</term>	
+	<term key="Recharge_1ShopDescription">RECUPERA ENERGÍA</term>	
+	<term key="Recharge_2ShopDescription">RECUPERA ENERGÍA</term>	
+	<term key="Recharge_3ShopDescription">RECUPERA ENERGÍA</term>	
+	<term key="ElixirShopDescription">RECUPERA ENERGÍA Y MAGIA</term>		
+	
+	
+	<term key="PurifyShopDescription">REMUEVE EFECTOS NEGATIVOS</term>	
+	<term key="SwitchShopDescription">ÚSALO PARA CAMBIAR A TUS ALIENS</term>
+	<term key="ReviveShopDescription">REVIVE A UN ALIEN MUERTO</term>
+	
+	<!--  TEAM SCREEN -->
+	<!--  =========== -->
+	
+	<term key="teamScreenTitle">ARMA TU EQUIPO</term>
+	
+	<!--  TOURNAMENT CARDS SCREEN -->
+	<!--  ======================= -->
+	
+	<term key="cardsScreenTitle">CARTAS DE HÉROE</term>
+	
+	<!--  TRAINING SCREEN -->
+	<!--  =============== -->
+	
+	<term key="trainingDescription">entrena a tus aliens para ser el mejor</term>
+	<term key="trainingTrainstat">ENTRENAR</term>
+	
+	<!--  FIXTURE SCREEN -->
+	<!--  =============== -->
+
+	<term key="fixturePlayer">JUGADOR</term>
+	<term key="fixtureTournamentWon"><![CDATA[<P>¡GANADOR!</P>]]></term>
+	
+	<!--  TOURNAMENT SELECTION SCREEN -->
+	<!--  =========================== -->
+
+	<term key="tournamentSubtitle">gana todos los torneos</term>
+	<term key="tournamentWon">COMPLETADO</term>
+	<term key="tournamentRequirement">REQUERIMIENTO</term>
+	<term key="tournamentRequirements">REQUERIMIENTOS</term>
+	<term key="tournamentReward">PREMIO</term>
+	<term key="tournamentRewards">PREMIOS</term>
+	
+	
+	<!--  WATCH SELECTION SCREEN -->
+	<!--  ====================== -->
+	
+	<term key="watchSelectionTitle1">RELOJ</term>
+	<term key="watchSelectionTitle2">DE HEROE</term>
+	<term key="watchSelectionSubtitle">selecciona un reloj para la aventura</term>
+	
+	<!--  MAIN MENU  -->
+	<!--  =========  -->	
+	<term key="splashNewGame">NUEVO JUEGO</term>	
+	<term key="splashContinue">CONTINUAR</term>		
+	
+	<!--  HUD  -->
+	<!--  ===  -->
+	
+	<term key="HUDPause">PAUSA</term>
+	
+	<!--  EXIT POPUP  -->
+	<!--  ==========  -->
+	
+	<term key="exit_text">¿ESTÁS SEGURO DE QUE QUIERES DEJAR LA PELEA?</term>
+	<term key="exit_no">NO</term>
+	<term key="exit_yes">SI</term>
+	
+	<!--  VERSUS SCREEN  -->
+	<!--  =============  -->
+	
+	<term key="versusFight">PELEA</term>
+	<term key="versusQuickFight">PELEA RÁPIDA</term>
+	
+	<!--  BATTLE HUD  -->
+	<!--  ==========  -->
+	
+	<term key="SkillsDisplayerAttackLabel">ATAQUE</term>
+	<term key="SkillsDisplayerDefenseLabel">DEFENDER</term>
+	<term key="CriticalHit">¡GOLPE CRÍTICO!</term>
+	<term key="MissHit">¡ESQUIVADO!</term>
+		
+	<term key="AliensMenuTitle">SELECCIONAR ALIEN</term>
+	<term key="AliensMenuTitleDefeat">SELECCIONA TU PRÓXIMO ALIEN</term>
+	
+	<term key="ActionsMenuAttack">ATAQUE</term>
+	<term key="ActionsMenuDefense">DEFENDER</term>
+	<term key="ActionsMenuItem">ITEM</term>
+	
+	<term key="SwapButtonsTitle">ALIENS</term>
+	
+	
+	
+	<!--  ALIENS NAMES  -->
+	<!--  ============  -->
+	
+	<term key="InsectoidName">INSECTOID</term>
+	<term key="NosedeenianName">NOSEDEENIAN</term>	
+	<term key="TetramandName">TETRAMAND</term>
+	<term key="PyroniteName">PYRONITE</term>
+	<term key="KinceleranName">Kinceleran</term>
+	<term key="MethanosianName">Methanosian</term>
+	<term key="PelarotaAlburianoName">Pelarota Alburiano</term>
+	<term key="AppoplexianName">Appoplexian</term>
+	<term key="TalpaedanName">Talpaedan</term>
+	<term key="OrishanName">Orishan</term>
+	<term key="VaxasaurianoName">VAXASAURIO</term>
+	<term key="GeocheloneAerioName">GeocheloneAerio</term>
+	<term key="AracnochimpanceName">ARACNOCHIMPANCE</term>
+	<term key="NecrofriggianoName">NECROFRIGGIANO</term>
+	<term key="GourmandName">GOURMAND</term>
+	<term key="ConductoidName">CONDUCTOID</term>
+	<term key="GimlinopithecusName">Gimlinopithecus</term>
+	<term key="AerofibioName">Aerofibio</term>
+	<term key="SegmentasapienName">Segmentasapien</term>
+	<term key="TerradinoName">Terradino</term>
+	<term key="GalileanName">Galilean</term>
+	<term key="EctonuriteName">Ectonurite</term>
+	<term key="LoboanName">Loboan</term>
+	<term key="ThepKhufanName">ThepKhufan</term>
+	<term key="TransylianName">TRANSYLIAN</term>
+	<term key="SplixsonName">SPLIXSON</term>
+
+	
+	<!--  SKILLS NAMES  -->
+	<!--  ============  -->
+		
+	<!-- Insectoid -->
+	
+	<term key="InsectoidAttack1">ARAÑAR</term>	
+	<term key="InsectoidAttack2">BOLA DE PLASMA</term>	
+	<term key="InsectoidAttack3">GARRAS VENENOSAS</term>		
+	
+	<term key="InsectoidDefense1">BLOQUEO</term>	
+	<term key="InsectoidDefense2">ESCUDO DE PLASMA</term>	
+	
+	<!-- Nosedeenian -->
+	
+	<term key="NosedeenianAttack1">PUÑETAZO</term>	
+	<term key="NosedeenianAttack2">RAYO ELECTRICO</term>	
+	<term key="NosedeenianAttack3">GOLPE SONICO</term>
+		
+	<term key="NosedeenianDefense1">BLOQUEO</term>	
+	<term key="NosedeenianDefense2">REGENERACION</term>		
+	
+	<!-- Tetramand -->
+	
+	<term key="TetramandAttack1">PUÑETAZO</term>
+	<term key="TetramandAttack2">GOLPE MULTRIPLE</term>
+	<term key="TetramandAttack3">INMOVILIZAR</term>
+	<term key="TetramandAttack4">ATAQUE FINAL</term>
+	
+	<term key="TetramandDefense1">BLOQUEO</term>
+	<term key="TetramandDefense2">FURIA</term>
+	<term key="TetramandDefense3">ACAPARACION</term>	
+	
+	<!-- Pyronite -->
+	
+	<term key="PyroniteAttack1">PUÑETAZO</term>
+	<term key="PyroniteAttack2">BOLA DE FUEGO</term>
+	<term key="PyroniteAttack3">SURF ARDIENTE</term>
+	<term key="PyroniteAttack4">CICLON DE FUEGO</term>
+	
+	<term key="PyroniteDefense1">BLOQUEO</term>
+	<term key="PyroniteDefense2">ADRENALINA</term>
+	<term key="PyroniteDefense3">MURO DE LLAMAS</term>	
+	
+	
+	
+	
+	
+	<!-- Vaxasauriano -->
+	
+	<term key="VaxasaurianoAttack1">PUÑETAZO</term>
+	<term key="VaxasaurianoAttack2">ONDA DE CHOQUE</term>
+	<term key="VaxasaurianoAttack3">TERREMOTO</term>
+	<term key="VaxasaurianoAttack4">FUERZA AUMENTADA</term>
+	
+	<term key="VaxasaurianoDefense1">BLOQUEO</term>
+	<term key="VaxasaurianoDefense2">RUGIDO</term>
+	<term key="VaxasaurianoDefense3">CRECIMIENTO</term>	
+	
+	
+	
+	<!-- Aracnochimpance -->
+	
+	<term key="AracnochimpanceAttack1">PUÑETAZO</term>
+	<term key="AracnochimpanceAttack2">TELA DE ARAÑA</term>
+	<term key="AracnochimpanceAttack3">PUÑOS DE ACERO</term>	
+	
+	<term key="AracnochimpanceDefense1">BLOQUEO</term>
+	<term key="AracnochimpanceDefense2">MANTO DE SEDA</term>
+	<term key="AracnochimpanceDefense3">GRITO DE GUERRA</term>
+	
+	
+	<!-- Necrofriggiano -->
+	
+	<term key="NecrofriggianoAttack1">PUÑETAZO</term>
+	<term key="NecrofriggianoAttack2">EMBESTIDA</term>
+	<term key="NecrofriggianoAttack3">SUSPIRO DE HIELO</term>
+	<term key="NecrofriggianoAttack4">LLAMAS DE HIELO</term>
+	
+	<term key="NecrofriggianoDefense1">BLOQUEO</term>
+	<term key="NecrofriggianoDefense2">IMPULSO</term>
+	<term key="NecrofriggianoDefense3">INVISIBILIDAD</term>
+	<term key="NecrofriggianoDefense4">MURO DE HIELO</term>
+	
+	<!-- Gourmand -->
+	
+	<term key="GourmandAttack1">PUÑETAZO</term>
+	<term key="GourmandAttack2">LENGUETAZO</term>
+	<term key="GourmandAttack3">ABSORCION</term>
+	<term key="GourmandAttack4">BOLA EXPLOSIVA</term>
+	
+	<term key="GourmandDefense1">BLOQUEO</term>
+	<term key="GourmandDefense2">DIGESTION</term>
+	<term key="GourmandDefense3">RECUPERACION</term>	
+	
+	<!-- Conductoid -->
+	
+	<term key="ConductoidAttack1">PUÑETAZO</term>
+	<term key="ConductoidAttack2">ABSORCION</term>
+	<term key="ConductoidAttack3">DISPARO ELECTRICO</term>
+	<term key="ConductoidAttack4">DESCARGA DE ENERGIA</term>
+	
+	<term key="ConductoidDefense1">BLOQUEO</term>
+	<term key="ConductoidDefense2">RECARGAR</term>
+	<term key="ConductoidDefense3">MANTA ELECTRICA</term>	
+	
+	
+	<!-- Transylian -->
+	
+	<term key="TransylianAttack1">PUÑETAZO</term>
+	<term key="TransylianAttack2">PUÑOS ELECTRICOS</term>
+	<term key="TransylianAttack3">TECNOQUINESIS</term>
+	
+	<term key="TransylianDefense1">BLOQUEO</term>
+	<term key="TransylianDefense2">FURIA</term>
+	<term key="TransylianDefense3">MAGNETISMO</term>	
+	
+	<!-- Splixson -->
+	
+	<term key="SplixsonAttack1">ARAÑAZO</term>
+	<term key="SplixsonAttack2">CLONACION</term>
+	<term key="SplixsonAttack3">RED SENSORIAL</term>
+	
+	<term key="SplixsonDefense1">BLOQUEO</term>
+	<term key="SplixsonDefense2">ACELERACION</term>
+	
+	
+	<!--  EFFECTS NAMES  -->
+	
+	<term key="Effect_Heal">CURAR</term>
+	<term key="Effect_Poison">VENENO</term>
+	<term key="Effect_HP_regeneration">Regeneración</term>
+	<term key="Effect_Purify">Purificación</term>
+	<term key="Effect_Recharge">Recargar</term>
+	<term key="Effect_Trapped">Atrapado</term>
+	<term key="Effect_Burn">Quemar</term>
+	<term key="Effect_Taunt">Indefenso</term>
+	<term key="Effect_Drain">Limpieza</term>
+	<term key="Effect_Paralyze">Paralizado</term>
+	<term key="Effect_Wipe">Limpieza</term>
+	
+	<!--  ITEM NAMES  -->	
+
+	<term key="Item_Heal_1_Name">SMOTHIES SIMPLE</term>
+	<term key="Item_Heal_2_Name">SMOTHIES ESPECIALE</term>
+	<term key="Item_Heal_3_Name">SMOTHIES DORADO</term>
+	
+	<term key="Item_Courage_1_Name">FUERZA TIRANOPEDE</term>
+	<term key="Item_Courage_2_Name">FUERZA SLAMWORM</term>
+	<term key="Item_Courage_3_Name">FUERZA CRABDOZER</term>
+	
+	<term key="Item_Hardness_1_Name">EXO-TRAJE SIMPLE</term>
+	<term key="Item_Hardness_2_Name">EXO-TRAJE PLATA</term>
+	<term key="Item_Hardness_3_Name">EXO-TRAJE DORADO</term>
+	
+	<term key="Item_Adrenalin_1_Name">AGILIDAD RANCHULA</term>
+	<term key="Item_Adrenalin_2_Name">AGILIDAD BUGLIZARD</term>
+	<term key="Item_Adrenalin_3_Name">AGILIDAD PANUNCIAN</term>
+	
+	<term key="Item_Recharge_1_Name">CORRODIUM SIMPLE</term>
+	<term key="Item_Recharge_2_Name">CORRODIUM DOBLE</term>
+	<term key="Item_Recharge_3_Name">CORRODIUM TRIPLE</term>
+	
+	<term key="Item_Purify_Name">AMBER OGÍA</term>
+	
+	<term key="Item_Elixir_Name">HELIXIR HOKESTAR</term>
+	
+	<term key="Item_Invulnerability_Name">INVULNERABILIDAD</term>
+	
+	<term key="Item_Bonusxp_Name">XP adicional</term>
+	<term key="Item_Bonusgold_Name">Bono de oro</term>
+	
+	<term key="Item_SwitchE_Name">Prototecnología</term>
+	<term key="Item_Switch_Name">OMNITRIX</term>
+	
+	<term key="Item_Revive_Name">FLOR DE ENERGÍA</term>
+	<term key="Item_Doubleaction_Name">GALVAN-TEC</term>
+	
+	<!--  TOURNAMENT NAMES  -->	
+	
+	<term key="Tournament1_Name">TORNEO DE PEPTOS XI</term>
+	<term key="Tournament2_Name">TORNEO DE ARACNA</term>
+	<term key="Tournament3_Name">TORNEO DE TRANSYL</term>
+	<term key="Tournament4_Name">TORNEO DE METHANOS</term>
+	<term key="Tournament5_Name">TORNEO DE MYKDL'DY</term>
+	<term key="Tournament6_Name">TORNEO DE TERMINUS III</term>
+	<term key="Tournament7_Name">TORNEO DE ANODYNE</term>	
+	<term key="Tournament8_Name">TORNEO DE VILGAXIA</term>
+	
+	<!--  WATCHES NAMES  -->	
+	
+	<term key="Watch1Name">rojo maligno</term>
+	<term key="Watch2Name">purpura maligno</term>
+	<term key="Watch3Name">amarillo maligno</term>
+	<term key="Watch4Name">azul maligno</term>
+	
+	<term key="Watch5Name">rojo</term>
+	<term key="Watch6Name">purpura</term>
+	<term key="Watch7Name">amarillo</term>
+	<term key="Watch8Name">azul</term>
+	
+	<!--  <term key="Watch1Name">podredumbre malvada</term> -->
+	<!-- <term key="Watch2Name">púrpura malado</term> -->
+	<!-- <term key="Watch3Name">amarillo malvado</term> -->
+	<!-- <term key="Watch4Name">azul malvado</term> -->
+	
+	<!-- <term key="Watch5Name">putrefacción</term> -->
+	<!-- <term key="Watch6Name">violeta</term> -->
+	<!-- <term key="Watch7Name">amarrillo</term> -->
+	<!-- <term key="Watch8Name">azul</term> -->
+	
+	<!--  CARDS NAMES  -->	
+	
+	<term key="Card1Name">GOURMAND</term>
+	<term key="Card2Name">ARACNOCHIMP</term>
+	<term key="Card3Name">TRANSYLIAN</term>
+	<term key="Card4Name">PYRONITE</term>
+	
+	<term key="Card5Name">NECROFRIGGIANO</term>	
+	<term key="Card6Name">TETRAMAND</term>
+	<term key="Card7Name">CONDUCTOID</term>	
+	<term key="Card8Name">VAXASAURIAN</term>
+	
+	<!-- TUTORIAL TEXTS -->
+	
+	<term key="TutorialStepIntroText">¡BIENVENIDO A CAMPEONES GALÁCTICOS!</term>	
+	<term key="TutorialStepWatchText">ELIGE TU DISPOSITIVO ALIENÍGENA</term>	
+	<term key="TutorialStepAlienText">BUENA ELECCIÓN, SELECCIONA TU PRIMER ALIEN</term>
+	<term key="TutorialStepFightText">¡ESTÁS LISTO PARA ENFRENTAR TU PRIMER OPONENTE!</term>	
+	<term key="TutorialStepTrainingText">ENTRENA A TU ALIEN PARA HACERLO MÁS FUERTE</term>
+	<term key="TutorialStepTournamentText">¡PELEA EN TU PRIMER TORNEO!</term>
+	<term key="TutorialStepCongratulationsText">¡FELICITACIONES GANASTE TU PRIMER TORNEO!</term>
+	<term key="TutorialStepCongratulations2Text">ESTÁS LISTO PARA CONTINUAR TU AVENTURA</term>	
+	
+	
+</texts>

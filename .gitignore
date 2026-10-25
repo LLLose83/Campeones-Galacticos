@@ -8,6 +8,9 @@
 /godot/.godot/
 /godot/android/
 
+# Traducciones que Godot genera al importar los CSV de textos (D-034).
+/godot/data/texts/*.translation
+
 # Ejecutables exportados (hito 7).
 /builds/
 

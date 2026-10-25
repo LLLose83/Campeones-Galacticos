@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BadgeData" format=3 uid="uid://cv0dpivvdebsg"]
+
+[ext_resource type="Script" uid="uid://6ur1n2xjbjb5" path="res://data/schema/badge_data.gd" id="schema_badge_data"]
+
+[resource]
+script = ExtResource("schema_badge_data")
+original_name = "PrimerPaso"
+name_key = &"Badge_win_first_tournament_Name"
+description_key = &"Badge_win_first_tournament_Description"
+id = &"win_first_tournament"

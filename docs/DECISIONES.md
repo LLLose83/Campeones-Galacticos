@@ -38,6 +38,9 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-030 | 2026-10-24 | **Tipado estático obligatorio:** el aviso de GDScript "declaración sin tipo" se trata como error en todo el proyecto salvo `addons/` | Hace cumplir la decisión base de usar GDScript con tipado estático |
 | D-031 | 2026-10-24 | **Control de versiones:** repositorio Git local en `C:\GC_Remake\` con la documentación, `extraer_gc.bat` y el proyecto de Godot; quedan fuera `original/`, `extraccion/` y la caché de Godot. Si se publica en GitHub, solo como repositorio privado | Permite ver y deshacer cada entrega. El juego original y los assets extraídos tienen derechos de autor de terceros y no deben publicarse |
 | D-032 | 2026-10-24 | **Versión del juego:** cada hito de la Fase 1 sube la versión menor (H1 = 0.1.0 … H6 = 0.6.0) y el cierre de la Fase 1 (H7) será la 1.0.0 | Relaciona cada entrega con su hito en el CHANGELOG |
+| D-033 | 2026-10-24 | **Esquema de datos y catálogo:** un `.tres` por alien (con sus habilidades dentro), efecto, objeto, torneo, escenario e insignia, y uno para balance, reglas, partida nueva, tienda y configuración. El contenido se enlaza con referencias a Resources y cada pieza lleva el `id` del original. `AlienRegistry` es el catálogo de todo el contenido: lo carga de `res://data/`, lo valida y lo sirve por id. Detalle abajo | Principio 1: añadir contenido es añadir un archivo. Se edita y se revisa en el inspector, y las partidas y la red solo guardan ids |
+| D-034 | 2026-10-24 | **Textos:** los de `texts-eng.xml` (en español) pasan a `res://data/texts/texts.csv` con las mismas claves; los nuevos del remake van en `texts_remake.csv`. `AlienRegistry` los registra al arrancar en español. B7 corregido: Drain se llama "Drenar". Detalle abajo | Sistema de traducción de Godot (`tr()`), claves del original y edición con una hoja de cálculo. Otro idioma es otra columna |
+| D-035 | 2026-10-24 | **Importador de datos** en `res://tools/data_import/`, con copia de los 3 archivos del original. No sobrescribe sin permiso, no borra nada y da siempre el mismo resultado. Los `.tres` del hito 2 se entregan ya generados con él. Nueva carpeta `res://data/config/` (ajuste de D-021). Detalle abajo | Reproducible y seguro: regenerar el contenido del original no pisa lo añadido a mano |
 
 ## Pendientes
 
@@ -130,3 +133,30 @@ Para la Fase 1:
 - **Eventos:** cada paso produce una lista ordenada de eventos (habilidad anunciada; golpe, crítico o esquiva con su daño; cambios de PV, MP y stats; efecto aplicado o retirado; alien derrotado; cambio de alien; fin de la pelea). La escena de combate los reproduce con los tiempos del original y avisa a la lógica cuando termina. En las pruebas no hay escena: la pelea se juega entera en milisegundos.
 - **Decisiones:** cuando le toca a un participante, la lógica crea un `ActionRequest` con la lista completa de acciones válidas y se lo pasa a su `InputProvider`. El proveedor (jugador local, IA y, más adelante, táctil o red) devuelve una de ellas como `PlayerAction`; la lógica la vuelve a validar. Ningún proveedor necesita conocer las reglas.
 - **En pantalla no cambia nada:** el resultado de un golpe se calcula antes, pero se muestra en el mismo fotograma de impacto que en el original.
+
+### D-033 · Esquema de datos y catálogo
+
+- **Clases** en `res://data/schema/`: `AlienData` (con `SkillData`), `EffectData`, `EffectApplicationData` (efecto con potencia, probabilidad y turnos, para habilidades y objetos), `ItemData`, `TournamentData` (con `TournamentFightData` y `RivalSlotData`), `StageData`, `BadgeData`, `ShopData` (con `ShopEntryData`), `BalanceData` (con `RivalStatReductionData`), `GameRules`, `NewGameData`, `GameConfig` y `SoundCueData`. Las que se registran por id heredan de `ContentData` (`id` y `sort_order`).
+- **Archivos:** `res://data/<tipo>/<id en snake_case>.tres`. Las habilidades van dentro del archivo de su alien, así un alien nuevo es un solo archivo.
+- **Referencias:** entre archivos se usan referencias a Resources (por ejemplo, un torneo apunta al `.tres` de su alien de premio), que el inspector permite elegir y Godot mantiene al mover archivos. Excepción: los bloqueos entre efectos (Paralizado ↔ Indefenso) se guardan como ids, porque una referencia mutua entre dos archivos no se puede cargar.
+- **Catálogo:** `AlienRegistry` carga cada carpeta, ordena por `sort_order` (el orden del original), avisa de ids repetidos y de referencias a contenido que no existe, y ofrece `get_alien(id)`, `get_items()`, etc. Su nombre viene de las instrucciones del proyecto, pero cataloga todo el contenido para no añadir más autoloads. Los Resources son de solo lectura: el estado de una partida o una pelea vive en otros objetos.
+- **Efectos:** los 24 tipos no están en `config.json`, sino en el código del original (`Effect_*`). Sus datos (a quién afectan, en qué fase actúan y se consumen, turnos base, si se acumulan, qué los bloquea, si ignoran la probabilidad) se transcriben tal cual. El cálculo irá en un script por comportamiento (`behavior`, hito 3), que varios efectos pueden compartir.
+- **Opciones de las decisiones** en `GameRules` (`res://data/balance/rules.tres`): B1/D-012 `stat_changes_revert_on_expire` (desactivada), B3/D-023 `tournament_fee_per_fight` (desactivada: cobro único), B4/D-014 `min_damage` (1), B5/D-015 `ai_emergency_item` (Amber Ogía) y B9/D-016 `rivals_always_allow_repeats` (desactivada).
+- **Del código del original** también salen el reloj y el alien iniciales, el máximo de 99 unidades por objeto, los objetos especiales (Omnitrix y Prototecnología) y los límites de uso por turno o por pelea.
+
+### D-034 · Textos
+
+- `texts-eng.xml` está en español pese a su nombre: se importa como idioma `es` a `res://data/texts/texts.csv` (columnas `keys` y `es`) con las mismas claves (DISEÑO §2). El marcado de Flash `<P>…</P>` se convierte en saltos de línea.
+- Se excluyen las listas de códigos (`codes-*`, que se rediseñan en la Fase 3) y dos opciones de Flash (`ContextMenuItems`, `frame_label_default`). Quedan 251 textos.
+- B7: el efecto Drain se llama "Drenar" (en el original, "Limpieza", igual que Wipe).
+- Los textos nuevos del remake van en `texts_remake.csv`, que el importador no toca. Por ahora, el nombre y la descripción de las 6 insignias.
+- `AlienRegistry` registra todos los `.translation` de `res://data/texts/` al arrancar y fija el idioma de `GameConfig.default_locale` (`es`). Así no hay que tocar los ajustes del proyecto, y un idioma nuevo (otra columna en los CSV) se registra solo. La elección de idioma en el menú de opciones es de la Fase 2.
+- Godot genera los `.translation` al importar los CSV, por eso no se versionan (`.gitignore`).
+
+### D-035 · Importador de datos
+
+- `res://tools/data_import/data_importer.gd` (`DataImporter`) hace la conversión y devuelve un informe con recuentos, avisos y errores. `run_data_import.gd` lo ejecuta desde el editor (abrir el script y Archivo → Ejecutar). `source/` guarda una copia de `config.json`, `config.xml` y `texts-eng.xml`; su `.gdignore` evita que Godot los importe.
+- **Seguro:** si `res://data/` ya tiene datos importados no escribe nada, salvo que se active `OVERWRITE` en `run_data_import.gd`. Nunca borra archivos, así que el contenido añadido a mano se conserva. Después de importar, los `.tres` son la fuente de verdad (D-011).
+- **Determinista:** fija los ids internos de cada archivo, así que repetir la importación da los mismos archivos byte a byte y el control de versiones no muestra cambios falsos.
+- Los `.tres` del hito 2 se generaron con este importador dentro del editor de Godot 4.7.2: son los mismos que obtendría el director al ejecutarlo.
+- **Ajuste de D-021:** nueva carpeta `res://data/config/` para `GameConfig` (lo que se usa de `config.xml`). Las reglas y la partida nueva van en `res://data/balance/` junto al balance.

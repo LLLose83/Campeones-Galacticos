@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GameRules" format=3 uid="uid://dqtpsv6whs8ep"]
+
+[ext_resource type="Resource" uid="uid://cwxc2lw3aeno6" path="res://data/items/purify.tres" id="items_purify"]
+[ext_resource type="Script" uid="uid://bg35ve2ugcsof" path="res://data/schema/game_rules.gd" id="schema_game_rules"]
+
+[resource]
+script = ExtResource("schema_game_rules")
+min_damage = 1
+ai_emergency_item = ExtResource("items_purify")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://uewrvckjdi3p"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+name_key = &"Effect_Wipe"
+behavior = &"wipe"
+target = 1
+applies_at = 2
+consumed_at = 2
+consumed_at_from_item = 2
+immediate = true
+is_announceable = true
+id = &"Wipe"
+sort_order = 17

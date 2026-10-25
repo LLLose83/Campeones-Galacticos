@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BadgeData" format=3 uid="uid://bb4m4tole7vts"]
+
+[ext_resource type="Script" uid="uid://6ur1n2xjbjb5" path="res://data/schema/badge_data.gd" id="schema_badge_data"]
+
+[resource]
+script = ExtResource("schema_badge_data")
+original_name = "CampeonSupremo"
+name_key = &"Badge_win_all_tournaments_Name"
+description_key = &"Badge_win_all_tournaments_Description"
+id = &"win_all_tournaments"
+sort_order = 5

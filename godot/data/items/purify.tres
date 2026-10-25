@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cwxc2lw3aeno6"]
+
+[ext_resource type="Resource" uid="uid://d4m2l2tunierm" path="res://data/effects/purify.tres" id="effects_purify"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_purify")
+
+[resource]
+script = ExtResource("schema_item_data")
+name_key = &"Item_Purify_Name"
+description_key = &"PurifyShopDescription"
+targetable = true
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("effect_0")])
+id = &"Purify"
+sort_order = 15

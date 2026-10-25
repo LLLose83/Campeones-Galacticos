@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="BalanceData" format=3 uid="uid://cnftqxfnowoex"]
+
+[ext_resource type="Script" uid="uid://c3686elesati6" path="res://data/schema/balance_data.gd" id="schema_balance_data"]
+[ext_resource type="Script" uid="uid://byqu6tan65psy" path="res://data/schema/rival_stat_reduction_data.gd" id="schema_rival_stat_reduction_data"]
+
+[sub_resource type="Resource" id="rival_stat_reduction_0"]
+script = ExtResource("schema_rival_stat_reduction_data")
+min_level = 1
+max_level = 1
+strength = 0.5
+defense = 1.0
+agility = 0.6
+
+[sub_resource type="Resource" id="rival_stat_reduction_1"]
+script = ExtResource("schema_rival_stat_reduction_data")
+min_level = 2
+max_level = 5
+strength = 0.8
+defense = 0.9
+agility = 1.0
+
+[sub_resource type="Resource" id="rival_stat_reduction_2"]
+script = ExtResource("schema_rival_stat_reduction_data")
+min_level = 6
+max_level = 7
+strength = 0.85
+defense = 0.9
+agility = 1.0
+
+[sub_resource type="Resource" id="rival_stat_reduction_3"]
+script = ExtResource("schema_rival_stat_reduction_data")
+min_level = 8
+max_level = 100
+strength = 1.0
+defense = 1.0
+agility = 1.0
+
+[resource]
+script = ExtResource("schema_balance_data")
+critical_multiplier = 1.55
+critical_base_damage = 2
+critical_base_chance = 0.1
+critical_max_chance = 0.3
+evasion_base_chance = 0.05
+evasion_max_chance = 1.0
+base_hp = 30
+delta_hp = 8
+base_mp = 30
+delta_mp = 7
+base_strength = 22
+delta_strength = 5
+training_delta_strength = 4
+base_defense = 22
+delta_defense = 5
+training_delta_defense = 4
+base_agility = 22
+delta_agility = 5
+training_delta_agility = 4
+stat_training_cost = 25
+rival_stat_reductions = Array[ExtResource("schema_rival_stat_reduction_data")]([SubResource("rival_stat_reduction_0"), SubResource("rival_stat_reduction_1"), SubResource("rival_stat_reduction_2"), SubResource("rival_stat_reduction_3")])
+max_item_amount = 99

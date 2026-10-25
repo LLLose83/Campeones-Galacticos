@@ -4,6 +4,28 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-10-24 · Fase 1, hito 2: datos
+
+### Añadido
+- Clases de datos en `res://data/schema/` (D-033): alien con sus habilidades, efecto, objeto, torneo con sus peleas y rivales, escenario, insignia, tienda, balance, reglas, partida nueva y configuración.
+- Importador de datos en `res://tools/data_import/` (D-035): convierte `config.json`, `config.xml` y `texts-eng.xml` en los `.tres` de `res://data/` y en los textos. Se ejecuta desde el editor con `run_data_import.gd`. No sobrescribe sin permiso y repetirlo da los mismos archivos.
+- Contenido del original en `res://data/`: 26 aliens (11 jugables y 15 sin arte) con sus 171 habilidades, 24 efectos, 24 objetos, 8 torneos, 3 escenarios, 6 insignias, la tienda (19 objetos y 6 aliens), el balance, la partida nueva y la configuración (volúmenes de 69 sonidos y voces del tutorial).
+- `GameRules` (`res://data/balance/rules.tres`) con las opciones de las decisiones: B1/D-012 `stat_changes_revert_on_expire` (desactivada, como el original), B3/D-023 `tournament_fee_per_fight` (desactivada: cuota única), B4/D-014 `min_damage` = 1, B5/D-015 `ai_emergency_item` = Amber Ogía y B9/D-016 `rivals_always_allow_repeats` (desactivada).
+- Textos en español (D-034): `res://data/texts/texts.csv` con los 251 textos del original y `texts_remake.csv` con el nombre y la descripción de las insignias.
+- `AlienRegistry` carga y valida todo el contenido, lo sirve por id (`get_alien`, `get_items`, `get_tournament`…) y registra los textos al arrancar.
+- 58 pruebas nuevas (112 en total): el contenido importado contra las tablas de DISEÑO §4, §7, §8, §9, §10, §11 y el Anexo A, los textos, el importador y el catálogo.
+
+### Cambiado
+- Versión del juego 0.2.0.
+- `.gitignore`: no se versionan los `.translation` que Godot genera al importar los textos.
+
+### Corregido
+- B7: el efecto Drain se llama "Drenar"; el original lo llamaba "Limpieza", igual que Wipe.
+- B8: los aliens disponibles se comparan por id exacto, no como subcadena.
+
+### Decisiones
+- D-033 (esquema de datos y catálogo), D-034 (textos) y D-035 (importador de datos y carpeta `res://data/config/`).
+
 ## [0.1.0] - 2026-10-24 · Fase 1, hito 1: esqueleto
 
 ### Añadido

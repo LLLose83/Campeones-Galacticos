@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cpns5a3pk4kq0"]
+
+[ext_resource type="Resource" uid="uid://cthp7qk6m2txj" path="res://data/effects/adrenalin.tres" id="effects_adrenalin"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_adrenalin")
+power = 5
+
+[resource]
+script = ExtResource("schema_item_data")
+name_key = &"Item_Adrenalin_1_Name"
+description_key = &"Adrenalin_1ShopDescription"
+targetable = true
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("effect_0")])
+id = &"Adrenalin_1"
+sort_order = 9

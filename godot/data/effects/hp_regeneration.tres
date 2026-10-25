@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://4elyrd0p4bqk"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+name_key = &"Effect_HP_regeneration"
+behavior = &"hp_regeneration"
+is_state_effect = true
+is_announceable = true
+unique = true
+affected_stat = 1
+id = &"HP_regeneration"
+sort_order = 7

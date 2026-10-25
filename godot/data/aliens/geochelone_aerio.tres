@@ -1,0 +1,152 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://c65fng6knxims"]
+
+[ext_resource type="Resource" uid="uid://crh0ondafthp4" path="res://data/effects/brake.tres" id="effects_brake"]
+[ext_resource type="Resource" uid="uid://bwo082i6edvpr" path="res://data/effects/drain.tres" id="effects_drain"]
+[ext_resource type="Resource" uid="uid://dqngwiuoy1wlb" path="res://data/effects/hardness.tres" id="effects_hardness"]
+[ext_resource type="Resource" uid="uid://fwonet0yr60y" path="res://data/effects/heal.tres" id="effects_heal"]
+[ext_resource type="Resource" uid="uid://4elyrd0p4bqk" path="res://data/effects/hp_regeneration.tres" id="effects_hp_regeneration"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://b6kynq6634io2" path="res://data/effects/trapped.tres" id="effects_trapped"]
+[ext_resource type="Resource" uid="uid://uewrvckjdi3p" path="res://data/effects/wipe.tres" id="effects_wipe"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+power = 7.5
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 10
+chance = 25
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack2_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_wipe")
+power = 10
+chance = 25
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+required_level = 7
+power = 11.4
+mp_cost = 12
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0"), SubResource("skill_Attack2_effect_1")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_trapped")
+power = 40
+chance = 50
+min_turns = 2
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack3_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_drain")
+power = 30
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+required_level = 9
+power = 14.0
+mp_cost = 28
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0"), SubResource("skill_Attack3_effect_1")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 30
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+kind = 2
+power = 55.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hardness")
+power = 10
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+kind = 2
+required_level = 5
+power = 55.0
+mp_cost = 15
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hp_regeneration")
+power = 20
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Defense3"]
+script = ExtResource("schema_skill_data")
+id = &"Defense3"
+kind = 2
+required_level = 10
+power = 55.0
+mp_cost = 23
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense3_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense4_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hardness")
+power = 15
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense4_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_heal")
+power = 50
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense4"]
+script = ExtResource("schema_skill_data")
+id = &"Defense4"
+kind = 2
+required_level = 18
+power = 70.0
+mp_cost = 38
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense4_effect_0"), SubResource("skill_Defense4_effect_1")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"GeocheloneAerioName"
+menu_order = 10
+hp_ratio = 100
+mp_ratio = 51
+strength_ratio = 60
+defense_ratio = 100
+agility_ratio = 30
+money_value = 16
+xp_value = 65
+spawn_weight = 15
+min_level_to_appear = 17000000000000
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3"), SubResource("skill_Defense4")])
+id = &"GeocheloneAerio"
+sort_order = 4

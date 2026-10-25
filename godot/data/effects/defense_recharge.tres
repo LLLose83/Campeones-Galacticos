@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://dp6l2dh16itkv"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+behavior = &"defense_recharge"
+applies_at = 2
+consumed_at = 2
+consumed_at_from_item = 2
+immediate = true
+ignores_chance = true
+id = &"Defense_Recharge"
+sort_order = 6

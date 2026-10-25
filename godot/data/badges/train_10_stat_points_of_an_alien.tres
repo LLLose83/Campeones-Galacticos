@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BadgeData" format=3 uid="uid://cjwn5jlelypwt"]
+
+[ext_resource type="Script" uid="uid://6ur1n2xjbjb5" path="res://data/schema/badge_data.gd" id="schema_badge_data"]
+
+[resource]
+script = ExtResource("schema_badge_data")
+original_name = "Entrenador"
+name_key = &"Badge_train_10_stat_points_of_an_alien_Name"
+description_key = &"Badge_train_10_stat_points_of_an_alien_Description"
+id = &"train_10_stat_points_of_an_alien"
+sort_order = 1

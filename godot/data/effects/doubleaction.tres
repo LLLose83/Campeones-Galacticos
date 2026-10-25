@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://c6as1pd4jdoos"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+behavior = &"doubleaction"
+applies_at = 4
+consumed_at = 4
+consumed_at_from_item = 4
+immediate = true
+is_announceable = true
+ignores_chance = true
+id = &"Doubleaction"
+sort_order = 23

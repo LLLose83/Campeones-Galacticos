@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://btsqyqr0vi082"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+behavior = &"courage"
+applies_at = 2
+consumed_at = 2
+consumed_at_from_item = 2
+affected_stat = 3
+id = &"Courage"
+sort_order = 1

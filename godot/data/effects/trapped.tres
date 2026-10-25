@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://b6kynq6634io2"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+name_key = &"Effect_Trapped"
+behavior = &"trapped"
+target = 1
+applies_at = 2
+base_turns = 1
+is_state_effect = true
+is_announceable = true
+unique = true
+id = &"Trapped"
+sort_order = 15

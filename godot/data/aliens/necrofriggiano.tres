@@ -1,0 +1,217 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://bxvsb78j2hl1w"]
+
+[ext_resource type="Resource" uid="uid://doussi12ettr5" path="res://data/effects/blind.tres" id="effects_blind"]
+[ext_resource type="Resource" uid="uid://crh0ondafthp4" path="res://data/effects/brake.tres" id="effects_brake"]
+[ext_resource type="Resource" uid="uid://cw2ju5d5bt3uv" path="res://data/effects/burn.tres" id="effects_burn"]
+[ext_resource type="Resource" uid="uid://btsqyqr0vi082" path="res://data/effects/courage.tres" id="effects_courage"]
+[ext_resource type="Resource" uid="uid://dqngwiuoy1wlb" path="res://data/effects/hardness.tres" id="effects_hardness"]
+[ext_resource type="Resource" uid="uid://fwonet0yr60y" path="res://data/effects/heal.tres" id="effects_heal"]
+[ext_resource type="Resource" uid="uid://d4m2l2tunierm" path="res://data/effects/purify.tres" id="effects_purify"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://bsyg481m88rdc" path="res://data/effects/taunt.tres" id="effects_taunt"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="hit_sound"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Necrodaño"
+volume = 0.4
+
+[sub_resource type="Resource" id="skill_Attack1_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Necro1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+name_key = &"NecrofriggianoAttack1"
+power = 8.0
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack1_sound_0")])
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_blind")
+power = 10
+chance = 30
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack2_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Necro1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+name_key = &"NecrofriggianoAttack2"
+required_level = 5
+power = 10.0
+mp_cost = 13
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack2_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 15
+chance = 45
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Attack3_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Necro2"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+name_key = &"NecrofriggianoAttack3"
+required_level = 14
+power = 12.0
+mp_cost = 24
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack3_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack4_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 20
+chance = 60
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack4_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_burn")
+power = 10
+chance = 60
+min_turns = 1
+max_turns = 2
+
+[sub_resource type="Resource" id="skill_Attack4_effect_2"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_taunt")
+power = 10
+chance = 50
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Attack4_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Necro2"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack4"]
+script = ExtResource("schema_skill_data")
+id = &"Attack4"
+name_key = &"NecrofriggianoAttack4"
+required_level = 16
+power = 14.0
+mp_cost = 35
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack4_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack4_effect_0"), SubResource("skill_Attack4_effect_1"), SubResource("skill_Attack4_effect_2")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 35
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+name_key = &"NecrofriggianoDefense1"
+kind = 2
+power = 25.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_courage")
+power = 10
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+name_key = &"NecrofriggianoDefense2"
+kind = 2
+required_level = 5
+power = 35.0
+mp_cost = 15
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_purify")
+power = 100
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense3_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hardness")
+power = 10
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense3"]
+script = ExtResource("schema_skill_data")
+id = &"Defense3"
+name_key = &"NecrofriggianoDefense3"
+kind = 2
+required_level = 17
+power = 30.0
+mp_cost = 24
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense3_effect_0"), SubResource("skill_Defense3_effect_1")])
+
+[sub_resource type="Resource" id="skill_Defense4_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_heal")
+power = 30
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense4_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_hardness")
+power = 20
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense4"]
+script = ExtResource("schema_skill_data")
+id = &"Defense4"
+name_key = &"NecrofriggianoDefense4"
+kind = 2
+required_level = 12
+power = 30.0
+mp_cost = 35
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense4_effect_0"), SubResource("skill_Defense4_effect_1")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"NecrofriggianoName"
+available = true
+menu_order = 5
+hp_ratio = 87
+mp_ratio = 56
+strength_ratio = 87
+defense_ratio = 73
+agility_ratio = 77
+money_value = 15
+xp_value = 90
+spawn_weight = 12
+min_level_to_appear = 14
+starting_xp = 1757
+hit_sound = SubResource("hit_sound")
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Attack4"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3"), SubResource("skill_Defense4")])
+id = &"Necrofriggiano"
+sort_order = 22

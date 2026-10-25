@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://bxyrnjtumj1bj"]
+
+[ext_resource type="Resource" uid="uid://cthp7qk6m2txj" path="res://data/effects/adrenalin.tres" id="effects_adrenalin"]
+[ext_resource type="Resource" uid="uid://crh0ondafthp4" path="res://data/effects/brake.tres" id="effects_brake"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://b6kynq6634io2" path="res://data/effects/trapped.tres" id="effects_trapped"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="hit_sound"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Splixdaño"
+volume = 0.4
+
+[sub_resource type="Resource" id="skill_Attack1_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"splixsionarañazo"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+name_key = &"SplixsonAttack1"
+power = 7.4
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack1_sound_0")])
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_brake")
+power = 10
+chance = 25
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack2_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"splixsonclonacion"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+name_key = &"SplixsonAttack2"
+power = 10.0
+mp_cost = 12
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack2_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_trapped")
+power = 100
+chance = 70
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack3_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"splixsionarañazo"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+name_key = &"SplixsonAttack3"
+required_level = 5
+power = 12.5
+mp_cost = 20
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack3_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 35
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+name_key = &"SplixsonDefense1"
+kind = 2
+power = 35.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_adrenalin")
+power = 15
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+name_key = &"SplixsonDefense2"
+kind = 2
+required_level = 3
+power = 40.0
+mp_cost = 12
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"SplixsonName"
+available = true
+menu_order = 8
+hp_ratio = 65
+mp_ratio = 60
+strength_ratio = 60
+defense_ratio = 60
+agility_ratio = 70
+money_value = 8
+xp_value = 45
+spawn_weight = 15
+min_level_to_appear = 1
+hit_sound = SubResource("hit_sound")
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Defense1"), SubResource("skill_Defense2")])
+id = &"Splixson"
+sort_order = 2

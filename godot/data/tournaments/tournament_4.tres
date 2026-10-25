@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="TournamentData" format=3 uid="uid://dx42t62jb1ujx"]
+
+[ext_resource type="Resource" uid="uid://b6pa3nw7hrrgq" path="res://data/aliens/pyronite.tres" id="aliens_pyronite"]
+[ext_resource type="Resource" uid="uid://dff7npp1ip2a5" path="res://data/aliens/transylian.tres" id="aliens_transylian"]
+[ext_resource type="Resource" uid="uid://b8maj265xoojf" path="res://data/items/elixir.tres" id="items_elixir"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+[ext_resource type="Script" uid="uid://c2p37cieht4ap" path="res://data/schema/rival_slot_data.gd" id="schema_rival_slot_data"]
+[ext_resource type="Script" uid="uid://lrw201lin3ki" path="res://data/schema/tournament_data.gd" id="schema_tournament_data"]
+[ext_resource type="Script" uid="uid://c1kg2haateg5w" path="res://data/schema/tournament_fight_data.gd" id="schema_tournament_fight_data"]
+[ext_resource type="Resource" uid="uid://c3jnyfma3ryk" path="res://data/stages/background_3.tres" id="stages_background_3"]
+
+[sub_resource type="Resource" id="fight_0_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 7
+trained_strength = 0.15
+trained_defense = 0.15
+trained_agility = 0.15
+
+[sub_resource type="Resource" id="fight_0_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 7
+trained_strength = 0.15
+trained_defense = 0.15
+trained_agility = 0.15
+
+[sub_resource type="Resource" id="fight_0_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 7
+trained_strength = 0.15
+trained_defense = 0.15
+trained_agility = 0.15
+
+[sub_resource type="Resource" id="fight_0"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_3")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_0_rival_0"), SubResource("fight_0_rival_1"), SubResource("fight_0_rival_2")])
+
+[sub_resource type="Resource" id="fight_1_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+alien = ExtResource("aliens_transylian")
+level = 7
+trained_strength = 0.2
+trained_defense = 0.2
+trained_agility = 0.2
+
+[sub_resource type="Resource" id="fight_1_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 8
+
+[sub_resource type="Resource" id="fight_1_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 8
+trained_strength = 0.15
+trained_defense = 0.15
+trained_agility = 0.15
+
+[sub_resource type="Resource" id="fight_1"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_3")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_1_rival_0"), SubResource("fight_1_rival_1"), SubResource("fight_1_rival_2")])
+
+[sub_resource type="Resource" id="fight_2_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 9
+trained_strength = 0.25
+trained_defense = 0.3
+trained_agility = 0.25
+
+[sub_resource type="Resource" id="fight_2_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 9
+trained_strength = 0.3
+trained_defense = 0.25
+trained_agility = 0.3
+
+[sub_resource type="Resource" id="fight_2_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+alien = ExtResource("aliens_pyronite")
+level = 10
+trained_strength = 0.3
+trained_defense = 0.5
+trained_agility = 0.7
+
+[sub_resource type="Resource" id="fight_2"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_3")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_2_rival_0"), SubResource("fight_2_rival_1"), SubResource("fight_2_rival_2")])
+
+[resource]
+script = ExtResource("schema_tournament_data")
+name_key = &"Tournament4_Name"
+required_player_level = 7
+entry_fee = 250
+min_team_size = 1
+max_team_size = 3
+card_id = &"Card4"
+card_name_key = &"Card4Name"
+reward_gold = 500
+reward_xp = 140
+reward_item = ExtResource("items_elixir")
+fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_0"), SubResource("fight_1"), SubResource("fight_2")])
+id = &"Tournament4"
+sort_order = 3

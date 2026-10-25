@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b8maj265xoojf"]
+
+[ext_resource type="Resource" uid="uid://fwonet0yr60y" path="res://data/effects/heal.tres" id="effects_heal"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+
+[sub_resource type="Resource" id="effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_heal")
+power = 100
+
+[sub_resource type="Resource" id="effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 100
+
+[resource]
+script = ExtResource("schema_item_data")
+name_key = &"Item_Elixir_Name"
+description_key = &"ElixirShopDescription"
+targetable = true
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("effect_0"), SubResource("effect_1")])
+id = &"Elixir"
+sort_order = 16

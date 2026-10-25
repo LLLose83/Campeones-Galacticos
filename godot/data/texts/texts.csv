@@ -1,0 +1,256 @@
+keys,es
+game_title,"GALACTIC
+CHAMPIONS"
+code,CÓDIGO
+input_code,INGRESE SU CÓDIGO
+strength,FUERZA
+defense,DEFENSA
+agility,AGILIDAD
+levelLabel,LVL
+xpLabel,XP
+retry,REINTENTAR
+gotomap,IR AL MAPA
+accept,ACEPTAR
+cancel,CANCELAR
+loading,CARGANDO...
+gameLostTitle,HAS PERDIDO
+gameLostDescriptionQuickBattle,¡INTENTAR OTRA VEZ!
+gameLostDescriptionTournament,ESTAS FUERA DEL TORNEO
+gameWonTitle,GANASTE LA PELEA
+gameWonDescription,Experiencia obtenida
+gameWonLevelUp,¡Mejora!
+buyConfirmationTitleTrainining,ENTRENAR
+buyConfirmationTitleShop,COMPRAR
+firstAlienSelectionTitle,"SELECCIONA
+TU ALIEN"
+firstAlienSelectionDescription,selecciona un alien para tu aventura
+firstAlienConfirmationTitle,TU SELECCION ES
+mapAreaTraining,ENTRENAR
+mapAreaShop,TIENDA
+mapAreaTournament,TORNEO
+mapAreaQuickBattle,PELEA RÁPIDA
+mapRewardTitle,PREMIO
+newGameTitle,ATENCIÓN
+newGameDescription,"SE BORRARA TU AVANCE ACTUAL
+¿Deseas continuar?"
+noGoldTitle,NECESITAS MÁS ORO
+noGoldDescription,"GANA LUCHAS Y TORNEOS
+PARA GANAR MÁS ORO"
+shopTitle,TIENDA
+shopItemsTitle,COMPRAR ITEMS
+shopInventoryTitle,MIS ITEMS
+Heal_1ShopDescription,RECUPERA VIDA
+Heal_2ShopDescription,RECUPERA VIDA
+Heal_3ShopDescription,RECUPERA VIDA
+Courage_1ShopDescription,AUMENTA FUERZA
+Courage_2ShopDescription,AUMENTA FUERZA
+Courage_3ShopDescription,AUMENTA FUERZA
+Hardness_1ShopDescription,AUMENTA DEFENSA
+Hardness_2ShopDescription,AUMENTA DEFENSA
+Hardness_3ShopDescription,AUMENTA DEFENSA
+Adrenalin_1ShopDescription,AUMENTA AGILIDAD
+Adrenalin_2ShopDescription,AUMENTA AGILIDAD
+Adrenalin_3ShopDescription,AUMENTA AGILIDAD
+Recharge_1ShopDescription,RECUPERA ENERGÍA
+Recharge_2ShopDescription,RECUPERA ENERGÍA
+Recharge_3ShopDescription,RECUPERA ENERGÍA
+ElixirShopDescription,RECUPERA ENERGÍA Y MAGIA
+PurifyShopDescription,REMUEVE EFECTOS NEGATIVOS
+SwitchShopDescription,ÚSALO PARA CAMBIAR A TUS ALIENS
+ReviveShopDescription,REVIVE A UN ALIEN MUERTO
+teamScreenTitle,ARMA TU EQUIPO
+cardsScreenTitle,CARTAS DE HÉROE
+trainingDescription,entrena a tus aliens para ser el mejor
+trainingTrainstat,ENTRENAR
+fixturePlayer,JUGADOR
+fixtureTournamentWon,¡GANADOR!
+tournamentSubtitle,gana todos los torneos
+tournamentWon,COMPLETADO
+tournamentRequirement,REQUERIMIENTO
+tournamentRequirements,REQUERIMIENTOS
+tournamentReward,PREMIO
+tournamentRewards,PREMIOS
+watchSelectionTitle1,RELOJ
+watchSelectionTitle2,DE HEROE
+watchSelectionSubtitle,selecciona un reloj para la aventura
+splashNewGame,NUEVO JUEGO
+splashContinue,CONTINUAR
+HUDPause,PAUSA
+exit_text,¿ESTÁS SEGURO DE QUE QUIERES DEJAR LA PELEA?
+exit_no,NO
+exit_yes,SI
+versusFight,PELEA
+versusQuickFight,PELEA RÁPIDA
+SkillsDisplayerAttackLabel,ATAQUE
+SkillsDisplayerDefenseLabel,DEFENDER
+CriticalHit,¡GOLPE CRÍTICO!
+MissHit,¡ESQUIVADO!
+AliensMenuTitle,SELECCIONAR ALIEN
+AliensMenuTitleDefeat,SELECCIONA TU PRÓXIMO ALIEN
+ActionsMenuAttack,ATAQUE
+ActionsMenuDefense,DEFENDER
+ActionsMenuItem,ITEM
+SwapButtonsTitle,ALIENS
+InsectoidName,INSECTOID
+NosedeenianName,NOSEDEENIAN
+TetramandName,TETRAMAND
+PyroniteName,PYRONITE
+KinceleranName,Kinceleran
+MethanosianName,Methanosian
+PelarotaAlburianoName,Pelarota Alburiano
+AppoplexianName,Appoplexian
+TalpaedanName,Talpaedan
+OrishanName,Orishan
+VaxasaurianoName,VAXASAURIO
+GeocheloneAerioName,GeocheloneAerio
+AracnochimpanceName,ARACNOCHIMPANCE
+NecrofriggianoName,NECROFRIGGIANO
+GourmandName,GOURMAND
+ConductoidName,CONDUCTOID
+GimlinopithecusName,Gimlinopithecus
+AerofibioName,Aerofibio
+SegmentasapienName,Segmentasapien
+TerradinoName,Terradino
+GalileanName,Galilean
+EctonuriteName,Ectonurite
+LoboanName,Loboan
+ThepKhufanName,ThepKhufan
+TransylianName,TRANSYLIAN
+SplixsonName,SPLIXSON
+InsectoidAttack1,ARAÑAR
+InsectoidAttack2,BOLA DE PLASMA
+InsectoidAttack3,GARRAS VENENOSAS
+InsectoidDefense1,BLOQUEO
+InsectoidDefense2,ESCUDO DE PLASMA
+NosedeenianAttack1,PUÑETAZO
+NosedeenianAttack2,RAYO ELECTRICO
+NosedeenianAttack3,GOLPE SONICO
+NosedeenianDefense1,BLOQUEO
+NosedeenianDefense2,REGENERACION
+TetramandAttack1,PUÑETAZO
+TetramandAttack2,GOLPE MULTRIPLE
+TetramandAttack3,INMOVILIZAR
+TetramandAttack4,ATAQUE FINAL
+TetramandDefense1,BLOQUEO
+TetramandDefense2,FURIA
+TetramandDefense3,ACAPARACION
+PyroniteAttack1,PUÑETAZO
+PyroniteAttack2,BOLA DE FUEGO
+PyroniteAttack3,SURF ARDIENTE
+PyroniteAttack4,CICLON DE FUEGO
+PyroniteDefense1,BLOQUEO
+PyroniteDefense2,ADRENALINA
+PyroniteDefense3,MURO DE LLAMAS
+VaxasaurianoAttack1,PUÑETAZO
+VaxasaurianoAttack2,ONDA DE CHOQUE
+VaxasaurianoAttack3,TERREMOTO
+VaxasaurianoAttack4,FUERZA AUMENTADA
+VaxasaurianoDefense1,BLOQUEO
+VaxasaurianoDefense2,RUGIDO
+VaxasaurianoDefense3,CRECIMIENTO
+AracnochimpanceAttack1,PUÑETAZO
+AracnochimpanceAttack2,TELA DE ARAÑA
+AracnochimpanceAttack3,PUÑOS DE ACERO
+AracnochimpanceDefense1,BLOQUEO
+AracnochimpanceDefense2,MANTO DE SEDA
+AracnochimpanceDefense3,GRITO DE GUERRA
+NecrofriggianoAttack1,PUÑETAZO
+NecrofriggianoAttack2,EMBESTIDA
+NecrofriggianoAttack3,SUSPIRO DE HIELO
+NecrofriggianoAttack4,LLAMAS DE HIELO
+NecrofriggianoDefense1,BLOQUEO
+NecrofriggianoDefense2,IMPULSO
+NecrofriggianoDefense3,INVISIBILIDAD
+NecrofriggianoDefense4,MURO DE HIELO
+GourmandAttack1,PUÑETAZO
+GourmandAttack2,LENGUETAZO
+GourmandAttack3,ABSORCION
+GourmandAttack4,BOLA EXPLOSIVA
+GourmandDefense1,BLOQUEO
+GourmandDefense2,DIGESTION
+GourmandDefense3,RECUPERACION
+ConductoidAttack1,PUÑETAZO
+ConductoidAttack2,ABSORCION
+ConductoidAttack3,DISPARO ELECTRICO
+ConductoidAttack4,DESCARGA DE ENERGIA
+ConductoidDefense1,BLOQUEO
+ConductoidDefense2,RECARGAR
+ConductoidDefense3,MANTA ELECTRICA
+TransylianAttack1,PUÑETAZO
+TransylianAttack2,PUÑOS ELECTRICOS
+TransylianAttack3,TECNOQUINESIS
+TransylianDefense1,BLOQUEO
+TransylianDefense2,FURIA
+TransylianDefense3,MAGNETISMO
+SplixsonAttack1,ARAÑAZO
+SplixsonAttack2,CLONACION
+SplixsonAttack3,RED SENSORIAL
+SplixsonDefense1,BLOQUEO
+SplixsonDefense2,ACELERACION
+Effect_Heal,CURAR
+Effect_Poison,VENENO
+Effect_HP_regeneration,Regeneración
+Effect_Purify,Purificación
+Effect_Recharge,Recargar
+Effect_Trapped,Atrapado
+Effect_Burn,Quemar
+Effect_Taunt,Indefenso
+Effect_Drain,Drenar
+Effect_Paralyze,Paralizado
+Effect_Wipe,Limpieza
+Item_Heal_1_Name,SMOTHIES SIMPLE
+Item_Heal_2_Name,SMOTHIES ESPECIALE
+Item_Heal_3_Name,SMOTHIES DORADO
+Item_Courage_1_Name,FUERZA TIRANOPEDE
+Item_Courage_2_Name,FUERZA SLAMWORM
+Item_Courage_3_Name,FUERZA CRABDOZER
+Item_Hardness_1_Name,EXO-TRAJE SIMPLE
+Item_Hardness_2_Name,EXO-TRAJE PLATA
+Item_Hardness_3_Name,EXO-TRAJE DORADO
+Item_Adrenalin_1_Name,AGILIDAD RANCHULA
+Item_Adrenalin_2_Name,AGILIDAD BUGLIZARD
+Item_Adrenalin_3_Name,AGILIDAD PANUNCIAN
+Item_Recharge_1_Name,CORRODIUM SIMPLE
+Item_Recharge_2_Name,CORRODIUM DOBLE
+Item_Recharge_3_Name,CORRODIUM TRIPLE
+Item_Purify_Name,AMBER OGÍA
+Item_Elixir_Name,HELIXIR HOKESTAR
+Item_Invulnerability_Name,INVULNERABILIDAD
+Item_Bonusxp_Name,XP adicional
+Item_Bonusgold_Name,Bono de oro
+Item_SwitchE_Name,Prototecnología
+Item_Switch_Name,OMNITRIX
+Item_Revive_Name,FLOR DE ENERGÍA
+Item_Doubleaction_Name,GALVAN-TEC
+Tournament1_Name,TORNEO DE PEPTOS XI
+Tournament2_Name,TORNEO DE ARACNA
+Tournament3_Name,TORNEO DE TRANSYL
+Tournament4_Name,TORNEO DE METHANOS
+Tournament5_Name,TORNEO DE MYKDL'DY
+Tournament6_Name,TORNEO DE TERMINUS III
+Tournament7_Name,TORNEO DE ANODYNE
+Tournament8_Name,TORNEO DE VILGAXIA
+Watch1Name,rojo maligno
+Watch2Name,purpura maligno
+Watch3Name,amarillo maligno
+Watch4Name,azul maligno
+Watch5Name,rojo
+Watch6Name,purpura
+Watch7Name,amarillo
+Watch8Name,azul
+Card1Name,GOURMAND
+Card2Name,ARACNOCHIMP
+Card3Name,TRANSYLIAN
+Card4Name,PYRONITE
+Card5Name,NECROFRIGGIANO
+Card6Name,TETRAMAND
+Card7Name,CONDUCTOID
+Card8Name,VAXASAURIAN
+TutorialStepIntroText,¡BIENVENIDO A CAMPEONES GALÁCTICOS!
+TutorialStepWatchText,ELIGE TU DISPOSITIVO ALIENÍGENA
+TutorialStepAlienText,"BUENA ELECCIÓN, SELECCIONA TU PRIMER ALIEN"
+TutorialStepFightText,¡ESTÁS LISTO PARA ENFRENTAR TU PRIMER OPONENTE!
+TutorialStepTrainingText,ENTRENA A TU ALIEN PARA HACERLO MÁS FUERTE
+TutorialStepTournamentText,¡PELEA EN TU PRIMER TORNEO!
+TutorialStepCongratulationsText,¡FELICITACIONES GANASTE TU PRIMER TORNEO!
+TutorialStepCongratulations2Text,ESTÁS LISTO PARA CONTINUAR TU AVENTURA

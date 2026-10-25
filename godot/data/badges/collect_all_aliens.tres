@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BadgeData" format=3 uid="uid://c3toxp31npx3k"]
+
+[ext_resource type="Script" uid="uid://6ur1n2xjbjb5" path="res://data/schema/badge_data.gd" id="schema_badge_data"]
+
+[resource]
+script = ExtResource("schema_badge_data")
+original_name = "Coleccionista"
+name_key = &"Badge_collect_all_aliens_Name"
+description_key = &"Badge_collect_all_aliens_Description"
+id = &"collect_all_aliens"
+sort_order = 4

@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="TournamentData" format=3 uid="uid://dj266w3nsfj0b"]
+
+[ext_resource type="Resource" uid="uid://c2nb6fdqggpjf" path="res://data/aliens/tetramand.tres" id="aliens_tetramand"]
+[ext_resource type="Resource" uid="uid://b8maj265xoojf" path="res://data/items/elixir.tres" id="items_elixir"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+[ext_resource type="Script" uid="uid://c2p37cieht4ap" path="res://data/schema/rival_slot_data.gd" id="schema_rival_slot_data"]
+[ext_resource type="Script" uid="uid://lrw201lin3ki" path="res://data/schema/tournament_data.gd" id="schema_tournament_data"]
+[ext_resource type="Script" uid="uid://c1kg2haateg5w" path="res://data/schema/tournament_fight_data.gd" id="schema_tournament_fight_data"]
+[ext_resource type="Resource" uid="uid://di8nqca5f3cc1" path="res://data/stages/background_2.tres" id="stages_background_2"]
+
+[sub_resource type="Resource" id="fight_0_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 13
+trained_strength = 0.5
+trained_defense = 0.5
+trained_agility = 0.5
+
+[sub_resource type="Resource" id="fight_0_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 13
+trained_strength = 0.5
+trained_defense = 0.5
+trained_agility = 0.35
+
+[sub_resource type="Resource" id="fight_0_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 14
+trained_strength = 0.5
+trained_defense = 0.5
+trained_agility = 0.5
+
+[sub_resource type="Resource" id="fight_0"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_2")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_0_rival_0"), SubResource("fight_0_rival_1"), SubResource("fight_0_rival_2")])
+
+[sub_resource type="Resource" id="fight_1_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 14
+trained_strength = 0.5
+trained_defense = 0.5
+trained_agility = 0.5
+
+[sub_resource type="Resource" id="fight_1_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 14
+trained_strength = 0.5
+trained_defense = 0.5
+trained_agility = 0.5
+
+[sub_resource type="Resource" id="fight_1_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 15
+trained_strength = 0.5
+trained_defense = 0.6
+trained_agility = 0.5
+
+[sub_resource type="Resource" id="fight_1"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_2")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_1_rival_0"), SubResource("fight_1_rival_1"), SubResource("fight_1_rival_2")])
+
+[sub_resource type="Resource" id="fight_2_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 15
+trained_strength = 0.6
+trained_defense = 0.6
+trained_agility = 0.6
+
+[sub_resource type="Resource" id="fight_2_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 15
+trained_strength = 0.5
+trained_defense = 0.6
+trained_agility = 0.5
+
+[sub_resource type="Resource" id="fight_2_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+alien = ExtResource("aliens_tetramand")
+level = 16
+trained_strength = 0.7
+trained_defense = 0.7
+trained_agility = 0.7
+
+[sub_resource type="Resource" id="fight_2"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_2")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_2_rival_0"), SubResource("fight_2_rival_1"), SubResource("fight_2_rival_2")])
+
+[resource]
+script = ExtResource("schema_tournament_data")
+name_key = &"Tournament6_Name"
+required_player_level = 13
+entry_fee = 700
+min_team_size = 1
+max_team_size = 3
+card_id = &"Card6"
+card_name_key = &"Card6Name"
+reward_gold = 1400
+reward_xp = 1000
+reward_item = ExtResource("items_elixir")
+reward_alien = ExtResource("aliens_tetramand")
+fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_0"), SubResource("fight_1"), SubResource("fight_2")])
+id = &"Tournament6"
+sort_order = 5

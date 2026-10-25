@@ -1,0 +1,166 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://dff7npp1ip2a5"]
+
+[ext_resource type="Resource" uid="uid://btsqyqr0vi082" path="res://data/effects/courage.tres" id="effects_courage"]
+[ext_resource type="Resource" uid="uid://fwonet0yr60y" path="res://data/effects/heal.tres" id="effects_heal"]
+[ext_resource type="Resource" uid="uid://c0a1ibbq2rb2k" path="res://data/effects/poison.tres" id="effects_poison"]
+[ext_resource type="Resource" uid="uid://d4m2l2tunierm" path="res://data/effects/purify.tres" id="effects_purify"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://bsyg481m88rdc" path="res://data/effects/taunt.tres" id="effects_taunt"]
+[ext_resource type="Resource" uid="uid://ddcmqkcqacc5l" path="res://data/effects/weakening.tres" id="effects_weakening"]
+[ext_resource type="Resource" uid="uid://uewrvckjdi3p" path="res://data/effects/wipe.tres" id="effects_wipe"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="hit_sound"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Frankillora"
+volume = 0.4
+
+[sub_resource type="Resource" id="skill_Attack1_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Frank1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+name_key = &"TransylianAttack1"
+power = 7.7
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack1_sound_0")])
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_weakening")
+power = 10
+chance = 25
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Attack2_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_wipe")
+power = 10
+min_turns = 2
+max_turns = 4
+
+[sub_resource type="Resource" id="skill_Attack2_effect_2"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_poison")
+power = 8
+chance = 20
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack2_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Frank1"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+name_key = &"TransylianAttack2"
+power = 10.0
+mp_cost = 15
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack2_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0"), SubResource("skill_Attack2_effect_1"), SubResource("skill_Attack2_effect_2")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_taunt")
+power = 15
+chance = 25
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack3_sound_0"]
+script = ExtResource("schema_sound_cue_data")
+sound_id = &"Frank2"
+volume = 0.45
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+name_key = &"TransylianAttack3"
+required_level = 10
+power = 13.5
+mp_cost = 30
+sounds = Array[ExtResource("schema_sound_cue_data")]([SubResource("skill_Attack3_sound_0")])
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 35
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+name_key = &"TransylianDefense1"
+kind = 2
+power = 35.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_courage")
+power = 20
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+name_key = &"TransylianDefense2"
+kind = 2
+required_level = 6
+power = 35.0
+mp_cost = 14
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_purify")
+power = 15
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense3_effect_1"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_heal")
+power = 25
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense3"]
+script = ExtResource("schema_skill_data")
+id = &"Defense3"
+name_key = &"TransylianDefense3"
+kind = 2
+required_level = 12
+power = 40.0
+mp_cost = 30
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense3_effect_0"), SubResource("skill_Defense3_effect_1")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"TransylianName"
+available = true
+menu_order = 19
+hp_ratio = 86
+mp_ratio = 50
+strength_ratio = 85
+defense_ratio = 80
+agility_ratio = 40
+money_value = 10
+xp_value = 70
+spawn_weight = 10
+min_level_to_appear = 6
+hit_sound = SubResource("hit_sound")
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
+id = &"Transylian"
+sort_order = 17

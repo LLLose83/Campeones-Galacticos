@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NewGameData" format=3 uid="uid://dntg26jnut8vu"]
+
+[ext_resource type="Resource" uid="uid://blx72eauyt4ca" path="res://data/aliens/insectoid.tres" id="aliens_insectoid"]
+[ext_resource type="Resource" uid="uid://cs0siny0agdbq" path="res://data/aliens/nosedeenian.tres" id="aliens_nosedeenian"]
+[ext_resource type="Resource" uid="uid://bxyrnjtumj1bj" path="res://data/aliens/splixson.tres" id="aliens_splixson"]
+[ext_resource type="Resource" uid="uid://c7m0sl4vb3u6y" path="res://data/items/heal_1.tres" id="items_heal_1"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+[ext_resource type="Script" uid="uid://b2iu0wrxyiejx" path="res://data/schema/new_game_data.gd" id="schema_new_game_data"]
+
+[resource]
+script = ExtResource("schema_new_game_data")
+starting_gold = 100
+starting_items = Array[ExtResource("schema_item_data")]([ExtResource("items_heal_1"), ExtResource("items_heal_1")])
+starting_watch = &"Watch1"
+first_alien_choices = Array[ExtResource("schema_alien_data")]([ExtResource("aliens_insectoid"), ExtResource("aliens_nosedeenian"), ExtResource("aliens_splixson")])
+default_first_alien = ExtResource("aliens_insectoid")

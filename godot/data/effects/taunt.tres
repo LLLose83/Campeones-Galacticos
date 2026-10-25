@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://bsyg481m88rdc"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+name_key = &"Effect_Taunt"
+behavior = &"taunt"
+target = 1
+applies_at = 2
+base_turns = 1
+is_state_effect = true
+is_announceable = true
+unique = true
+blocked_by = Array[StringName]([&"Paralyze"])
+id = &"Taunt"
+sort_order = 13

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="StageData" format=3 uid="uid://umoukynfbpks"]
+
+[ext_resource type="Script" uid="uid://bdqityoj0ck1b" path="res://data/schema/stage_data.gd" id="schema_stage_data"]
+
+[resource]
+script = ExtResource("schema_stage_data")
+id = &"background1"

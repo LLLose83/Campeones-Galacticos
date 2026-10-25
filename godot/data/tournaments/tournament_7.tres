@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="TournamentData" format=3 uid="uid://d2wlhagxpnkqj"]
+
+[ext_resource type="Resource" uid="uid://btuobk4w1m7ns" path="res://data/aliens/conductoid.tres" id="aliens_conductoid"]
+[ext_resource type="Resource" uid="uid://c2nb6fdqggpjf" path="res://data/aliens/tetramand.tres" id="aliens_tetramand"]
+[ext_resource type="Resource" uid="uid://bcddwf5qgcp5o" path="res://data/items/revive.tres" id="items_revive"]
+[ext_resource type="Script" uid="uid://dadnqyhddhprq" path="res://data/schema/item_data.gd" id="schema_item_data"]
+[ext_resource type="Script" uid="uid://c2p37cieht4ap" path="res://data/schema/rival_slot_data.gd" id="schema_rival_slot_data"]
+[ext_resource type="Script" uid="uid://lrw201lin3ki" path="res://data/schema/tournament_data.gd" id="schema_tournament_data"]
+[ext_resource type="Script" uid="uid://c1kg2haateg5w" path="res://data/schema/tournament_fight_data.gd" id="schema_tournament_fight_data"]
+[ext_resource type="Resource" uid="uid://umoukynfbpks" path="res://data/stages/background_1.tres" id="stages_background_1"]
+
+[sub_resource type="Resource" id="fight_0_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 16
+trained_strength = 0.65
+trained_defense = 0.65
+trained_agility = 0.65
+
+[sub_resource type="Resource" id="fight_0_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 16
+trained_strength = 0.65
+trained_defense = 0.65
+trained_agility = 0.65
+
+[sub_resource type="Resource" id="fight_0_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 16
+trained_strength = 0.65
+trained_defense = 0.65
+trained_agility = 0.65
+
+[sub_resource type="Resource" id="fight_0"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_1")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_0_rival_0"), SubResource("fight_0_rival_1"), SubResource("fight_0_rival_2")])
+
+[sub_resource type="Resource" id="fight_1_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 17
+trained_strength = 0.7
+trained_defense = 0.7
+trained_agility = 0.7
+
+[sub_resource type="Resource" id="fight_1_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 17
+trained_strength = 0.7
+trained_defense = 0.7
+trained_agility = 0.7
+
+[sub_resource type="Resource" id="fight_1_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 17
+trained_strength = 0.7
+trained_defense = 0.7
+trained_agility = 0.7
+
+[sub_resource type="Resource" id="fight_1"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_1")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_1_rival_0"), SubResource("fight_1_rival_1"), SubResource("fight_1_rival_2")])
+
+[sub_resource type="Resource" id="fight_2_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 17
+trained_strength = 0.8
+trained_defense = 0.8
+trained_agility = 0.8
+
+[sub_resource type="Resource" id="fight_2_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 17
+trained_strength = 0.8
+trained_defense = 0.8
+trained_agility = 0.8
+
+[sub_resource type="Resource" id="fight_2_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 18
+trained_strength = 0.8
+trained_defense = 0.8
+trained_agility = 0.8
+
+[sub_resource type="Resource" id="fight_2"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_1")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_2_rival_0"), SubResource("fight_2_rival_1"), SubResource("fight_2_rival_2")])
+
+[sub_resource type="Resource" id="fight_3_rival_0"]
+script = ExtResource("schema_rival_slot_data")
+level = 18
+trained_strength = 0.8
+trained_defense = 0.8
+trained_agility = 0.8
+
+[sub_resource type="Resource" id="fight_3_rival_1"]
+script = ExtResource("schema_rival_slot_data")
+level = 18
+trained_strength = 0.8
+trained_defense = 0.8
+trained_agility = 0.8
+
+[sub_resource type="Resource" id="fight_3_rival_2"]
+script = ExtResource("schema_rival_slot_data")
+level = 18
+trained_strength = 0.8
+trained_defense = 0.8
+trained_agility = 0.8
+
+[sub_resource type="Resource" id="fight_3_rival_3"]
+script = ExtResource("schema_rival_slot_data")
+alien = ExtResource("aliens_conductoid")
+level = 19
+trained_strength = 0.85
+trained_defense = 0.85
+trained_agility = 0.85
+
+[sub_resource type="Resource" id="fight_3"]
+script = ExtResource("schema_tournament_fight_data")
+stage = ExtResource("stages_background_1")
+rivals = Array[ExtResource("schema_rival_slot_data")]([SubResource("fight_3_rival_0"), SubResource("fight_3_rival_1"), SubResource("fight_3_rival_2"), SubResource("fight_3_rival_3")])
+
+[resource]
+script = ExtResource("schema_tournament_data")
+name_key = &"Tournament7_Name"
+required_player_level = 16
+required_alien = ExtResource("aliens_tetramand")
+entry_fee = 900
+min_team_size = 1
+max_team_size = 4
+card_id = &"Card7"
+card_name_key = &"Card7Name"
+reward_gold = 2000
+reward_xp = 1500
+reward_item = ExtResource("items_revive")
+reward_alien = ExtResource("aliens_conductoid")
+fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_0"), SubResource("fight_1"), SubResource("fight_2"), SubResource("fight_3")])
+id = &"Tournament7"
+sort_order = 6

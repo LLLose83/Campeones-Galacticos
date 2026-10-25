@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EffectData" format=3 uid="uid://c0a1ibbq2rb2k"]
+
+[ext_resource type="Script" uid="uid://ctesolqjlq15l" path="res://data/schema/effect_data.gd" id="schema_effect_data"]
+
+[resource]
+script = ExtResource("schema_effect_data")
+name_key = &"Effect_Poison"
+behavior = &"poison"
+target = 1
+applies_at = 3
+consumed_at = 3
+consumed_at_from_item = 3
+is_state_effect = true
+is_announceable = true
+unique = true
+id = &"Poison"
+sort_order = 8

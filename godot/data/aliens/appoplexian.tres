@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="AlienData" format=3 uid="uid://bq28site61erm"]
+
+[ext_resource type="Resource" uid="uid://cthp7qk6m2txj" path="res://data/effects/adrenalin.tres" id="effects_adrenalin"]
+[ext_resource type="Resource" uid="uid://doussi12ettr5" path="res://data/effects/blind.tres" id="effects_blind"]
+[ext_resource type="Resource" uid="uid://btsqyqr0vi082" path="res://data/effects/courage.tres" id="effects_courage"]
+[ext_resource type="Resource" uid="uid://d04xjqaoe8804" path="res://data/effects/recharge.tres" id="effects_recharge"]
+[ext_resource type="Resource" uid="uid://ddcmqkcqacc5l" path="res://data/effects/weakening.tres" id="effects_weakening"]
+[ext_resource type="Script" uid="uid://h8pwxyc5uvaq" path="res://data/schema/alien_data.gd" id="schema_alien_data"]
+[ext_resource type="Script" uid="uid://b6bnvivo57kgb" path="res://data/schema/effect_application_data.gd" id="schema_effect_application_data"]
+[ext_resource type="Script" uid="uid://xwy2sqirdvv1" path="res://data/schema/skill_data.gd" id="schema_skill_data"]
+[ext_resource type="Script" uid="uid://lumael8c7hj4" path="res://data/schema/sound_cue_data.gd" id="schema_sound_cue_data"]
+
+[sub_resource type="Resource" id="skill_Attack1"]
+script = ExtResource("schema_skill_data")
+id = &"Attack1"
+power = 7.8
+
+[sub_resource type="Resource" id="skill_Attack2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_blind")
+power = 10
+chance = 35
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack2"]
+script = ExtResource("schema_skill_data")
+id = &"Attack2"
+required_level = 5
+power = 11.4
+mp_cost = 17
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Attack3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_weakening")
+power = 18
+chance = 60
+min_turns = 1
+max_turns = 3
+
+[sub_resource type="Resource" id="skill_Attack3"]
+script = ExtResource("schema_skill_data")
+id = &"Attack3"
+required_level = 10
+power = 14.5
+mp_cost = 24
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Attack3_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense1_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_recharge")
+power = 30
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense1"]
+script = ExtResource("schema_skill_data")
+id = &"Defense1"
+kind = 2
+power = 35.0
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense1_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense2_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_courage")
+power = 15
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense2"]
+script = ExtResource("schema_skill_data")
+id = &"Defense2"
+kind = 2
+required_level = 7
+power = 35.0
+mp_cost = 15
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense2_effect_0")])
+
+[sub_resource type="Resource" id="skill_Defense3_effect_0"]
+script = ExtResource("schema_effect_application_data")
+effect = ExtResource("effects_adrenalin")
+power = 20
+min_turns = 1
+max_turns = 1
+
+[sub_resource type="Resource" id="skill_Defense3"]
+script = ExtResource("schema_skill_data")
+id = &"Defense3"
+kind = 2
+required_level = 12
+power = 35.0
+mp_cost = 23
+effects = Array[ExtResource("schema_effect_application_data")]([SubResource("skill_Defense3_effect_0")])
+
+[resource]
+script = ExtResource("schema_alien_data")
+name_key = &"AppoplexianName"
+menu_order = 26
+hp_ratio = 70
+mp_ratio = 46
+strength_ratio = 80
+defense_ratio = 60
+agility_ratio = 85
+money_value = 16
+xp_value = 65
+spawn_weight = 15
+min_level_to_appear = 1700000000000
+skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
+id = &"Appoplexian"
+sort_order = 12
