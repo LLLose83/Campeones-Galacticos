@@ -74,7 +74,7 @@ func test_missing_data_folder_is_reported() -> void:
 	assert_false(registry.call("load_content", "user://carpeta_que_no_existe"))
 	var errors: PackedStringArray = registry.call("get_load_errors")
 	assert_eq(errors.size(), 11, "6 carpetas y 5 archivos")
-	assert_push_error_count(11)
+	assert_push_error("errores al cargar user://carpeta_que_no_existe (11)")
 	assert_null(registry.get("balance"))
 
 

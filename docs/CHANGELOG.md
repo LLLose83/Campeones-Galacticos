@@ -26,6 +26,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 ### Decisiones
 - D-033 (esquema de datos y catálogo), D-034 (textos) y D-035 (importador de datos y carpeta `res://data/config/`).
 
+### Comprobado
+- En el equipo del director (Windows, Godot 4.7.2, 2026-10-29): versión 0.2.0, pasan las 112 pruebas y los datos se ven en el Inspector.
+- La primera copia de `alien_registry.gd` y `test_alien_registry.gd` que llegó al equipo era una versión anterior, que avisaba de cada error de carga por separado. Se reenvió la versión que los agrupa en un solo mensaje.
+
 ## [0.1.0] - 2026-10-24 · Fase 1, hito 1: esqueleto
 
 ### Añadido

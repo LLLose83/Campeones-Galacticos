@@ -49,7 +49,7 @@ func _ready() -> void:
 
 
 ## Carga, o vuelve a cargar, todo el contenido de una carpeta de datos. Devuelve true si no hubo
-## errores. Cada error se notifica con push_error y queda en get_load_errors().
+## errores. Los errores se notifican juntos en un solo push_error y quedan en get_load_errors().
 func load_content(data_dir: String) -> bool:
 	_clear()
 	_data_dir = data_dir
@@ -71,8 +71,8 @@ func load_content(data_dir: String) -> bool:
 	shop = _load_single("shop/shop.tres", ShopData) as ShopData
 	config = _load_single("config/game_config.tres", GameConfig) as GameConfig
 	_validate()
-	for message: String in _errors:
-		push_error("AlienRegistry: " + message)
+	if not _errors.is_empty():
+		push_error("AlienRegistry: errores al cargar %s (%d):\n- %s" % [data_dir, _errors.size(), "\n- ".join(_errors)])
 	return _errors.is_empty()
 
 
