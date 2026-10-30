@@ -2,7 +2,12 @@
 class_name BalanceData
 extends Resource
 ## Constantes de balance: general, alienStats y ai_alien_stats_reduction de config.json
-## (DISEÑO §4 y §5). Las fórmulas del hito 3 las leen de aquí (D-010).
+## (DISEÑO §4 y §5). Las fórmulas las leen de aquí (D-010).
+
+## Script con las fórmulas del juego (GameFormulas). Las del original están en
+## res://logic/formulas/original_formulas.gd; para cambiar alguna se crea otro script que las
+## extienda y se pone aquí su ruta (D-037).
+@export_file("*.gd") var formulas_script: String = "res://logic/formulas/original_formulas.gd"
 
 @export_group("Crítico y esquiva")
 ## Multiplicador del daño crítico (critical_multiplier).
@@ -59,9 +64,12 @@ extends Resource
 @export var max_item_amount: int = 0
 
 
-## Devuelve el tramo de reducción que corresponde al nivel, o null si ninguno lo cubre.
+## Devuelve el tramo de reducción que corresponde al nivel. Si ninguno lo cubre devuelve el último,
+## como el original (AlienInfoFactory.GetRangeStatsMax); null si no hay tramos.
 func get_rival_stat_reduction(level: int) -> RivalStatReductionData:
 	for reduction: RivalStatReductionData in rival_stat_reductions:
 		if reduction.covers_level(level):
 			return reduction
-	return null
+	if rival_stat_reductions.is_empty():
+		return null
+	return rival_stat_reductions.back()

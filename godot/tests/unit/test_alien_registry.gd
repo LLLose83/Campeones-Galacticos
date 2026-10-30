@@ -71,10 +71,13 @@ func test_shared_resources_are_the_same_instance() -> void:
 
 func test_missing_data_folder_is_reported() -> void:
 	var registry := _new_registry()
+	GameLog.start_capture()
 	assert_false(registry.call("load_content", "user://carpeta_que_no_existe"))
+	var logged := GameLog.stop_capture()
 	var errors: PackedStringArray = registry.call("get_load_errors")
 	assert_eq(errors.size(), 11, "6 carpetas y 5 archivos")
-	assert_push_error("errores al cargar user://carpeta_que_no_existe (11)")
+	assert_eq(logged.size(), 1, "todos los errores en un solo mensaje")
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.ERROR, "errores al cargar user://carpeta_que_no_existe (11)"), 1)
 	assert_null(registry.get("balance"))
 
 
@@ -84,12 +87,14 @@ func test_duplicate_ids_are_reported() -> void:
 	assert_true(report.is_ok(), report.get_summary())
 	DirAccess.copy_absolute(FIXTURE_DIR.path_join("aliens/insectoid.tres"), FIXTURE_DIR.path_join("aliens/insectoid_copia.tres"))
 	var registry := _new_registry()
+	GameLog.start_capture()
 	assert_false(registry.call("load_content", FIXTURE_DIR))
+	var logged := GameLog.stop_capture()
 	var errors: PackedStringArray = registry.call("get_load_errors")
 	assert_eq(errors.size(), 1)
 	if errors.size() == 1:
 		assert_string_contains(errors[0], "alien repetido: Insectoid")
-	assert_push_error("alien repetido")
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.ERROR, "alien repetido"), 1)
 	var aliens: Array = registry.call("get_aliens")
 	assert_eq(aliens.size(), 26, "se queda solo con el primero")
 

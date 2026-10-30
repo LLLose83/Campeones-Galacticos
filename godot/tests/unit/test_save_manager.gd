@@ -63,11 +63,13 @@ func test_damaged_main_file_falls_back_to_backup() -> void:
 	SaveManager.save_game({"gold": 1})
 	SaveManager.save_game({"gold": 2})
 	_write_raw(SaveManager.get_slot_path(1), "{ archivo cortado")
+	GameLog.start_capture()
 	var result := SaveManager.load_game()
+	var logged := GameLog.stop_capture()
 	assert_true(result.is_ok(), result.message)
 	assert_true(result.from_backup)
 	assert_eq(int(result.data["gold"]), 1)
-	assert_push_warning("copia de seguridad")
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.WARNING, "copia de seguridad"), 1)
 
 
 func test_missing_slot_fails_cleanly() -> void:

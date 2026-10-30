@@ -23,6 +23,9 @@ var new_game: NewGameData
 var shop: ShopData
 ## Configuración general (config/game_config.tres).
 var config: GameConfig
+## Fórmulas del juego que indica el balance (D-010, D-037). Null si el balance o las reglas no
+## se pudieron cargar.
+var formulas: GameFormulas
 
 var _data_dir: String = ""
 var _errors: PackedStringArray = []
@@ -49,7 +52,8 @@ func _ready() -> void:
 
 
 ## Carga, o vuelve a cargar, todo el contenido de una carpeta de datos. Devuelve true si no hubo
-## errores. Los errores se notifican juntos en un solo push_error y quedan en get_load_errors().
+## errores. Los errores se notifican juntos en un solo mensaje de GameLog y quedan en
+## get_load_errors().
 func load_content(data_dir: String) -> bool:
 	_clear()
 	_data_dir = data_dir
@@ -70,9 +74,11 @@ func load_content(data_dir: String) -> bool:
 	new_game = _load_single("balance/new_game.tres", NewGameData) as NewGameData
 	shop = _load_single("shop/shop.tres", ShopData) as ShopData
 	config = _load_single("config/game_config.tres", GameConfig) as GameConfig
+	if balance != null and rules != null:
+		formulas = GameFormulas.create(balance, rules)
 	_validate()
 	if not _errors.is_empty():
-		push_error("AlienRegistry: errores al cargar %s (%d):\n- %s" % [data_dir, _errors.size(), "\n- ".join(_errors)])
+		GameLog.error("AlienRegistry: errores al cargar %s (%d):\n- %s" % [data_dir, _errors.size(), "\n- ".join(_errors)])
 	return _errors.is_empty()
 
 
@@ -87,12 +93,12 @@ func register_texts() -> int:
 				continue
 			var translation := load(folder.path_join(entry)) as Translation
 			if translation == null:
-				push_error("AlienRegistry: no se pudo cargar el texto %s." % folder.path_join(entry))
+				GameLog.error("AlienRegistry: no se pudo cargar el texto %s." % folder.path_join(entry))
 				continue
 			TranslationServer.add_translation(translation)
 			registered += 1
 	if registered == 0:
-		push_error("AlienRegistry: no hay textos en %s." % folder)
+		GameLog.error("AlienRegistry: no hay textos en %s." % folder)
 	if config != null and not config.default_locale.is_empty():
 		TranslationServer.set_locale(config.default_locale)
 	return registered
@@ -209,6 +215,7 @@ func _clear() -> void:
 	new_game = null
 	shop = null
 	config = null
+	formulas = null
 
 
 ## Carga los .tres de una carpeta que sean del tipo indicado, ordenados por sort_order e id. Un id
@@ -273,8 +280,12 @@ func _load_single(relative_path: String, type: Script) -> Resource:
 
 #region Validación
 
-## Comprueba que las referencias entre contenidos apuntan a contenido registrado.
+## Comprueba que las referencias entre contenidos apuntan a contenido registrado y que cada efecto
+## tiene el script de su comportamiento (D-039).
 func _validate() -> void:
+	for effect: EffectData in _effect_list:
+		if not EffectBehaviors.exists(effect.behavior):
+			_errors.append("el efecto %s usa un comportamiento que no existe: %s." % [effect.id, EffectBehaviors.script_path(effect.behavior)])
 	for alien: AlienData in _alien_list:
 		if alien.skills.is_empty():
 			_errors.append("el alien %s no tiene habilidades." % alien.id)

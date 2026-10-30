@@ -80,6 +80,29 @@ func range_int(min_value: int, max_value: int) -> int:
 	return min_value + index(max_value - min_value + 1)
 
 
+## Como [code]Math.ceil(Math.random() * n)[/code] de AS3, que el original usa para sortear:
+## un entero de 1 a [param n], o 0 si [param n] es 0. Siempre consume un número de la secuencia,
+## también con 0, igual que el original. Si [method random] diera exactamente 0 (una vez entre
+## 2³² números), el original devolvería 0 y se saldría del rango; aquí se devuelve 1.
+func ceil_roll(n: int) -> int:
+	var value := int(ceil(random() * n))
+	if n > 0 and value < 1:
+		return 1
+	return value
+
+
+## Una semilla nueva sacada de esta secuencia, para crear otro generador (por ejemplo, el de una
+## pelea a partir del de la partida).
+func next_seed() -> int:
+	return _rng.randi()
+
+
+## Como [code]Math.ceil(Math.random() * count) - 1[/code] de AS3: una posición al azar de una lista
+## de [param count] elementos (de 0 a count − 1). Devuelve −1 si la lista está vacía.
+func pick_index(count: int) -> int:
+	return ceil_roll(count) - 1
+
+
 ## Semilla y estado para guardar. Van como texto porque JSON solo guarda con exactitud
 ## números de hasta 53 bits y el estado del generador ocupa 64.
 func to_dict() -> Dictionary:

@@ -41,10 +41,10 @@ func get_pending_request() -> ActionRequest:
 ## emitir nada, si no hay una petición pendiente o si la acción no está entre sus opciones.
 func _deliver(action: PlayerAction) -> bool:
 	if _pending == null:
-		push_warning("InputProvider: acción entregada sin petición pendiente: %s" % action)
+		GameLog.warning("InputProvider: acción entregada sin petición pendiente: %s" % action)
 		return false
 	if not _pending.allows(action):
-		push_warning("InputProvider: acción no permitida en esta petición: %s" % action)
+		GameLog.warning("InputProvider: acción no permitida en esta petición: %s" % action)
 		return false
 	_pending = null
 	action_provided.emit(action)

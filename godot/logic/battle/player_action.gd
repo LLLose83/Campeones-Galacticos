@@ -1,6 +1,7 @@
 class_name PlayerAction
 extends RefCounted
-## Una decisión de un participante del combate: atacar, defender, usar un objeto o cambiar de alien.
+## Una decisión de un participante del combate: atacar, defender, usar un objeto, cambiar de alien o,
+## si no puede hacer nada de eso, pasar el turno.
 ##
 ## La produce un InputProvider (jugador local, IA y, más adelante, táctil o red) y la valida la
 ## lógica del combate comparándola con las opciones de la petición ([ActionRequest]).
@@ -15,6 +16,9 @@ enum Kind {
 	USE_ITEM,
 	## Cambiar el alien activo por otro del equipo.
 	SWAP,
+	## Pasar el turno. Solo se ofrece cuando no se puede atacar, defender ni cambiar de alien
+	## (D-015: red de seguridad para que la pelea no se quede bloqueada).
+	PASS,
 }
 
 var kind: Kind = Kind.ATTACK
@@ -53,6 +57,12 @@ static func swap(new_index: int) -> PlayerAction:
 	var action := PlayerAction.new()
 	action.kind = Kind.SWAP
 	action.team_index = new_index
+	return action
+
+
+static func pass_turn() -> PlayerAction:
+	var action := PlayerAction.new()
+	action.kind = Kind.PASS
 	return action
 
 
@@ -97,5 +107,7 @@ func _to_string() -> String:
 			return "DEFEND(%s)" % skill_id
 		Kind.USE_ITEM:
 			return "USE_ITEM(%s -> %d)" % [item_id, team_index]
-		_:
+		Kind.SWAP:
 			return "SWAP(%d)" % team_index
+		_:
+			return "PASS"

@@ -30,16 +30,20 @@ func test_valid_choice_is_delivered_once() -> void:
 
 func test_invalid_choice_is_rejected_and_request_stays_pending() -> void:
 	_provider.request_action(_request)
+	GameLog.start_capture()
 	assert_false(_provider.submit(PlayerAction.attack(&"Fireball")))
+	var logged := GameLog.stop_capture()
 	assert_signal_not_emitted(_provider, "action_provided")
 	assert_true(_provider.has_pending_request())
-	assert_push_warning("no permitida")
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.WARNING, "no permitida"), 1)
 
 
 func test_choice_without_request_is_rejected() -> void:
+	GameLog.start_capture()
 	assert_false(_provider.submit(PlayerAction.attack(&"Scratch")))
+	var logged := GameLog.stop_capture()
 	assert_signal_not_emitted(_provider, "action_provided")
-	assert_push_warning("sin petición pendiente")
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.WARNING, "sin petición pendiente"), 1)
 
 
 func test_cancel_clears_request_and_notifies_interface() -> void:

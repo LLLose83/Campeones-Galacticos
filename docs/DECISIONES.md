@@ -41,6 +41,11 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-033 | 2026-10-24 | **Esquema de datos y catálogo:** un `.tres` por alien (con sus habilidades dentro), efecto, objeto, torneo, escenario e insignia, y uno para balance, reglas, partida nueva, tienda y configuración. El contenido se enlaza con referencias a Resources y cada pieza lleva el `id` del original. `AlienRegistry` es el catálogo de todo el contenido: lo carga de `res://data/`, lo valida y lo sirve por id. Detalle abajo | Principio 1: añadir contenido es añadir un archivo. Se edita y se revisa en el inspector, y las partidas y la red solo guardan ids |
 | D-034 | 2026-10-24 | **Textos:** los de `texts-eng.xml` (en español) pasan a `res://data/texts/texts.csv` con las mismas claves; los nuevos del remake van en `texts_remake.csv`. `AlienRegistry` los registra al arrancar en español. B7 corregido: Drain se llama "Drenar". Detalle abajo | Sistema de traducción de Godot (`tr()`), claves del original y edición con una hoja de cálculo. Otro idioma es otra columna |
 | D-035 | 2026-10-24 | **Importador de datos** en `res://tools/data_import/`, con copia de los 3 archivos del original. No sobrescribe sin permiso, no borra nada y da siempre el mismo resultado. Los `.tres` del hito 2 se entregan ya generados con él. Nueva carpeta `res://data/config/` (ajuste de D-021). Detalle abajo | Reproducible y seguro: regenerar el contenido del original no pisa lo añadido a mano |
+| D-036 | 2026-10-29 | **Registro de errores:** el juego informa de errores y avisos con `GameLog` (`res://core/util/game_log.gd`) en lugar de `push_error()` y `push_warning()`. Las pruebas activan su captura: los mensajes se guardan para comprobarlos y no llegan al depurador. Los errores de carga del catálogo se agrupan en un solo mensaje | Tras correr las pruebas, la pestaña Errores del depurador queda vacía, así que cualquier mensaje rojo o amarillo indica un problema real. Corrige el ruido que se vio al comprobar el hito 2 |
+| D-037 | 2026-10-29 | **Módulo de fórmulas:** `GameFormulas` (clase abstracta) declara todas las fórmulas y `OriginalFormulas` implementa las del original con su aritmética exacta (D-010). El script se elige en `BalanceData.formulas_script`. Para cambiar una fórmula se crea un script que extienda `OriginalFormulas` y se indica en `balance.tres`. Si el script indicado no sirve, se usan las del original con un aviso | Aplica D-010: paridad exacta y fórmulas que se pueden sustituir sin tocar el combate ni la progresión. Comprobado contra una reimplementación independiente en Python hecha a partir de `config.json` (50 106 casos, sin diferencias) |
+| D-038 | 2026-10-29 | **Perfil y progresión:** `PlayerProfile` solo guarda el estado de la partida y define su formato de guardado (`to_dict` y `from_dict`). Las reglas que lo cambian están en módulos sin estado: `Progression`, `Training`, `Shop`, `Rewards`, `RivalGenerator`, `QuickBattle`, `TournamentRules` y `TournamentRun`. Niveles y stats no se guardan: se calculan con la XP. Añadir un alien que ya se tiene no lo duplica. La pelea usa el inventario del perfil, así que lo gastado se gasta de verdad, como en el original | Principio 2: estado serializable y reglas que se prueban por separado. El formato queda listo para el guardado del hito 6 (D-024) |
+| D-039 | 2026-10-30 | **Efectos:** cada `EffectData` indica su comportamiento por id, y el script de ese comportamiento está en `res://logic/effects/<id>.gd` (por convención, sin registrarlo en ninguna lista). Son 24 comportamientos, apoyados en tres bases comunes: cambio de stat, PV en cada turno y acción bloqueada. Una clase base aplica las reglas generales del original: efecto único, bloqueos entre efectos y probabilidad. El estado de cada efecto aplicado vive en `BattleEffect`. El catálogo comprueba al cargar que cada efecto tiene su script. Detalle abajo | Principio 1: un efecto nuevo que reutiliza un comportamiento es solo un `.tres`; uno con lógica nueva añade un script con la interfaz común. Reproduce el código de las clases `Effect_*` del original |
+| D-040 | 2026-10-30 | **Motor de combate:** `BattleEngine` reproduce la máquina de estados del original (`Battle` y `BattleState_*`) y consume el azar en el mismo orden. `BattleRunner` lo conecta con un `InputProvider` por jugador y, si se le pide, espera a que la escena muestre cada tanda de eventos. La IA usa su propio generador aleatorio. Si un jugador no puede atacar, defender ni cambiar de alien, se le ofrece pasar el turno; a la IA, antes, el objeto de emergencia de D-015, una vez por turno. Detalle abajo | Aplica D-025. Con la misma semilla y las mismas decisiones, la pelea se repite igual: así se puede simular, probar y, en la Fase 6, sincronizar por red |
 
 ## Pendientes
 
@@ -160,3 +165,53 @@ Para la Fase 1:
 - **Determinista:** fija los ids internos de cada archivo, así que repetir la importación da los mismos archivos byte a byte y el control de versiones no muestra cambios falsos.
 - Los `.tres` del hito 2 se generaron con este importador dentro del editor de Godot 4.7.2: son los mismos que obtendría el director al ejecutarlo.
 - **Ajuste de D-021:** nueva carpeta `res://data/config/` para `GameConfig` (lo que se usa de `config.xml`). Las reglas y la partida nueva van en `res://data/balance/` junto al balance.
+
+### D-039 · Efectos
+
+- **Archivos:** `res://logic/effects/effect_behavior.gd` es la base (`EffectBehavior`) y `effect_behaviors.gd` carga cada comportamiento por su id y lo guarda en caché. Las bases comunes son `stat_change_behavior.gd` (Valor, Dureza, Adrenalina, Ceguera, Debilitar y Freno), `periodic_hp_behavior.gd` (Veneno, Quemar y Regeneración) y `disable_behavior.gd` (Paralizado, Indefenso y Atrapado). El resto de comportamientos tiene su propio script.
+- **Interfaz común:** al crear el efecto (Indefenso, Paralizado y Atrapado sortean aquí sus turnos, como el original), si llega a aplicarse, cálculo de la potencia y los turnos, actuar en su momento, deshacer al terminar o al anularse, qué acción impide y sobre qué alien se puede usar como objeto.
+- **Reglas en los datos:** a quién afecta, en qué momento actúa y se descuenta, si actúa al instante, sus turnos base, si es único, qué efectos lo bloquean y si ignora la probabilidad están en el `.tres` de cada efecto (D-033).
+- **Cambios de stats (B1, D-012):** como en el original, se quedan aunque el efecto termine o se anule. Con `stat_changes_revert_on_expire` se devuelven.
+- **Si falta el script:** el catálogo lo señala al cargar y el efecto no hace nada, sin bloquear la pelea.
+
+### D-040 · Motor de combate
+
+- **Archivos** en `res://logic/battle/`:
+  - `BattleEngine`: las reglas;
+  - `BattleState`, `BattleSide` y `BattleAlien`: el estado de la pelea, sin nodos;
+  - `BattleEffect`: un efecto aplicado;
+  - `BattleEvent`: lo que hay que mostrar;
+  - `BattleResult`: el resultado;
+  - `BattleRunner`: la conexión con quien decide.
+
+  La IA está en `res://logic/ai/ai_decider.gd` y en `res://input/ai_input_provider.gd`.
+- **Peticiones:** cuando alguien tiene que decidir, la pelea crea un `ActionRequest` con todas las acciones válidas, las mismas que permitían los menús del original:
+  - habilidades desbloqueadas que se pueden pagar, salvo las que impide un efecto;
+  - objetos con unidades que cumplen sus límites, y sobre qué alien se puede usar cada uno;
+  - cambios a aliens vivos, salvo si está Atrapado.
+
+  La respuesta se valida otra vez.
+- **Eventos:** la pelea los produce en el orden en que el original los muestra:
+  - inicio y fin de turno;
+  - momento de efectos (E1–E4 u objeto);
+  - habilidad usada, golpe (con daño y crítico) o esquiva;
+  - objeto usado;
+  - efecto aplicado, que vuelve a actuar o que termina;
+  - cambios de PV y MP y de stats;
+  - alien derrotado, cambio de alien, turno pasado y fin de la pelea.
+
+  La escena del hito 5 los reproduce con los tiempos de DISEÑO §6.4.
+- **Diferencias deliberadas con el original.** Ninguna se nota con el contenido actual:
+  1. **Pasar el turno.** En el original, sin ninguna acción posible el juego se quedaba bloqueado, también para el jugador. Ahora se ofrece pasar, y la IA usa antes el objeto de emergencia (D-015).
+  2. **Sorteo de la IA.** Solo sortea si algo de lo que puede salir es posible. Si no, cambia de alien, defiende, ataca, usa el objeto de emergencia o pasa, en ese orden. El objeto de emergencia se ofrece una vez por turno.
+  3. **Generador aleatorio de la IA.** La IA tiene el suyo; en el original todo salía de `Math.random()`. La distribución es la misma, pero la pelea se puede repetir con la misma semilla.
+  4. **Anular dos veces un efecto** no deshace dos veces su cambio.
+  5. **Objetos de una vez por pelea.** Se cuentan por bando. El original miraba la bonificación de la pelea, que en la práctica solo cambia el jugador, porque la IA no usa objetos.
+  6. **Aliens por posición.** Se identifican por su posición en el equipo, no por su id. El original confundía dos aliens iguales de un mismo equipo al mostrar los cambios de stats.
+- **Rarezas del original que se replican:**
+  - los efectos "al rival" de un objeto afectan al alien elegido;
+  - al final de un momento de efectos se comprueba si al rival le quedan aliens;
+  - un alien derrotado conserva sus efectos;
+  - el alien que entra tras una derrota actúa sin pasar por E1 ni E2.
+- **Herramienta:** el simulador de peleas IA contra IA está en `res://tools/battle_simulator/` y no se exporta (D-021).
+

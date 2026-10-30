@@ -4,6 +4,61 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-10-30 · Fase 1, hito 3: reglas sin gráficos
+
+### Añadido
+- Fórmulas del juego en `res://logic/formulas/` (D-037): niveles, stats, ataque, entrenamiento, recompensas y niveles de los rivales, con la aritmética exacta del original (D-010).
+- Progresión en `res://logic/progression/` (D-038):
+  - perfil del jugador con su formato de guardado;
+  - aliens, entrenamiento e inventario;
+  - tienda, recompensas y premios pendientes;
+  - rivales aleatorios (D-016);
+  - pelea rápida y torneos, con su cuota (D-023).
+- Combate en `res://logic/battle/` (D-040): la máquina de estados del original con:
+  - los momentos de efectos E1–E4;
+  - ataque, defensa, objetos y cambios de alien;
+  - derrotas y fin de la pelea.
+
+  Produce los eventos en el orden en que se muestran y pide cada decisión con todas las acciones válidas.
+- Los 24 efectos en `res://logic/effects/` (D-039).
+- La IA del original con la regla de emergencia de D-015 (`res://logic/ai/` y `AIInputProvider`).
+- `BattleRunner`: conecta la pelea con quien decide en cada bando y puede esperar a que la escena muestre los eventos.
+- Acción "pasar el turno" (`PlayerAction.Kind.PASS`), que solo se ofrece cuando no hay ninguna otra (D-040).
+- Simulador de peleas IA contra IA en `res://tools/battle_simulator/battle_simulator.tscn` (se ejecuta con F6):
+  - equipos con nivel y semilla;
+  - rivales de pelea rápida con su recompensa;
+  - varias peleas con resumen;
+  - registro en español que se guarda en `user://simulaciones/`.
+- `GameLog` (D-036).
+- `AlienRegistry` comprueba al cargar que cada efecto tiene el script de su comportamiento.
+- 168 pruebas nuevas (280 en total):
+  - vectores de DISEÑO §17;
+  - reglas de §6, §7 y §16;
+  - efectos, IA, ejecutor y simulador;
+  - 150 peleas al azar, con un jugador que usa todos los objetos, que comprueban la coherencia del estado en cada paso.
+
+### Cambiado
+- Versión del juego 0.3.0.
+- Las pruebas ya no envían errores ni avisos al depurador (D-036): después de correrlas, la pestaña Errores queda vacía.
+- `AlienRegistry` crea las fórmulas que indica el balance (`AlienRegistry.formulas`), y `GameState` guarda el perfil de la partida en curso.
+- `BalanceData`:
+  - nuevo campo `formulas_script`;
+  - `get_rival_stat_reduction` devuelve el último tramo si ninguno cubre el nivel, como el original.
+- `SeededRng`: `ceil_roll`, `pick_index` y `next_seed`, para los sorteos del original.
+
+### Decisiones
+- D-036 (registro de errores), D-037 (módulo de fórmulas), D-038 (perfil y progresión), D-039 (efectos) y D-040 (motor de combate).
+
+### Comprobado antes de entregar
+- **Fórmulas:** reimplementación independiente en Python a partir del `config.json` del original. Son 50 106 comparaciones y ninguna da diferencias:
+  - stats de los 26 aliens en los 99 niveles, como jugador y como rival;
+  - curvas de XP;
+  - 32 256 casos de daño;
+  - probabilidades de esquiva y crítico (idénticas bit a bit);
+  - recompensas.
+- **Pruebas:** pasan las 280, sin ningún error ni aviso.
+- **Tipado:** comprobación estricta de los 136 scripts, con los avisos de GDScript tratados como errores.
+
 ## [0.2.0] - 2026-10-24 · Fase 1, hito 2: datos
 
 ### Añadido

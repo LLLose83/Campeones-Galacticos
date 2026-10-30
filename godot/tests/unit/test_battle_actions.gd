@@ -9,6 +9,7 @@ func _sample_options() -> Array[PlayerAction]:
 		PlayerAction.defend(&"Defense1"),
 		PlayerAction.use_item(&"Heal_1", 0),
 		PlayerAction.swap(1),
+		PlayerAction.pass_turn(),
 	]
 	return options
 
@@ -23,6 +24,7 @@ func test_different_actions_are_not_equal() -> void:
 	assert_false(PlayerAction.attack(&"Scratch").equals(PlayerAction.defend(&"Scratch")))
 	assert_false(PlayerAction.use_item(&"Heal_1", 0).equals(PlayerAction.use_item(&"Heal_1", 1)))
 	assert_false(PlayerAction.swap(1).equals(null))
+	assert_false(PlayerAction.pass_turn().equals(PlayerAction.swap(-1)))
 
 
 func test_action_survives_json_round_trip() -> void:

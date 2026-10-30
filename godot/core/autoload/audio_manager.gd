@@ -110,7 +110,7 @@ func _find_stream(directory: String, sound_id: StringName) -> AudioStream:
 	var key := "%s/%s" % [directory, sound_id]
 	if not _missing.has(key):
 		_missing[key] = true
-		push_warning("AudioManager: no existe el sonido \"%s\" en %s." % [sound_id, directory])
+		GameLog.warning("AudioManager: no existe el sonido \"%s\" en %s." % [sound_id, directory])
 	return null
 
 

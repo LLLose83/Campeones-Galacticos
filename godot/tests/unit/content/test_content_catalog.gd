@@ -118,7 +118,8 @@ func test_rival_stat_reductions_match_design() -> void:
 			assert_almost_eq(reduction.strength, float(case[1]), 0.0001, "FUE nivel %d" % level)
 			assert_almost_eq(reduction.defense, float(case[2]), 0.0001, "DEF nivel %d" % level)
 			assert_almost_eq(reduction.agility, float(case[3]), 0.0001, "AGI nivel %d" % level)
-	assert_null(balance.get_rival_stat_reduction(101))
+	# Fuera de los tramos se usa el último, como el original (GetRangeStatsMax).
+	assert_same(balance.get_rival_stat_reduction(101), balance.rival_stat_reductions.back())
 
 
 func test_new_game_matches_design() -> void:

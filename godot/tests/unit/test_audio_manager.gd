@@ -39,12 +39,20 @@ func test_toggle_mute_flips_state() -> void:
 	assert_false(AudioManager.is_muted())
 
 
-func test_missing_sound_returns_false_and_warns() -> void:
-	assert_false(AudioManager.play_sfx(&"SonidoQueNoExiste"))
-	assert_push_warning("SonidoQueNoExiste")
+func test_missing_sound_returns_false_and_warns_once() -> void:
+	# Un nombre distinto en cada ejecución: AudioManager avisa una sola vez por sonido.
+	var sound_id := StringName("SonidoQueNoExiste%d" % Time.get_ticks_usec())
+	GameLog.start_capture()
+	assert_false(AudioManager.play_sfx(sound_id))
+	assert_false(AudioManager.play_sfx(sound_id))
+	var logged := GameLog.stop_capture()
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.WARNING, String(sound_id)), 1)
 
 
 func test_missing_music_does_not_change_current_music() -> void:
-	assert_false(AudioManager.play_music(&"MusicaQueNoExiste"))
+	var music_id := StringName("MusicaQueNoExiste%d" % Time.get_ticks_usec())
+	GameLog.start_capture()
+	assert_false(AudioManager.play_music(music_id))
+	var logged := GameLog.stop_capture()
 	assert_eq(AudioManager.get_current_music(), &"")
-	assert_push_warning("MusicaQueNoExiste")
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.WARNING, String(music_id)), 1)

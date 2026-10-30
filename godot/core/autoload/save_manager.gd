@@ -33,7 +33,7 @@ func save_game(data: Dictionary, slot: int = DEFAULT_SLOT) -> Error:
 		EventBus.game_saved.emit(slot)
 	else:
 		var message := "No se pudo guardar la partida en la ranura %d: %s." % [slot, error_string(error)]
-		push_error(message)
+		GameLog.error("SaveManager: " + message)
 		EventBus.save_failed.emit(slot, message)
 	return error
 
@@ -48,7 +48,7 @@ func load_game(slot: int = DEFAULT_SLOT) -> SaveLoadResult:
 		var backup := _read_file(backup_path)
 		if backup.is_ok():
 			backup.from_backup = true
-			push_warning(
+			GameLog.warning(
 				"SaveManager: no se pudo leer la partida principal (%s); se cargó la copia de seguridad."
 						% result.message
 			)
