@@ -1,11 +1,14 @@
 class_name AssetImporter
 extends RefCounted
-## Importa los assets del juego original desde sus SWF (hito 4; D-008, D-018, D-041, D-042).
+## Importa los assets del juego original desde sus SWF (hitos 4 y 5; D-008, D-018, D-041, D-042,
+## D-046).
 ##
 ## - Animaciones de combate de los aliens: [AlienViewImporter], una por SWF de original/aliens/.
 ## - Sonidos y música de sounds.swf, con su nombre original, a res://assets/audio/ (D-042).
 ## - Fuentes incrustadas, a la carpeta de trabajo (no entran en el proyecto: son comerciales y
 ##   solo sirven para la hoja comparativa, D-019).
+## - Fondos de combate (background1–3.swf), convertidos en escenas con [FlashConverter] a
+##   res://assets/sprites/stages/ y enlazados desde su escenario (StageData.scene_path).
 ##
 ## Los archivos intermedios van a la carpeta de trabajo, fuera del proyecto (D-008). Repetir la
 ## importación con los mismos SWF da los mismos archivos.
@@ -18,6 +21,12 @@ const MUSIC_IDS: PackedStringArray = [
 	"MusicSplash", "MusicTournament", "MusicTournamentFinal", "VersusScreenLoop",
 ]
 const SOUNDS_SWF: String = "sounds.swf"
+## Fondos de combate: SWF del original (sin extensión) → escenario de res://data/stages/.
+const BACKGROUNDS: Dictionary[String, String] = {
+	"background1": "background_1", "background2": "background_2", "background3": "background_3",
+}
+## Clase de cada SWF de fondo que usa el juego (ExternalLoader.GetNewInstance).
+const BACKGROUND_CLASS: String = "BackgroundAsset"
 
 ## Carpeta con las SWF del original (C:\GC_Remake\original).
 var original_dir: String = ""
@@ -34,6 +43,7 @@ var force: bool = false
 var import_aliens: bool = true
 var import_sounds: bool = true
 var import_fonts: bool = true
+var import_backgrounds: bool = true
 ## Solo estos aliens (ids o nombres de archivo); vacío = todos.
 var only_aliens: PackedStringArray = []
 
@@ -72,6 +82,8 @@ func run() -> bool:
 		_import_fonts(jpexs)
 	if import_aliens:
 		_import_aliens()
+	if import_backgrounds:
+		_import_backgrounds(jpexs)
 	_report("Terminado: %d archivos escritos, %d errores." % [written_files.size(), errors])
 	return errors == 0
 
@@ -133,28 +145,72 @@ static func _read_alien_id(alien_path: String, fallback: StringName) -> StringNa
 
 ## Enlaza el alien con sus animaciones (campo view_path). Cambia solo esa línea del archivo.
 func _link_view(alien_path: String, view_path: String) -> void:
-	var text := FileAccess.get_file_as_string(alien_path)
-	var line := "view_path = \"%s\"" % view_path
-	var existing := RegEx.create_from_string("(?m)^view_path = \"[^\"]*\"$")
+	# Va justo después de skills, en el orden en que Godot guarda las propiedades de AlienData.
+	_link_property(alien_path, "view_path", view_path, "(?m)^skills = .*$")
+
+
+## Pone [param property] = [param value] en un .tres de datos: cambia la línea si existe o la
+## añade tras la que encaja con [param after_pattern] (o al final del archivo si está vacío).
+func _link_property(data_path: String, property: String, value: String, after_pattern: String = "") -> void:
+	var text := FileAccess.get_file_as_string(data_path)
+	var line := "%s = \"%s\"" % [property, value]
+	var existing := RegEx.create_from_string("(?m)^%s = \"[^\"]*\"$" % property)
 	var updated := text
 	if existing.search(text) != null:
 		updated = existing.sub(text, line)
+	elif after_pattern.is_empty():
+		updated = text.strip_edges(false, true) + "\n" + line + "\n"
 	else:
-		# Va justo después de skills, en el orden en que Godot guarda las propiedades de AlienData.
-		var skills := RegEx.create_from_string("(?m)^skills = .*$").search(text)
-		if skills == null:
-			_error("  No se encuentra dónde enlazar las animaciones en %s." % alien_path)
+		var anchor := RegEx.create_from_string(after_pattern).search(text)
+		if anchor == null:
+			_error("  No se encuentra dónde poner %s en %s." % [property, data_path])
 			return
-		updated = text.insert(skills.get_end(), "\n" + line)
+		updated = text.insert(anchor.get_end(), "\n" + line)
 	if updated == text:
 		return
-	var file := FileAccess.open(alien_path, FileAccess.WRITE)
+	var file := FileAccess.open(data_path, FileAccess.WRITE)
 	if file == null:
-		_error("  No se pudo escribir %s." % alien_path)
+		_error("  No se pudo escribir %s." % data_path)
 		return
 	file.store_string(updated)
 	file.close()
-	written_files.append(alien_path)
+	written_files.append(data_path)
+
+#endregion
+
+#region Fondos
+
+## Convierte los fondos de combate en escenas (D-044, D-046) y los enlaza desde su escenario.
+func _import_backgrounds(jpexs: Jpexs) -> void:
+	for swf_name: String in BACKGROUNDS:
+		var swf := original_dir.path_join(swf_name + ".swf")
+		if not FileAccess.file_exists(swf):
+			_error("No existe %s." % swf)
+			continue
+		_report("Fondo %s…" % swf_name)
+		var started := Time.get_ticks_msec()
+		var converter := FlashConverter.new()
+		converter.swf_path = swf
+		converter.roots = [BACKGROUND_CLASS]
+		converter.work_dir = work_dir.path_join("flash").path_join(swf_name)
+		converter.output_dir = assets_dir.path_join("sprites/stages").path_join(swf_name)
+		converter.jpexs = jpexs
+		converter.force = force
+		var ok := converter.run()
+		for message: String in converter.messages:
+			_report("  " + message)
+		for warning: String in converter.warnings:
+			_report("  Aviso: " + warning)
+		written_files.append_array(converter.written_files)
+		if not ok or not converter.root_scenes.has(BACKGROUND_CLASS):
+			_error("  No se pudo convertir %s." % swf_name)
+			continue
+		var stage_path := data_dir.path_join("stages").path_join(BACKGROUNDS[swf_name] + ".tres")
+		if FileAccess.file_exists(stage_path):
+			_link_property(stage_path, "scene_path", converter.root_scenes[BACKGROUND_CLASS])
+		else:
+			_report("  Aviso: no existe %s; el fondo no queda enlazado a ningún escenario." % stage_path)
+		_report("  Listo en %.0f s." % ((Time.get_ticks_msec() - started) / 1000.0))
 
 #endregion
 

@@ -6,3 +6,4 @@
 script = ExtResource("schema_stage_data")
 id = &"background2"
 sort_order = 1
+scene_path = "res://assets/sprites/stages/background2/background_asset.tscn"

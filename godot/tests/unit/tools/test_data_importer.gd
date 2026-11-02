@@ -138,6 +138,23 @@ func test_overwrite_keeps_alien_animations() -> void:
 	assert_false(other.contains("view_path"), "los demás aliens siguen sin animaciones")
 
 
+## El fondo de un escenario lo pone la herramienta de assets (hito 5): sobrescribir los datos no
+## lo pierde.
+func test_overwrite_keeps_stage_backgrounds() -> void:
+	var path := OUTPUT_DIR.path_join("stages/background_2.tres")
+	var text := FileAccess.get_file_as_string(path)
+	var line := "scene_path = \"res://assets/sprites/stages/background2/background_asset.tscn\""
+	if not text.contains(line):
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		file.store_string(text.strip_edges(false, true) + "\n" + line + "\n")
+		file.close()
+	var report := DataImporter.new().run(DataImporter.DEFAULT_SOURCE_DIR, OUTPUT_DIR, true)
+	assert_true(report.is_ok(), report.get_summary())
+	assert_string_contains(FileAccess.get_file_as_string(path), line)
+	var other := FileAccess.get_file_as_string(OUTPUT_DIR.path_join("stages/background_1.tres"))
+	assert_false(other.contains("scene_path"), "los demás escenarios siguen sin fondo")
+
+
 func test_missing_source_files_are_reported() -> void:
 	var report := DataImporter.new().run("user://origen_que_no_existe", MISSING_OUTPUT_DIR)
 	assert_false(report.is_ok())

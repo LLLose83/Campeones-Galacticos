@@ -13,8 +13,9 @@ extends RefCounted
 ## importador no escribe nada si ya hay datos, salvo que se le pida (overwrite). Nunca borra
 ## archivos: el contenido añadido a mano (por ejemplo, un alien nuevo) se conserva.
 ##
-## Las animaciones de cada alien (campo view_path, hito 4) no salen de estos archivos: las crea la
-## herramienta de assets. Si se sobrescribe un alien que ya las tenía, se conservan.
+## Las animaciones de cada alien (campo view_path, hito 4) y el fondo de cada escenario (campo
+## scene_path, hito 5) no salen de estos archivos: los crea la herramienta de assets. Si se
+## sobrescribe un alien o un escenario que ya los tenía, se conservan.
 ##
 ## Lo que no está en los archivos de datos sale del código del original y está transcrito aquí:
 ## los 24 tipos de efecto, los objetos especiales y sus límites de uso, el reloj y el alien
@@ -279,6 +280,7 @@ func _import_stages(config: Dictionary) -> void:
 		var stage := StageData.new()
 		stage.id = stage_id
 		stage.sort_order = order
+		stage.scene_path = _existing_link("stages", stage_id, "scene_path")
 		_stages[stage_id] = stage
 		_save(stage, "stages", &"stages")
 		order += 1
@@ -346,7 +348,7 @@ func _import_aliens(config: Dictionary) -> void:
 		for skill_data: Dictionary in _dictionaries(data, "skills"):
 			skills.append(_create_skill(alien.id, skill_data))
 		alien.skills = skills
-		alien.view_path = _existing_view_path(alien.id)
+		alien.view_path = _existing_link("aliens", alien.id, "view_path")
 		if _aliens.has(alien.id):
 			_report.add_error("Alien repetido en config.json: %s." % alien.id)
 		_aliens[alien.id] = alien
@@ -360,13 +362,14 @@ func _import_aliens(config: Dictionary) -> void:
 			_report.add_error("playeraliensoffset nombra un alien que no existe: %s." % alien_id)
 
 
-## Ruta de las animaciones del alien si ya existía su archivo (la pone la herramienta de assets).
-## Se lee del texto para no cargar el archivo anterior.
-func _existing_view_path(alien_id: StringName) -> String:
-	var path := _output_dir.path_join("aliens").path_join(str(alien_id).to_snake_case() + ".tres")
+## Valor de un enlace a los assets (view_path de un alien, scene_path de un escenario) si ya
+## existía el archivo: lo pone la herramienta de assets. Se lee del texto para no cargar el
+## archivo anterior.
+func _existing_link(folder: String, content_id: StringName, property: String) -> String:
+	var path := _output_dir.path_join(folder).path_join(str(content_id).to_snake_case() + ".tres")
 	if not FileAccess.file_exists(path):
 		return ""
-	var found := RegEx.create_from_string("(?m)^view_path = \"([^\"]*)\"").search(FileAccess.get_file_as_string(path))
+	var found := RegEx.create_from_string("(?m)^%s = \"([^\"]*)\"" % property).search(FileAccess.get_file_as_string(path))
 	return found.get_string(1) if found != null else ""
 
 

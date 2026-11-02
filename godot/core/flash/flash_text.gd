@@ -1,0 +1,90 @@
+class_name FlashText
+extends Node2D
+## Texto dinámico de Flash convertido (TextField; D-046): un Label con la fuente que sustituye a la
+## del original (D-045), colocado en la caja del texto.
+##
+## El código cambia el texto con [member text], como TextField.text. Una instancia nueva vuelve al
+## texto inicial. Los filtros (resplandor, sombra…) se aplican al texto como en los clips: el nodo
+## se dibuja como grupo. El color combinado con el de sus clips padres ([FlashGroup]) va en el
+## Label o, si el texto es un grupo, en el material del grupo.
+
+## Texto con el que empieza (el del original).
+@export var initial_text: String = ""
+
+var text: String:
+	get:
+		return label.text if label != null else ""
+	set(value):
+		if label != null:
+			label.text = value
+
+var label: Label:
+	get:
+		if _label == null:
+			_label = get_node_or_null(^"Label") as Label
+		return _label
+
+var _label: Label = null
+var _own_mult: Color = Color.WHITE
+var _own_add: Color = Color(0, 0, 0, 0)
+var _effect: FlashEffectData = null
+var _grouped: bool = false
+
+
+func _ready() -> void:
+	refresh_color()
+
+
+func flash_reset() -> void:
+	text = initial_text
+
+
+func flash_set_transform(value: Transform2D) -> void:
+	transform = value
+
+
+func flash_set_color(mult: Color, add: Color) -> void:
+	var new_mult := FlashGroup.fold_alpha(mult, add)
+	var new_add := Color(add.r, add.g, add.b, 0.0)
+	if new_mult == _own_mult and new_add == _own_add:
+		return
+	var translucency_changed := (new_mult.a < 0.999) != (_own_mult.a < 0.999)
+	_own_mult = new_mult
+	_own_add = new_add
+	if translucency_changed and _effect != null:
+		_update_group()
+	refresh_color()
+
+
+func flash_set_effect(effect: FlashEffectData) -> void:
+	if effect == _effect:
+		return
+	_effect = effect
+	_update_group()
+	refresh_color()
+
+
+func is_grouped() -> bool:
+	return _grouped
+
+
+## Recalcula el color con el de sus clips padres.
+func refresh_color() -> void:
+	if label == null:
+		return
+	var colors := FlashGroup.chain(self, _own_mult, _own_add)
+	if _grouped:
+		FlashGroup.set_group_color(self, colors)
+		label.self_modulate = Color.WHITE
+		label.material = null
+	else:
+		label.self_modulate = colors[0]
+		label.material = FlashShaders.get_leaf_material(FlashEffectData.Blend.NORMAL, colors[1])
+
+
+func _update_group() -> void:
+	var grouped := _effect != null and _effect.needs_group(_own_mult.a < 0.999)
+	if grouped == _grouped and not grouped:
+		return
+	_grouped = grouped
+	FlashGroup.set_grouped(self, _effect, grouped)

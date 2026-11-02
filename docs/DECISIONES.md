@@ -51,6 +51,8 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-043 | 2026-10-30 | **Herramienta de importación de assets** (`res://tools/asset_import/asset_import.tscn`, se ejecuta con F6): llama a JPEXS, deja los archivos intermedios en `C:\GC_Remake\extraccion\assets\` (fuera del proyecto, D-008), reutiliza los renders hechos y da siempre el mismo resultado. El render completo (11 aliens × 8 relojes) tarda más de una hora, así que se hace en el entorno de desarrollo, con la misma versión de JPEXS (26.4.0), y se entrega el resultado; la herramienta queda en el proyecto para repetirlo. `extraer_gc.bat` pierde su modo `assets`. Las fuentes del original se extraen solo a la carpeta de trabajo, para la hoja comparativa (D-019): son comerciales y no entran en el proyecto. Detalle abajo | Repetible (D-008) sin que el director tenga que dedicar horas de su equipo. Solo entra en `res://assets/` lo que usa el juego |
 | D-044 | 2026-10-30 | **Fondos e interfaz:** se convierten en escenas de Godot con una herramienta que traduce las líneas de tiempo de Flash (capas, movimientos, filtros y modos de fusión). Se construye en el hito 5 con los fondos de combate y el HUD, y se usa en el hito 6 para las pantallas. En el hito 4 no se copian a `res://assets/` | Los fondos tienen decenas de animaciones superpuestas con filtros y modos de fusión; renderizarlos enteros como vídeo no cabe en memoria y perdería la sensación. Cada pantalla se convierte cuando se construye (D-008: solo lo necesario). Avisado al director al empezar el hito 4 |
 | D-045 | 2026-11-02 | **Fuentes elegidas:** el director eligió en la hoja comparativa una alternativa libre para cada una de las 15 fuentes del original: Barlow Condensed para las DIN Next condensadas, Barlow para las DIN Next normales, Russo One para THURSTON, Squada One para Aldo the Apache, Archivo Black para Arial Black y Liberation Sans para Arial, Helvetica y Stroke. Las 12 fuentes van a `res://assets/fonts/` con su licencia OFL, y `FontCatalog` (`res://data/config/fonts.tres`) indica cuál sustituye a cada fuente del original. Detalle abajo | Aplica D-019. Por datos: la herramienta que convierte las pantallas (D-044) y el código que crea textos piden la fuente por el nombre del original, y cambiar una elección solo cambia el catálogo |
+| D-046 | 2026-11-02 | **Conversor y reproductor de líneas de tiempo:** un paso de la herramienta de importación (D-043) lee cada SWF con JPEXS (su XML y su código) y genera una escena de Godot por cada clip que usa el juego, con sus formas e imágenes, sus textos dinámicos (`Label` con las fuentes de D-045), sus subclips y su línea de tiempo (movimientos, colores, etiquetas, filtros, modos de fusión, máscaras y scripts de fotograma). `FlashClip` (`res://core/flash/`) la reproduce a 30 fps con las reglas de Flash y el código de la interfaz maneja los clips por su nombre, como el original. Las escenas generadas no se editan a mano: lo que haya que adaptar va en escenas propias que las contienen, y la conversión siempre da el mismo resultado. Detalle abajo | Aplica D-044. Aprobada por el director el 2026-11-02 con el plan del hito 5 |
+| D-047 | 2026-11-02 | **Arte del HUD en los datos:** el arte que el original elige por fotograma según el alien, la habilidad, el efecto o el reloj (caras de los carteles de ataque y defensa, retratos, avatares, iconos y el reloj del marcador de turno) se separa al convertir en una pieza por cada uno, enlazada desde sus datos | Principio 1 (data-driven): un alien nuevo (Fase 3) trae su arte del HUD sin tocar el HUD. Aprobada por el director el 2026-11-02 con el plan del hito 5 |
 
 ## Pendientes
 
@@ -290,3 +292,59 @@ Elección del director en la hoja comparativa (`res://tools/font_compare/`), el 
 - **Archivos:** `res://assets/fonts/`, con las 12 fuentes y la licencia OFL de cada familia. Las alternativas descartadas solo quedan en la hoja comparativa.
 - **Catálogo:** `FontCatalog` (`res://data/schema/font_catalog.gd`), guardado en `res://data/config/fonts.tres`, relaciona el nombre de cada fuente en el original con la que la sustituye. Una fuente que no está en el catálogo usa Liberation Sans.
 - **Pruebas:** comprueban que el catálogo tiene la elegida para cada fuente de la hoja y que cada fuente lleva su licencia.
+
+### D-046 · Conversor y reproductor de líneas de tiempo
+
+Aprobada por el director con el plan del hito 5 (2026-11-02).
+
+**Conversión** (`res://tools/asset_import/flash/`, paso de la herramienta de importación de assets; los archivos intermedios van a `C:\GC_Remake\extraccion\assets\flash\<swf>\`):
+
+- **Entrada.** JPEXS exporta cada SWF:
+  - a XML (`-swf2xml`): personajes, clips y su lista de visualización fotograma a fotograma;
+  - su código (`-export script`).
+- **Scripts de fotograma.** Se leen de las clases `*_fla` (`addFrameScript`). Se traducen `stop()`, `play()`, `gotoAndStop` y `gotoAndPlay` (con número o etiqueta), `dispatchEvent(new Event("…"))` y `visible = …`, en el propio clip o en su padre. Lo demás queda como aviso de la conversión.
+- **Compilación** (`FlashTimelineCompiler`). Simula la lista de visualización como Flash.
+  - Cada profundidad con un personaje es un hueco (un nodo).
+  - Sus estados seguidos forman tramos: instancia, matriz, color, efecto (modo de fusión y filtros) y variante.
+  - Colocar sin «move» crea una instancia nueva.
+  - Las traslaciones, los desenfoques y las distancias de los filtros pasan a unidades del escenario (× 2, D-028).
+- **Formas.**
+  - JPEXS las renderiza (`-export shape`) a escala 2, o a 3 o 4 si algún clip las amplía.
+  - Se recortan y las repetidas se juntan.
+  - Se colocan en hojas de hasta 4096 px, comprimidas como las de los aliens.
+  - Los mapas de bits van dentro de sus formas, a la resolución del original (D-022).
+- **Textos dinámicos.** Un `Label` con la fuente de D-045 y el tamaño, color y alineación del original, dentro del margen de 2 px de los campos de Flash.
+- **Escenas.**
+  - Una por clase que usa el juego y otra por cada clip que aparece en varios sitios; el resto va dentro de la escena que lo contiene.
+  - Lo enmascarado cuelga de la máscara (`clip_children`).
+  - Los ids de los nodos son fijos: convertir dos veces da los mismos archivos.
+
+**Reproducción** (`FlashClip` y sus piezas en `res://core/flash/`):
+
+- **Línea de tiempo.**
+  - Un reloj común a 30 fps.
+  - Un subclip nuevo empieza en su fotograma 1; uno que sigue colocado sigue su animación, también cuando el padre da la vuelta al bucle.
+  - Los scripts se ejecutan al entrar en el fotograma; `dispatchEvent` llega como la señal `flash_event`.
+  - Si el código mueve un hijo, la línea de tiempo deja de moverlo (como en Flash).
+  - La API imita la de MovieClip para portar el código del original: fotogramas desde 1, destinos por número o etiqueta, `get_child_by_name`.
+- **Color.**
+  - Las transformaciones de Flash (multiplicación y suma) se combinan desde cada forma o texto hasta el primer clip dibujado como grupo, y el grupo aplica la suya.
+  - No se usa el modulate heredado de Godot: en un grupo aplicaría la transparencia dos veces.
+- **Filtros y modos de fusión.**
+  - Un clip con filtros, o con un modo de fusión que lo necesita, se dibuja como grupo: el mecanismo de CanvasGroup, activado en el propio nodo.
+  - Un sombreador generado aplica desenfoque, resplandor, sombra, bisel o matriz de color. Los desenfoques son gaussianos con la misma varianza que el desenfoque de caja de Flash, y se miden en la pantalla, como en Flash.
+  - Multiplicar, sumar y restar se hacen en el grupo.
+  - Los modos que leen lo que hay detrás (pantalla, superponer…) pasan a la forma si el clip solo contiene una, con una copia de la pantalla justo antes. La copia de un rectángulo no funciona en el renderizador Compatibilidad, así que se copia la pantalla entera.
+- **Las escenas generadas no se editan a mano.** Lo que haya que adaptar (por ejemplo, para Android en la Fase 5) va en escenas propias que las contienen.
+
+**Verificación.**
+
+- En el entorno de desarrollo, las escenas se capturan en Godot y se comparan con los fotogramas que renderiza JPEXS (`CHANGELOG`).
+- Los 3 fondos coinciden salvo en bordes (dibujo a posiciones de subpíxel) y en el contorno de los resplandores.
+- Los escenarios enlazan su fondo en `StageData.scene_path`.
+
+**Pendiente para el HUD**, si aparece al convertirlo:
+
+- máscaras hechas con un clip (3 en `battlehud.swf`);
+- formas que se transforman (*morph*, 3);
+- modos que leen lo que hay detrás en clips de varias formas (ahora se dibujan como normales, con un aviso).

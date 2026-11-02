@@ -1,10 +1,14 @@
 class_name FrameScripts
 extends RefCounted
-## Scripts de fotograma de una clase de la SWF, leídos del código que exporta JPEXS (hito 4).
+## Scripts de fotograma de una clase de la SWF, leídos del código que exporta JPEXS (hitos 4 y 5).
 ##
 ## En las SWF de los aliens, cada clip con código solo hace dos cosas en sus fotogramas: pararse
 ## (stop()) y avisar al juego (parent.dispatchEvent(new Event("attackImpact"))). Esta clase saca
 ## ambas cosas de addFrameScript(índice, función, …) y del cuerpo de cada función.
+##
+## Para convertir clips en escenas (hito 5, D-046) también traduce cada instrucción a una orden de
+## [FlashTimelineData]: stop, play, gotoAndStop, gotoAndPlay, dispatchEvent y visible, en el propio
+## clip o en su padre. Las instrucciones que no conoce quedan en [member Frame.unknown].
 
 
 ## Lo que ocurre en un fotograma.
@@ -14,6 +18,10 @@ class Frame:
 	var stop: bool = false
 	## Eventos que lanza, en orden (attackImpact, attackEnd…).
 	var events: PackedStringArray = []
+	## Órdenes para FlashTimelineData, en orden («stop», «parent.dispatch:skillFinished»…).
+	var commands: PackedStringArray = []
+	## Instrucciones que no se pudieron traducir.
+	var unknown: PackedStringArray = []
 
 
 ## Fotogramas con script (empezando en 1) → [Frame].
@@ -37,7 +45,77 @@ static func parse(source: String) -> FrameScripts:
 		frame.stop = body.contains("stop()")
 		for event_match: RegExMatch in event_pattern.search_all(body):
 			frame.events.append(event_match.get_string(1))
+		for statement: String in body.split(";", false):
+			var command := translate_statement(statement)
+			if command.is_empty():
+				if not statement.strip_edges().is_empty():
+					frame.unknown.append(statement.strip_edges())
+			else:
+				frame.commands.append(command)
 		result.frames[index + 1] = frame
+	return result
+
+
+## Traduce una instrucción de un script de fotograma a una orden de FlashTimelineData, o "" si no
+## la conoce.
+static func translate_statement(statement: String) -> String:
+	var text := _compact(statement)
+	text = text.replace("this.", "").replace("MovieClip(parent)", "parent").replace("MovieClip(this.parent)", "parent")
+	var prefix := ""
+	if text.begins_with("parent."):
+		prefix = "parent."
+		text = text.substr(7)
+	if text == "stop()":
+		return prefix + "stop"
+	if text == "play()":
+		return prefix + "play"
+	var call := RegEx.create_from_string("^(gotoAndStop|gotoAndPlay)\\((.+)\\)$").search(text)
+	if call != null:
+		var command := "goto_and_stop" if call.get_string(1) == "gotoAndStop" else "goto_and_play"
+		var argument := call.get_string(2)
+		if argument.begins_with("\"") and argument.ends_with("\""):
+			argument = argument.substr(1, argument.length() - 2)
+		elif not argument.is_valid_int():
+			return ""
+		return "%s%s:%s" % [prefix, command, argument]
+	var dispatch := RegEx.create_from_string("^dispatchEvent\\(newEvent\\(\"([^\"]+)\"\\)\\)$").search(text)
+	if dispatch != null:
+		return "%sdispatch:%s" % [prefix, dispatch.get_string(1)]
+	var visibility := RegEx.create_from_string("^visible=(true|false)$").search(text)
+	if visibility != null:
+		return "%svisible:%s" % [prefix, visibility.get_string(1)]
+	return ""
+
+
+## Quita los espacios fuera de las comillas.
+static func _compact(statement: String) -> String:
+	var result := ""
+	var quoted := false
+	for character: String in statement.strip_edges():
+		if character == "\"":
+			quoted = not quoted
+		if not quoted and character in [" ", "\t", "\n", "\r"]:
+			continue
+		result += character
+	return result
+
+
+## Órdenes por fotograma (desde 0), para FlashTimelineData.scripts.
+func get_commands() -> Dictionary[int, PackedStringArray]:
+	var result: Dictionary[int, PackedStringArray] = {}
+	for frame_number: int in frames:
+		var frame := frames[frame_number]
+		if not frame.commands.is_empty():
+			result[frame_number - 1] = frame.commands
+	return result
+
+
+## Instrucciones no traducidas: «fotograma: instrucción».
+func get_unknown() -> PackedStringArray:
+	var result: PackedStringArray = []
+	for frame_number: int in frames:
+		for statement: String in frames[frame_number].unknown:
+			result.append("%d: %s" % [frame_number, statement])
 	return result
 
 

@@ -4,6 +4,35 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
+Hito 5 (combate jugable), en curso. Primera entrega: conversor de Flash, visor y fondos de combate.
+
+### Añadido
+- Conversor de líneas de tiempo de Flash (D-046), como paso «Fondos de combate» de la herramienta de importación de assets (`res://tools/asset_import/flash/`):
+  - lee el XML y el código de cada SWF que exporta JPEXS;
+  - compila la línea de tiempo de cada clip en huecos y tramos: movimientos, color, modos de fusión, filtros, máscaras y etiquetas;
+  - traduce los scripts de fotograma (`stop`, `gotoAndPlay`, `dispatchEvent`, `visible`);
+  - renderiza las formas con JPEXS a la escala que necesitan, en hojas comprimidas;
+  - guarda una escena por clip que usa el juego. Convertir dos veces da los mismos archivos.
+- Reproductor `FlashClip` y sus piezas en `res://core/flash/`: línea de tiempo a 30 fps con las reglas de Flash, API como MovieClip, eventos como señales, color de Flash combinado sin el modulate de Godot, y filtros (desenfoque, resplandor, sombra, bisel, matriz de color) y modos de fusión con sombreadores.
+- Los 3 fondos de combate convertidos en `res://assets/sprites/stages/` y enlazados desde su escenario (`StageData.scene_path`).
+- Visor de clips convertidos (`res://tools/flash_viewer/`, F6): elige escena, salta a sus etiquetas, avanza fotograma a fotograma, muestra los eventos y los fotogramas por segundo.
+- La ventana de pruebas (`res://tests/run_all_tests.tscn`) muestra arriba el resultado: en verde cuántas pruebas pasan o en rojo cuántas fallan.
+- Pruebas nuevas: reproductor (fotogramas, bucles, scripts, subclips, eventos, color, grupos y fusiones), conversor (XML, compilación, máscaras, filtros, textos y scripts), los 3 fondos y la conservación de los fondos al reimportar los datos.
+
+### Cambiado
+- El importador de datos conserva `scene_path` de los escenarios si se sobrescriben.
+
+### Decisiones
+- D-046 (conversor y reproductor de líneas de tiempo) y D-047 (arte del HUD en los datos), aprobadas con el plan del hito 5.
+
+### Comprobado antes de entregar
+- Los 3 fondos, en 16 fotogramas de su bucle (del 1 al 709), comparados con los renders de JPEXS. Error medio por píxel de 0,75, 1,63 y 2,86 niveles de color (de 255); los píxeles con más de 48 niveles de diferencia son el 0,00 %, el 0,04 % y el 0,40 %, en bordes y en el contorno de los resplandores.
+- Al comparar aparecieron tres errores del reproductor, ya corregidos:
+  - los filtros no se aplicaban;
+  - Godot aplicaba dos veces la transparencia a un grupo dentro de un clip semitransparente;
+  - la copia parcial de pantalla para «superponer» no funciona en el renderizador Compatibilidad (ahora se copia la pantalla entera).
+- Pasan las 341 pruebas sin errores ni avisos, y los 175 scripts del proyecto cargan sin errores.
+
 ## [0.4.0] - 2026-11-02 · Fase 1, hito 4: assets
 
 ### Añadido

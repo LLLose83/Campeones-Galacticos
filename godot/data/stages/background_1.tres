@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("schema_stage_data")
 id = &"background1"
+scene_path = "res://assets/sprites/stages/background1/background_asset.tscn"

@@ -1,5 +1,5 @@
 extends Control
-## Herramienta de importación de assets (hito 4; D-008, D-018, D-041, D-042).
+## Herramienta de importación de assets (hitos 4 y 5; D-008, D-018, D-041, D-042, D-046).
 ##
 ## Uso: abre asset_import.tscn, elige en el Inspector (nodo raíz) qué importar y pulsa F6. El
 ## registro aparece en la ventana y en el panel Salida. Al terminar, vuelve al editor: Godot
@@ -10,7 +10,7 @@ extends Control
 ## los renders se reutilizan si ya existen. Renderizar los 11 aliens tarda más de una hora.
 ##
 ## También se puede ejecutar sin ventana: godot --headless --path <proyecto>
-## res://tools/asset_import/asset_import.tscn -- --steps=asf --only=pyronite --quit
+## res://tools/asset_import/asset_import.tscn -- --steps=asfb --only=pyronite --quit
 
 @export_group("Qué importar")
 ## Animaciones de combate de los aliens (original/aliens/*.swf).
@@ -21,6 +21,8 @@ extends Control
 @export var sounds: bool = true
 ## Fuentes, para la hoja comparativa (van a la carpeta de trabajo, no al proyecto).
 @export var fonts: bool = true
+## Fondos de combate (background1–3.swf), convertidos en escenas (hito 5).
+@export var backgrounds: bool = true
 
 @export_group("Opciones")
 ## Carpeta del juego original; vacío = <proyecto>/../original.
@@ -51,6 +53,7 @@ func _ready() -> void:
 	importer.import_aliens = aliens
 	importer.import_sounds = sounds
 	importer.import_fonts = fonts
+	importer.import_backgrounds = backgrounds
 	for alien_id: String in only_aliens.split(",", false):
 		importer.only_aliens.append(alien_id.strip_edges())
 	importer.progress.connect(_on_progress)
@@ -81,7 +84,7 @@ func _finish(ok: bool) -> void:
 		get_tree().quit(0 if ok else 1)
 
 
-## Opciones por línea de comandos (después de --): --steps=asf (aliens, sonidos, fuentes),
+## Opciones por línea de comandos (después de --): --steps=asfb (aliens, sonidos, fuentes, fondos),
 ## --only=a,b, --original=, --work=, --jpexs=, --threads=, --force, --quit.
 func _read_command_line() -> void:
 	var arguments := OS.get_cmdline_user_args()
@@ -95,6 +98,7 @@ func _read_command_line() -> void:
 				aliens = value.contains("a")
 				sounds = value.contains("s")
 				fonts = value.contains("f")
+				backgrounds = value.contains("b")
 			"--only":
 				only_aliens = value
 			"--original":
