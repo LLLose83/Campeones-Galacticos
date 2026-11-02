@@ -4,7 +4,7 @@ extends ContentData
 ## Especie de alien (aliens en config.json; DISEÑO §9 y Anexo A).
 ##
 ## Un archivo por alien en res://data/aliens/, con sus habilidades dentro: añadir un alien es
-## añadir su archivo (principio 1). Sus sprites llegan en el hito 4.
+## añadir su archivo (principio 1) y, si tiene arte, sus animaciones (campo view).
 
 ## Clave del nombre visible: <id>Name.
 @export var name_key: StringName
@@ -52,6 +52,12 @@ extends ContentData
 ## Habilidades en el orden del original.
 @export var skills: Array[SkillData] = []
 
+@export_group("Animaciones")
+## Archivo con las animaciones de combate (AlienViewData, hito 4, D-041). Vacío en los aliens sin
+## arte: en combate se muestra un marcador provisional. Es una ruta y no una referencia para no
+## cargar las animaciones de todos los aliens al arrancar: se cargan al usarlas.
+@export_file("*.tres") var view_path: String = ""
+
 
 ## Devuelve la habilidad con ese id, o null si el alien no la tiene.
 func get_skill(skill_id: StringName) -> SkillData:
@@ -59,6 +65,18 @@ func get_skill(skill_id: StringName) -> SkillData:
 		if skill.id == skill_id:
 			return skill
 	return null
+
+
+## true si el alien tiene animaciones.
+func has_view() -> bool:
+	return not view_path.is_empty()
+
+
+## Carga sus animaciones, o devuelve null si no tiene o no se pueden cargar.
+func load_view() -> AlienViewData:
+	if view_path.is_empty() or not ResourceLoader.exists(view_path):
+		return null
+	return ResourceLoader.load(view_path) as AlienViewData
 
 
 ## Devuelve las habilidades de un tipo, en el orden del original.

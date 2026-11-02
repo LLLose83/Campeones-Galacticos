@@ -210,5 +210,6 @@ min_level_to_appear = 19
 starting_xp = 4665
 hit_sound = SubResource("hit_sound")
 skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Attack4"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
+view_path = "res://assets/sprites/aliens/vaxasauriano/vaxasauriano_view.tres"
 id = &"Vaxasauriano"
 sort_order = 18

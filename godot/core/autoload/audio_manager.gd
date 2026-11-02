@@ -5,8 +5,13 @@ extends Node
 ## o [code]MusicTournament[/code], DISEÑO §14.3) y se buscan por convención:
 ## - música: res://assets/audio/music/<nombre>.<ogg|wav|mp3>
 ## - efectos: res://assets/audio/sfx/<nombre>.<ogg|wav|mp3>
-## Añadir un sonido es copiar el archivo con su nombre (hito 4); no hace falta tocar código.
-## El silencio del original actúa sobre el bus maestro. La Fase 2 añadirá volúmenes por bus.
+## Añadir un sonido es copiar el archivo con su nombre; no hace falta tocar código. Los del
+## original los copia la herramienta de assets (hito 4, D-042).
+##
+## Volumen, como en el original (Sfx): el de config.xml para ese sonido (Volume_<id>, 1 si no
+## tiene) o el que se indique al reproducirlo (las habilidades traen el suyo en config.json), por
+## el volumen general (master_volume). El silencio actúa sobre el bus maestro. La Fase 2 añadirá
+## volúmenes por bus.
 
 const MASTER_BUS: StringName = &"Master"
 const MUSIC_BUS: StringName = &"Music"
@@ -44,16 +49,31 @@ func _ready() -> void:
 		_sfx_players.append(player)
 
 
-## Reproduce un efecto de sonido. Devuelve false si no existe.
-func play_sfx(sound_id: StringName) -> bool:
+## Reproduce un efecto de sonido. Con [param volume] negativo usa el volumen configurado para ese
+## sonido. Devuelve false si no existe.
+func play_sfx(sound_id: StringName, volume: float = -1.0) -> bool:
 	var stream := _find_stream(SFX_DIR, sound_id)
 	if stream == null:
 		return false
 	var player := _sfx_players[_next_sfx_player]
 	_next_sfx_player = (_next_sfx_player + 1) % _sfx_players.size()
 	player.stream = stream
+	player.volume_db = _to_db(_final_volume(sound_id, volume))
 	player.play()
 	return true
+
+
+## Reproduce un sonido con su volumen de datos (por ejemplo, el de una habilidad).
+func play_cue(cue: SoundCueData) -> bool:
+	if cue == null or cue.sound_id.is_empty():
+		return false
+	return play_sfx(cue.sound_id, cue.volume)
+
+
+## Volumen configurado para un sonido (Volume_<id> de config.xml), sin el volumen general.
+func get_configured_volume(sound_id: StringName) -> float:
+	var config := _config()
+	return config.get_sound_volume(sound_id) if config != null else 1.0
 
 
 ## Pone una música en bucle. Si esa música ya está sonando, no la reinicia.
@@ -65,7 +85,9 @@ func play_music(music_id: StringName) -> bool:
 	if stream == null:
 		return false
 	_current_music = music_id
+	_set_loop(stream)
 	_music_player.stream = stream
+	_music_player.volume_db = _to_db(_final_volume(music_id, -1.0))
 	_music_player.play()
 	return true
 
@@ -97,6 +119,30 @@ func toggle_mute() -> void:
 	set_muted(not is_muted())
 
 
+## Volumen lineal final: el indicado (o el configurado si es negativo) por el volumen general.
+func _final_volume(sound_id: StringName, volume: float) -> float:
+	var base := volume if volume >= 0.0 else get_configured_volume(sound_id)
+	var config := _config()
+	return base * (config.master_volume if config != null else 1.0)
+
+
+static func _to_db(linear: float) -> float:
+	return linear_to_db(linear) if linear > 0.0 else -80.0
+
+
+## GameConfig del catálogo (null si no se pudo cargar).
+func _config() -> GameConfig:
+	return AlienRegistry.config
+
+
+## La música se repite sin pausa cuando el formato lo permite.
+static func _set_loop(stream: AudioStream) -> void:
+	if stream is AudioStreamMP3:
+		(stream as AudioStreamMP3).loop = true
+	elif stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+
+
 func _find_stream(directory: String, sound_id: StringName) -> AudioStream:
 	for extension: String in EXTENSIONS:
 		var path := "%s/%s.%s" % [directory, sound_id, extension]
@@ -114,7 +160,7 @@ func _find_stream(directory: String, sound_id: StringName) -> AudioStream:
 	return null
 
 
-## La música se repite al terminar, sea cual sea el formato del archivo.
+## La música se repite al terminar (para los formatos sin bucle propio, como WAV).
 func _on_music_finished() -> void:
 	if _current_music != &"":
 		_music_player.play()

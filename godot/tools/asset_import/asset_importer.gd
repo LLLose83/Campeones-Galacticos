@@ -1,0 +1,301 @@
+class_name AssetImporter
+extends RefCounted
+## Importa los assets del juego original desde sus SWF (hito 4; D-008, D-018, D-041, D-042).
+##
+## - Animaciones de combate de los aliens: [AlienViewImporter], una por SWF de original/aliens/.
+## - Sonidos y música de sounds.swf, con su nombre original, a res://assets/audio/ (D-042).
+## - Fuentes incrustadas, a la carpeta de trabajo (no entran en el proyecto: son comerciales y
+##   solo sirven para la hoja comparativa, D-019).
+##
+## Los archivos intermedios van a la carpeta de trabajo, fuera del proyecto (D-008). Repetir la
+## importación con los mismos SWF da los mismos archivos.
+
+signal progress(message: String)
+
+## Músicas y bucles (DISEÑO §14.3): van a res://assets/audio/music/; el resto, a sfx/.
+const MUSIC_IDS: PackedStringArray = [
+	"GameOverFx", "MusicBattle", "MusicFixture", "MusicMap", "MusicScreens", "MusicSilence",
+	"MusicSplash", "MusicTournament", "MusicTournamentFinal", "VersusScreenLoop",
+]
+const SOUNDS_SWF: String = "sounds.swf"
+
+## Carpeta con las SWF del original (C:\GC_Remake\original).
+var original_dir: String = ""
+## Carpeta de trabajo (C:\GC_Remake\extraccion\assets).
+var work_dir: String = ""
+var assets_dir: String = "res://assets"
+var data_dir: String = "res://data"
+## Ruta de JPEXS; vacío = buscarlo (ver [Jpexs]).
+var jpexs_path: String = ""
+## Procesos de JPEXS a la vez.
+var threads: int = 2
+## Repetir los renders aunque ya existan en la carpeta de trabajo.
+var force: bool = false
+var import_aliens: bool = true
+var import_sounds: bool = true
+var import_fonts: bool = true
+## Solo estos aliens (ids o nombres de archivo); vacío = todos.
+var only_aliens: PackedStringArray = []
+
+var messages: PackedStringArray = []
+var written_files: PackedStringArray = []
+var errors: int = 0
+
+
+## Carpeta del original junto al proyecto: <proyecto>/../original.
+static func default_original_dir() -> String:
+	return ProjectSettings.globalize_path("res://").path_join("../original").simplify_path()
+
+
+## Carpeta de trabajo junto al proyecto: <proyecto>/../extraccion/assets.
+static func default_work_dir() -> String:
+	return ProjectSettings.globalize_path("res://").path_join("../extraccion/assets").simplify_path()
+
+
+## Hace los pasos elegidos. Devuelve true si no hubo errores.
+func run() -> bool:
+	if original_dir.is_empty():
+		original_dir = default_original_dir()
+	if work_dir.is_empty():
+		work_dir = default_work_dir()
+	_report("Original: %s" % original_dir)
+	_report("Trabajo: %s" % work_dir)
+	var jpexs := Jpexs.find(jpexs_path)
+	if not jpexs.is_valid():
+		_error("No se encuentra JPEXS. Instálalo (versión 26.4.0) o indica su ruta.")
+		return false
+	_report("JPEXS: %s" % jpexs.describe())
+	DirAccess.make_dir_recursive_absolute(work_dir)
+	if import_sounds:
+		_import_sounds(jpexs)
+	if import_fonts:
+		_import_fonts(jpexs)
+	if import_aliens:
+		_import_aliens()
+	_report("Terminado: %d archivos escritos, %d errores." % [written_files.size(), errors])
+	return errors == 0
+
+
+#region Aliens
+
+func _import_aliens() -> void:
+	var aliens_dir := original_dir.path_join("aliens")
+	var files := DirAccess.get_files_at(aliens_dir)
+	if files.is_empty():
+		_error("No hay SWF de aliens en %s." % aliens_dir)
+		return
+	for file_name: String in files:
+		if file_name.get_extension().to_lower() != "swf":
+			continue
+		var file_id := file_name.get_basename().to_lower()
+		var alien_path := data_dir.path_join("aliens").path_join(file_id + ".tres")
+		var alien_id := StringName(file_id.capitalize().replace(" ", ""))
+		var has_alien := FileAccess.file_exists(alien_path)
+		if has_alien:
+			alien_id = _read_alien_id(alien_path, alien_id)
+		if not only_aliens.is_empty() and not only_aliens.has(str(alien_id)) and not only_aliens.has(file_id):
+			continue
+		_report("Alien %s…" % alien_id)
+		var started := Time.get_ticks_msec()
+		var importer := AlienViewImporter.new()
+		importer.alien_id = alien_id
+		importer.file_prefix = file_id
+		importer.progress = _report
+		importer.swf_path = aliens_dir.path_join(file_name)
+		importer.work_dir = work_dir
+		importer.output_dir = assets_dir.path_join("sprites/aliens").path_join(file_id)
+		importer.jpexs_path = jpexs_path
+		importer.threads = threads
+		importer.force_render = force
+		var ok := importer.run()
+		for message: String in importer.messages:
+			_report("  " + message)
+		written_files.append_array(importer.written_files)
+		if not ok:
+			_error("  No se pudo importar %s." % alien_id)
+			continue
+		if not has_alien:
+			_report("  Aviso: no existe %s; las animaciones no quedan enlazadas a ningún alien." % alien_path)
+		else:
+			_link_view(alien_path, importer.view.resource_path)
+		_report("  Listo en %.0f s." % ((Time.get_ticks_msec() - started) / 1000.0))
+
+
+## Id del alien en su archivo de datos (la propiedad id de la sección [resource]).
+static func _read_alien_id(alien_path: String, fallback: StringName) -> StringName:
+	var text := FileAccess.get_file_as_string(alien_path)
+	var section := text.find("\n[resource]")
+	if section < 0:
+		return fallback
+	var found := RegEx.create_from_string("(?m)^id = &\"([^\"]+)\"").search(text, section)
+	return StringName(found.get_string(1)) if found != null else fallback
+
+
+## Enlaza el alien con sus animaciones (campo view_path). Cambia solo esa línea del archivo.
+func _link_view(alien_path: String, view_path: String) -> void:
+	var text := FileAccess.get_file_as_string(alien_path)
+	var line := "view_path = \"%s\"" % view_path
+	var existing := RegEx.create_from_string("(?m)^view_path = \"[^\"]*\"$")
+	var updated := text
+	if existing.search(text) != null:
+		updated = existing.sub(text, line)
+	else:
+		# Va justo después de skills, en el orden en que Godot guarda las propiedades de AlienData.
+		var skills := RegEx.create_from_string("(?m)^skills = .*$").search(text)
+		if skills == null:
+			_error("  No se encuentra dónde enlazar las animaciones en %s." % alien_path)
+			return
+		updated = text.insert(skills.get_end(), "\n" + line)
+	if updated == text:
+		return
+	var file := FileAccess.open(alien_path, FileAccess.WRITE)
+	if file == null:
+		_error("  No se pudo escribir %s." % alien_path)
+		return
+	file.store_string(updated)
+	file.close()
+	written_files.append(alien_path)
+
+#endregion
+
+#region Sonidos
+
+func _import_sounds(jpexs: Jpexs) -> void:
+	var swf := original_dir.path_join(SOUNDS_SWF)
+	if not FileAccess.file_exists(swf):
+		_error("No existe %s." % swf)
+		return
+	_report("Sonidos…")
+	var export_dir := work_dir.path_join("sonidos")
+	_clear_dir(export_dir)
+	if not jpexs.export_items("sound", "mp3_wav", swf, export_dir):
+		_error("JPEXS no pudo exportar los sonidos: %s" % jpexs.last_output)
+		return
+	# Los nombres se toman de la tabla de clases de la SWF y no del nombre de archivo, que JPEXS
+	# puede estropear si el sistema no usa UTF-8 (Goudaño → Gouda?o).
+	var symbols_dir := work_dir.path_join("sonidos_clases")
+	_clear_dir(symbols_dir)
+	if not jpexs.export_items("symbolClass", "csv", swf, symbols_dir):
+		_error("JPEXS no pudo exportar la tabla de clases de los sonidos: %s" % jpexs.last_output)
+		return
+	var names := read_symbol_classes(symbols_dir.path_join("symbols.csv"))
+	if names.is_empty():
+		_error("La tabla de clases de %s está vacía." % SOUNDS_SWF)
+		return
+	var count := 0
+	for file_name: String in _files_recursive(export_dir):
+		# JPEXS los llama <id>_<NombreDeClase>.mp3; el sonido sin nombre (-1) es la línea de
+		# tiempo de la SWF, vacía.
+		var base := file_name.get_file().get_basename()
+		var separator := base.find("_")
+		if separator < 0:
+			continue
+		var character_id := base.substr(0, separator)
+		if not character_id.is_valid_int() or not names.has(int(character_id)):
+			_error("Sonido sin clase en la SWF: %s." % file_name.get_file())
+			continue
+		var sound_id: String = names[int(character_id)]
+		var folder := "music" if MUSIC_IDS.has(sound_id) else "sfx"
+		var target_dir := assets_dir.path_join("audio").path_join(folder)
+		DirAccess.make_dir_recursive_absolute(target_dir)
+		var target := target_dir.path_join("%s.%s" % [sound_id, file_name.get_extension().to_lower()])
+		if not _copy_if_changed(file_name, target):
+			_error("No se pudo copiar %s." % target)
+			continue
+		count += 1
+	_report("  %d sonidos." % count)
+
+#endregion
+
+#region Fuentes
+
+## Exporta las fuentes de todas las SWF a <trabajo>/fuentes/<Familia>.ttf, quedándose con la
+## versión con más glifos de cada una.
+func _import_fonts(jpexs: Jpexs) -> void:
+	_report("Fuentes…")
+	var export_dir := work_dir.path_join("fuentes_swf")
+	_clear_dir(export_dir)
+	if not jpexs.export_items("font", "ttf", original_dir, export_dir):
+		_error("JPEXS no pudo exportar las fuentes: %s" % jpexs.last_output)
+		return
+	var best: Dictionary[String, String] = {}
+	var best_size: Dictionary[String, int] = {}
+	for file_name: String in _files_recursive(export_dir):
+		if file_name.get_extension().to_lower() != "ttf":
+			continue
+		var base := file_name.get_file().get_basename()
+		var family := base.substr(base.find("_") + 1)
+		var size := FileAccess.get_file_as_bytes(file_name).size()
+		if not best.has(family) or size > best_size[family]:
+			best[family] = file_name
+			best_size[family] = size
+	var fonts_dir := work_dir.path_join("fuentes")
+	DirAccess.make_dir_recursive_absolute(fonts_dir)
+	for family: String in best:
+		_copy_if_changed(best[family], fonts_dir.path_join(family + ".ttf"))
+	_report("  %d familias en %s." % [best.size(), fonts_dir])
+
+#endregion
+
+#region Utilidades
+
+## Lee la tabla de clases que exporta JPEXS (-export symbolClass): líneas «id;"Nombre"».
+## Devuelve id → nombre.
+static func read_symbol_classes(csv_path: String) -> Dictionary[int, String]:
+	var result: Dictionary[int, String] = {}
+	if not FileAccess.file_exists(csv_path):
+		return result
+	for line: String in FileAccess.get_file_as_string(csv_path).split("\n", false):
+		var separator := line.find(";")
+		if separator < 0:
+			continue
+		var character_id := line.substr(0, separator).strip_edges()
+		var class_name_text := line.substr(separator + 1).strip_edges()
+		if not character_id.is_valid_int() or class_name_text.length() < 2:
+			continue
+		if class_name_text.begins_with("\"") and class_name_text.ends_with("\""):
+			class_name_text = class_name_text.substr(1, class_name_text.length() - 2).replace("\"\"", "\"")
+		result[int(character_id)] = class_name_text
+	return result
+
+
+func _report(message: String) -> void:
+	messages.append(message)
+	progress.emit(message)
+
+
+func _error(message: String) -> void:
+	errors += 1
+	_report(message)
+
+
+## Copia solo si el contenido cambia (así repetir no marca archivos como modificados).
+func _copy_if_changed(from: String, to: String) -> bool:
+	var content := FileAccess.get_file_as_bytes(from)
+	if FileAccess.file_exists(to) and FileAccess.get_file_as_bytes(to) == content:
+		return true
+	var file := FileAccess.open(to, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_buffer(content)
+	file.close()
+	written_files.append(to)
+	return true
+
+
+static func _files_recursive(directory: String) -> PackedStringArray:
+	var result: PackedStringArray = []
+	for file_name: String in DirAccess.get_files_at(directory):
+		result.append(directory.path_join(file_name))
+	for sub_dir: String in DirAccess.get_directories_at(directory):
+		result.append_array(_files_recursive(directory.path_join(sub_dir)))
+	result.sort()
+	return result
+
+
+static func _clear_dir(path: String) -> void:
+	DirAccess.make_dir_recursive_absolute(path)
+	for file_name: String in _files_recursive(path):
+		DirAccess.remove_absolute(file_name)
+
+#endregion

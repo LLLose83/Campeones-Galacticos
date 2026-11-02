@@ -119,6 +119,25 @@ func test_overwrite_produces_identical_files() -> void:
 	assert_eq(changed, [] as Array[String], "archivos distintos")
 
 
+## Las animaciones de un alien las pone la herramienta de assets (hito 4): sobrescribir los datos
+## no las pierde.
+func test_overwrite_keeps_alien_animations() -> void:
+	var path := OUTPUT_DIR.path_join("aliens/pyronite.tres")
+	var text := FileAccess.get_file_as_string(path)
+	var line := "view_path = \"res://assets/sprites/aliens/pyronite/pyronite_view.tres\""
+	if not text.contains(line):
+		var skills := RegEx.create_from_string("(?m)^skills = .*$").search(text)
+		assert_not_null(skills)
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		file.store_string(text.insert(skills.get_end(), "\n" + line))
+		file.close()
+	var report := DataImporter.new().run(DataImporter.DEFAULT_SOURCE_DIR, OUTPUT_DIR, true)
+	assert_true(report.is_ok(), report.get_summary())
+	assert_string_contains(FileAccess.get_file_as_string(path), line)
+	var other := FileAccess.get_file_as_string(OUTPUT_DIR.path_join("aliens/insectoid.tres"))
+	assert_false(other.contains("view_path"), "los demás aliens siguen sin animaciones")
+
+
 func test_missing_source_files_are_reported() -> void:
 	var report := DataImporter.new().run("user://origen_que_no_existe", MISSING_OUTPUT_DIR)
 	assert_false(report.is_ok())

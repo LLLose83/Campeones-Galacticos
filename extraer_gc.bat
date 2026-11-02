@@ -6,8 +6,12 @@ REM
 REM  Uso (desde cmd, o doble clic = modo "codigo"):
 REM    extraer_gc.bat codigo   Fase 0: copia el juego original y exporta
 REM                            todos los scripts ActionScript 3 (.as)
-REM    extraer_gc.bat assets   Fase 1: exporta sprites (PNG), imagenes,
-REM                            sonidos, fuentes y textos estaticos
+REM    extraer_gc.bat copiar   Solo copia el juego original a original\
+REM
+REM  Los assets (animaciones, sonidos y fuentes) ya no se exportan desde
+REM  aqui: los importa la herramienta de Godot
+REM  res://tools/asset_import/asset_import.tscn (hito 4), que exporta solo
+REM  lo necesario y lo convierte para el juego.
 REM
 REM  Nunca escribe en la carpeta de Flashpoint: solo lee de ella.
 REM ==================================================================
@@ -17,9 +21,6 @@ set "SRC=C:\Flashpoint\Curations\Working\2238c5fb-8cd2-4976-89c4-0af1fa769f04\co
 set "BASE=C:\GC_Remake"
 set "ORIG=%BASE%\original"
 set "OUT=%BASE%\extraccion"
-
-REM Escala para rasterizar el arte vectorial (2 = 200 por ciento)
-set "ZOOM=2"
 
 REM Si JPEXS esta instalado en otra ruta, escribela aqui, por ejemplo:
 REM   set "FFDEC=C:\Herramientas\ffdec\ffdec.bat"
@@ -38,8 +39,9 @@ echo.
 set "MODE=%~1"
 if "%MODE%"=="" set "MODE=codigo"
 if /i "%MODE%"=="codigo" goto :modo_codigo
+if /i "%MODE%"=="copiar" goto :modo_copiar
 if /i "%MODE%"=="assets" goto :modo_assets
-echo [ERROR] Modo desconocido: %MODE%   Usa: codigo  o  assets
+echo [ERROR] Modo desconocido: %MODE%   Usa: codigo  o  copiar
 goto :fin
 
 REM ==================================================================
@@ -60,22 +62,18 @@ call "%FFDEC%" -onerror ignore -format script:as -export script "%~2" "%~1" >> "
 exit /b 0
 
 REM ==================================================================
-:modo_assets
+:modo_copiar
 call :copiar_original || goto :fin
-echo [2/2] Exportando assets (sprites x%ZOOM%, imagenes, sonidos, fuentes, textos).
-echo       Son unos 38.000 frames PNG: puede tardar bastante y ocupar varios GB.
-if not exist "%OUT%" mkdir "%OUT%"
-for %%F in ("%ORIG%\*.swf") do call :assets_uno "%%~fF" "%OUT%\assets\%%~nF"
-for %%F in ("%ORIG%\aliens\*.swf") do call :assets_uno "%%~fF" "%OUT%\assets\aliens\%%~nF"
-echo.
-echo Listo. Assets en: %OUT%\assets
-echo Registro de JPEXS: %OUT%\log_assets.txt
+echo Listo. Juego original en: %ORIG%
 goto :fin
 
-:assets_uno
-echo    - %~nx1
-call "%FFDEC%" -onerror ignore -zoom %ZOOM% -format sprite:png,image:png,sound:mp3_wav,font:ttf,text:plain -export sprite,image,sound,font,text "%~2" "%~1" >> "%OUT%\log_assets.txt" 2>&1
-exit /b 0
+REM ==================================================================
+:modo_assets
+echo El modo "assets" ya no existe (hito 4).
+echo Los assets se importan desde Godot: abre
+echo   res://tools/asset_import/asset_import.tscn
+echo y pulsa F6. Exporta solo lo necesario y lo convierte para el juego.
+goto :fin
 
 REM ==================================================================
 :copiar_original

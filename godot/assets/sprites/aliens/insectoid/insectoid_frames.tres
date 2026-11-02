@@ -1,0 +1,4010 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_attack1_0.png" id="insectoid_attack1_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_attack2_0.png" id="insectoid_attack2_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_defend_0.png" id="insectoid_defend_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_defenseIdle_0.png" id="insectoid_defenseIdle_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_enter_0.png" id="insectoid_enter_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_hitted_0.png" id="insectoid_hitted_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_idlePoison_0.png" id="insectoid_idlePoison_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_idle_0.png" id="insectoid_idle_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_killed_0.png" id="insectoid_killed_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_miss_0.png" id="insectoid_miss_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_out_0.png" id="insectoid_out_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/insectoid/insectoid_poisonHitted_0.png" id="insectoid_poisonHitted_0"]
+
+[sub_resource type="AtlasTexture" id="attack1_168"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 439, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_169"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1045, 439, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_170"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1292, 439, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_171"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1539, 439, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_172"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1786, 439, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_173"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 724, 245, 277)
+margin = Rect2(134, 169, 1415, 251)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_174"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1045, 724, 245, 273)
+margin = Rect2(134, 173, 1415, 255)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_175"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(990, 1003, 245, 268)
+margin = Rect2(134, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_176"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1237, 1003, 245, 268)
+margin = Rect2(134, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_177"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1484, 1003, 265, 268)
+margin = Rect2(134, 178, 1395, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_178"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1751, 1003, 285, 268)
+margin = Rect2(134, 178, 1375, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_179"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(752, 2620, 245, 50)
+margin = Rect2(134, 396, 1415, 478)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_180"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1628, 2620, 73, 34)
+margin = Rect2(190, 396, 1587, 494)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_181"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1495, 2620, 66, 35)
+margin = Rect2(193, 396, 1594, 493)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_182"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1365, 2620, 65, 39)
+margin = Rect2(188, 392, 1595, 489)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_183"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1246, 2620, 59, 40)
+margin = Rect2(190, 391, 1601, 488)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_184"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2038, 1003, 775, 268)
+margin = Rect2(190, 178, 885, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_185"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 1275, 775, 268)
+margin = Rect2(190, 178, 885, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_186"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(779, 1275, 764, 268)
+margin = Rect2(184, 178, 896, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_187"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1545, 1275, 748, 268)
+margin = Rect2(184, 178, 912, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_188"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 1545, 747, 268)
+margin = Rect2(184, 178, 913, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_189"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(751, 1545, 751, 268)
+margin = Rect2(180, 178, 909, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_190"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1586, 1815, 751, 267)
+margin = Rect2(180, 179, 909, 261)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_191"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 2085, 751, 267)
+margin = Rect2(180, 179, 909, 261)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_192"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(755, 2085, 754, 266)
+margin = Rect2(177, 180, 906, 262)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_193"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1758, 2085, 756, 265)
+margin = Rect2(175, 181, 904, 263)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_194"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 2354, 756, 264)
+margin = Rect2(175, 182, 904, 264)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_195"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1007, 2354, 245, 263)
+margin = Rect2(686, 183, 1415, 265)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_196"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1501, 2354, 245, 261)
+margin = Rect2(686, 185, 1415, 267)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_197"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1783, 2, 295, 368)
+margin = Rect2(686, 78, 1365, 160)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_198"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1483, 2, 298, 374)
+margin = Rect2(686, 72, 1362, 154)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_199"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(911, 2, 308, 402)
+margin = Rect2(686, 44, 1352, 126)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_200"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(296, 2, 308, 424)
+margin = Rect2(686, 22, 1352, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_201"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(606, 2, 303, 419)
+margin = Rect2(686, 27, 1357, 109)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_202"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 2, 292, 435)
+margin = Rect2(686, 11, 1368, 93)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_203"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1221, 2, 260, 377)
+margin = Rect2(686, 69, 1400, 151)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_204"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2080, 2, 254, 364)
+margin = Rect2(686, 82, 1406, 164)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_205"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2336, 2, 245, 340)
+margin = Rect2(686, 106, 1415, 188)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_206"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2583, 2, 245, 306)
+margin = Rect2(686, 140, 1415, 222)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_207"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1254, 2354, 245, 262)
+margin = Rect2(686, 184, 1415, 266)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_208"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(760, 2354, 245, 264)
+margin = Rect2(686, 182, 1415, 264)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_209"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1511, 2085, 245, 266)
+margin = Rect2(686, 180, 1415, 262)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_210"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1504, 1545, 245, 268)
+margin = Rect2(686, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_211"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1539, 724, 245, 271)
+margin = Rect2(686, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_212"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1292, 724, 245, 272)
+margin = Rect2(686, 174, 1415, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_213"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1786, 724, 245, 271)
+margin = Rect2(686, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_214"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2033, 724, 245, 271)
+margin = Rect2(686, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_215"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2280, 724, 245, 271)
+margin = Rect2(686, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_216"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2527, 724, 245, 271)
+margin = Rect2(686, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_217"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 1003, 245, 270)
+margin = Rect2(686, 176, 1415, 258)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_218"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(249, 1003, 245, 270)
+margin = Rect2(686, 176, 1415, 258)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_219"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(496, 1003, 245, 269)
+margin = Rect2(686, 177, 1415, 259)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_220"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1751, 1545, 245, 268)
+margin = Rect2(686, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_221"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(743, 1003, 245, 269)
+margin = Rect2(686, 177, 1415, 259)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_222"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1998, 1545, 245, 268)
+margin = Rect2(686, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_223"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(999, 2620, 245, 47)
+margin = Rect2(686, 399, 1415, 481)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_224"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1703, 2620, 68, 34)
+margin = Rect2(850, 393, 1592, 494)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_225"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1563, 2620, 63, 35)
+margin = Rect2(853, 393, 1597, 493)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_226"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1432, 2620, 61, 39)
+margin = Rect2(859, 389, 1599, 489)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_227"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1307, 2620, 56, 40)
+margin = Rect2(863, 388, 1604, 488)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_228"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(1748, 2354, 723, 250)
+margin = Rect2(196, 178, 937, 278)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_229"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 2620, 748, 249)
+margin = Rect2(176, 178, 912, 279)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_230"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2, 1815, 790, 268)
+margin = Rect2(134, 178, 870, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_231"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(794, 1815, 790, 268)
+margin = Rect2(134, 178, 870, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_232"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(249, 724, 794, 275)
+margin = Rect2(134, 171, 866, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_233"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(2033, 439, 794, 280)
+margin = Rect2(134, 166, 866, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack1_234"]
+atlas = ExtResource("insectoid_attack1_0")
+region = Rect2(249, 439, 794, 283)
+margin = Rect2(134, 163, 866, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_235"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1294, 1464, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_236"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2883, 1750, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_237"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1500, 2319, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_238"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2934, 2603, 245, 276)
+margin = Rect2(134, 170, 1415, 252)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_239"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 2886, 245, 268)
+margin = Rect2(134, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_240"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(249, 2886, 245, 267)
+margin = Rect2(134, 179, 1415, 261)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_241"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(496, 2886, 245, 265)
+margin = Rect2(134, 181, 1415, 263)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_242"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(743, 2886, 245, 264)
+margin = Rect2(134, 182, 1415, 264)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_243"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(990, 2886, 245, 263)
+margin = Rect2(134, 183, 1415, 265)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_244"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2262, 888, 258, 286)
+margin = Rect2(134, 160, 1402, 242)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_245"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2522, 888, 272, 286)
+margin = Rect2(134, 160, 1388, 242)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_246"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2796, 888, 315, 285)
+margin = Rect2(134, 161, 1345, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_247"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2455, 1177, 384, 284)
+margin = Rect2(134, 162, 1276, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_248"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1395, 2, 462, 294)
+margin = Rect2(134, 162, 1198, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_249"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1859, 2, 544, 294)
+margin = Rect2(134, 162, 1116, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_250"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2405, 2, 620, 292)
+margin = Rect2(134, 162, 1040, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_251"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1920, 595, 645, 289)
+margin = Rect2(134, 162, 1015, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_252"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 2, 661, 297)
+margin = Rect2(134, 162, 999, 231)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_253"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(665, 2, 728, 295)
+margin = Rect2(134, 162, 932, 233)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_254"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 301, 798, 292)
+margin = Rect2(134, 162, 862, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_255"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 595, 866, 291)
+margin = Rect2(134, 162, 794, 237)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_256"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(802, 301, 977, 292)
+margin = Rect2(134, 162, 683, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_257"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1781, 301, 990, 292)
+margin = Rect2(134, 162, 670, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_258"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(870, 595, 1048, 290)
+margin = Rect2(134, 162, 612, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_259"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 888, 1102, 287)
+margin = Rect2(134, 162, 558, 241)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_260"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1106, 888, 1154, 287)
+margin = Rect2(134, 162, 506, 241)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_261"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 1177, 1202, 285)
+margin = Rect2(134, 162, 458, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_262"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1206, 1177, 1247, 285)
+margin = Rect2(134, 162, 413, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_263"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 1464, 1290, 284)
+margin = Rect2(134, 162, 370, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_264"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1541, 1464, 1329, 283)
+margin = Rect2(134, 163, 331, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_265"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 1750, 1364, 283)
+margin = Rect2(134, 163, 296, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_266"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 2035, 1397, 282)
+margin = Rect2(134, 164, 263, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_267"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1401, 2035, 1426, 282)
+margin = Rect2(134, 164, 234, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_268"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 2603, 1453, 281)
+margin = Rect2(134, 165, 207, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_269"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1457, 2603, 1475, 281)
+margin = Rect2(134, 165, 185, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_270"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(2, 2319, 1496, 282)
+margin = Rect2(134, 164, 164, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="attack2_271"]
+atlas = ExtResource("insectoid_attack2_0")
+region = Rect2(1368, 1750, 1513, 283)
+margin = Rect2(134, 163, 147, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_395"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(249, 875, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_396"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(496, 585, 245, 285)
+margin = Rect2(134, 161, 1415, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_397"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(2, 585, 245, 288)
+margin = Rect2(134, 158, 1415, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_398"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(2, 294, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_399"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(2, 2, 245, 290)
+margin = Rect2(134, 156, 1415, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_400"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(249, 2, 245, 290)
+margin = Rect2(134, 156, 1415, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_401"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(496, 2, 245, 290)
+margin = Rect2(134, 156, 1415, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_402"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(743, 2, 245, 290)
+margin = Rect2(134, 156, 1415, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_403"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(249, 294, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_404"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(496, 294, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_405"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(743, 294, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_406"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(249, 585, 245, 287)
+margin = Rect2(134, 159, 1415, 241)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_407"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(496, 875, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_408"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(743, 585, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_409"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(743, 875, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_410"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(2, 875, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defend_411"]
+atlas = ExtResource("insectoid_defend_0")
+region = Rect2(2, 1159, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_368"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(743, 597, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_369"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(249, 597, 245, 285)
+margin = Rect2(134, 161, 1415, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_370"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(2, 597, 245, 287)
+margin = Rect2(134, 159, 1415, 241)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_371"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(1237, 302, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_372"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(743, 302, 245, 290)
+margin = Rect2(134, 156, 1415, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_373"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(496, 302, 245, 291)
+margin = Rect2(134, 155, 1415, 237)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_374"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(2, 302, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_375"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(1237, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_376"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(990, 2, 245, 295)
+margin = Rect2(134, 151, 1415, 233)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_377"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(496, 2, 245, 297)
+margin = Rect2(134, 149, 1415, 231)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_378"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(2, 2, 245, 298)
+margin = Rect2(134, 148, 1415, 230)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_379"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(249, 2, 245, 298)
+margin = Rect2(134, 148, 1415, 230)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_380"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(743, 2, 245, 296)
+margin = Rect2(134, 150, 1415, 232)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_381"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(249, 302, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_382"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(990, 302, 245, 290)
+margin = Rect2(134, 156, 1415, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_383"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(496, 597, 245, 285)
+margin = Rect2(134, 161, 1415, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_384"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(2, 886, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_385"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(743, 886, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_386"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(990, 886, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_387"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(1237, 886, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_388"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(249, 886, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_389"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(2, 1169, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_390"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(496, 1169, 245, 279)
+margin = Rect2(134, 167, 1415, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_391"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(249, 1169, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_392"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(496, 886, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_393"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(990, 597, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="defenseIdle_394"]
+atlas = ExtResource("insectoid_defenseIdle_0")
+region = Rect2(1237, 597, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_0"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(283, 2561, 153, 55)
+margin = Rect2(180, 398, 1507, 473)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_1"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 2561, 279, 101)
+margin = Rect2(117, 369, 1381, 427)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_2"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2133, 2405, 371, 133)
+margin = Rect2(71, 349, 1289, 395)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_3"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1722, 2405, 409, 147)
+margin = Rect2(52, 339, 1251, 381)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_4"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 2077, 475, 170)
+margin = Rect2(19, 326, 1185, 358)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_5"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1111, 1775, 488, 175)
+margin = Rect2(12, 323, 1172, 353)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_6"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1419, 2077, 457, 164)
+margin = Rect2(28, 328, 1203, 364)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_7"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1601, 1775, 485, 174)
+margin = Rect2(14, 324, 1175, 354)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_8"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2088, 1775, 482, 174)
+margin = Rect2(15, 326, 1178, 354)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_9"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1878, 2077, 449, 161)
+margin = Rect2(32, 335, 1211, 367)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_10"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(479, 2077, 471, 170)
+margin = Rect2(21, 333, 1189, 358)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_11"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(952, 2077, 465, 167)
+margin = Rect2(24, 338, 1195, 361)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_12"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 2249, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_13"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(432, 2249, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_14"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(862, 2249, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_15"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1292, 2249, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_16"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1722, 2249, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_17"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 2405, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_18"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(432, 2405, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_19"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(862, 2405, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_20"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1292, 2405, 428, 154)
+margin = Rect2(42, 348, 1232, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_21"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(680, 1775, 429, 219)
+margin = Rect2(42, 283, 1231, 309)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_22"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 1775, 429, 300)
+margin = Rect2(42, 202, 1231, 228)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_23"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 400, 429, 355)
+margin = Rect2(42, 147, 1231, 173)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_24"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1295, 2, 429, 386)
+margin = Rect2(42, 116, 1231, 142)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_25"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 2, 429, 396)
+margin = Rect2(42, 106, 1231, 132)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_26"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(433, 2, 429, 394)
+margin = Rect2(42, 108, 1231, 134)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_27"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(864, 2, 429, 388)
+margin = Rect2(42, 114, 1231, 140)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_28"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1726, 2, 429, 377)
+margin = Rect2(42, 125, 1231, 151)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_29"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(433, 400, 429, 355)
+margin = Rect2(42, 147, 1231, 173)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_30"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1726, 1439, 429, 319)
+margin = Rect2(42, 183, 1231, 209)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_31"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1295, 1439, 429, 323)
+margin = Rect2(42, 179, 1231, 205)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_32"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(864, 1439, 429, 327)
+margin = Rect2(42, 175, 1231, 201)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_33"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(433, 1439, 429, 330)
+margin = Rect2(42, 172, 1231, 198)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_34"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 1439, 429, 334)
+margin = Rect2(42, 168, 1231, 194)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_35"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(864, 400, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_36"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1294, 400, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_37"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1724, 400, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_38"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 757, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_39"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(432, 757, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_40"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(862, 757, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_41"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1292, 757, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_42"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1722, 757, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_43"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(2, 1098, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_44"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(432, 1098, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_45"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(862, 1098, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_46"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1292, 1098, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_47"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(1722, 1098, 428, 339)
+margin = Rect2(42, 163, 1232, 189)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="enter_48"]
+atlas = ExtResource("insectoid_enter_0")
+region = Rect2(433, 1775, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_272"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(2, 2, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_273"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(743, 2, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_274"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(2, 568, 245, 272)
+margin = Rect2(134, 174, 1415, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_275"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(249, 568, 245, 269)
+margin = Rect2(134, 177, 1415, 259)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_276"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(743, 568, 245, 265)
+margin = Rect2(134, 181, 1415, 263)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_277"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(990, 568, 246, 261)
+margin = Rect2(133, 185, 1414, 267)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_278"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(2, 842, 248, 257)
+margin = Rect2(131, 189, 1412, 271)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_279"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(499, 842, 249, 253)
+margin = Rect2(130, 193, 1411, 275)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_280"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(750, 842, 251, 249)
+margin = Rect2(128, 197, 1409, 279)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_281"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(1003, 842, 253, 246)
+margin = Rect2(127, 200, 1407, 282)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_282"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(252, 842, 245, 257)
+margin = Rect2(134, 189, 1415, 271)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_283"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(496, 568, 245, 266)
+margin = Rect2(134, 180, 1415, 262)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_284"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(990, 286, 245, 273)
+margin = Rect2(134, 173, 1415, 255)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_285"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(743, 286, 245, 278)
+margin = Rect2(134, 168, 1415, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_286"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(990, 2, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_287"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(496, 286, 245, 279)
+margin = Rect2(134, 167, 1415, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_288"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(2, 286, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_289"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(249, 286, 245, 280)
+margin = Rect2(134, 166, 1415, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_290"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(496, 2, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hitted_291"]
+atlas = ExtResource("insectoid_hitted_0")
+region = Rect2(249, 2, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_66"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 1182, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_67"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 1182, 245, 286)
+margin = Rect2(134, 160, 1415, 242)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_68"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1237, 889, 245, 288)
+margin = Rect2(134, 158, 1415, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_69"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 889, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_70"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1978, 594, 245, 291)
+margin = Rect2(134, 155, 1415, 237)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_71"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 594, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_72"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(743, 594, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_73"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_74"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_75"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(743, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_76"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(990, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_77"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_78"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_79"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_80"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(743, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_81"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(990, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_82"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1237, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_83"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(990, 594, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_84"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 889, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_85"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1731, 889, 245, 287)
+margin = Rect2(134, 159, 1415, 241)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_86"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(990, 1182, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_87"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 1470, 245, 278)
+margin = Rect2(134, 168, 1415, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_88"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 1751, 245, 273)
+margin = Rect2(134, 173, 1415, 255)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_89"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(743, 1751, 245, 272)
+margin = Rect2(134, 174, 1415, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_90"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(990, 1751, 245, 272)
+margin = Rect2(134, 174, 1415, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_91"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1731, 1751, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_92"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1978, 1751, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_93"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 2026, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_94"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1237, 1751, 245, 272)
+margin = Rect2(134, 174, 1415, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_95"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 1751, 245, 273)
+margin = Rect2(134, 173, 1415, 255)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_96"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1731, 1470, 245, 275)
+margin = Rect2(134, 171, 1415, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_97"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1237, 1470, 245, 276)
+margin = Rect2(134, 170, 1415, 252)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_98"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 1470, 245, 278)
+margin = Rect2(134, 168, 1415, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_99"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1978, 1182, 245, 279)
+margin = Rect2(134, 167, 1415, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_100"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1731, 1182, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_101"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(743, 1182, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_102"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 1182, 245, 286)
+margin = Rect2(134, 160, 1415, 242)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_103"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1484, 889, 245, 288)
+margin = Rect2(134, 158, 1415, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_104"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(743, 889, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_105"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 889, 245, 291)
+margin = Rect2(134, 155, 1415, 237)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_106"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1237, 594, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_107"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1484, 594, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_108"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1484, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_109"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1731, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_110"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1978, 298, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_111"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 594, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_112"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1237, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_113"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1484, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_114"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1731, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_115"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1978, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_116"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 298, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_117"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 594, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_118"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1731, 594, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_119"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(990, 889, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_120"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1978, 889, 245, 287)
+margin = Rect2(134, 159, 1415, 241)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_121"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1237, 1182, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_122"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(743, 1470, 245, 278)
+margin = Rect2(134, 168, 1415, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_123"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(249, 2026, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_124"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 2026, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_125"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1484, 1751, 245, 272)
+margin = Rect2(134, 174, 1415, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_126"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(496, 1751, 245, 273)
+margin = Rect2(134, 173, 1415, 255)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_127"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1978, 1470, 245, 274)
+margin = Rect2(134, 172, 1415, 254)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_128"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1484, 1470, 245, 276)
+margin = Rect2(134, 170, 1415, 252)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_129"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(990, 1470, 245, 278)
+margin = Rect2(134, 168, 1415, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_130"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(2, 1470, 245, 279)
+margin = Rect2(134, 167, 1415, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idle_131"]
+atlas = ExtResource("insectoid_idle_0")
+region = Rect2(1484, 1182, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_132"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(496, 595, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_133"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(2, 595, 245, 286)
+margin = Rect2(134, 160, 1415, 242)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_134"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1237, 300, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_135"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(990, 300, 245, 291)
+margin = Rect2(134, 155, 1415, 237)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_136"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(496, 300, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_137"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1237, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_138"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(496, 2, 245, 295)
+margin = Rect2(134, 151, 1415, 233)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_139"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(743, 2, 245, 295)
+margin = Rect2(134, 151, 1415, 233)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_140"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(2, 2, 245, 296)
+margin = Rect2(134, 150, 1415, 232)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_141"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(249, 2, 245, 296)
+margin = Rect2(134, 150, 1415, 232)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_142"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(990, 2, 245, 295)
+margin = Rect2(134, 151, 1415, 233)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_143"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1484, 2, 245, 294)
+margin = Rect2(134, 152, 1415, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_144"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(2, 300, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_145"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(743, 300, 245, 292)
+margin = Rect2(134, 154, 1415, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_146"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(249, 300, 245, 293)
+margin = Rect2(134, 153, 1415, 235)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_147"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1484, 300, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_148"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(249, 595, 245, 285)
+margin = Rect2(134, 161, 1415, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_149"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(990, 595, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_150"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1484, 595, 245, 278)
+margin = Rect2(134, 168, 1415, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_151"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(249, 883, 245, 275)
+margin = Rect2(134, 171, 1415, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_152"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(990, 883, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_153"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1484, 883, 245, 268)
+margin = Rect2(134, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_154"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(496, 1163, 245, 262)
+margin = Rect2(134, 184, 1415, 266)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_155"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(743, 1163, 245, 262)
+margin = Rect2(134, 184, 1415, 266)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_156"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(990, 1163, 245, 262)
+margin = Rect2(134, 184, 1415, 266)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_157"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1484, 1163, 245, 261)
+margin = Rect2(134, 185, 1415, 267)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_158"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(2, 1433, 245, 261)
+margin = Rect2(134, 185, 1415, 267)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_159"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1237, 1163, 245, 262)
+margin = Rect2(134, 184, 1415, 266)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_160"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(249, 1163, 245, 265)
+margin = Rect2(134, 181, 1415, 263)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_161"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(2, 1163, 245, 268)
+margin = Rect2(134, 178, 1415, 260)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_162"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1237, 883, 245, 270)
+margin = Rect2(134, 176, 1415, 258)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_163"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(743, 883, 245, 273)
+margin = Rect2(134, 173, 1415, 255)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_164"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(496, 883, 245, 275)
+margin = Rect2(134, 171, 1415, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_165"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(2, 883, 245, 278)
+margin = Rect2(134, 168, 1415, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_166"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(1237, 595, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="idlePoison_167"]
+atlas = ExtResource("insectoid_idlePoison_0")
+region = Rect2(743, 595, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_292"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(424, 2, 245, 285)
+margin = Rect2(134, 161, 1415, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_293"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(671, 2, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_294"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(918, 2, 245, 276)
+margin = Rect2(134, 170, 1415, 252)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_295"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1165, 2, 245, 263)
+margin = Rect2(134, 183, 1415, 265)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_296"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1275, 581, 260, 237)
+margin = Rect2(134, 209, 1400, 291)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_297"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(767, 581, 258, 240)
+margin = Rect2(134, 206, 1402, 288)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_298"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(2, 581, 256, 243)
+margin = Rect2(134, 203, 1404, 285)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_299"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(2, 335, 254, 244)
+margin = Rect2(134, 202, 1406, 284)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_300"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(258, 335, 252, 244)
+margin = Rect2(134, 202, 1408, 284)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_301"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(260, 581, 252, 243)
+margin = Rect2(134, 203, 1408, 285)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_302"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(512, 335, 253, 244)
+margin = Rect2(134, 202, 1407, 284)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_303"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(767, 335, 253, 244)
+margin = Rect2(134, 202, 1407, 284)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_304"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1022, 335, 254, 244)
+margin = Rect2(134, 202, 1406, 284)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_305"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1278, 335, 255, 244)
+margin = Rect2(134, 202, 1405, 284)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_306"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(514, 581, 251, 241)
+margin = Rect2(134, 205, 1409, 287)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_307"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1027, 581, 246, 238)
+margin = Rect2(134, 208, 1414, 290)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_308"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(254, 826, 248, 235)
+margin = Rect2(131, 211, 1412, 293)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_309"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(504, 826, 246, 235)
+margin = Rect2(133, 211, 1414, 293)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_310"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(752, 826, 245, 235)
+margin = Rect2(134, 211, 1415, 293)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_311"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(999, 826, 245, 234)
+margin = Rect2(134, 212, 1415, 294)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_312"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1246, 826, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_313"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(2, 1065, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_314"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(249, 1065, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_315"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(496, 1065, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_316"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(743, 1065, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_317"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(990, 1065, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_318"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1237, 1065, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_319"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(2, 1299, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_320"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(249, 1299, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_321"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(496, 1299, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_322"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(743, 1299, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_323"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(990, 1299, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_324"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1237, 1299, 245, 232)
+margin = Rect2(134, 214, 1415, 296)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_325"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(2, 1533, 245, 201)
+margin = Rect2(134, 303, 1415, 327)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_326"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(1412, 2, 280, 260)
+margin = Rect2(111, 216, 1380, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_327"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(2, 2, 420, 331)
+margin = Rect2(81, 173, 1240, 197)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_328"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(2, 826, 250, 237)
+margin = Rect2(134, 259, 1410, 291)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_329"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(743, 1533, 245, 124)
+margin = Rect2(134, 322, 1415, 404)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_330"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(496, 1533, 245, 125)
+margin = Rect2(134, 323, 1415, 403)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="killed_331"]
+atlas = ExtResource("insectoid_killed_0")
+region = Rect2(249, 1533, 245, 128)
+margin = Rect2(134, 325, 1415, 400)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_332"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(2, 1270, 245, 265)
+margin = Rect2(134, 181, 1415, 263)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_333"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(567, 351, 234, 311)
+margin = Rect2(142, 128, 1426, 217)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_334"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(1012, 2, 223, 335)
+margin = Rect2(150, 97, 1437, 193)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_335"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(2, 2, 214, 347)
+margin = Rect2(157, 86, 1446, 181)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_336"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(408, 2, 203, 344)
+margin = Rect2(165, 89, 1457, 184)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_337"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(818, 2, 192, 336)
+margin = Rect2(173, 96, 1468, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_338"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(2, 351, 181, 323)
+margin = Rect2(181, 109, 1479, 205)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_339"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(803, 351, 170, 305)
+margin = Rect2(189, 127, 1490, 223)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_340"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(985, 977, 161, 279)
+margin = Rect2(196, 153, 1499, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_341"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(575, 977, 161, 283)
+margin = Rect2(196, 149, 1499, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_342"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(165, 977, 161, 288)
+margin = Rect2(196, 144, 1499, 240)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_343"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(1376, 676, 161, 292)
+margin = Rect2(196, 140, 1499, 236)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_344"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(817, 676, 161, 295)
+margin = Rect2(196, 137, 1499, 233)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_345"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(1138, 351, 161, 299)
+margin = Rect2(196, 133, 1499, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_346"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(1301, 351, 161, 299)
+margin = Rect2(196, 133, 1499, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_347"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(2, 676, 161, 299)
+margin = Rect2(196, 133, 1499, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_348"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(165, 676, 161, 299)
+margin = Rect2(196, 133, 1499, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_349"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(328, 676, 161, 299)
+margin = Rect2(196, 133, 1499, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_350"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(491, 676, 161, 299)
+margin = Rect2(196, 133, 1499, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_351"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(654, 676, 161, 299)
+margin = Rect2(196, 133, 1499, 229)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_352"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(496, 1270, 161, 253)
+margin = Rect2(196, 133, 1499, 275)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_353"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(659, 1270, 161, 253)
+margin = Rect2(196, 133, 1499, 275)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_354"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(822, 1270, 161, 251)
+margin = Rect2(196, 135, 1499, 277)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_355"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(980, 676, 161, 294)
+margin = Rect2(196, 138, 1499, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_356"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(2, 977, 161, 291)
+margin = Rect2(196, 141, 1499, 237)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_357"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(975, 351, 161, 305)
+margin = Rect2(196, 127, 1499, 223)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_358"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(404, 351, 161, 320)
+margin = Rect2(196, 113, 1499, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_359"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(1237, 2, 174, 333)
+margin = Rect2(186, 100, 1486, 195)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_360"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(218, 2, 188, 346)
+margin = Rect2(176, 86, 1472, 182)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_361"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(613, 2, 203, 340)
+margin = Rect2(165, 92, 1457, 188)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_362"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(185, 351, 217, 321)
+margin = Rect2(155, 111, 1443, 207)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_363"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(1143, 676, 231, 294)
+margin = Rect2(144, 142, 1429, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_364"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(249, 1270, 245, 260)
+margin = Rect2(134, 186, 1415, 268)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_365"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(1148, 977, 245, 275)
+margin = Rect2(134, 171, 1415, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_366"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(738, 977, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="miss_367"]
+atlas = ExtResource("insectoid_miss_0")
+region = Rect2(328, 977, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_49"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(856, 1187, 245, 283)
+margin = Rect2(134, 163, 1415, 245)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_50"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(1103, 1187, 228, 274)
+margin = Rect2(143, 171, 1432, 254)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_51"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(1333, 1187, 211, 267)
+margin = Rect2(152, 176, 1449, 261)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_52"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(429, 816, 425, 336)
+margin = Rect2(46, 180, 1235, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_53"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(856, 816, 425, 334)
+margin = Rect2(46, 182, 1235, 194)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_54"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(2, 1187, 425, 333)
+margin = Rect2(46, 183, 1235, 195)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_55"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(856, 414, 425, 369)
+margin = Rect2(46, 147, 1235, 159)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_56"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(429, 414, 425, 390)
+margin = Rect2(46, 126, 1235, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_57"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(856, 2, 425, 402)
+margin = Rect2(46, 114, 1235, 126)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_58"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(429, 2, 425, 408)
+margin = Rect2(46, 108, 1235, 120)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_59"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(2, 2, 425, 410)
+margin = Rect2(46, 106, 1235, 118)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_60"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(2, 414, 425, 400)
+margin = Rect2(46, 116, 1235, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_61"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(2, 816, 425, 369)
+margin = Rect2(46, 147, 1235, 159)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_62"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(429, 1187, 425, 314)
+margin = Rect2(46, 202, 1235, 214)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_63"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(2, 1522, 425, 245)
+margin = Rect2(46, 271, 1235, 283)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_64"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(429, 1522, 425, 227)
+margin = Rect2(46, 289, 1235, 301)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="out_65"]
+atlas = ExtResource("insectoid_out_0")
+region = Rect2(856, 1522, 425, 210)
+margin = Rect2(46, 306, 1235, 318)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_412"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(2, 294, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_413"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(496, 2, 245, 287)
+margin = Rect2(134, 159, 1415, 241)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_414"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(2, 2, 245, 290)
+margin = Rect2(134, 156, 1415, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_415"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(249, 2, 245, 289)
+margin = Rect2(134, 157, 1415, 239)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_416"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(249, 294, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_417"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(743, 2, 256, 285)
+margin = Rect2(134, 161, 1404, 243)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_418"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(496, 294, 269, 284)
+margin = Rect2(134, 162, 1391, 244)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_419"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(496, 580, 247, 279)
+margin = Rect2(134, 167, 1413, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_420"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(249, 864, 245, 274)
+margin = Rect2(134, 172, 1415, 254)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_421"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(743, 864, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_422"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(990, 864, 245, 271)
+margin = Rect2(134, 175, 1415, 257)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_423"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(496, 864, 245, 272)
+margin = Rect2(134, 174, 1415, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_424"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(2, 864, 245, 275)
+margin = Rect2(134, 171, 1415, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_425"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(992, 580, 245, 277)
+margin = Rect2(134, 169, 1415, 251)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_426"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(745, 580, 245, 279)
+margin = Rect2(134, 167, 1415, 249)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_427"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(249, 580, 245, 281)
+margin = Rect2(134, 165, 1415, 247)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_428"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(2, 580, 245, 282)
+margin = Rect2(134, 164, 1415, 246)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="poisonHitted_429"]
+atlas = ExtResource("insectoid_poisonHitted_0")
+region = Rect2(767, 294, 245, 284)
+margin = Rect2(134, 162, 1415, 244)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack1_168")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_169")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_170")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_171")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_172")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_173")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_174")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_175")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_176")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_177")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_178")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_179")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_180")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_181")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_181")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_182")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_182")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_183")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_184")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_185")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_186")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_187")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_188")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_189")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_190")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_191")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_192")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_193")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_194")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_195")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_196")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_197")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_198")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_199")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_200")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_201")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_202")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_203")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_204")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_205")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_206")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_207")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_208")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_209")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_210")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_211")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_212")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_213")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_214")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_215")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_216")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_217")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_218")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_219")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_220")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_221")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_222")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_223")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_224")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_224")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_225")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_225")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_226")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_226")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_227")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_227")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_228")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_229")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_230")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_231")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_232")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_233")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack1_234")
+}],
+"loop": 0,
+"name": &"attack1",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attack2_235")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_236")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_237")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_238")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_239")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_240")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_241")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_242")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_243")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_244")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_245")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_246")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_247")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_248")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_249")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_250")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_251")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_252")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_253")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_254")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_255")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_256")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_257")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_258")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_259")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_260")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_261")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_262")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_263")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_264")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_265")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_266")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_267")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_268")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_269")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_270")
+}, {
+"duration": 1.0,
+"texture": SubResource("attack2_271")
+}],
+"loop": 0,
+"name": &"attack2",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("defend_395")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_396")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_397")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_398")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_399")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_400")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_401")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_402")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_403")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_404")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_405")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_406")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_407")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_408")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_409")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_410")
+}, {
+"duration": 1.0,
+"texture": SubResource("defend_411")
+}],
+"loop": 0,
+"name": &"defend",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("defenseIdle_368")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_369")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_370")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_371")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_372")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_373")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_374")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_375")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_376")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_377")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_378")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_379")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_380")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_381")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_382")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_383")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_384")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_385")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_386")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_387")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_388")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_389")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_390")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_391")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_392")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_393")
+}, {
+"duration": 1.0,
+"texture": SubResource("defenseIdle_394")
+}],
+"loop": 1,
+"name": &"defenseIdle",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("enter_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_24")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_26")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_27")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_28")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_29")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_30")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_31")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_32")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_33")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_34")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_35")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_36")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_37")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_38")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_39")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_40")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_41")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_42")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_43")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_44")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_45")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_46")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_47")
+}, {
+"duration": 1.0,
+"texture": SubResource("enter_48")
+}],
+"loop": 0,
+"name": &"enter",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("hitted_272")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_273")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_274")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_275")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_276")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_277")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_278")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_279")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_280")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_281")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_282")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_283")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_284")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_285")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_286")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_287")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_288")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_289")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_290")
+}, {
+"duration": 1.0,
+"texture": SubResource("hitted_291")
+}],
+"loop": 0,
+"name": &"hitted",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_66")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_67")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_68")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_69")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_70")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_71")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_72")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_73")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_74")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_75")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_76")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_77")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_78")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_79")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_80")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_81")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_82")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_83")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_84")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_85")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_86")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_87")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_88")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_89")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_90")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_91")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_92")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_93")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_94")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_95")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_96")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_97")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_98")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_99")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_100")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_101")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_102")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_103")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_104")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_105")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_106")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_107")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_108")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_109")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_110")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_111")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_112")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_113")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_114")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_115")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_116")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_117")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_118")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_119")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_120")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_121")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_122")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_88")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_89")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_90")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_123")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_124")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_93")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_125")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_126")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_127")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_128")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_129")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_130")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_131")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idlePoison_132")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_133")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_134")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_135")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_136")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_137")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_138")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_139")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_140")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_141")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_142")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_143")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_144")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_145")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_146")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_147")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_148")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_149")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_150")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_151")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_152")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_153")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_154")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_155")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_156")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_157")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_158")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_159")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_160")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_161")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_162")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_163")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_164")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_165")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_166")
+}, {
+"duration": 1.0,
+"texture": SubResource("idlePoison_167")
+}],
+"loop": 1,
+"name": &"idlePoison",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("killed_292")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_293")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_294")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_295")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_296")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_297")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_298")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_299")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_300")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_301")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_302")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_303")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_304")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_305")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_306")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_307")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_308")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_309")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_310")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_311")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_312")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_313")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_314")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_315")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_316")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_317")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_318")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_319")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_320")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_321")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_322")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_323")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_324")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_325")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_326")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_327")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_328")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_329")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_330")
+}, {
+"duration": 1.0,
+"texture": SubResource("killed_331")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"killed",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("miss_332")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_333")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_334")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_335")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_336")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_337")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_338")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_339")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_340")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_341")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_342")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_343")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_344")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_345")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_346")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_347")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_348")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_349")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_350")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_351")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_352")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_353")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_354")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_355")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_356")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_357")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_358")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_359")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_360")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_361")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_362")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_363")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_364")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_365")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_366")
+}, {
+"duration": 1.0,
+"texture": SubResource("miss_367")
+}],
+"loop": 0,
+"name": &"miss",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("out_49")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_50")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_51")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_52")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_53")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_54")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_55")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_56")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_57")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_58")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_59")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_60")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_61")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_62")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_63")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_64")
+}, {
+"duration": 1.0,
+"texture": SubResource("out_65")
+}],
+"loop": 0,
+"name": &"out",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("poisonHitted_412")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_413")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_414")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_415")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_416")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_417")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_418")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_419")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_420")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_421")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_422")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_423")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_424")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_425")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_426")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_427")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_428")
+}, {
+"duration": 1.0,
+"texture": SubResource("poisonHitted_429")
+}],
+"loop": 0,
+"name": &"poisonHitted",
+"speed": 30.0
+}]

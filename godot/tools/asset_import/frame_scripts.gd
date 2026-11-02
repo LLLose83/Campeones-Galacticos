@@ -1,0 +1,99 @@
+class_name FrameScripts
+extends RefCounted
+## Scripts de fotograma de una clase de la SWF, leídos del código que exporta JPEXS (hito 4).
+##
+## En las SWF de los aliens, cada clip con código solo hace dos cosas en sus fotogramas: pararse
+## (stop()) y avisar al juego (parent.dispatchEvent(new Event("attackImpact"))). Esta clase saca
+## ambas cosas de addFrameScript(índice, función, …) y del cuerpo de cada función.
+
+
+## Lo que ocurre en un fotograma.
+class Frame:
+	extends RefCounted
+	## Llama a stop(): el clip se queda en este fotograma.
+	var stop: bool = false
+	## Eventos que lanza, en orden (attackImpact, attackEnd…).
+	var events: PackedStringArray = []
+
+
+## Fotogramas con script (empezando en 1) → [Frame].
+var frames: Dictionary[int, Frame] = {}
+
+
+## Lee el código fuente de una clase. Sin addFrameScript devuelve un FrameScripts vacío.
+static func parse(source: String) -> FrameScripts:
+	var result := FrameScripts.new()
+	var call_pattern := RegEx.create_from_string("addFrameScript\\(([^;]*)\\);")
+	var found := call_pattern.search(source)
+	if found == null:
+		return result
+	var parts := found.get_string(1).split(",")
+	var event_pattern := RegEx.create_from_string("new Event\\(\\s*\"([^\"]+)\"")
+	for i: int in range(0, parts.size() - 1, 2):
+		var index := int(parts[i].strip_edges())
+		var function_name := parts[i + 1].strip_edges().trim_prefix("this.")
+		var body := _function_body(source, function_name)
+		var frame := Frame.new()
+		frame.stop = body.contains("stop()")
+		for event_match: RegExMatch in event_pattern.search_all(body):
+			frame.events.append(event_match.get_string(1))
+		result.frames[index + 1] = frame
+	return result
+
+
+## Lee la clase [param qualified_name] (por ejemplo pyronite_fla.buzzshockAttack_44) de la carpeta
+## de scripts que exporta JPEXS. Si no existe devuelve un FrameScripts vacío.
+static func load_class(scripts_dir: String, qualified_name: String) -> FrameScripts:
+	var file_path := scripts_dir.path_join(qualified_name.replace(".", "/") + ".as")
+	if not FileAccess.file_exists(file_path):
+		return FrameScripts.new()
+	return parse(FileAccess.get_file_as_string(file_path))
+
+
+## Primer fotograma con stop(), o 0 si el clip nunca se para.
+func first_stop() -> int:
+	var result := 0
+	for frame_number: int in frames:
+		if frames[frame_number].stop and (result == 0 or frame_number < result):
+			result = frame_number
+	return result
+
+
+## Fotogramas que lanzan este evento, en orden.
+func frames_with_event(event_name: String) -> PackedInt32Array:
+	var result: PackedInt32Array = []
+	for frame_number: int in frames:
+		if frames[frame_number].events.has(event_name):
+			result.append(frame_number)
+	result.sort()
+	return result
+
+
+## Todos los eventos con su fotograma, ordenados por fotograma: [[fotograma, evento], …].
+func all_events() -> Array[Array]:
+	var result: Array[Array] = []
+	var numbers := frames.keys()
+	numbers.sort()
+	for frame_number: int in numbers:
+		for event_name: String in frames[frame_number].events:
+			result.append([frame_number, event_name])
+	return result
+
+
+static func _function_body(source: String, function_name: String) -> String:
+	var header := RegEx.create_from_string("function\\s+" + function_name + "\\s*\\(\\)[^{]*\\{")
+	var found := header.search(source)
+	if found == null:
+		return ""
+	# Las funciones de fotograma no tienen llaves anidadas; por si acaso se cuentan.
+	var depth := 1
+	var position := found.get_end()
+	var start := position
+	while position < source.length() and depth > 0:
+		var character := source[position]
+		if character == "{":
+			depth += 1
+		elif character == "}":
+			depth -= 1
+		position += 1
+	return source.substr(start, position - start - 1)

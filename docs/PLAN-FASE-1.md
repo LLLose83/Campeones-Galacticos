@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Estado | Aprobado por el director el 2026-10-24. Hito 3 entregado, pendiente de tu comprobación |
+| Estado | Aprobado por el director el 2026-10-24. Hito 4 entregado, pendiente de tu comprobación |
 | Objetivo | El juego original completo en Godot, con el mismo contenido, números y sensación, exportado a `.exe` de Windows |
-| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-040) |
+| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-044) |
 
 ## Alcance
 
@@ -21,9 +21,9 @@ Cada hito termina con algo que pruebas en tu equipo. No paso al siguiente hasta 
 | **H1 · Esqueleto** | `project.godot` (1920 × 1080, `canvas_items`, `keep`), carpetas de D-021, autoloads (EventBus, GameState, SaveManager, AlienRegistry, AudioManager y NetworkManager vacío), utilidades (aritmética como AS3, aleatorio con semilla), `InputProvider` con su implementación local, escena principal con el encuadre 1669 × 1080 y un marco lateral provisional (D-022, D-028), GUT 9.7.1 incluido | Abres el proyecto, ejecutas la escena principal (F5) y las pruebas (`res://tests/run_all_tests.tscn` + F6) |
 | **H2 · Datos** | Clases de los Resources, importador del editor (`config.json`, `config.xml`, `texts-eng.xml` → `.tres` y traducciones) y las opciones de datos de las decisiones (B1, B3, B4, B9…) | Ejecutas el importador una vez, revisas algunos `.tres` en el inspector y pasas las pruebas (recuentos y valores de DISEÑO §4 y §8–§10) |
 | **H3 · Reglas sin gráficos** | Fórmulas (D-010); progresión: niveles, stats, entrenamiento, recompensas, rivales (D-016) y tienda; combate completo: E1–E4, acciones, los 24 efectos e IA (D-015), con eventos (D-025); simulador de peleas IA contra IA con semilla | Pruebas con los vectores de DISEÑO §17 y las reglas de §6 y §16; ejecutas el simulador y miras el registro |
-| **H4 · Assets** | Extracción de assets con `extraer_gc.bat` (lo reviso antes para que exporte solo lo necesario); herramienta del editor que convierte los PNG en hojas de sprites y `SpriteFrames` con los fotogramas de impacto y fin (D-018); sonidos y música con sus nombres originales; fondos e interfaz (D-022); hoja comparativa de fuentes (D-019) | Ejecutas la extracción y la herramienta, revisas el visor de animaciones (todos los aliens y animaciones) y eliges las fuentes |
-| **H5 · Combate jugable** | Escena de combate: escenario, aliens, HUD completo (barras, paneles de stats, iconos de estado, menús de ataque, defensa, objetos y cambio), presentación de habilidades, textos emergentes, marcador de turno y sonidos, con los tiempos de DISEÑO §6.4; lanzador de depuración para elegir equipos | Juegas peleas y las comparas con el original |
-| **H6 · Pantallas y progreso** | Carga, menú principal, mapa, tienda, entrenamiento, equipo, ficha, cartas y medallas, relojes, selección de pelea rápida y de torneo, cuadro, ventanas de premios, tutorial, logros y silencio; guardado automático (D-024) | Empiezas partida nueva y repites el recorrido del vídeo de pruebas hasta el Torneo 2, comparando números y pantallas |
+| **H4 · Assets** | Herramienta de importación que llama a JPEXS y convierte las animaciones de los aliens en hojas de sprites y `SpriteFrames` con los fotogramas de impacto y fin (D-018, D-041, D-043); sonidos y música con sus nombres originales (D-042); hoja comparativa de fuentes (D-019). La conversión de fondos e interfaz pasa a H5 y H6 (D-044) | Revisas el visor de animaciones (todos los aliens y animaciones), escuchas los sonidos y eliges las fuentes |
+| **H5 · Combate jugable** | Herramienta que convierte las líneas de tiempo de Flash en escenas (D-044), usada para los fondos de combate (D-022) y el HUD. Escena de combate: escenario, aliens, HUD completo (barras, paneles de stats, iconos de estado, menús de ataque, defensa, objetos y cambio), presentación de habilidades, textos emergentes, marcador de turno y sonidos, con los tiempos de DISEÑO §6.4; lanzador de depuración para elegir equipos | Juegas peleas y las comparas con el original |
+| **H6 · Pantallas y progreso** | Pantallas convertidas con la herramienta de H5: carga, menú principal, mapa, tienda, entrenamiento, equipo, ficha, cartas y medallas, relojes, selección de pelea rápida y de torneo, cuadro, ventanas de premios, tutorial, logros y silencio; guardado automático (D-024) | Empiezas partida nueva y repites el recorrido del vídeo de pruebas hasta el Torneo 2, comparando números y pantallas |
 | **H7 · Paridad y .exe** | Lista de comprobación de paridad (pantallas, números, tiempos y sonidos) contra el original y correcciones; exportación a Windows con icono, nombre y versión | Ejecutas el `.exe` en tu equipo sin Godot instalado |
 
 ## Cómo trabajamos
@@ -56,8 +56,8 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 |---|---|---|
 | H1 · Esqueleto | 0.1.0 | Comprobado el 2026-10-24 en tu equipo: arranca y pasan las 54 pruebas |
 | H2 · Datos | 0.2.0 | Comprobado el 2026-10-29 en tu equipo: versión 0.2.0, pasan las 112 pruebas y los datos se ven en el Inspector. Los `.tres` se entregaron ya generados por el importador (D-035) |
-| H3 · Reglas sin gráficos | 0.3.0 | Entregado el 2026-10-30, pendiente de comprobar en tu equipo. 280 pruebas; fórmulas comprobadas contra una reimplementación independiente (D-037) |
-| H4 · Assets | 0.4.0 | Pendiente |
+| H3 · Reglas sin gráficos | 0.3.0 | Comprobado el 2026-10-30 en tu equipo: versión 0.3.0, sin errores en el depurador y el simulador da el mismo resultado que en el entorno de desarrollo |
+| H4 · Assets | 0.4.0 | Entregado el 2026-11-02, pendiente de comprobar en tu equipo y de elegir las fuentes. Animaciones de los 11 aliens comprobadas píxel a píxel contra los renders de JPEXS |
 | H5 · Combate jugable | 0.5.0 | Pendiente |
 | H6 · Pantallas y progreso | 0.6.0 | Pendiente |
 | H7 · Paridad y .exe | 1.0.0 | Pendiente |

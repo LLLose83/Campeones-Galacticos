@@ -4,6 +4,40 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-11-02 · Fase 1, hito 4: assets
+
+### Añadido
+- Herramienta de importación de assets en `res://tools/asset_import/` (D-043): se ejecuta con F6, llama a JPEXS y deja los archivos intermedios en `C:\GC_Remake\extraccion\assets\`.
+- Animaciones de combate de los 11 aliens con arte en `res://assets/sprites/aliens/` (D-041):
+  - los 14 estados del original (entrada, reposo, ataques, golpes, guardia, derrota…), con su sombra y sus efectos;
+  - escala 2, en hojas de sprites comprimidas para la tarjeta gráfica;
+  - fotogramas de impacto y de fin leídos del código de cada clip;
+  - el logo del Omnitrix de los 8 relojes, en tres capas por reloj que se dibujan encima del fotograma (renderizado sin logo).
+- `AlienViewData` y `AlienAnimationData` (`res://data/schema/`) y el campo `view_path` de cada alien.
+- `AlienView` (`res://entities/alien_view/`): el alien en pantalla, con avisos de impacto y fin, logo según el reloj, reflejo para el rival y un marcador provisional para los aliens sin arte.
+- Los 105 sonidos del original con su nombre (D-042): 10 músicas y bucles en `res://assets/audio/music/` y 95 efectos en `sfx/`.
+- Visor de animaciones (`res://tools/alien_viewer/`), tablero de sonidos (`res://tools/sound_board/`) y hoja comparativa de fuentes (`res://tools/font_compare/`), los tres con F6.
+- Liberation Sans (licencia OFL) entre las fuentes candidatas.
+- Pruebas nuevas: lectura del XML de JPEXS y del código de los clips, SWF de render, empaquetado, capas del logo, `AlienView`, las animaciones de los 11 aliens contra la tabla de DISEÑO §14.2 y los sonidos que nombran los datos.
+
+### Cambiado
+- Versión del juego 0.4.0.
+- `AudioManager` aplica el volumen del original: el de `config.xml` o el de la habilidad, por el volumen general; la música se repite con el bucle del archivo. Nuevo `play_cue()` para los sonidos de los datos.
+- `AlienRegistry` comprueba que existen las animaciones que indica cada alien (sin cargarlas).
+- El importador de datos conserva `view_path` si se sobrescriben los aliens.
+- `extraer_gc.bat`: sin el modo `assets` (lo sustituye la herramienta de Godot) y con un modo `copiar`.
+
+### Decisiones
+- D-041 (animaciones de los aliens), D-042 (sonidos), D-043 (herramienta de importación de assets) y D-044 (fondos e interfaz pasan a los hitos 5 y 6).
+
+### Comprobado antes de entregar
+- Los 5 238 fotogramas de los 11 aliens, reconstruidos desde las hojas, son idénticos píxel a píxel a los renders de JPEXS.
+- Con las capas del logo, los 5 238 fotogramas coinciden con el render de JPEXS de cada uno de los 8 relojes, sobre tres fondos distintos (como mucho 1 nivel de color de diferencia, por redondeo).
+- En Godot (renderizador Compatibilidad), Pyronite con Watch1 y Watch5 y Aracnochimpance con Watch7 en plena estela se dibujan alineados al píxel con el render de JPEXS; la compresión BPTC deja un error medio de 0,1 niveles de color, sin diferencias visibles.
+- Duraciones, impactos y eventos de fin de las 11 × 14 animaciones coinciden con la tabla de DISEÑO §14.2.
+- Revisión visual de todos los estados de los 11 aliens. Encontró y corrigió tres problemas de la herramienta antes de entregar: faltaba la sombra en el bloqueo de Gourmand, Insectoid y Splixson y en el golpe por efecto de los dos últimos (su sombra se coloca sin matriz en el original); el logo de otro reloj dejaba un recuadro visible en las estelas semitransparentes (ahora va en tres capas, D-041); y quedaban píxeles inexactos en el borde del logo de algunos relojes (ahora los fotogramas se renderizan sin logo y cada reloj lo añade).
+- Pasan las 316 pruebas, sin errores ni avisos, y la comprobación estricta de los 154 scripts.
+
 ## [0.3.0] - 2026-10-30 · Fase 1, hito 3: reglas sin gráficos
 
 ### Añadido
@@ -58,6 +92,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
   - recompensas.
 - **Pruebas:** pasan las 280, sin ningún error ni aviso.
 - **Tipado:** comprobación estricta de los 136 scripts, con los avisos de GDScript tratados como errores.
+
+### Comprobado
+- En el equipo del director (Windows, Godot 4.7.2, 2026-10-30): versión 0.3.0 y la pestaña Errores queda vacía tras las pruebas.
+- El simulador con la semilla 1 da allí el mismo resultado que en el entorno de desarrollo (gana el jugador 2 en 12 turnos y Tetramand acaba con 18/90 PV): la pelea se reproduce igual en otro equipo.
+- El director aprobó las 6 diferencias deliberadas de D-040 y decidió mantener «GOLPE MULTRIPLE» como en el original.
 
 ## [0.2.0] - 2026-10-24 · Fase 1, hito 2: datos
 

@@ -1,0 +1,7714 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/gourmand/gourmand_logo_watch4_0.png" id="gourmand_logo_watch4_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/aliens/gourmand/gourmand_logo_watch7_0.png" id="gourmand_logo_watch7_0"]
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4141"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(545, 1111, 7, 9)
+margin = Rect2(340, 239, 1745, 383)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4144"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(434, 1111, 13, 22)
+margin = Rect2(340, 228, 1739, 370)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4145"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(449, 1111, 13, 22)
+margin = Rect2(854, 228, 1739, 370)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4216"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(512, 1111, 12, 20)
+margin = Rect2(838, 230, 1740, 372)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4123"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(839, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4125"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(935, 802, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4127"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(146, 269, 46, 58)
+margin = Rect2(271, 208, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4129"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(578, 330, 46, 57)
+margin = Rect2(271, 209, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4131"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(674, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4133"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(770, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4135"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(866, 330, 61, 57)
+margin = Rect2(271, 210, 1691, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4137"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1080, 389, 61, 56)
+margin = Rect2(271, 211, 1691, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4139"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1221, 448, 77, 54)
+margin = Rect2(271, 215, 1675, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4142"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(855, 1029, 63, 40)
+margin = Rect2(290, 217, 1689, 352)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4146"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(81, 506, 59, 54)
+margin = Rect2(813, 215, 1693, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4148"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1206, 389, 59, 56)
+margin = Rect2(825, 212, 1693, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4150"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(992, 330, 59, 57)
+margin = Rect2(825, 210, 1693, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4152"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1114, 330, 59, 57)
+margin = Rect2(825, 210, 1693, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4154"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 2, 59, 71)
+margin = Rect2(825, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4156"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(124, 2, 59, 71)
+margin = Rect2(825, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4158"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(246, 2, 59, 71)
+margin = Rect2(824, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4160"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(368, 2, 59, 71)
+margin = Rect2(824, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4162"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(490, 2, 59, 71)
+margin = Rect2(824, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4164"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(612, 2, 61, 71)
+margin = Rect2(823, 196, 1691, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4166"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(738, 2, 61, 71)
+margin = Rect2(823, 196, 1691, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4168"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(864, 207, 59, 59)
+margin = Rect2(827, 201, 1693, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4170"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(317, 75, 60, 64)
+margin = Rect2(865, 208, 1692, 328)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4172"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(921, 75, 64, 63)
+margin = Rect2(850, 207, 1688, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4174"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1246, 562, 67, 46)
+margin = Rect2(845, 220, 1685, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4176"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(386, 661, 53, 45)
+margin = Rect2(844, 220, 1699, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4178"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(496, 661, 55, 45)
+margin = Rect2(849, 220, 1697, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4180"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(610, 661, 61, 45)
+margin = Rect2(842, 220, 1691, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4182"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(736, 661, 59, 45)
+margin = Rect2(845, 220, 1693, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4184"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(858, 661, 59, 45)
+margin = Rect2(845, 220, 1693, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4186"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(980, 661, 48, 45)
+margin = Rect2(848, 220, 1704, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4188"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1278, 143, 46, 60)
+margin = Rect2(842, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4190"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 207, 36, 60)
+margin = Rect2(848, 205, 1716, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4192"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1080, 661, 44, 45)
+margin = Rect2(843, 206, 1708, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4194"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1172, 661, 43, 45)
+margin = Rect2(841, 206, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4196"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1262, 661, 42, 45)
+margin = Rect2(840, 206, 1710, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4198"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(46, 708, 42, 45)
+margin = Rect2(839, 205, 1710, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4200"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(134, 708, 42, 45)
+margin = Rect2(840, 205, 1710, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4202"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(222, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4204"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(312, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4206"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(402, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4208"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(492, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4210"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1031, 802, 48, 44)
+margin = Rect2(830, 208, 1704, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4212"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(806, 940, 61, 42)
+margin = Rect2(808, 211, 1691, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4214"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(932, 940, 77, 42)
+margin = Rect2(792, 213, 1675, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4217"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(883, 506, 58, 52)
+margin = Rect2(284, 211, 1694, 340)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4219"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(637, 448, 63, 55)
+margin = Rect2(268, 213, 1689, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4221"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(63, 448, 50, 56)
+margin = Rect2(268, 211, 1702, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4223"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1236, 330, 50, 57)
+margin = Rect2(269, 209, 1702, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4225"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1131, 802, 50, 44)
+margin = Rect2(269, 208, 1702, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4227"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1235, 802, 50, 44)
+margin = Rect2(269, 207, 1702, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4124"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(887, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4126"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(983, 802, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4128"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 269, 46, 58)
+margin = Rect2(271, 208, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4130"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(626, 330, 46, 57)
+margin = Rect2(271, 209, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4132"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(722, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4134"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(818, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4136"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(929, 330, 61, 57)
+margin = Rect2(271, 210, 1691, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4138"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1143, 389, 61, 56)
+margin = Rect2(271, 211, 1691, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4140"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 506, 77, 54)
+margin = Rect2(271, 215, 1675, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4143"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(920, 1029, 63, 40)
+margin = Rect2(290, 217, 1689, 352)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4147"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(142, 506, 59, 54)
+margin = Rect2(813, 215, 1693, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4149"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 448, 59, 56)
+margin = Rect2(825, 212, 1693, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4151"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1053, 330, 59, 57)
+margin = Rect2(825, 210, 1693, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4153"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1175, 330, 59, 57)
+margin = Rect2(825, 210, 1693, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4155"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(63, 2, 59, 71)
+margin = Rect2(825, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4157"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(185, 2, 59, 71)
+margin = Rect2(825, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4159"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(307, 2, 59, 71)
+margin = Rect2(824, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4161"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(429, 2, 59, 71)
+margin = Rect2(824, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4163"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(551, 2, 59, 71)
+margin = Rect2(824, 196, 1693, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4165"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(675, 2, 61, 71)
+margin = Rect2(823, 196, 1691, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4167"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(801, 2, 61, 71)
+margin = Rect2(823, 196, 1691, 321)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4169"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(925, 207, 59, 59)
+margin = Rect2(827, 201, 1693, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4171"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(379, 75, 60, 64)
+margin = Rect2(865, 208, 1692, 328)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4173"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(987, 75, 64, 63)
+margin = Rect2(850, 207, 1688, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4175"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 613, 67, 46)
+margin = Rect2(845, 220, 1685, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4177"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(441, 661, 53, 45)
+margin = Rect2(844, 220, 1699, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4179"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(553, 661, 55, 45)
+margin = Rect2(849, 220, 1697, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4181"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(673, 661, 61, 45)
+margin = Rect2(842, 220, 1691, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4183"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(797, 661, 59, 45)
+margin = Rect2(845, 220, 1693, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4185"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(919, 661, 59, 45)
+margin = Rect2(845, 220, 1693, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4187"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1030, 661, 48, 45)
+margin = Rect2(848, 220, 1704, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4189"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 207, 46, 60)
+margin = Rect2(842, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4191"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(88, 207, 36, 60)
+margin = Rect2(848, 205, 1716, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4193"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1126, 661, 44, 45)
+margin = Rect2(843, 206, 1708, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4195"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1217, 661, 43, 45)
+margin = Rect2(841, 206, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4197"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 708, 42, 45)
+margin = Rect2(840, 206, 1710, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4199"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(90, 708, 42, 45)
+margin = Rect2(839, 205, 1710, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4201"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(178, 708, 42, 45)
+margin = Rect2(840, 205, 1710, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4203"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(267, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4205"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(357, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4207"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(447, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4209"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(537, 708, 43, 45)
+margin = Rect2(840, 205, 1709, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4211"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1081, 802, 48, 44)
+margin = Rect2(830, 208, 1704, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4213"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(869, 940, 61, 42)
+margin = Rect2(808, 211, 1691, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4215"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1011, 940, 77, 42)
+margin = Rect2(792, 213, 1675, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4218"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(943, 506, 58, 52)
+margin = Rect2(284, 211, 1694, 340)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4220"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(702, 448, 63, 55)
+margin = Rect2(268, 213, 1689, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4222"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(115, 448, 50, 56)
+margin = Rect2(268, 211, 1702, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4224"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 389, 50, 57)
+margin = Rect2(269, 209, 1702, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4226"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1183, 802, 50, 44)
+margin = Rect2(269, 208, 1702, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4228"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 848, 50, 44)
+margin = Rect2(269, 207, 1702, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4229"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(242, 269, 46, 58)
+margin = Rect2(271, 208, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4231"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(54, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4233"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(150, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4235"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(864, 2, 61, 70)
+margin = Rect2(271, 197, 1691, 322)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4237"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(990, 2, 61, 68)
+margin = Rect2(271, 200, 1691, 324)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4239"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1116, 2, 61, 67)
+margin = Rect2(271, 202, 1691, 325)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4241"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1242, 2, 61, 66)
+margin = Rect2(271, 204, 1691, 326)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4243"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(65, 75, 61, 65)
+margin = Rect2(271, 205, 1691, 327)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4245"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(191, 75, 61, 65)
+margin = Rect2(271, 205, 1691, 327)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4247"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(203, 506, 50, 54)
+margin = Rect2(270, 211, 1702, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4249"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(338, 269, 36, 58)
+margin = Rect2(335, 218, 1716, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4251"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(794, 894, 37, 43)
+margin = Rect2(333, 231, 1715, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4253"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1090, 940, 47, 42)
+margin = Rect2(325, 228, 1705, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4255"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(645, 1029, 47, 41)
+margin = Rect2(325, 227, 1705, 351)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4257"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1188, 940, 48, 42)
+margin = Rect2(314, 226, 1704, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4259"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(167, 448, 50, 56)
+margin = Rect2(309, 212, 1702, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4261"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(271, 448, 37, 56)
+margin = Rect2(309, 211, 1715, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4263"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(246, 389, 35, 57)
+margin = Rect2(301, 210, 1717, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4265"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(320, 389, 38, 57)
+margin = Rect2(295, 209, 1714, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4267"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(400, 389, 50, 57)
+margin = Rect2(283, 209, 1702, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4269"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(54, 848, 34, 44)
+margin = Rect2(286, 208, 1718, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4271"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(126, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4273"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(222, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4275"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(318, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4230"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(290, 269, 46, 58)
+margin = Rect2(271, 208, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4232"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(102, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4234"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(198, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4236"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(927, 2, 61, 70)
+margin = Rect2(271, 197, 1691, 322)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4238"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1053, 2, 61, 68)
+margin = Rect2(271, 200, 1691, 324)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4240"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1179, 2, 61, 67)
+margin = Rect2(271, 202, 1691, 325)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4242"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 75, 61, 66)
+margin = Rect2(271, 204, 1691, 326)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4244"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(128, 75, 61, 65)
+margin = Rect2(271, 205, 1691, 327)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4246"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(254, 75, 61, 65)
+margin = Rect2(271, 205, 1691, 327)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4248"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(255, 506, 50, 54)
+margin = Rect2(270, 211, 1702, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4250"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(376, 269, 36, 58)
+margin = Rect2(335, 218, 1716, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4252"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(833, 894, 37, 43)
+margin = Rect2(333, 231, 1715, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4254"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1139, 940, 47, 42)
+margin = Rect2(325, 228, 1705, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4256"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(694, 1029, 47, 41)
+margin = Rect2(325, 227, 1705, 351)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4258"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1238, 940, 48, 42)
+margin = Rect2(314, 226, 1704, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4260"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(219, 448, 50, 56)
+margin = Rect2(309, 212, 1702, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4262"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(310, 448, 37, 56)
+margin = Rect2(309, 211, 1715, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4264"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(283, 389, 35, 57)
+margin = Rect2(301, 210, 1717, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4266"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(360, 389, 38, 57)
+margin = Rect2(295, 209, 1714, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4268"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(452, 389, 50, 57)
+margin = Rect2(283, 209, 1702, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4270"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(90, 848, 34, 44)
+margin = Rect2(286, 208, 1718, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4272"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(174, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4274"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(270, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4276"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(366, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4494"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(436, 940, 46, 43)
+margin = Rect2(271, 210, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4496"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(532, 940, 45, 43)
+margin = Rect2(256, 210, 1707, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4498"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(329, 1029, 46, 42)
+margin = Rect2(240, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4500"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(445, 448, 46, 56)
+margin = Rect2(240, 211, 1706, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4502"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(792, 389, 47, 57)
+margin = Rect2(241, 210, 1705, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4504"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1016, 269, 47, 58)
+margin = Rect2(243, 208, 1705, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4506"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1114, 269, 46, 58)
+margin = Rect2(240, 207, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4508"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1082, 207, 46, 59)
+margin = Rect2(240, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4510"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1178, 207, 46, 59)
+margin = Rect2(240, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4512"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1274, 207, 46, 59)
+margin = Rect2(240, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4514"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1210, 269, 46, 58)
+margin = Rect2(240, 207, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4516"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(890, 389, 45, 57)
+margin = Rect2(256, 209, 1707, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4518"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(984, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4520"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(541, 448, 46, 56)
+margin = Rect2(286, 212, 1706, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4522"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(425, 1029, 46, 42)
+margin = Rect2(271, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4524"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(521, 1029, 46, 42)
+margin = Rect2(271, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4526"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(626, 940, 46, 43)
+margin = Rect2(271, 210, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4495"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(484, 940, 46, 43)
+margin = Rect2(271, 210, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4497"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(579, 940, 45, 43)
+margin = Rect2(256, 210, 1707, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4499"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(377, 1029, 46, 42)
+margin = Rect2(240, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4501"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(493, 448, 46, 56)
+margin = Rect2(240, 211, 1706, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4503"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(841, 389, 47, 57)
+margin = Rect2(241, 210, 1705, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4505"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1065, 269, 47, 58)
+margin = Rect2(243, 208, 1705, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4507"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1162, 269, 46, 58)
+margin = Rect2(240, 207, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4509"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1130, 207, 46, 59)
+margin = Rect2(240, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4511"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1226, 207, 46, 59)
+margin = Rect2(240, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4513"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 269, 46, 59)
+margin = Rect2(240, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4515"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1258, 269, 46, 58)
+margin = Rect2(240, 207, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4517"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(937, 389, 45, 57)
+margin = Rect2(256, 209, 1707, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4519"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1032, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4521"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(589, 448, 46, 56)
+margin = Rect2(286, 212, 1706, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4523"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(473, 1029, 46, 42)
+margin = Rect2(271, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4525"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(569, 1029, 46, 42)
+margin = Rect2(271, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4527"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(674, 940, 46, 43)
+margin = Rect2(271, 210, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4446"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1034, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4448"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1130, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4450"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1226, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4452"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(985, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4454"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1081, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4456"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1177, 708, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4458"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1273, 708, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4460"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 755, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4462"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(146, 755, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4464"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(242, 755, 46, 45)
+margin = Rect2(271, 204, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4466"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(338, 755, 46, 45)
+margin = Rect2(271, 204, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4468"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(434, 755, 46, 45)
+margin = Rect2(271, 204, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4470"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(530, 755, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4472"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(233, 1029, 46, 42)
+margin = Rect2(271, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4474"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1029, 448, 46, 55)
+margin = Rect2(271, 213, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4476"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(403, 506, 46, 54)
+margin = Rect2(271, 214, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4478"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(499, 506, 46, 54)
+margin = Rect2(271, 214, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4480"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(595, 506, 46, 54)
+margin = Rect2(271, 215, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4482"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(691, 506, 46, 54)
+margin = Rect2(271, 215, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4484"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1125, 448, 46, 55)
+margin = Rect2(271, 213, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4486"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(349, 448, 46, 56)
+margin = Rect2(271, 212, 1706, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4488"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(148, 940, 46, 43)
+margin = Rect2(271, 210, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4490"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(244, 940, 46, 43)
+margin = Rect2(271, 209, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4492"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(340, 940, 46, 43)
+margin = Rect2(271, 209, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4447"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1082, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4449"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1178, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4451"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1274, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4453"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1033, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4455"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1129, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4457"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1225, 708, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4459"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 755, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4461"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 755, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4463"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 755, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4465"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(290, 755, 46, 45)
+margin = Rect2(271, 204, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4467"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(386, 755, 46, 45)
+margin = Rect2(271, 204, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4469"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(482, 755, 46, 45)
+margin = Rect2(271, 204, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4471"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(578, 755, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4473"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(281, 1029, 46, 42)
+margin = Rect2(271, 211, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4475"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1077, 448, 46, 55)
+margin = Rect2(271, 213, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4477"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(451, 506, 46, 54)
+margin = Rect2(271, 214, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4479"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(547, 506, 46, 54)
+margin = Rect2(271, 214, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4481"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(643, 506, 46, 54)
+margin = Rect2(271, 215, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4483"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(739, 506, 46, 54)
+margin = Rect2(271, 215, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4485"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1173, 448, 46, 55)
+margin = Rect2(271, 213, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4487"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(397, 448, 46, 56)
+margin = Rect2(271, 212, 1706, 336)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4489"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(196, 940, 46, 43)
+margin = Rect2(271, 210, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4491"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(292, 940, 46, 43)
+margin = Rect2(271, 209, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4493"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(388, 940, 46, 43)
+margin = Rect2(271, 209, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3971"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(526, 1111, 17, 15)
+margin = Rect2(258, 259, 1735, 377)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3973"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(398, 1111, 15, 22)
+margin = Rect2(268, 214, 1737, 370)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3975"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(204, 1111, 18, 26)
+margin = Rect2(275, 182, 1734, 366)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3977"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(137, 1111, 17, 28)
+margin = Rect2(279, 163, 1735, 364)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3979"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1180, 1073, 16, 30)
+margin = Rect2(280, 157, 1736, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3981"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1140, 1073, 18, 31)
+margin = Rect2(280, 159, 1734, 361)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3984"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1198, 1073, 18, 30)
+margin = Rect2(280, 168, 1734, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3987"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1218, 1073, 19, 30)
+margin = Rect2(280, 183, 1733, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3990"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1239, 1073, 19, 30)
+margin = Rect2(280, 204, 1733, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3993"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(93, 1111, 20, 29)
+margin = Rect2(279, 231, 1732, 363)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3996"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1260, 1073, 20, 30)
+margin = Rect2(279, 228, 1732, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3999"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1282, 1073, 19, 30)
+margin = Rect2(279, 226, 1733, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4002"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1303, 1073, 21, 30)
+margin = Rect2(279, 224, 1731, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4005"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 1111, 21, 30)
+margin = Rect2(279, 221, 1731, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4008"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(115, 1111, 20, 29)
+margin = Rect2(279, 219, 1732, 363)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3982"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1142, 755, 53, 44)
+margin = Rect2(269, 147, 1699, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3985"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 894, 53, 43)
+margin = Rect2(269, 162, 1699, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3988"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1003, 506, 53, 51)
+margin = Rect2(269, 171, 1699, 341)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3991"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(538, 562, 53, 47)
+margin = Rect2(269, 194, 1699, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3994"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(304, 894, 53, 43)
+margin = Rect2(269, 219, 1699, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3997"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(414, 894, 53, 43)
+margin = Rect2(269, 218, 1699, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4000"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1252, 755, 53, 44)
+margin = Rect2(269, 216, 1699, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4003"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(57, 802, 53, 44)
+margin = Rect2(269, 215, 1699, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4006"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(625, 613, 53, 45)
+margin = Rect2(269, 213, 1699, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4009"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(926, 562, 53, 46)
+margin = Rect2(269, 211, 1699, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4011"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(167, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3972"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(176, 1111, 26, 26)
+margin = Rect2(256, 248, 1726, 366)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3974"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(930, 1073, 39, 35)
+margin = Rect2(256, 206, 1713, 357)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3976"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(743, 1029, 26, 40)
+margin = Rect2(269, 176, 1726, 352)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3978"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(971, 1073, 40, 33)
+margin = Rect2(269, 162, 1712, 359)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3980"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1013, 1073, 40, 33)
+margin = Rect2(269, 156, 1712, 359)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3983"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1197, 755, 53, 44)
+margin = Rect2(269, 147, 1699, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3986"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(249, 894, 53, 43)
+margin = Rect2(269, 162, 1699, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3989"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1058, 506, 53, 51)
+margin = Rect2(269, 171, 1699, 341)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3992"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(593, 562, 53, 47)
+margin = Rect2(269, 194, 1699, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3995"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(359, 894, 53, 43)
+margin = Rect2(269, 219, 1699, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_3998"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(469, 894, 53, 43)
+margin = Rect2(269, 218, 1699, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4001"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 802, 53, 44)
+margin = Rect2(269, 216, 1699, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4004"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(112, 802, 53, 44)
+margin = Rect2(269, 215, 1699, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4007"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(680, 613, 53, 45)
+margin = Rect2(269, 213, 1699, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4010"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(981, 562, 53, 46)
+margin = Rect2(269, 211, 1699, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4012"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(215, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4277"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(414, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4279"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(414, 269, 45, 58)
+margin = Rect2(256, 193, 1707, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4281"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(508, 269, 46, 58)
+margin = Rect2(240, 193, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4283"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(604, 269, 46, 58)
+margin = Rect2(240, 193, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4285"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(872, 894, 46, 43)
+margin = Rect2(240, 194, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4287"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(968, 894, 46, 43)
+margin = Rect2(240, 194, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4289"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4291"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4293"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4295"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(290, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4297"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(386, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4299"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(482, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4301"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(504, 389, 46, 57)
+margin = Rect2(240, 195, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4303"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(700, 269, 45, 58)
+margin = Rect2(256, 194, 1707, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4305"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(510, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4307"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(794, 269, 61, 58)
+margin = Rect2(271, 208, 1691, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4309"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(920, 269, 46, 58)
+margin = Rect2(271, 208, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4311"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(606, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4313"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(702, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4315"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(582, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4278"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(462, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4280"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(461, 269, 45, 58)
+margin = Rect2(256, 193, 1707, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4282"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(556, 269, 46, 58)
+margin = Rect2(240, 193, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4284"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(652, 269, 46, 58)
+margin = Rect2(240, 193, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4286"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(920, 894, 46, 43)
+margin = Rect2(240, 194, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4288"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1016, 894, 46, 43)
+margin = Rect2(240, 194, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4290"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4292"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(146, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4294"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(242, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4296"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(338, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4298"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(434, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4300"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(530, 985, 46, 42)
+margin = Rect2(240, 195, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4302"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(552, 389, 46, 57)
+margin = Rect2(240, 195, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4304"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(747, 269, 45, 58)
+margin = Rect2(256, 194, 1707, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4306"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(558, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4308"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(857, 269, 61, 58)
+margin = Rect2(271, 208, 1691, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4310"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(968, 269, 46, 58)
+margin = Rect2(271, 208, 1706, 334)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4312"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(654, 848, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4314"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(750, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4316"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(630, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4043"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(931, 613, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4045"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1027, 613, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4047"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1123, 613, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4049"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1219, 613, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4051"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(990, 143, 46, 60)
+margin = Rect2(271, 189, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4053"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4055"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(290, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4057"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(386, 143, 46, 61)
+margin = Rect2(271, 187, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4059"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1131, 75, 46, 62)
+margin = Rect2(271, 186, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4061"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(648, 562, 46, 47)
+margin = Rect2(271, 200, 1706, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4063"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1227, 75, 46, 62)
+margin = Rect2(271, 185, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4065"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 143, 46, 62)
+margin = Rect2(271, 185, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4067"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(441, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4069"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(537, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4071"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(633, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4073"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(729, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4075"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(825, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4077"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 143, 46, 62)
+margin = Rect2(271, 186, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4079"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(482, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4081"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 661, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4083"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 661, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4085"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(263, 802, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4087"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(698, 894, 46, 43)
+margin = Rect2(271, 209, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4089"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 330, 46, 57)
+margin = Rect2(271, 209, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4091"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4093"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4095"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(290, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4097"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(386, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4099"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(482, 330, 46, 57)
+margin = Rect2(271, 209, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4101"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(359, 802, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4103"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(455, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4105"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(551, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4107"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(647, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4109"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(743, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4111"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 661, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4113"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(290, 661, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4115"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1086, 143, 46, 60)
+margin = Rect2(271, 190, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4117"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1182, 143, 46, 60)
+margin = Rect2(271, 189, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4119"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(578, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4121"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(674, 143, 46, 61)
+margin = Rect2(271, 187, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4044"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(979, 613, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4046"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1075, 613, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4048"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1171, 613, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4050"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1267, 613, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4052"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1038, 143, 46, 60)
+margin = Rect2(271, 189, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4054"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(242, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4056"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(338, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4058"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(434, 143, 46, 61)
+margin = Rect2(271, 187, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4060"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1179, 75, 46, 62)
+margin = Rect2(271, 186, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4062"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(696, 562, 46, 47)
+margin = Rect2(271, 200, 1706, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4064"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1275, 75, 46, 62)
+margin = Rect2(271, 185, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4066"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 143, 46, 62)
+margin = Rect2(271, 185, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4068"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(489, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4070"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(585, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4072"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(681, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4074"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(777, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4076"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(873, 75, 46, 63)
+margin = Rect2(271, 184, 1706, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4078"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(146, 143, 46, 62)
+margin = Rect2(271, 186, 1706, 330)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4080"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(530, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4082"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 661, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4084"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(146, 661, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4086"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(311, 802, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4088"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(746, 894, 46, 43)
+margin = Rect2(271, 209, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4090"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 330, 46, 57)
+margin = Rect2(271, 209, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4092"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(146, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4094"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(242, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4096"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(338, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4098"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(434, 330, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4100"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(530, 330, 46, 57)
+margin = Rect2(271, 209, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4102"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(407, 802, 46, 44)
+margin = Rect2(271, 208, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4104"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(503, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4106"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(599, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4108"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(695, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4110"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(791, 802, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4112"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(242, 661, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4114"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(338, 661, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4116"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1134, 143, 46, 60)
+margin = Rect2(271, 190, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4118"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1230, 143, 46, 60)
+margin = Rect2(271, 189, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4120"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(626, 143, 46, 61)
+margin = Rect2(271, 188, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4122"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(722, 143, 46, 61)
+margin = Rect2(271, 187, 1706, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4380"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(554, 1111, 25, 6)
+margin = Rect2(230, 293, 1727, 386)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4317"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(600, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4319"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1064, 894, 46, 43)
+margin = Rect2(271, 224, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4321"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(578, 985, 46, 42)
+margin = Rect2(271, 225, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4323"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(674, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4325"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(770, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4327"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(866, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4329"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(962, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4331"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1058, 985, 46, 42)
+margin = Rect2(271, 225, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4333"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1154, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4335"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(985, 1029, 46, 40)
+margin = Rect2(271, 228, 1706, 352)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4337"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(307, 506, 46, 54)
+margin = Rect2(271, 215, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4339"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(787, 506, 46, 53)
+margin = Rect2(271, 216, 1706, 339)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4341"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1113, 506, 46, 51)
+margin = Rect2(271, 220, 1706, 341)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4343"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(182, 562, 45, 48)
+margin = Rect2(257, 226, 1707, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4345"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1250, 985, 63, 42)
+margin = Rect2(245, 235, 1689, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4347"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(71, 613, 25, 46)
+margin = Rect2(255, 236, 1727, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4349"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 1073, 32, 36)
+margin = Rect2(214, 249, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4351"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(70, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4353"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(138, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4355"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(206, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4357"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(274, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4359"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(342, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4361"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(426, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4363"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(510, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4365"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(594, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4367"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(678, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4369"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(762, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4371"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(846, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4375"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1084, 1073, 26, 32)
+margin = Rect2(225, 253, 1726, 360)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4377"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(678, 708, 47, 45)
+margin = Rect2(227, 255, 1705, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4378"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(261, 1111, 46, 26)
+margin = Rect2(225, 270, 1706, 366)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4381"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(464, 1111, 46, 21)
+margin = Rect2(225, 278, 1706, 371)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4318"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(648, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4320"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1112, 894, 46, 43)
+margin = Rect2(271, 224, 1706, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4322"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(626, 985, 46, 42)
+margin = Rect2(271, 225, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4324"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(722, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4326"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(818, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4328"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(914, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4330"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1010, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4332"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1106, 985, 46, 42)
+margin = Rect2(271, 225, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4334"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1202, 985, 46, 42)
+margin = Rect2(271, 226, 1706, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4336"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1033, 1029, 46, 40)
+margin = Rect2(271, 228, 1706, 352)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4338"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(355, 506, 46, 54)
+margin = Rect2(271, 215, 1706, 338)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4340"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(835, 506, 46, 53)
+margin = Rect2(271, 216, 1706, 339)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4342"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1161, 506, 46, 51)
+margin = Rect2(271, 220, 1706, 341)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4344"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(229, 562, 45, 48)
+margin = Rect2(257, 226, 1707, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4346"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 1029, 63, 42)
+margin = Rect2(245, 235, 1689, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4348"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 613, 25, 46)
+margin = Rect2(255, 236, 1727, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4350"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(36, 1073, 32, 36)
+margin = Rect2(214, 249, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4352"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(104, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4354"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(172, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4356"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(240, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4358"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(308, 1073, 32, 36)
+margin = Rect2(215, 247, 1720, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4360"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(384, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4362"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(468, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4364"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(552, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4366"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(636, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4368"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(720, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4370"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(804, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4372"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(888, 1073, 40, 36)
+margin = Rect2(215, 247, 1712, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4373"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1259, 1029, 32, 37)
+margin = Rect2(215, 242, 1720, 355)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4374"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1055, 1073, 27, 33)
+margin = Rect2(224, 242, 1725, 359)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4376"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1112, 1073, 26, 32)
+margin = Rect2(225, 253, 1726, 360)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch4_2600"]
+atlas = ExtResource("gourmand_logo_watch4_0")
+region = Rect2(192, 707, 47, 45)
+margin = Rect2(227, 255, 1705, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4379"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(309, 1111, 46, 26)
+margin = Rect2(225, 270, 1706, 366)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch4_2605"]
+atlas = ExtResource("gourmand_logo_watch4_0")
+region = Rect2(813, 1112, 46, 21)
+margin = Rect2(225, 278, 1706, 371)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4382"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(767, 448, 46, 55)
+margin = Rect2(271, 200, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4384"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(744, 562, 45, 47)
+margin = Rect2(275, 160, 1707, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4386"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(67, 1029, 42, 42)
+margin = Rect2(290, 135, 1710, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4388"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1160, 894, 40, 43)
+margin = Rect2(290, 123, 1712, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4390"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1244, 894, 52, 43)
+margin = Rect2(280, 124, 1700, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4392"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(155, 1029, 37, 42)
+margin = Rect2(283, 136, 1715, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4394"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1209, 506, 36, 49)
+margin = Rect2(286, 133, 1716, 343)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4396"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(125, 613, 33, 46)
+margin = Rect2(279, 158, 1719, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4398"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(56, 940, 44, 43)
+margin = Rect2(268, 169, 1708, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4400"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(798, 848, 33, 44)
+margin = Rect2(279, 165, 1719, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4402"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(868, 848, 33, 44)
+margin = Rect2(277, 163, 1719, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4404"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(727, 708, 33, 45)
+margin = Rect2(274, 161, 1719, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4406"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(195, 613, 43, 46)
+margin = Rect2(272, 159, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4408"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(285, 613, 43, 46)
+margin = Rect2(272, 158, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4410"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(375, 613, 43, 46)
+margin = Rect2(272, 158, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4412"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(465, 613, 43, 46)
+margin = Rect2(272, 159, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4414"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 562, 43, 49)
+margin = Rect2(272, 163, 1709, 343)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4416"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(92, 562, 43, 49)
+margin = Rect2(272, 163, 1709, 343)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4418"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(276, 562, 43, 48)
+margin = Rect2(271, 165, 1709, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4420"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(366, 562, 43, 48)
+margin = Rect2(270, 166, 1709, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4422"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(555, 613, 33, 46)
+margin = Rect2(280, 168, 1719, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4424"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1081, 1029, 45, 39)
+margin = Rect2(278, 159, 1707, 353)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4426"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(863, 448, 33, 55)
+margin = Rect2(285, 140, 1719, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4428"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(986, 207, 46, 59)
+margin = Rect2(279, 126, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4430"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1053, 75, 37, 63)
+margin = Rect2(285, 113, 1715, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4432"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(456, 562, 39, 48)
+margin = Rect2(282, 120, 1713, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4434"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(838, 562, 42, 47)
+margin = Rect2(280, 147, 1710, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4436"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(797, 708, 44, 45)
+margin = Rect2(275, 179, 1708, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4438"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(933, 448, 46, 55)
+margin = Rect2(271, 213, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4440"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(696, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4442"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(938, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4444"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(889, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4383"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(815, 448, 46, 55)
+margin = Rect2(271, 200, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4385"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(791, 562, 45, 47)
+margin = Rect2(275, 160, 1707, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4387"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(111, 1029, 42, 42)
+margin = Rect2(290, 135, 1710, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4389"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1202, 894, 40, 43)
+margin = Rect2(290, 123, 1712, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4391"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 940, 52, 43)
+margin = Rect2(280, 124, 1700, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4393"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(194, 1029, 37, 42)
+margin = Rect2(283, 136, 1715, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4395"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1247, 506, 36, 49)
+margin = Rect2(286, 133, 1716, 343)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4397"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(160, 613, 33, 46)
+margin = Rect2(279, 158, 1719, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4399"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(102, 940, 44, 43)
+margin = Rect2(268, 169, 1708, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4401"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(833, 848, 33, 44)
+margin = Rect2(279, 165, 1719, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4403"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(903, 848, 33, 44)
+margin = Rect2(277, 163, 1719, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4405"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(762, 708, 33, 45)
+margin = Rect2(274, 161, 1719, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4407"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(240, 613, 43, 46)
+margin = Rect2(272, 159, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4409"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(330, 613, 43, 46)
+margin = Rect2(272, 158, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4411"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(420, 613, 43, 46)
+margin = Rect2(272, 158, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4413"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(510, 613, 43, 46)
+margin = Rect2(272, 159, 1709, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4415"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(47, 562, 43, 49)
+margin = Rect2(272, 163, 1709, 343)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4417"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(137, 562, 43, 49)
+margin = Rect2(272, 163, 1709, 343)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4419"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(321, 562, 43, 48)
+margin = Rect2(271, 165, 1709, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4421"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(411, 562, 43, 48)
+margin = Rect2(270, 166, 1709, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4423"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(590, 613, 33, 46)
+margin = Rect2(280, 168, 1719, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4425"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1128, 1029, 45, 39)
+margin = Rect2(278, 159, 1707, 353)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4427"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(898, 448, 33, 55)
+margin = Rect2(285, 140, 1719, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4429"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1034, 207, 46, 59)
+margin = Rect2(279, 126, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4431"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1092, 75, 37, 63)
+margin = Rect2(285, 113, 1715, 329)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4433"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(497, 562, 39, 48)
+margin = Rect2(282, 120, 1713, 344)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4435"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(882, 562, 42, 47)
+margin = Rect2(280, 147, 1710, 345)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4437"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(843, 708, 44, 45)
+margin = Rect2(275, 179, 1708, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4439"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(981, 448, 46, 55)
+margin = Rect2(271, 213, 1706, 337)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4441"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(744, 389, 46, 57)
+margin = Rect2(271, 210, 1706, 335)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4443"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(986, 848, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4445"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(937, 708, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4023"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(224, 1111, 16, 26)
+margin = Rect2(280, 199, 1736, 366)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4026"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(25, 1111, 19, 30)
+margin = Rect2(280, 179, 1733, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4029"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1160, 1073, 18, 31)
+margin = Rect2(280, 166, 1734, 361)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4032"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(46, 1111, 17, 30)
+margin = Rect2(280, 159, 1735, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4036"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(156, 1111, 18, 28)
+margin = Rect2(279, 164, 1734, 364)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4038"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(242, 1111, 17, 26)
+margin = Rect2(275, 182, 1735, 366)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4040"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(415, 1111, 17, 22)
+margin = Rect2(268, 214, 1735, 370)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4013"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(524, 894, 43, 43)
+margin = Rect2(271, 208, 1709, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4015"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(722, 940, 40, 42)
+margin = Rect2(270, 208, 1712, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4017"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1175, 1029, 40, 37)
+margin = Rect2(271, 213, 1712, 355)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4019"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1036, 562, 40, 46)
+margin = Rect2(271, 206, 1712, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4021"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(735, 613, 40, 45)
+margin = Rect2(271, 208, 1712, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4024"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(771, 1029, 40, 40)
+margin = Rect2(271, 190, 1712, 352)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4027"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(614, 894, 40, 43)
+margin = Rect2(271, 166, 1712, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4030"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(819, 613, 40, 45)
+margin = Rect2(271, 157, 1712, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4033"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1120, 562, 40, 46)
+margin = Rect2(271, 152, 1712, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4014"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(569, 894, 43, 43)
+margin = Rect2(271, 208, 1709, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4016"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(764, 940, 40, 42)
+margin = Rect2(270, 208, 1712, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4018"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1217, 1029, 40, 37)
+margin = Rect2(271, 213, 1712, 355)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4020"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1078, 562, 40, 46)
+margin = Rect2(271, 206, 1712, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4022"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(777, 613, 40, 45)
+margin = Rect2(271, 208, 1712, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4025"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(813, 1029, 40, 40)
+margin = Rect2(271, 190, 1712, 352)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4028"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(656, 894, 40, 43)
+margin = Rect2(271, 166, 1712, 349)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4031"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(861, 613, 40, 45)
+margin = Rect2(271, 157, 1712, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4034"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1162, 562, 40, 46)
+margin = Rect2(271, 152, 1712, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4035"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1204, 562, 40, 46)
+margin = Rect2(271, 150, 1712, 346)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4037"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(903, 613, 26, 45)
+margin = Rect2(271, 157, 1726, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4039"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(617, 1029, 26, 41)
+margin = Rect2(271, 178, 1726, 351)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4041"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(357, 1111, 39, 24)
+margin = Rect2(258, 214, 1713, 368)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4042"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(65, 1111, 26, 30)
+margin = Rect2(258, 257, 1726, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4528"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(2, 894, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4530"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(626, 755, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4532"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(770, 143, 61, 61)
+margin = Rect2(256, 203, 1691, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4534"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(896, 143, 45, 61)
+margin = Rect2(256, 203, 1707, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4536"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(126, 207, 47, 60)
+margin = Rect2(273, 204, 1705, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4538"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(224, 207, 48, 60)
+margin = Rect2(277, 205, 1704, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4540"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(722, 755, 48, 45)
+margin = Rect2(279, 206, 1704, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4542"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(822, 755, 47, 45)
+margin = Rect2(273, 206, 1705, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4544"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(324, 207, 46, 60)
+margin = Rect2(271, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4546"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(920, 755, 61, 45)
+margin = Rect2(256, 205, 1691, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4548"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(420, 207, 46, 60)
+margin = Rect2(271, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4550"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(516, 207, 46, 60)
+margin = Rect2(271, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4552"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(612, 207, 61, 60)
+margin = Rect2(272, 205, 1691, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4554"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(738, 207, 61, 60)
+margin = Rect2(271, 205, 1691, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4556"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 269, 46, 59)
+margin = Rect2(271, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4558"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1046, 755, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4560"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 894, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4529"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(50, 894, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4531"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(674, 755, 46, 45)
+margin = Rect2(271, 205, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4533"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(833, 143, 61, 61)
+margin = Rect2(256, 203, 1691, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4535"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(943, 143, 45, 61)
+margin = Rect2(256, 203, 1707, 331)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4537"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(175, 207, 47, 60)
+margin = Rect2(273, 204, 1705, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4539"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(274, 207, 48, 60)
+margin = Rect2(277, 205, 1704, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4541"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(772, 755, 48, 45)
+margin = Rect2(279, 206, 1704, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4543"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(871, 755, 47, 45)
+margin = Rect2(273, 206, 1705, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4545"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(372, 207, 46, 60)
+margin = Rect2(271, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4547"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(983, 755, 61, 45)
+margin = Rect2(256, 205, 1691, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4549"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(468, 207, 46, 60)
+margin = Rect2(271, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4551"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(564, 207, 46, 60)
+margin = Rect2(271, 205, 1706, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4553"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(675, 207, 61, 60)
+margin = Rect2(272, 205, 1691, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4555"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(801, 207, 61, 60)
+margin = Rect2(271, 205, 1691, 332)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4557"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(98, 269, 46, 59)
+margin = Rect2(271, 206, 1706, 333)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4559"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(1094, 755, 46, 45)
+margin = Rect2(271, 206, 1706, 347)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="logo_watch7_4561"]
+atlas = ExtResource("gourmand_logo_watch7_0")
+region = Rect2(146, 894, 46, 44)
+margin = Rect2(271, 207, 1706, 348)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4141")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4144")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4145")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4216")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4144")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"attack1",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4123")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4125")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4127")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4129")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4131")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4133")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4135")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4137")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4139")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4142")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4146")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4148")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4150")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4152")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4154")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4156")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4158")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4160")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4162")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4164")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4166")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4168")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4170")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4172")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4174")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4176")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4178")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4180")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4182")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4182")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4182")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4184")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4186")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4188")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4190")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4192")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4194")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4196")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4198")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4200")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4202")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4204")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4206")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4208")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4210")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4212")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4214")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4217")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4219")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4221")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4223")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4225")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4227")
+}],
+"loop": 0,
+"name": &"attack1+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4124")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4126")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4128")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4130")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4132")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4134")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4136")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4138")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4140")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4143")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4147")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4149")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4151")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4153")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4155")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4157")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4159")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4161")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4163")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4165")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4167")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4169")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4171")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4173")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4175")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4177")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4179")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4181")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4183")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4183")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4183")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4185")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4187")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4189")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4191")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4193")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4195")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4197")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4199")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4201")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4203")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4205")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4207")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4209")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4211")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4213")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4215")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4218")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4220")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4222")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4224")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4226")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4228")
+}],
+"loop": 0,
+"name": &"attack1-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"attack2",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4123")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4229")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4231")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4233")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4235")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4137")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4237")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4239")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4241")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4243")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4245")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4247")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4249")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4251")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4253")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4255")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4257")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4259")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4261")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4263")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4265")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4267")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4269")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4271")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4273")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4275")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4123")
+}],
+"loop": 0,
+"name": &"attack2+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4124")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4230")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4232")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4234")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4236")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4138")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4238")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4240")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4242")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4244")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4246")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4248")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4250")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4252")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4254")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4256")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4258")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4260")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4262")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4264")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4266")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4268")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4270")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4272")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4274")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4276")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4124")
+}],
+"loop": 0,
+"name": &"attack2-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"defend",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4494")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4496")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4498")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4500")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4502")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4504")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4506")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4508")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4510")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4512")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4514")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4516")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4518")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4520")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4522")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4524")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4526")
+}],
+"loop": 0,
+"name": &"defend+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4495")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4497")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4499")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4501")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4503")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4505")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4507")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4509")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4511")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4513")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4515")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4517")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4519")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4521")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4523")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4525")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4527")
+}],
+"loop": 0,
+"name": &"defend-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"defenseIdle",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4446")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4448")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4450")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4452")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4454")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4456")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4458")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4460")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4462")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4464")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4466")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4468")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4462")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4470")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4446")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4472")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4474")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4476")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4478")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4480")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4482")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4484")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4486")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4488")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4490")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4492")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4446")
+}],
+"loop": 1,
+"name": &"defenseIdle+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4447")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4449")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4451")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4453")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4455")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4457")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4459")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4461")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4463")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4465")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4467")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4469")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4463")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4471")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4447")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4473")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4475")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4477")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4479")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4481")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4483")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4485")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4487")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4489")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4491")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4493")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4447")
+}],
+"loop": 1,
+"name": &"defenseIdle-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3971")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3973")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3975")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3977")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3979")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3981")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3984")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3987")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3990")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3993")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3996")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3999")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4002")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4005")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}],
+"loop": 0,
+"name": &"enter",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3982")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3985")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3988")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3991")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3994")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3997")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4000")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4003")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4006")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4009")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4011")
+}],
+"loop": 0,
+"name": &"enter+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3972")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3974")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3976")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3978")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3980")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3983")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3986")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3989")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3992")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3995")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3998")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4001")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4004")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4007")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4010")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4012")
+}],
+"loop": 0,
+"name": &"enter-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"hitted",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4277")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4279")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4281")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4283")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4285")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4287")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4289")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4291")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4293")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4295")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4297")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4299")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4301")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4303")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4305")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4307")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4309")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4311")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4313")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4315")
+}],
+"loop": 0,
+"name": &"hitted+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4278")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4280")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4282")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4284")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4286")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4288")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4290")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4292")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4294")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4296")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4298")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4300")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4302")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4304")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4306")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4308")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4310")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4312")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4314")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4316")
+}],
+"loop": 0,
+"name": &"hitted-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4043")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4045")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4047")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4049")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4051")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4053")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4055")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4057")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4059")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4061")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4063")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4065")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4067")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4069")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4071")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4073")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4075")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4063")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4077")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4079")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4081")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4083")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4085")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4087")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4089")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4091")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4093")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4095")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4097")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4099")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4101")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4103")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4105")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4107")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4109")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4043")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4111")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4113")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4115")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4117")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4119")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4121")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4059")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4061")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4063")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4065")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4067")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4069")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4071")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4073")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4075")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4063")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4077")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4079")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4081")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4083")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4085")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4087")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4089")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4091")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4093")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4095")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4097")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4099")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4101")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4103")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4105")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4107")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4109")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4043")
+}],
+"loop": 1,
+"name": &"idle+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4044")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4046")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4048")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4050")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4052")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4054")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4056")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4058")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4060")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4062")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4064")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4066")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4068")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4070")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4072")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4074")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4076")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4064")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4078")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4080")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4082")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4084")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4086")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4088")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4090")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4092")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4094")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4096")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4098")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4100")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4102")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4104")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4106")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4108")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4110")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4044")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4112")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4114")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4116")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4118")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4120")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4122")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4060")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4062")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4064")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4066")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4068")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4070")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4072")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4074")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4076")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4064")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4078")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4080")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4082")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4084")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4086")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4088")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4090")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4092")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4094")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4096")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4098")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4100")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4102")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4104")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4106")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4108")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4110")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4044")
+}],
+"loop": 1,
+"name": &"idle-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"idlePoison",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4043")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4045")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4047")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4049")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4051")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4053")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4055")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4057")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4059")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4061")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4063")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4065")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4067")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4069")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4071")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4073")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4075")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4063")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4077")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4079")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4081")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4083")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4085")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4087")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4089")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4091")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4093")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4095")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4097")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4099")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4101")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4103")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4105")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4107")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4109")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4043")
+}],
+"loop": 1,
+"name": &"idlePoison+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4044")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4046")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4048")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4050")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4052")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4054")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4056")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4058")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4060")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4062")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4064")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4066")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4068")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4070")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4072")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4074")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4076")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4064")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4078")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4080")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4082")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4084")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4086")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4088")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4090")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4092")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4094")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4096")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4098")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4100")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4102")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4104")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4106")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4108")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4110")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4044")
+}],
+"loop": 1,
+"name": &"idlePoison-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4380")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"killed",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4317")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4319")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4321")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4323")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4325")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4327")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4329")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4331")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4333")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4335")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4337")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4337")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4339")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4341")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4343")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4345")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4347")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4349")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4351")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4353")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4355")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4357")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4359")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4361")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4363")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4365")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4365")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4365")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4365")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4363")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4367")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4369")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4371")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4375")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4377")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4378")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4381")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"killed+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4318")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4320")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4322")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4324")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4326")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4328")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4330")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4332")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4334")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4336")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4338")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4338")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4340")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4342")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4344")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4346")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4348")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4350")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4352")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4354")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4356")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4358")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4360")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4362")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4364")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4366")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4366")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4366")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4366")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4364")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4368")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4370")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4372")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4373")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4374")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4376")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch4_2600")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4379")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch4_2605")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"killed-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"miss",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4382")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4384")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4386")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4388")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4390")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4392")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4394")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4396")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4398")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4400")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4402")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4404")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4406")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4408")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4410")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4410")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4412")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4412")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4412")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4412")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4414")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4416")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4418")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4420")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4422")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4424")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4426")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4428")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4430")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4432")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4434")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4436")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4438")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4440")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4442")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4444")
+}],
+"loop": 0,
+"name": &"miss+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4383")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4385")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4387")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4389")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4391")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4393")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4395")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4397")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4399")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4401")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4403")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4405")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4407")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4409")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4411")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4411")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4413")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4413")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4413")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4413")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4415")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4417")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4419")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4421")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4423")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4425")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4427")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4429")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4431")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4433")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4435")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4437")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4439")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4441")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4443")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4445")
+}],
+"loop": 0,
+"name": &"miss-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4008")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4023")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4026")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4029")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4032")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3979")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4036")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4038")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4040")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_3971")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"out",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4011")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4013")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4015")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4017")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4019")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4021")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4024")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4027")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4030")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4033")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"out+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4012")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4014")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4016")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4018")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4020")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4022")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4025")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4028")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4031")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4034")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4035")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4037")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4039")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4041")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4042")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"out-",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"poisonHitted",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4528")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4530")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4532")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4534")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4536")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4538")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4540")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4542")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4544")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4546")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4548")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4550")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4552")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4554")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4556")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4558")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4560")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4528")
+}],
+"loop": 0,
+"name": &"poisonHitted+",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4529")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4531")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4533")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4535")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4537")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4539")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4541")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4543")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4545")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4547")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4549")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4551")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4553")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4555")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4557")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4559")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4561")
+}, {
+"duration": 1.0,
+"texture": SubResource("logo_watch7_4529")
+}],
+"loop": 0,
+"name": &"poisonHitted-",
+"speed": 30.0
+}]

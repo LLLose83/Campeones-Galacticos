@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="AlienViewData" format=3]
+
+[ext_resource type="Script" path="res://data/schema/alien_animation_data.gd" id="schema_alien_animation_data"]
+[ext_resource type="Script" path="res://data/schema/alien_view_data.gd" id="schema_alien_view_data"]
+
+[sub_resource type="Resource" id="animation_enter"]
+script = ExtResource("schema_alien_animation_data")
+name = &"enter"
+frame_count = 49
+impact_frames = PackedInt32Array()
+end_frame = 49
+end_event = &"enterEnd"
+
+[sub_resource type="Resource" id="animation_out"]
+script = ExtResource("schema_alien_animation_data")
+name = &"out"
+frame_count = 17
+impact_frames = PackedInt32Array()
+end_frame = 17
+end_event = &"outEnd"
+
+[sub_resource type="Resource" id="animation_idle"]
+script = ExtResource("schema_alien_animation_data")
+name = &"idle"
+frame_count = 70
+loops = true
+impact_frames = PackedInt32Array()
+
+[sub_resource type="Resource" id="animation_idlePoison"]
+script = ExtResource("schema_alien_animation_data")
+name = &"idlePoison"
+frame_count = 36
+loops = true
+impact_frames = PackedInt32Array()
+
+[sub_resource type="Resource" id="animation_attack1"]
+script = ExtResource("schema_alien_animation_data")
+name = &"attack1"
+frame_count = 73
+impact_frames = PackedInt32Array(33)
+end_frame = 73
+end_event = &"attackEnd"
+
+[sub_resource type="Resource" id="animation_attack3"]
+script = ExtResource("schema_alien_animation_data")
+name = &"attack3"
+frame_count = 27
+impact_frames = PackedInt32Array(13)
+end_frame = 27
+end_event = &"attackEnd"
+
+[sub_resource type="Resource" id="animation_hitted"]
+script = ExtResource("schema_alien_animation_data")
+name = &"hitted"
+frame_count = 20
+impact_frames = PackedInt32Array()
+end_frame = 20
+end_event = &"hitEnd"
+
+[sub_resource type="Resource" id="animation_killed"]
+script = ExtResource("schema_alien_animation_data")
+name = &"killed"
+frame_count = 51
+impact_frames = PackedInt32Array()
+end_frame = 51
+end_event = &"killEnd"
+
+[sub_resource type="Resource" id="animation_miss"]
+script = ExtResource("schema_alien_animation_data")
+name = &"miss"
+frame_count = 36
+impact_frames = PackedInt32Array()
+end_frame = 36
+end_event = &"missEnd"
+
+[sub_resource type="Resource" id="animation_defenseIdle"]
+script = ExtResource("schema_alien_animation_data")
+name = &"defenseIdle"
+frame_count = 27
+loops = true
+impact_frames = PackedInt32Array()
+
+[sub_resource type="Resource" id="animation_defend"]
+script = ExtResource("schema_alien_animation_data")
+name = &"defend"
+frame_count = 18
+impact_frames = PackedInt32Array()
+end_frame = 18
+end_event = &"hitEnd"
+
+[sub_resource type="Resource" id="animation_poisonHitted"]
+script = ExtResource("schema_alien_animation_data")
+name = &"poisonHitted"
+frame_count = 18
+impact_frames = PackedInt32Array()
+end_frame = 18
+end_event = &"hitEnd"
+
+[resource]
+script = ExtResource("schema_alien_view_data")
+frames_path = "res://assets/sprites/aliens/conductoid/conductoid_frames.tres"
+watch_logo_paths = Dictionary[StringName, String]({
+&"Watch1": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch1.tres",
+&"Watch2": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch2.tres",
+&"Watch3": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch3.tres",
+&"Watch4": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch4.tres",
+&"Watch5": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch5.tres",
+&"Watch6": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch6.tres",
+&"Watch7": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch7.tres",
+&"Watch8": "res://assets/sprites/aliens/conductoid/conductoid_logo_watch8.tres"
+})
+origin = Vector2(312, 472)
+labels = Dictionary[StringName, StringName]({
+&"attack1": &"attack1",
+&"attack2": &"attack1",
+&"attack3": &"attack3",
+&"attack4": &"attack3",
+&"defend": &"defend",
+&"defenseIdle": &"defenseIdle",
+&"enter": &"enter",
+&"hitted": &"hitted",
+&"idle": &"idle",
+&"idlePoison": &"idlePoison",
+&"killed": &"killed",
+&"miss": &"miss",
+&"out": &"out",
+&"poisonHitted": &"poisonHitted"
+})
+animations = Array[ExtResource("schema_alien_animation_data")]([SubResource("animation_enter"), SubResource("animation_out"), SubResource("animation_idle"), SubResource("animation_idlePoison"), SubResource("animation_attack1"), SubResource("animation_attack3"), SubResource("animation_hitted"), SubResource("animation_killed"), SubResource("animation_miss"), SubResource("animation_defenseIdle"), SubResource("animation_defend"), SubResource("animation_poisonHitted")])

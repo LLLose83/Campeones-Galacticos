@@ -280,8 +280,9 @@ func _load_single(relative_path: String, type: Script) -> Resource:
 
 #region Validación
 
-## Comprueba que las referencias entre contenidos apuntan a contenido registrado y que cada efecto
-## tiene el script de su comportamiento (D-039).
+## Comprueba que las referencias entre contenidos apuntan a contenido registrado, que cada efecto
+## tiene el script de su comportamiento (D-039) y que existen las animaciones de cada alien que
+## las indica (D-041; no se cargan aquí, solo al usarlas).
 func _validate() -> void:
 	for effect: EffectData in _effect_list:
 		if not EffectBehaviors.exists(effect.behavior):
@@ -289,6 +290,8 @@ func _validate() -> void:
 	for alien: AlienData in _alien_list:
 		if alien.skills.is_empty():
 			_errors.append("el alien %s no tiene habilidades." % alien.id)
+		if alien.has_view() and not ResourceLoader.exists(alien.view_path):
+			_errors.append("el alien %s indica unas animaciones que no existen: %s." % [alien.id, alien.view_path])
 		for skill: SkillData in alien.skills:
 			if skill == null:
 				_errors.append("el alien %s tiene una habilidad vacía." % alien.id)

@@ -45,7 +45,11 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-037 | 2026-10-29 | **Módulo de fórmulas:** `GameFormulas` (clase abstracta) declara todas las fórmulas y `OriginalFormulas` implementa las del original con su aritmética exacta (D-010). El script se elige en `BalanceData.formulas_script`. Para cambiar una fórmula se crea un script que extienda `OriginalFormulas` y se indica en `balance.tres`. Si el script indicado no sirve, se usan las del original con un aviso | Aplica D-010: paridad exacta y fórmulas que se pueden sustituir sin tocar el combate ni la progresión. Comprobado contra una reimplementación independiente en Python hecha a partir de `config.json` (50 106 casos, sin diferencias) |
 | D-038 | 2026-10-29 | **Perfil y progresión:** `PlayerProfile` solo guarda el estado de la partida y define su formato de guardado (`to_dict` y `from_dict`). Las reglas que lo cambian están en módulos sin estado: `Progression`, `Training`, `Shop`, `Rewards`, `RivalGenerator`, `QuickBattle`, `TournamentRules` y `TournamentRun`. Niveles y stats no se guardan: se calculan con la XP. Añadir un alien que ya se tiene no lo duplica. La pelea usa el inventario del perfil, así que lo gastado se gasta de verdad, como en el original | Principio 2: estado serializable y reglas que se prueban por separado. El formato queda listo para el guardado del hito 6 (D-024) |
 | D-039 | 2026-10-30 | **Efectos:** cada `EffectData` indica su comportamiento por id, y el script de ese comportamiento está en `res://logic/effects/<id>.gd` (por convención, sin registrarlo en ninguna lista). Son 24 comportamientos, apoyados en tres bases comunes: cambio de stat, PV en cada turno y acción bloqueada. Una clase base aplica las reglas generales del original: efecto único, bloqueos entre efectos y probabilidad. El estado de cada efecto aplicado vive en `BattleEffect`. El catálogo comprueba al cargar que cada efecto tiene su script. Detalle abajo | Principio 1: un efecto nuevo que reutiliza un comportamiento es solo un `.tres`; uno con lógica nueva añade un script con la interfaz común. Reproduce el código de las clases `Effect_*` del original |
-| D-040 | 2026-10-30 | **Motor de combate:** `BattleEngine` reproduce la máquina de estados del original (`Battle` y `BattleState_*`) y consume el azar en el mismo orden. `BattleRunner` lo conecta con un `InputProvider` por jugador y, si se le pide, espera a que la escena muestre cada tanda de eventos. La IA usa su propio generador aleatorio. Si un jugador no puede atacar, defender ni cambiar de alien, se le ofrece pasar el turno; a la IA, antes, el objeto de emergencia de D-015, una vez por turno. Detalle abajo | Aplica D-025. Con la misma semilla y las mismas decisiones, la pelea se repite igual: así se puede simular, probar y, en la Fase 6, sincronizar por red |
+| D-040 | 2026-10-30 | **Motor de combate:** `BattleEngine` reproduce la máquina de estados del original (`Battle` y `BattleState_*`) y consume el azar en el mismo orden. `BattleRunner` lo conecta con un `InputProvider` por jugador y, si se le pide, espera a que la escena muestre cada tanda de eventos. La IA usa su propio generador aleatorio. Si un jugador no puede atacar, defender ni cambiar de alien, se le ofrece pasar el turno; a la IA, antes, el objeto de emergencia de D-015, una vez por turno. Detalle abajo | Aplica D-025. Con la misma semilla y las mismas decisiones, la pelea se repite igual: así se puede simular, probar y, en la Fase 6, sincronizar por red. Las 6 diferencias con el original las aprobó el director el 2026-10-30 |
+| D-041 | 2026-10-30 | **Animaciones de los aliens:** para cada alien se genera una SWF con los 14 estados de su `AlienView` seguidos (sombra, cuerpo y efectos, con los clips anidados animados y sus `stop()` respetados) y JPEXS la renderiza a escala 2 en un lienzo común a todas sus animaciones. Cada animación va a hojas de sprites recortadas (`SpriteFrames` con `AtlasTexture`), comprimidas para la tarjeta gráfica (BPTC). Duración, repetición, impacto y fin salen del código de cada clip. Los fotogramas se renderizan sin el logo del Omnitrix y, de cada uno de los 8 relojes, se guarda solo lo que añade su logo, que `AlienView` dibuja encima. `AlienData.view_path` apunta al `AlienViewData`, que se carga al usarlo. Los aliens sin arte usan un marcador provisional. Detalle abajo | Aplica D-018 con el método concreto. Renderizar el estado completo conserva la sincronía entre sombra, cuerpo y efectos y la posición de los pies. Guardar las animaciones 8 veces costaría 8 veces más; los recortes del logo son pequeños. Por ruta, al arrancar no se cargan las texturas de todos los aliens |
+| D-042 | 2026-10-30 | **Sonidos:** los 105 sonidos de `sounds.swf` se copian en MP3, sin recodificar y con su nombre original: 10 músicas y bucles en `res://assets/audio/music/` y 95 efectos en `sfx/`. `AudioManager` aplica el volumen como el original: el de `config.xml` (`Volume_<id>`) o el de la habilidad, por el volumen general. La música se repite con el bucle del propio archivo | Con los nombres del código y los datos del original no hace falta ninguna tabla de equivalencias, y sin recodificar no se pierde calidad |
+| D-043 | 2026-10-30 | **Herramienta de importación de assets** (`res://tools/asset_import/asset_import.tscn`, se ejecuta con F6): llama a JPEXS, deja los archivos intermedios en `C:\GC_Remake\extraccion\assets\` (fuera del proyecto, D-008), reutiliza los renders hechos y da siempre el mismo resultado. El render completo (11 aliens × 8 relojes) tarda más de una hora, así que se hace en el entorno de desarrollo, con la misma versión de JPEXS (26.4.0), y se entrega el resultado; la herramienta queda en el proyecto para repetirlo. `extraer_gc.bat` pierde su modo `assets`. Las fuentes del original se extraen solo a la carpeta de trabajo, para la hoja comparativa (D-019): son comerciales y no entran en el proyecto. Detalle abajo | Repetible (D-008) sin que el director tenga que dedicar horas de su equipo. Solo entra en `res://assets/` lo que usa el juego |
+| D-044 | 2026-10-30 | **Fondos e interfaz:** se convierten en escenas de Godot con una herramienta que traduce las líneas de tiempo de Flash (capas, movimientos, filtros y modos de fusión). Se construye en el hito 5 con los fondos de combate y el HUD, y se usa en el hito 6 para las pantallas. En el hito 4 no se copian a `res://assets/` | Los fondos tienen decenas de animaciones superpuestas con filtros y modos de fusión; renderizarlos enteros como vídeo no cabe en memoria y perdería la sensación. Cada pantalla se convierte cuando se construye (D-008: solo lo necesario). Avisado al director al empezar el hito 4 |
 
 ## Pendientes
 
@@ -153,7 +157,7 @@ Para la Fase 1:
 
 - `texts-eng.xml` está en español pese a su nombre: se importa como idioma `es` a `res://data/texts/texts.csv` (columnas `keys` y `es`) con las mismas claves (DISEÑO §2). El marcado de Flash `<P>…</P>` se convierte en saltos de línea.
 - Se excluyen las listas de códigos (`codes-*`, que se rediseñan en la Fase 3) y dos opciones de Flash (`ContextMenuItems`, `frame_label_default`). Quedan 251 textos.
-- B7: el efecto Drain se llama "Drenar" (en el original, "Limpieza", igual que Wipe).
+- B7: el efecto Drain se llama "Drenar" (en el original, "Limpieza", igual que Wipe). Se corrigió porque dos efectos distintos compartían nombre. Las demás erratas del original se mantienen, por ejemplo «GOLPE MULTRIPLE» (decidido por el director el 2026-10-30).
 - Los textos nuevos del remake van en `texts_remake.csv`, que el importador no toca. Por ahora, el nombre y la descripción de las 6 insignias.
 - `AlienRegistry` registra todos los `.translation` de `res://data/texts/` al arrancar y fija el idioma de `GameConfig.default_locale` (`es`). Así no hay que tocar los ajustes del proyecto, y un idioma nuevo (otra columna en los CSV) se registra solo. La elección de idioma en el menú de opciones es de la Fase 2.
 - Godot genera los `.translation` al importar los CSV, por eso no se versionan (`.gitignore`).
@@ -214,4 +218,49 @@ Para la Fase 1:
   - un alien derrotado conserva sus efectos;
   - el alien que entra tras una derrota actúa sin pasar por E1 ni E2.
 - **Herramienta:** el simulador de peleas IA contra IA está en `res://tools/battle_simulator/` y no se exporta (D-021).
+
+### D-041 · Animaciones de los aliens
+
+- **Qué se renderiza.** Los 14 estados de `AlienView`: enter, out, idle, idlePoison, attack1–attack4, hitted, killed, miss, defenseIdle, defend y poisonHitted. Cada estado coloca una sombra y el cuerpo del alien, dos clips que se animan solos. La herramienta crea una SWF con todos los estados seguidos en la línea de tiempo principal, sin color de fondo, y JPEXS la exporta fotograma a fotograma. Así la sombra, el cuerpo y los efectos (fuego, rayos, la entrada del Omnitrix) salen juntos y sincronizados.
+- **Duración y eventos.** Salen del código de cada clip, que JPEXS exporta:
+  - un estado dura hasta el `stop()` del cuerpo, o todo el clip si se repite (reposo, reposo afectado y guardia);
+  - `attackImpact` marca el impacto, y `enterEnd`, `attackEnd`, `hitEnd`, `missEnd`, `outEnd` o `killEnd`, el fin;
+  - los clips que se paran antes que el cuerpo (algunas sombras) se mantienen parados, como en el original.
+
+  El resultado coincide con la tabla de DISEÑO §14.2, y las pruebas lo comprueban.
+- **Estados repetidos.** Si dos etiquetas colocan los mismos clips (por ejemplo attack3 y attack1), se renderiza uno solo y `labels` lleva las dos al mismo. En Aracnochimpance y Nosedeenian algún ataque repetido usa otra copia de la sombra: se renderiza aparte, pero sus fotogramas son idénticos y se guardan una sola vez.
+- **Escala y lienzo.** Escala 2: un píxel por unidad del escenario de 1700 × 1100 (D-028). Una pasada a escala 0,5 mide lo que ocupan todas las animaciones del alien. Ese lienzo, con un margen, es común a todas, y `origin` marca el punto que va en los pies del alien.
+- **Hojas.** Cada fotograma se recorta a su zona visible y va a hojas de hasta 4096 × 4096, una o varias por animación. La `AtlasTexture` de cada fotograma guarda el margen hasta el lienzo, así todos se dibujan con el mismo desplazamiento. Los fotogramas idénticos, también entre animaciones, se guardan una vez. Las hojas se importan comprimidas para la tarjeta gráfica (BPTC en equipos de escritorio): ocupan un byte por píxel en vez de cuatro y no hay diferencias visibles (40,6 dB de PSNR medidos en una hoja de Pyronite).
+- **Logo del Omnitrix.** El original lo pintaba con el fotograma del reloj del jugador o del rival. La herramienta renderiza los fotogramas sin logo y, aparte, con cada uno de los 8 relojes. De cada reloj guarda, en cada fotograma, tres capas sin pérdida que `AlienView` dibuja encima del fotograma sin logo:
+  - una con mezcla normal, donde el logo cubre lo que había detrás;
+  - dos con mezcla aditiva y sustractiva, con la diferencia de color (premultiplicado) donde la cobertura no cambia, y con lo que la capa normal no alcanza en los bordes casi opacos.
+
+  Las capas solo pueden añadir cobertura. En unos pocos píxeles del borde del logo (en Insectoid y en un fotograma de Pyronite), JPEXS dibuja algún reloj cubriendo menos que sin logo; ahí el fotograma toma el píxel del reloj que menos cubre. Así el resultado es exacto con todos los relojes, también en las estelas y los fundidos semitransparentes. Si algún píxel no lo fuera, la herramienta lo cuenta y avisa. Antes de entregar se descartaron dos versiones: con un único recorte encima del fotograma de Watch1 quedaba un rectángulo visible en los fotogramas semitransparentes, y con las capas encima de Watch1 quedaban píxeles inexactos en el borde del logo donde otro reloj cubre menos que Watch1.
+- **Archivos** en `res://assets/sprites/aliens/<alien>/`:
+  - `<alien>_<animación>_<n>.png`: hojas de fotogramas;
+  - `<alien>_frames.tres`: los `SpriteFrames`;
+  - `<alien>_logo_watch<N>.tres` y sus hojas: las capas del logo de cada reloj (animaciones `<estado>`, `<estado>+` y `<estado>-`);
+  - `<alien>_view.tres`: el `AlienViewData`.
+
+  `AlienData.view_path` apunta a este último. El importador de datos lo conserva si se sobrescriben los datos.
+- **Carga.** Por ruta: el catálogo solo comprueba que el archivo existe. Un `AlienViewData` es ligero (duraciones, eventos y rutas) y se puede leer sin cargar imágenes; `AlienView` carga los fotogramas y el logo del reloj al prepararse.
+- **Presentación.** `AlienView` (`res://entities/alien_view/`):
+  - reproduce un estado por su etiqueta del original;
+  - emite `impact` y `finished`, con el evento del original;
+  - se refleja para el rival;
+  - cambia el logo con `set_watch`.
+
+  Sin animaciones dibuja un marcador provisional (una forma de color con el nombre) con duraciones fijas, para que el combate funcione igual con los aliens de la Fase 3.
+
+### D-043 · Herramienta de importación de assets
+
+- **Uso.** Abrir `res://tools/asset_import/asset_import.tscn` y pulsar F6. En el Inspector (nodo raíz) se elige qué importar (aliens, sonidos y fuentes), se puede limitar a algunos aliens y se indican, si hace falta, las carpetas y la ruta de JPEXS. Por defecto busca JPEXS en Archivos de programa y usa `C:\GC_Remake\original\` y `C:\GC_Remake\extraccion\assets\`.
+- **Archivos intermedios**, en `extraccion\assets\`:
+  - `aliens\<alien>\`: el XML de la SWF, su código, la SWF generada por reloj y sus fotogramas renderizados;
+  - `sonidos\` y `sonidos_clases\`: lo que exporta JPEXS antes de copiarlo y la tabla de clases de `sounds.swf`, de donde salen los nombres (los nombres de archivo de JPEXS pierden la ñ en sistemas sin UTF-8);
+  - `fuentes\`: una fuente por familia, la de más caracteres.
+
+  Si los renders ya existen con el tamaño esperado, no se repiten.
+- **Resultado:** las hojas, los `SpriteFrames` y los `AlienViewData` de los aliens, la línea `view_path` de cada alien en `res://data/aliens/`, y los sonidos en `res://assets/audio/`. Repetirla con las mismas SWF da los mismos archivos.
+- **Tiempo:** entre 4 y 16 minutos por alien en un equipo de 2 núcleos, más de una hora los 11 (renderizar 8 relojes es lo más lento); sonidos y fuentes, segundos. Godot comprime las hojas la primera vez que las importa, con unos minutos más.
 

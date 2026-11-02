@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/alien_view/alien_view.gd" id="1_alien_view"]
+
+[sub_resource type="CanvasItemMaterial" id="logo_add"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="logo_subtract"]
+blend_mode = 2
+
+[node name="AlienView" type="Node2D"]
+script = ExtResource("1_alien_view")
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+centered = false
+
+[node name="LogoOver" type="AnimatedSprite2D" parent="."]
+visible = false
+centered = false
+
+[node name="LogoAdd" type="AnimatedSprite2D" parent="."]
+visible = false
+material = SubResource("logo_add")
+centered = false
+
+[node name="LogoSubtract" type="AnimatedSprite2D" parent="."]
+visible = false
+material = SubResource("logo_subtract")
+centered = false

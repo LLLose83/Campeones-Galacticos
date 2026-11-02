@@ -13,6 +13,9 @@ extends RefCounted
 ## importador no escribe nada si ya hay datos, salvo que se le pida (overwrite). Nunca borra
 ## archivos: el contenido añadido a mano (por ejemplo, un alien nuevo) se conserva.
 ##
+## Las animaciones de cada alien (campo view_path, hito 4) no salen de estos archivos: las crea la
+## herramienta de assets. Si se sobrescribe un alien que ya las tenía, se conservan.
+##
 ## Lo que no está en los archivos de datos sale del código del original y está transcrito aquí:
 ## los 24 tipos de efecto, los objetos especiales y sus límites de uso, el reloj y el alien
 ## iniciales, el máximo de unidades por objeto y los valores de GameRules.
@@ -343,6 +346,7 @@ func _import_aliens(config: Dictionary) -> void:
 		for skill_data: Dictionary in _dictionaries(data, "skills"):
 			skills.append(_create_skill(alien.id, skill_data))
 		alien.skills = skills
+		alien.view_path = _existing_view_path(alien.id)
 		if _aliens.has(alien.id):
 			_report.add_error("Alien repetido en config.json: %s." % alien.id)
 		_aliens[alien.id] = alien
@@ -354,6 +358,16 @@ func _import_aliens(config: Dictionary) -> void:
 	for alien_id: String in starting_info:
 		if not _aliens.has(StringName(alien_id)):
 			_report.add_error("playeraliensoffset nombra un alien que no existe: %s." % alien_id)
+
+
+## Ruta de las animaciones del alien si ya existía su archivo (la pone la herramienta de assets).
+## Se lee del texto para no cargar el archivo anterior.
+func _existing_view_path(alien_id: StringName) -> String:
+	var path := _output_dir.path_join("aliens").path_join(str(alien_id).to_snake_case() + ".tres")
+	if not FileAccess.file_exists(path):
+		return ""
+	var found := RegEx.create_from_string("(?m)^view_path = \"([^\"]*)\"").search(FileAccess.get_file_as_string(path))
+	return found.get_string(1) if found != null else ""
 
 
 func _create_skill(alien_id: StringName, data: Dictionary) -> SkillData:
@@ -713,7 +727,7 @@ func _save(resource: Resource, folder: String, kind: StringName, file_name: Stri
 	# El Resource adopta su ruta antes de guardarse: así lo que se guarde después y lo use (por
 	# ejemplo, un alien que usa un efecto) lo referencia como archivo externo en vez de copiarlo.
 	resource.take_over_path(path)
-	_assign_external_ids(resource, path)
+	assign_external_ids(resource, path)
 	var error := ResourceSaver.save(resource, path)
 	if error != OK:
 		_report.add_error("No se pudo guardar %s (error %d)." % [path, error])
@@ -724,7 +738,7 @@ func _save(resource: Resource, folder: String, kind: StringName, file_name: Stri
 
 ## Fija los ids de las referencias externas (scripts y otro contenido) dentro del archivo, para que
 ## importar dos veces el mismo origen produzca archivos idénticos.
-func _assign_external_ids(resource: Resource, path: String) -> void:
+static func assign_external_ids(resource: Resource, path: String) -> void:
 	# Todos los scripts del esquema, también los que solo aparecen como tipo de una lista.
 	for script: Script in _schema_scripts():
 		script.set_id_for_path(path, _external_id(script.resource_path))

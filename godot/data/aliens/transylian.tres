@@ -162,5 +162,6 @@ spawn_weight = 10
 min_level_to_appear = 6
 hit_sound = SubResource("hit_sound")
 skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
+view_path = "res://assets/sprites/aliens/transylian/transylian_view.tres"
 id = &"Transylian"
 sort_order = 17

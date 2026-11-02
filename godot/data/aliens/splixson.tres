@@ -119,5 +119,6 @@ spawn_weight = 15
 min_level_to_appear = 1
 hit_sound = SubResource("hit_sound")
 skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Defense1"), SubResource("skill_Defense2")])
+view_path = "res://assets/sprites/aliens/splixson/splixson_view.tres"
 id = &"Splixson"
 sort_order = 2
