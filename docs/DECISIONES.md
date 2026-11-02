@@ -24,7 +24,7 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-016 | 2026-10-23 | **Rivales aleatorios (B9):** se mantienen las reglas originales (sorteo ponderado, sin repetir dentro de un equipo mientras haya candidatos; en torneos, probabilidad dividida por 2 tras cada sorteo y exclusión de los aliens fijos del torneo). Solo cuando se agotan los candidatos se permite repetir. Opción en datos para permitir repetir siempre. En torneos se respetan las 9 posiciones fijas; el resto es aleatorio. Nivel y entrenamiento de cada posición vienen siempre fijados por los datos | Corrige la carga fallida sin cambiar la distribución original. Con los datos actuales solo puede agotarse en pelea rápida (4 aliens con nivel máximo 1–2: hay 3 candidatos); en torneos nunca (sustituye a P-008) |
 | D-017 | 2026-10-23 | **Resolución:** base 1920 × 1080, estiramiento `canvas_items`, aspecto `keep`. El móvil se aborda en la Fase 5 | Decisión del director (sustituye a P-009 en lo que respecta a la resolución; el arte se decide en D-022) |
 | D-018 | 2026-10-23 | **Animaciones:** PNG a escala 2 de los clips enlazados → una hoja de sprites por animación → recurso `SpriteFrames` para `AnimatedSprite2D`, generado por una herramienta. Los fotogramas de impacto y de fin (DISEÑO §14.2) se guardan como datos de cada animación | Formato nativo de Godot; mantiene los tiempos exactos del original (sustituye a P-010) |
-| D-019 | 2026-10-23 | **Fuentes:** se sustituyen por fuentes libres (licencia OFL) parecidas. Se eligen con una hoja comparativa al exportar las fuentes originales en la Fase 1 | DIN Next y Helvetica son comerciales y las extraídas tienen glifos incompletos (sustituye a P-011) |
+| D-019 | 2026-10-23 | **Fuentes:** se sustituyen por fuentes libres (licencia OFL) parecidas. Se eligen con una hoja comparativa al exportar las fuentes originales en la Fase 1. Elegidas en D-045 | DIN Next y Helvetica son comerciales y las extraídas tienen glifos incompletos (sustituye a P-011) |
 | D-020 | 2026-10-23 | **Sistemas secundarios:** las 6 insignias pasan a logros locales (aviso en pantalla y guardados en el perfil); el tutorial se mantiene como en el original; el canje de códigos se rediseña de forma escalable en la Fase 3 | Decisión del director (sustituye a P-012) |
 | D-021 | 2026-10-23 | **Estructura de carpetas:** la de las instrucciones del proyecto con los ajustes descritos abajo (`logic/`, `tools/` y `addons/` nuevas; sin `data/enemies/`; documentación fuera de `res://`) | Aprobada por el director el 2026-10-23, revisable. Detalle y motivos abajo (sustituye a P-013) |
 | D-022 | 2026-10-23 | **Arte a 1920 × 1080:** lo vectorial se exporta a escala 2; el encuadre original 850 × 550 se escala a 1669 × 1080 y se centra, con un marco decorativo en las franjas laterales; lo raster se usa tal cual, con reescalado ×2 opcional por IA; ensanchar los fondos queda para más adelante | Fiel al original sin inventar arte y nítido a 1080p. Aprobada por el director el 2026-10-23, revisable. Detalle abajo (sustituye a P-014) |
@@ -50,6 +50,7 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-042 | 2026-10-30 | **Sonidos:** los 105 sonidos de `sounds.swf` se copian en MP3, sin recodificar y con su nombre original: 10 músicas y bucles en `res://assets/audio/music/` y 95 efectos en `sfx/`. `AudioManager` aplica el volumen como el original: el de `config.xml` (`Volume_<id>`) o el de la habilidad, por el volumen general. La música se repite con el bucle del propio archivo | Con los nombres del código y los datos del original no hace falta ninguna tabla de equivalencias, y sin recodificar no se pierde calidad |
 | D-043 | 2026-10-30 | **Herramienta de importación de assets** (`res://tools/asset_import/asset_import.tscn`, se ejecuta con F6): llama a JPEXS, deja los archivos intermedios en `C:\GC_Remake\extraccion\assets\` (fuera del proyecto, D-008), reutiliza los renders hechos y da siempre el mismo resultado. El render completo (11 aliens × 8 relojes) tarda más de una hora, así que se hace en el entorno de desarrollo, con la misma versión de JPEXS (26.4.0), y se entrega el resultado; la herramienta queda en el proyecto para repetirlo. `extraer_gc.bat` pierde su modo `assets`. Las fuentes del original se extraen solo a la carpeta de trabajo, para la hoja comparativa (D-019): son comerciales y no entran en el proyecto. Detalle abajo | Repetible (D-008) sin que el director tenga que dedicar horas de su equipo. Solo entra en `res://assets/` lo que usa el juego |
 | D-044 | 2026-10-30 | **Fondos e interfaz:** se convierten en escenas de Godot con una herramienta que traduce las líneas de tiempo de Flash (capas, movimientos, filtros y modos de fusión). Se construye en el hito 5 con los fondos de combate y el HUD, y se usa en el hito 6 para las pantallas. En el hito 4 no se copian a `res://assets/` | Los fondos tienen decenas de animaciones superpuestas con filtros y modos de fusión; renderizarlos enteros como vídeo no cabe en memoria y perdería la sensación. Cada pantalla se convierte cuando se construye (D-008: solo lo necesario). Avisado al director al empezar el hito 4 |
+| D-045 | 2026-11-02 | **Fuentes elegidas:** el director eligió en la hoja comparativa una alternativa libre para cada una de las 15 fuentes del original: Barlow Condensed para las DIN Next condensadas, Barlow para las DIN Next normales, Russo One para THURSTON, Squada One para Aldo the Apache, Archivo Black para Arial Black y Liberation Sans para Arial, Helvetica y Stroke. Las 12 fuentes van a `res://assets/fonts/` con su licencia OFL, y `FontCatalog` (`res://data/config/fonts.tres`) indica cuál sustituye a cada fuente del original. Detalle abajo | Aplica D-019. Por datos: la herramienta que convierte las pantallas (D-044) y el código que crea textos piden la fuente por el nombre del original, y cambiar una elección solo cambia el catálogo |
 
 ## Pendientes
 
@@ -264,3 +265,28 @@ Para la Fase 1:
 - **Resultado:** las hojas, los `SpriteFrames` y los `AlienViewData` de los aliens, la línea `view_path` de cada alien en `res://data/aliens/`, y los sonidos en `res://assets/audio/`. Repetirla con las mismas SWF da los mismos archivos.
 - **Tiempo:** entre 4 y 16 minutos por alien en un equipo de 2 núcleos, más de una hora los 11 (renderizar 8 relojes es lo más lento); sonidos y fuentes, segundos. Godot comprime las hojas la primera vez que las importa, con unos minutos más.
 
+### D-045 · Fuentes elegidas
+
+Elección del director en la hoja comparativa (`res://tools/font_compare/`), el 2026-11-02. La hoja marca ahora en verde la elegida.
+
+| Fuente del original | Uso en el juego | Sustituta |
+|---|---|---|
+| DIN Next LT Pro Black Condensed | Menús, botones del mapa y números (64 textos) | Barlow Condensed ExtraBold |
+| DIN Next LT Pro Heavy Condensed | Nombres y niveles de los aliens (24) | Barlow Condensed Bold |
+| DIN Next LT Pro Bold Condensed | Stats y valores (16) | Barlow Condensed SemiBold |
+| DIN Next LT Pro Medium Condensed | Mensajes de las ventanas (7) | Barlow Condensed Medium |
+| DIN Next LT Pro Condensed | Textos del HUD de combate (2) | Barlow Condensed Regular |
+| DIN Next LT Pro Black | Cifras de premios y cartas (16) | Barlow ExtraBold |
+| DIN Next LT Pro Heavy | Oro, XP y precios (15) | Barlow Bold |
+| DIN Next LT Pro Bold | Textos del tutorial (8) | Barlow Bold |
+| DIN Next LT Pro Italic | Descripciones pequeñas (5) | Barlow Italic |
+| THURSTON_erc | Títulos y avisos («¡ESQUIVADO!», nombres en grande; 59) | Russo One |
+| Aldo the Apache | Botones de las ventanas (26) | Squada One |
+| Arial | Pausa y textos de prueba (3) | Liberation Sans |
+| Arial Black | Menú principal (1) | Archivo Black |
+| Helvetica | Pantalla de códigos (1) | Liberation Sans |
+| Stroke Regular | Botón ENVIAR de los códigos (2) | Liberation Sans |
+
+- **Archivos:** `res://assets/fonts/`, con las 12 fuentes y la licencia OFL de cada familia. Las alternativas descartadas solo quedan en la hoja comparativa.
+- **Catálogo:** `FontCatalog` (`res://data/schema/font_catalog.gd`), guardado en `res://data/config/fonts.tres`, relaciona el nombre de cada fuente en el original con la que la sustituye. Una fuente que no está en el catálogo usa Liberation Sans.
+- **Pruebas:** comprueban que el catálogo tiene la elegida para cada fuente de la hoja y que cada fuente lleva su licencia.

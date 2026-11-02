@@ -18,7 +18,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 - Los 105 sonidos del original con su nombre (D-042): 10 músicas y bucles en `res://assets/audio/music/` y 95 efectos en `sfx/`.
 - Visor de animaciones (`res://tools/alien_viewer/`), tablero de sonidos (`res://tools/sound_board/`) y hoja comparativa de fuentes (`res://tools/font_compare/`), los tres con F6.
 - Liberation Sans (licencia OFL) entre las fuentes candidatas.
-- Pruebas nuevas: lectura del XML de JPEXS y del código de los clips, SWF de render, empaquetado, capas del logo, `AlienView`, las animaciones de los 11 aliens contra la tabla de DISEÑO §14.2 y los sonidos que nombran los datos.
+- Las fuentes elegidas por el director (D-045): 12 fuentes libres en `res://assets/fonts/`, con su licencia, y el catálogo `FontCatalog` (`res://data/config/fonts.tres`), que indica cuál sustituye a cada fuente del original. La hoja comparativa marca la elegida.
+- Pruebas nuevas: lectura del XML de JPEXS y del código de los clips, SWF de render, empaquetado, capas del logo, `AlienView`, las animaciones de los 11 aliens contra la tabla de DISEÑO §14.2, los sonidos que nombran los datos y el catálogo de fuentes.
 
 ### Cambiado
 - Versión del juego 0.4.0.
@@ -28,7 +29,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 - `extraer_gc.bat`: sin el modo `assets` (lo sustituye la herramienta de Godot) y con un modo `copiar`.
 
 ### Decisiones
-- D-041 (animaciones de los aliens), D-042 (sonidos), D-043 (herramienta de importación de assets) y D-044 (fondos e interfaz pasan a los hitos 5 y 6).
+- D-041 (animaciones de los aliens), D-042 (sonidos), D-043 (herramienta de importación de assets), D-044 (fondos e interfaz pasan a los hitos 5 y 6) y D-045 (fuentes elegidas).
 
 ### Comprobado antes de entregar
 - Los 5 238 fotogramas de los 11 aliens, reconstruidos desde las hojas, son idénticos píxel a píxel a los renders de JPEXS.
@@ -36,7 +37,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 - En Godot (renderizador Compatibilidad), Pyronite con Watch1 y Watch5 y Aracnochimpance con Watch7 en plena estela se dibujan alineados al píxel con el render de JPEXS; la compresión BPTC deja un error medio de 0,1 niveles de color, sin diferencias visibles.
 - Duraciones, impactos y eventos de fin de las 11 × 14 animaciones coinciden con la tabla de DISEÑO §14.2.
 - Revisión visual de todos los estados de los 11 aliens. Encontró y corrigió tres problemas de la herramienta antes de entregar: faltaba la sombra en el bloqueo de Gourmand, Insectoid y Splixson y en el golpe por efecto de los dos últimos (su sombra se coloca sin matriz en el original); el logo de otro reloj dejaba un recuadro visible en las estelas semitransparentes (ahora va en tres capas, D-041); y quedaban píxeles inexactos en el borde del logo de algunos relojes (ahora los fotogramas se renderizan sin logo y cada reloj lo añade).
-- Pasan las 316 pruebas, sin errores ni avisos, y la comprobación estricta de los 154 scripts.
+- Pasan las 319 pruebas, sin errores ni avisos, y la comprobación estricta de los 156 scripts.
 
 ## [0.3.0] - 2026-10-30 · Fase 1, hito 3: reglas sin gráficos
 

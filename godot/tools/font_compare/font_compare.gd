@@ -3,8 +3,8 @@ extends Control
 ##
 ## Uso: abre font_compare.tscn y pulsa F6. Para cada fuente del original que usan los textos que
 ## cambia el juego (nombres, números, botones, avisos) muestra el original y, debajo, las
-## alternativas libres (licencia OFL) con una letra. Elige una por fuente (por ejemplo «THURSTON:
-## B») y la usaremos en las pantallas.
+## alternativas libres (licencia OFL) con una letra. La elegida por el director (D-045), la que
+## indica el catálogo de fuentes (FontCatalog), aparece marcada.
 ##
 ## Las fuentes originales se leen de la carpeta de trabajo de la importación
 ## (C:\GC_Remake\extraccion\assets\fuentes\): son comerciales y no entran en el proyecto. Solo
@@ -108,10 +108,12 @@ const FAMILIES: Array[Dictionary] = [
 ]
 
 var _fonts_dir: String = ""
+var _catalog: FontCatalog = null
 
 
 func _ready() -> void:
 	_fonts_dir = AssetImporter.default_work_dir().path_join("fuentes")
+	_catalog = FontCatalog.load_default()
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -121,7 +123,7 @@ func _ready() -> void:
 	rows.add_theme_constant_override("separation", 8)
 	scroll.add_child(rows)
 	var intro := Label.new()
-	intro.text = "Elige una alternativa para cada fuente del original (por ejemplo «THURSTON: B»). Originales en: %s" % _fonts_dir
+	intro.text = "Alternativas de cada fuente del original; la elegida (D-045) aparece marcada en verde. Originales en: %s" % _fonts_dir
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
 	rows.add_child(intro)
 	for family: Dictionary in FAMILIES:
@@ -137,18 +139,23 @@ func _add_family(rows: VBoxContainer, family: Dictionary) -> void:
 	var sample: String = family["sample"]
 	var original := _load_original(family["name"])
 	rows.add_child(_sample_row("Original", original, sample, "(no se encuentra la fuente original)"))
+	var chosen := _chosen_file(family["name"])
 	var letter := 0
 	for file_name: String in family["candidates"]:
 		var tag := "%s. %s" % [char(65 + letter), file_name.get_basename()]
 		letter += 1
-		rows.add_child(_sample_row(tag, _load_candidate(file_name), sample, "(falta %s)" % file_name))
+		if file_name == chosen:
+			tag += " (elegida)"
+		rows.add_child(_sample_row(tag, _load_candidate(file_name), sample, "(falta %s)" % file_name, file_name == chosen))
 
 
-func _sample_row(title: String, font: Font, sample: String, missing_text: String) -> HBoxContainer:
+func _sample_row(title: String, font: Font, sample: String, missing_text: String, highlighted: bool = false) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	var name_label := Label.new()
 	name_label.text = title
 	name_label.custom_minimum_size = Vector2(420.0, 0.0)
+	if highlighted:
+		name_label.add_theme_color_override("font_color", Color(0.45, 1.0, 0.45))
 	row.add_child(name_label)
 	var text := Label.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -162,6 +169,13 @@ func _sample_row(title: String, font: Font, sample: String, missing_text: String
 		text.add_theme_font_size_override("font_size", SAMPLE_SIZE)
 	row.add_child(text)
 	return row
+
+
+## Archivo de la alternativa elegida para una fuente del original, o "" si no hay catálogo.
+func _chosen_file(family_name: String) -> String:
+	if _catalog == null or not _catalog.has_font(family_name):
+		return ""
+	return _catalog.get_font(family_name).resource_path.get_file()
 
 
 func _load_original(family_name: String) -> Font:

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Estado | Aprobado por el director el 2026-10-24. Hito 4 entregado, pendiente de tu comprobación |
+| Estado | Aprobado por el director el 2026-10-24. Hito 4 comprobado; el hito 5 empieza cuando lo indiques |
 | Objetivo | El juego original completo en Godot, con el mismo contenido, números y sensación, exportado a `.exe` de Windows |
-| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-044) |
+| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-045) |
 
 ## Alcance
 
@@ -57,7 +57,7 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | H1 · Esqueleto | 0.1.0 | Comprobado el 2026-10-24 en tu equipo: arranca y pasan las 54 pruebas |
 | H2 · Datos | 0.2.0 | Comprobado el 2026-10-29 en tu equipo: versión 0.2.0, pasan las 112 pruebas y los datos se ven en el Inspector. Los `.tres` se entregaron ya generados por el importador (D-035) |
 | H3 · Reglas sin gráficos | 0.3.0 | Comprobado el 2026-10-30 en tu equipo: versión 0.3.0, sin errores en el depurador y el simulador da el mismo resultado que en el entorno de desarrollo |
-| H4 · Assets | 0.4.0 | Entregado el 2026-11-02, pendiente de comprobar en tu equipo y de elegir las fuentes. Animaciones de los 11 aliens comprobadas píxel a píxel contra los renders de JPEXS |
+| H4 · Assets | 0.4.0 | Comprobado el 2026-11-02 en tu equipo: versión 0.4.0, pasan las 319 pruebas, el visor de animaciones y el tablero de sonidos funcionan, y fuentes elegidas (D-045). Las animaciones de los 11 aliens se comprobaron antes píxel a píxel contra los renders de JPEXS |
 | H5 · Combate jugable | 0.5.0 | Pendiente |
 | H6 · Pantallas y progreso | 0.6.0 | Pendiente |
 | H7 · Paridad y .exe | 1.0.0 | Pendiente |

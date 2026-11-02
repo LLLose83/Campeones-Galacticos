@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FontCatalog" format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/ArchivoBlack-Regular.ttf" id="font_ArchivoBlack-Regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/Barlow-Bold.ttf" id="font_Barlow-Bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Barlow-ExtraBold.ttf" id="font_Barlow-ExtraBold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Barlow-Italic.ttf" id="font_Barlow-Italic"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-Bold.ttf" id="font_BarlowCondensed-Bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-ExtraBold.ttf" id="font_BarlowCondensed-ExtraBold"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-Medium.ttf" id="font_BarlowCondensed-Medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-Regular.ttf" id="font_BarlowCondensed-Regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="font_BarlowCondensed-SemiBold"]
+[ext_resource type="FontFile" path="res://assets/fonts/LiberationSans-Regular.ttf" id="font_LiberationSans-Regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/RussoOne-Regular.ttf" id="font_RussoOne-Regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/SquadaOne-Regular.ttf" id="font_SquadaOne-Regular"]
+[ext_resource type="Script" path="res://data/schema/font_catalog.gd" id="schema_font_catalog"]
+
+[resource]
+script = ExtResource("schema_font_catalog")
+fonts = Dictionary[String, Font]({
+"Aldo the Apache": ExtResource("font_SquadaOne-Regular"),
+"Arial": ExtResource("font_LiberationSans-Regular"),
+"Arial Black": ExtResource("font_ArchivoBlack-Regular"),
+"DIN Next LT Pro Black": ExtResource("font_Barlow-ExtraBold"),
+"DIN Next LT Pro Black Condensed": ExtResource("font_BarlowCondensed-ExtraBold"),
+"DIN Next LT Pro Bold": ExtResource("font_Barlow-Bold"),
+"DIN Next LT Pro Bold Condensed": ExtResource("font_BarlowCondensed-SemiBold"),
+"DIN Next LT Pro Condensed": ExtResource("font_BarlowCondensed-Regular"),
+"DIN Next LT Pro Heavy": ExtResource("font_Barlow-Bold"),
+"DIN Next LT Pro Heavy Condensed": ExtResource("font_BarlowCondensed-Bold"),
+"DIN Next LT Pro Italic": ExtResource("font_Barlow-Italic"),
+"DIN Next LT Pro Medium Condensed": ExtResource("font_BarlowCondensed-Medium"),
+"Helvetica": ExtResource("font_LiberationSans-Regular"),
+"Stroke Regular": ExtResource("font_LiberationSans-Regular"),
+"THURSTON_erc": ExtResource("font_RussoOne-Regular")
+})
+fallback = ExtResource("font_LiberationSans-Regular")
