@@ -68,8 +68,14 @@ static func set_grouped(node: CanvasItem, effect: FlashEffectData, grouped: bool
 		# fit_empty: un Node2D no dibuja nada propio; sin esto Godot no hace el grupo.
 		RenderingServer.canvas_item_set_canvas_group_mode(canvas_item, RenderingServer.CANVAS_GROUP_MODE_TRANSPARENT, margin, true, margin, effect.needs_mipmaps())
 		node.material = FlashShaders.get_group_material(effect)
+		# clip_children no funciona con grupos por encima o por debajo (ver FlashShape.is_mask).
+		demote_masks_above(node)
+		demote_masks_below(node)
 	else:
 		RenderingServer.canvas_item_set_canvas_group_mode(canvas_item, RenderingServer.CANVAS_GROUP_MODE_DISABLED)
+		# Godot 4.7.2 deja dibujado el rectángulo que añade fit_empty (se ve un rectángulo blanco).
+		# Los nodos de Flash no dibujan nada propio, así que se borran sus órdenes de dibujo.
+		RenderingServer.canvas_item_clear(canvas_item)
 		node.material = null
 
 
@@ -90,3 +96,33 @@ static func fold_alpha(mult: Color, add: Color) -> Color:
 
 static func is_zero_add(color: Color) -> bool:
 	return is_zero_approx(color.r) and is_zero_approx(color.g) and is_zero_approx(color.b)
+
+
+## true si algún antecesor de [param node] se dibuja como grupo.
+static func is_inside_group(node: Node) -> bool:
+	var current := node.get_parent()
+	while current != null:
+		if current is FlashClip and (current as FlashClip).is_grouped():
+			return true
+		if current is FlashText and (current as FlashText).is_grouped():
+			return true
+		current = current.get_parent()
+	return false
+
+
+## Las máscaras que recortan con clip_children por encima de [param node] pasan a recortar con su
+## rectángulo (ver FlashShape.is_mask).
+static func demote_masks_above(node: Node) -> void:
+	var current := node.get_parent()
+	while current != null:
+		if current is FlashShape and (current as FlashShape).uses_clip_children():
+			(current as FlashShape).demote_mask()
+		current = current.get_parent()
+
+
+## Lo mismo con las máscaras que hay debajo de [param node].
+static func demote_masks_below(node: Node) -> void:
+	for child: Node in node.get_children():
+		if child is FlashShape and (child as FlashShape).uses_clip_children():
+			(child as FlashShape).demote_mask()
+		demote_masks_below(child)

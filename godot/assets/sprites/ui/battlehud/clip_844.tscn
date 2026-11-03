@@ -1,0 +1,283 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/battlehud/battlehud_2.png" id="page_2"]
+
+[sub_resource type="Resource" id="filter_844"]
+script = ExtResource("flash_filter_data")
+type = 1
+strength = 0.0
+color = Color(0, 0, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_1"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.94669706, 0.6444648, -0.59116185, 0, 0, -0.04156959, 0.83824396, 0.2033256, 0, 0, 0.5685653, -0.29369956, 0.7251342, 0, 0, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844"), SubResource("filter_844_1")])
+
+[sub_resource type="Resource" id="filter_844_2"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(2.205719, 2.205719)
+strength = 1.2773438
+color = Color(0.3019608, 0.3019608, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_3"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(1.0189934, 0.08515022, -0.10414363, 0, 29.027939, -0.0147612505, 0.98240316, 0.0323581, 0, 29.02794, 0.090066664, -0.07603679, 0.9859701, 0, 29.027939, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_1"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_2"), SubResource("filter_844_3")])
+
+[sub_resource type="Resource" id="filter_844_4"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(4.010315, 4.010315)
+strength = 2.328125
+color = Color(0.5529412, 0.5529412, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_5"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.86482006, -0.21423015, 0.34941006, 0, 52.776485, 0.06825029, 1.0315999, -0.09985021, 0, 52.77649, -0.2767638, 0.31627533, 0.9604883, 0, 52.77648, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_2"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_4"), SubResource("filter_844_5")])
+
+[sub_resource type="Resource" id="filter_844_6"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(5.4140625, 5.4140625)
+strength = 3.1484375
+color = Color(0.7490196, 0.7490196, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_7"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.6342081, -0.29592207, 0.6617139, 0, 71.24999, 0.15802285, 1.0176855, -0.17570838, 0, 71.25, -0.48508433, 0.69294155, 0.7921426, 0, 71.249985, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_3"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_6"), SubResource("filter_844_7")])
+
+[sub_resource type="Resource" id="filter_844_8"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6.416626, 6.416626)
+strength = 3.7382812
+color = Color(0.8862745, 0.8862745, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_9"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.42967308, -0.26420146, 0.8345283, 0, 84.44412, 0.22785728, 0.98044676, -0.20830402, 0, 84.44413, -0.5729967, 0.96721905, 0.6057775, 0, 84.444115, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_4"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_8"), SubResource("filter_844_9")])
+
+[sub_resource type="Resource" id="filter_844_10"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(7.018158, 7.018158)
+strength = 4.0898438
+color = Color(0.96862745, 0.96862745, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_11"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.29816234, -0.20974419, 0.91158175, 0, 92.3603, 0.26955903, 0.94836235, -0.21792139, 0, 92.3603, -0.5978547, 1.1240209, 0.4738337, 0, 92.360306, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_5"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_10"), SubResource("filter_844_11")])
+
+[sub_resource type="Resource" id="filter_844_12"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(7.21875, 7.21875)
+strength = 4.2070312
+color = Color(1, 1, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_13"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.25362134, -0.18595254, 0.9323312, 0, 95, 0.28318048, 0.9362177, -0.21939823, 0, 94.99999, -0.60130215, 1.1740582, 0.42724383, 0, 94.99999, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_6"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_12"), SubResource("filter_844_13")])
+
+[sub_resource type="Resource" id="filter_844_14"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6.930023, 6.930023)
+strength = 4.0390625
+color = Color(0.9607843, 0.9607843, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_15"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.31765702, -0.21932235, 0.90166533, 0, 91.20064, 0.26351875, 0.95347834, -0.21699706, 0, 91.20064, -0.5955697, 1.1016414, 0.4939282, 0, 91.20063, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_7"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_14"), SubResource("filter_844_15")])
+
+[sub_resource type="Resource" id="filter_844_16"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6.0638123, 6.0638123)
+strength = 3.5273438
+color = Color(0.84313726, 0.84313726, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_17"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.50431246, -0.28392988, 0.7796174, 0, 79.8011, 0.2031391, 0.99598455, -0.19912364, 0, 79.8011, -0.5484953, 0.87180895, 0.6766863, 0, 79.8011, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_8"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_16"), SubResource("filter_844_17")])
+
+[sub_resource type="Resource" id="filter_844_18"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(4.619995, 4.619995)
+strength = 2.6875
+color = Color(0.6431373, 0.6431373, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_19"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(0.7745959, -0.26747748, 0.49288154, 0, 60.799942, 0.10537252, 1.0312436, -0.13661604, 0, 60.799946, -0.3780567, 0.47585985, 0.9021967, 0, 60.799934, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_9"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_18"), SubResource("filter_844_19")])
+
+[sub_resource type="Resource" id="filter_844_20"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(2.5987244, 2.5987244)
+strength = 1.5078125
+color = Color(0.36078432, 0.36078432, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_844_21"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(1.0011772, 0.004003578, -0.005180668, 0, 34.20006, -0.00079517835, 0.9992139, 0.0015813388, 0, 34.200058, 0.004397775, -0.0039812857, 0.99958354, 0, 34.200058, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_844_10"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_844_20"), SubResource("filter_844_21")])
+
+[sub_resource type="Resource" id="timeline_844"]
+script = ExtResource("flash_timeline_data")
+frame_count = 12
+slot_paths = Array[NodePath]([NodePath("d1_clip843")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 12)
+key_frame = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+key_instance = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_844"), SubResource("effect_844_1"), SubResource("effect_844_2"), SubResource("effect_844_3"), SubResource("effect_844_4"), SubResource("effect_844_5"), SubResource("effect_844_6"), SubResource("effect_844_7"), SubResource("effect_844_8"), SubResource("effect_844_9"), SubResource("effect_844_10")])
+
+[sub_resource type="Resource" id="timeline_843"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape842")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 109, -43.3)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1)
+key_variant = PackedInt32Array(0)
+
+[node name="Clip844" type="Node2D" unique_id=2044450038]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_844")
+
+[node name="d1_clip843" type="Node2D" parent="." unique_id=1050068422]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_843")
+timeline_child = true
+
+[node name="d1_shape842" type="Sprite2D" parent="d1_clip843" unique_id=1005207195]
+position = Vector2(109, -43.3)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-96, -20)
+region_enabled = true
+region_rect = Rect2(2, 930, 192, 40)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

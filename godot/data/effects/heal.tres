@@ -13,3 +13,6 @@ immediate = true
 is_announceable = true
 affected_stat = 1
 id = &"Heal"
+art = Dictionary[StringName, String]({
+&"hud_fx": "res://assets/sprites/ui/battlehud/art/effect_fx/heal.tscn"
+})

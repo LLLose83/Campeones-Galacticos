@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+
+[sub_resource type="Resource" id="timeline_442"]
+script = ExtResource("flash_timeline_data")
+slot_flags = PackedInt32Array()
+slot_key_start = PackedInt32Array(0)
+key_frame = PackedInt32Array()
+key_instance = PackedInt32Array()
+key_transform = PackedFloat32Array()
+key_color = PackedColorArray()
+key_effect = PackedInt32Array()
+key_variant = PackedInt32Array()
+
+[node name="Clip442" type="Node2D" unique_id=1384560938]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_442")

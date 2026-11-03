@@ -15,3 +15,7 @@ unique = true
 blocked_by = Array[StringName]([&"Taunt"])
 id = &"Paralyze"
 sort_order = 14
+art = Dictionary[StringName, String]({
+&"hud_fx": "res://assets/sprites/ui/battlehud/art/effect_fx/paralyze.tscn",
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/effect_icon/paralyze.tscn"
+})

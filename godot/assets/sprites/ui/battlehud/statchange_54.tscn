@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_26.tscn" id="clip_clip_26"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_31.tscn" id="clip_clip_31"]
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+
+[sub_resource type="Resource" id="timeline_862"]
+script = ExtResource("flash_timeline_data")
+frame_count = 2
+labels = Dictionary[StringName, int]({
+&"down": 1,
+&"up": 0
+})
+scripts = Dictionary[int, PackedStringArray]({
+0: PackedStringArray("stop"),
+1: PackedStringArray("stop")
+})
+slot_paths = Array[NodePath]([NodePath("d1_clip860"), NodePath("d1_clip861")])
+slot_flags = PackedInt32Array(0, 0)
+slot_key_start = PackedInt32Array(0, 2, 3)
+key_frame = PackedInt32Array(0, 1, 1)
+key_instance = PackedInt32Array(1, 0, 2)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -10)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="timeline_860"]
+script = ExtResource("flash_timeline_data")
+frame_count = 15
+slot_paths = Array[NodePath]([NodePath("d1_clip26")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 15)
+key_frame = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+key_instance = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -3.7, 1, 0, 0, 1, 0, -6.9, 1, 0, 0, 1, 0, -9.4, 1, 0, 0, 1, 0, -11.4, 1, 0, 0, 1, 0, -12.9, 1, 0, 0, 1, 0, -13.7, 1, 0, 0, 1, 0, -14, 1, 0, 0, 1, 0, -13.7, 1, 0, 0, 1, 0, -12.9, 1, 0, 0, 1, 0, -11.4, 1, 0, 0, 1, 0, -9.4, 1, 0, 0, 1, 0, -6.9, 1, 0, 0, 1, 0, -3.7, 1, 0, 0, 1, 0, 0)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="timeline_861"]
+script = ExtResource("flash_timeline_data")
+frame_count = 13
+slot_paths = Array[NodePath]([NodePath("d1_clip31")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 13)
+key_frame = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+key_instance = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0.4, 1, 0, 0, 1, 0, 1.6, 1, 0, 0, 1, 0, 3.5, 1, 0, 0, 1, 0, 6.2, 1, 0, 0, 1, 0, 9.7, 1, 0, 0, 1, 0, 14, 1, 0, 0, 1, 0, 9.7, 1, 0, 0, 1, 0, 6.2, 1, 0, 0, 1, 0, 3.5, 1, 0, 0, 1, 0, 1.6, 1, 0, 0, 1, 0, 0.4, 1, 0, 0, 1, 0, 0)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="statchange_54" type="Node2D" unique_id=1520702107]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_862")
+
+[node name="d1_clip860" type="Node2D" parent="." unique_id=2030626760]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_860")
+timeline_child = true
+
+[node name="d1_clip26" parent="d1_clip860" unique_id=2008468126 instance=ExtResource("clip_clip_26")]
+timeline_child = true
+
+[node name="d1_clip861" type="Node2D" parent="." unique_id=2030626761]
+visible = false
+position = Vector2(0, -10)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_861")
+timeline_child = true
+
+[node name="d1_clip31" parent="d1_clip861" unique_id=2098429947 instance=ExtResource("clip_clip_31")]
+timeline_child = true

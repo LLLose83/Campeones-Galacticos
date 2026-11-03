@@ -4,9 +4,97 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 ## [Sin publicar]
 
-Hito 5 (combate jugable), en curso. Primera entrega: conversor de Flash, visor y fondos de combate.
+Hito 5 (combate jugable), en curso. Se entrega en tres partes:
 
-### Añadido
+1. Conversor de Flash, visor y fondos de combate. Entregada el 2026-11-02 y comprobada en tu equipo: pasan las 341 pruebas y los 3 fondos van a 60 fps.
+2. HUD de combate. Entregada el 2026-11-03. En tu equipo pasaron las 371 pruebas y la herramienta de prueba del HUD mostró dos fallos, corregidos en el arreglo de abajo.
+3. Escena de combate y lanzador.
+
+### Arreglo de la segunda entrega
+
+Los dos fallos que viste en la herramienta de prueba del HUD (Godot 4.7.2, sin errores en el depurador).
+
+#### Corregido
+- Los botones de ataque, defensa y objetos desaparecían después de usarlos una vez, aunque seguían funcionando.
+  - Al elegir un ataque o una defensa, el HUD deja pendiente desvanecer los botones cuando acabe de salir el menú, como el original.
+  - En la herramienta de prueba la pelea vuelve a pedir una acción antes de eso, y el desvanecimiento llegaba con el turno ya abierto.
+  - Ahora la petición nueva cancela ese desvanecimiento (`BattleHud.show_actions_buttons`).
+- Al acabar de salir un menú se escondía el menú activo en ese momento, no el que salía. Con una petición rápida pasaban dos cosas:
+  - si tu alien caía en ese turno, se escondía el menú para elegir el siguiente;
+  - si abrías otro menú antes de que saliera el anterior, desaparecía, y elegir una opción daba un error.
+  - Ahora se esconde el menú que sale.
+- La vida y la energía de los aliens en reserva se veían enteras, fuera de su ficha, después de que la ficha se escondiera una vez.
+  - Godot borra el recorte de un nodo cada vez que lo vuelve a dibujar, y las máscaras de rectángulo solo lo ponían al empezar.
+  - Ahora lo vuelven a poner cada vez que se dibujan (`FlashShape`), como hace `Control` con `clip_contents`.
+  - El arreglo vale para todas las máscaras de rectángulo, también las de los fondos.
+
+#### Añadido
+- `AudioManager.stop_all_sfx()`: para todos los efectos de sonido. Las pruebas del HUD lo usan al terminar cada prueba, porque un sonido que sigue sonando al cerrar Godot queda sin liberar y Godot lo avisa.
+- Pruebas nuevas:
+  - HUD: una petición que llega mientras sale el menú de ataque (los botones se quedan), un reemplazo en ese momento (el menú de aliens se queda) y un menú abierto antes de que salga el anterior;
+  - máscaras de rectángulo dibujadas de verdad (`test_flash_shape_mask.gd`): recortan, siguen recortando después de esconder y mostrar su clip, y siguen a su variante. Necesitan el renderizador: la ventana de pruebas las pasa y en modo headless el archivo se salta.
+
+#### Comprobado antes de entregar
+- Las pruebas nuevas fallan con el código anterior y pasan con el arreglo.
+- En la herramienta de prueba del HUD, con el renderizador: después de atacar, los botones siguen a la vista, y las fichas de los aliens en reserva quedan dentro de su recorte después de varios turnos.
+- Pasan las 377 pruebas con el renderizador, como en la ventana de pruebas (371 + 6 nuevas). En modo headless pasan 374 y se salta el archivo de las máscaras.
+- Sin errores, avisos ni nodos huérfanos, y los 189 scripts del proyecto cargan sin errores.
+
+#### Decisiones
+- Ampliadas D-046 (las máscaras de rectángulo vuelven a poner su recorte al dibujarse) y D-048 (diferencia 4 con el original: menús que salen y peticiones rápidas).
+
+### Segunda entrega · HUD de combate
+
+#### Añadido
+- HUD de combate en `res://ui/battle/` (D-048), portado de `BattleHUD` del original:
+  - fichas de los dos aliens, barras de PV y MP, y paneles de stats que entran y salen;
+  - botones de ataque, defensa y objetos con sus menús, el menú de aliens (para elegir a quién se da un objeto o quién entra tras una derrota) y los botones de cambio con su ficha;
+  - iconos de estado (`EffectsHud`), avisos sobre los aliens (`EffectsDisplayer`) y cartel de habilidad (`SkillDisplayer`).
+- Los menús se abren con las peticiones de la pelea y solo dejan elegir las opciones válidas. La elección llega a la pelea por el `LocalInputProvider`. Se maneja con ratón, teclado o mando: cancelar cierra el menú abierto.
+- Botón provisional «PASAR TURNO» cuando no hay otra acción (D-040).
+- El HUD convertido de `battlehud.swf` en `res://assets/sprites/ui/battlehud/`: 164 escenas en 3 hojas.
+- Arte del HUD por contenido (D-047): 397 piezas en `art/` (retratos, caras, iconos, efectos y relojes), enlazadas desde los datos de 26 aliens, 24 objetos, 18 efectos y los 8 relojes.
+- Relojes como contenido: `WatchData`, con los 8 relojes en `res://data/watches/`.
+- `ContentData.art`, `ArtRoles`, `FlashArt` (poner una pieza en su contenedor) y `FlashButton` (botón sobre un `hitArea_mc`).
+- Herramienta de prueba del HUD (`res://tools/battle_hud_preview/`, F6): una pelea contra la IA con el HUD, un registro de lo que pasa y botones para ver las animaciones.
+- Texto `BattlePassTurn` en `texts_remake.csv`.
+- Pruebas nuevas:
+  - HUD: menús según la petición, elecciones entregadas, objetivo de objetos, reemplazo, botones de cambio, atrapado, paralizado, pasar turno, iconos de estado, avisos, cartel y barras;
+  - `FlashArt`, `FlashButton` y textos con clave;
+  - conversor: textos con clave, clase base de un clip y fotograma suelto;
+  - formato del bloque de arte, relojes y validación del arte en el catálogo.
+
+#### Cambiado
+- Conversor (D-046):
+  - máscaras dentro de otras máscaras o de grupos;
+  - formas que se transforman y textos estáticos;
+  - tamaño y línea base de los textos con la escala de cada fuente sustituta (D-045, `size_scales` en `fonts.tres`);
+  - textos que empiezan con un texto del juego;
+  - un contenedor vacío en lugar de los clips que eligen arte por contenido.
+- `FlashClip` coloca bien a los hijos que aparecen a mitad de un avance de varios fotogramas. Nuevo `get_timeline_children()`.
+- El importador de datos crea los relojes y conserva el bloque `art` si se sobrescriben los datos. `GameConfig` lee `StatsDeltaX` y `SwapsDeltaX`.
+- `AlienRegistry` carga los relojes (`get_watch`, `get_watches`) y comprueba que existen las piezas de arte de cada contenido.
+- La herramienta de assets tiene un paso nuevo, «HUD de combate» (letra `h` en `--steps`), que convierte `battlehud.swf` y enlaza las piezas en los datos.
+
+#### Corregido
+- Textos demasiado grandes: Russo One ocupa 1,7 veces lo que THURSTON al mismo tamaño.
+- Faltaban la barra «/» de los valores y las sombras hechas con formas que se transforman.
+- Contenido que se veía sin su máscara, o máscaras pintadas en blanco, en el renderizador Compatibilidad.
+- Recuadros blancos al dejar de dibujar un clip como grupo.
+
+#### Decisiones
+- D-048 (HUD de combate), nueva. Ampliados los detalles de D-045 (tamaño y línea base de los textos), D-046 (lo que necesitó el HUD) y D-047.
+
+#### Comprobado antes de entregar
+- El HUD convertido contra los renders de JPEXS en 7 fotogramas: error medio de 12,3 niveles de color. Las diferencias son la fase de efectos en bucle que ahora van en piezas y los textos de ejemplo. El menú de ataque solo: 2,8.
+- Capturas del HUD en uso: turno, menú de ataque, objetos, elegir objetivo, fichas de cambio, cartel de habilidad, golpe crítico, veneno y subida de fuerza.
+- Una pelea entera contra la IA jugada con los botones del HUD, sin avisos ni errores.
+- Convertir el HUD dos veces da los mismos archivos.
+- Pasan las 371 pruebas sin errores, avisos ni nodos huérfanos (341 + 30 nuevas), y los 188 scripts del proyecto cargan sin errores.
+
+### Primera entrega · Conversor, visor y fondos
+
+#### Añadido
 - Conversor de líneas de tiempo de Flash (D-046), como paso «Fondos de combate» de la herramienta de importación de assets (`res://tools/asset_import/flash/`):
   - lee el XML y el código de cada SWF que exporta JPEXS;
   - compila la línea de tiempo de cada clip en huecos y tramos: movimientos, color, modos de fusión, filtros, máscaras y etiquetas;
@@ -19,13 +107,13 @@ Hito 5 (combate jugable), en curso. Primera entrega: conversor de Flash, visor y
 - La ventana de pruebas (`res://tests/run_all_tests.tscn`) muestra arriba el resultado: en verde cuántas pruebas pasan o en rojo cuántas fallan.
 - Pruebas nuevas: reproductor (fotogramas, bucles, scripts, subclips, eventos, color, grupos y fusiones), conversor (XML, compilación, máscaras, filtros, textos y scripts), los 3 fondos y la conservación de los fondos al reimportar los datos.
 
-### Cambiado
+#### Cambiado
 - El importador de datos conserva `scene_path` de los escenarios si se sobrescriben.
 
-### Decisiones
+#### Decisiones
 - D-046 (conversor y reproductor de líneas de tiempo) y D-047 (arte del HUD en los datos), aprobadas con el plan del hito 5.
 
-### Comprobado antes de entregar
+#### Comprobado antes de entregar
 - Los 3 fondos, en 16 fotogramas de su bucle (del 1 al 709), comparados con los renders de JPEXS. Error medio por píxel de 0,75, 1,63 y 2,86 niveles de color (de 255); los píxeles con más de 48 niveles de diferencia son el 0,00 %, el 0,04 % y el 0,40 %, en bordes y en el contorno de los resplandores.
 - Al comparar aparecieron tres errores del reproductor, ya corregidos:
   - los filtros no se aplicaban;

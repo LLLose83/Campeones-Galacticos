@@ -181,3 +181,18 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 view_path = "res://assets/sprites/aliens/pyronite/pyronite_view.tres"
 id = &"Pyronite"
 sort_order = 3
+art = Dictionary[StringName, String]({
+&"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/pyronite.tscn",
+&"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_attack_1.tscn",
+&"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_attack_2.tscn",
+&"hud_attack_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_attack_3.tscn",
+&"hud_attack_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_attack_4.tscn",
+&"hud_avatar": "res://assets/sprites/ui/battlehud/art/avatar/pyronite.tscn",
+&"hud_defense_face": "res://assets/sprites/ui/battlehud/art/defense_face/pyronite.tscn",
+&"hud_defense_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_defense_1.tscn",
+&"hud_defense_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_defense_2.tscn",
+&"hud_defense_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_defense_3.tscn",
+&"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_defense_4.tscn",
+&"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/pyronite.tscn",
+&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/pyronite.tscn"
+})

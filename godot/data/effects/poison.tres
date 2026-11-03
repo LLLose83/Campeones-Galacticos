@@ -15,3 +15,7 @@ is_announceable = true
 unique = true
 id = &"Poison"
 sort_order = 8
+art = Dictionary[StringName, String]({
+&"hud_fx": "res://assets/sprites/ui/battlehud/art/effect_fx/poison.tscn",
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/effect_icon/poison.tscn"
+})

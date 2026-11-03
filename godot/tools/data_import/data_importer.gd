@@ -4,7 +4,7 @@ extends RefCounted
 ## Importa los datos del juego original y genera el contenido de res://data/ (D-011, D-033).
 ##
 ## Lee config.json, config.xml y texts-eng.xml de una carpeta de origen y escribe:
-## - un .tres por alien, efecto, objeto, torneo, escenario e insignia;
+## - un .tres por alien, efecto, objeto, torneo, escenario, insignia y reloj;
 ## - balance.tres, rules.tres y new_game.tres en balance/, shop.tres en shop/ y game_config.tres
 ##   en config/;
 ## - texts/texts.csv con los textos en español (Godot lo convierte en traducción al importarlo).
@@ -13,13 +13,14 @@ extends RefCounted
 ## importador no escribe nada si ya hay datos, salvo que se le pida (overwrite). Nunca borra
 ## archivos: el contenido añadido a mano (por ejemplo, un alien nuevo) se conserva.
 ##
-## Las animaciones de cada alien (campo view_path, hito 4) y el fondo de cada escenario (campo
-## scene_path, hito 5) no salen de estos archivos: los crea la herramienta de assets. Si se
-## sobrescribe un alien o un escenario que ya los tenía, se conservan.
+## Las animaciones de cada alien (campo view_path, hito 4), el fondo de cada escenario (campo
+## scene_path, hito 5) y el arte de la interfaz de cada contenido (campo art, D-047) no salen de
+## estos archivos: los crea la herramienta de assets. Si se sobrescribe un contenido que ya los
+## tenía, se conservan.
 ##
 ## Lo que no está en los archivos de datos sale del código del original y está transcrito aquí:
-## los 24 tipos de efecto, los objetos especiales y sus límites de uso, el reloj y el alien
-## iniciales, el máximo de unidades por objeto y los valores de GameRules.
+## los 24 tipos de efecto, los objetos especiales y sus límites de uso, los 8 relojes, el reloj y
+## el alien iniciales, el máximo de unidades por objeto y los valores de GameRules.
 ##
 ## No lanza errores del motor: todo problema queda en el DataImportReport que devuelve run().
 
@@ -49,6 +50,8 @@ const STAGE_IDS: Array[StringName] = [&"background1", &"background2", &"backgrou
 
 # Valores del código del original (GameManager.CreateNewPlayer, Battle.CanItemBeUsed, Inventory).
 const STARTING_WATCH: StringName = &"Watch1"
+## Relojes del original: Watch1–Watch8 (WatchSelectionScreen).
+const WATCH_COUNT: int = 8
 const DEFAULT_FIRST_ALIEN: StringName = &"Insectoid"
 const MAX_ITEM_AMOUNT: int = 99
 const ITEM_SPECIALS: Dictionary[StringName, int] = {
@@ -160,6 +163,7 @@ func run(source_dir: String = DEFAULT_SOURCE_DIR, output_dir: String = DEFAULT_O
 	_import_rules()
 	_import_game_config()
 	_import_badges()
+	_import_watches()
 	_write_texts()
 	return _report
 
@@ -371,6 +375,18 @@ func _existing_link(folder: String, content_id: StringName, property: String) ->
 		return ""
 	var found := RegEx.create_from_string("(?m)^%s = \"([^\"]*)\"" % property).search(FileAccess.get_file_as_string(path))
 	return found.get_string(1) if found != null else ""
+
+
+## Arte de la interfaz (ContentData.art, D-047) del archivo que ya hay en [param path], o vacío.
+## Lo pone la herramienta de assets y se conserva al sobrescribir.
+static func _existing_art(path: String) -> Dictionary[StringName, String]:
+	var result: Dictionary[StringName, String] = {}
+	if not FileAccess.file_exists(path):
+		return result
+	var existing := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as ContentData
+	if existing != null:
+		result.assign(existing.art)
+	return result
 
 
 func _create_skill(alien_id: StringName, data: Dictionary) -> SkillData:
@@ -605,6 +621,8 @@ func _import_game_config() -> void:
 	game_config.tutorial_enabled = _term_bool("tutorial_active")
 	game_config.skip_menu_intro = _term_bool("skip_menu_intro")
 	game_config.master_volume = _config_terms.get("master_volume", "1").to_float()
+	game_config.hud_stats_slide = _config_terms.get("StatsDeltaX", "210").to_float()
+	game_config.hud_swaps_slide = _config_terms.get("SwapsDeltaX", "160").to_float()
 	var volumes: Dictionary[StringName, float] = {}
 	var voices: Dictionary[StringName, StringName] = {}
 	var voice_key := RegEx.create_from_string("^Tutorial\\w+BenVoice$")
@@ -632,6 +650,15 @@ func _import_badges() -> void:
 		badge.description_key = StringName("Badge_%s_Description" % badge.id)
 		_save(badge, "badges", &"badges")
 		order += 1
+
+
+func _import_watches() -> void:
+	for number: int in range(1, WATCH_COUNT + 1):
+		var watch := WatchData.new()
+		watch.id = StringName("Watch%d" % number)
+		watch.sort_order = number
+		watch.name_key = _text_key("Watch%dName" % number, true)
+		_save(watch, "watches", &"watches")
 
 
 func _menu_order(alien_id: StringName) -> int:
@@ -730,6 +757,8 @@ func _save(resource: Resource, folder: String, kind: StringName, file_name: Stri
 	# El Resource adopta su ruta antes de guardarse: así lo que se guarde después y lo use (por
 	# ejemplo, un alien que usa un efecto) lo referencia como archivo externo en vez de copiarlo.
 	resource.take_over_path(path)
+	if resource is ContentData:
+		(resource as ContentData).art = _existing_art(path)
 	assign_external_ids(resource, path)
 	var error := ResourceSaver.save(resource, path)
 	if error != OK:
@@ -774,7 +803,7 @@ static func _schema_scripts() -> Array[Script]:
 	return [
 		AlienData, BadgeData, BalanceData, EffectApplicationData, EffectData, GameConfig, GameRules,
 		ItemData, NewGameData, RivalSlotData, RivalStatReductionData, ShopData, ShopEntryData,
-		SkillData, SoundCueData, StageData, TournamentData, TournamentFightData,
+		SkillData, SoundCueData, StageData, TournamentData, TournamentFightData, WatchData,
 	]
 
 

@@ -9,6 +9,9 @@ extends RefCounted
 ##   solo sirven para la hoja comparativa, D-019).
 ## - Fondos de combate (background1–3.swf), convertidos en escenas con [FlashConverter] a
 ##   res://assets/sprites/stages/ y enlazados desde su escenario (StageData.scene_path).
+## - HUD de combate (battlehud.swf), convertido a res://assets/sprites/ui/battlehud/. El arte que
+##   el original elegía según el alien, la habilidad, el objeto, el efecto o el reloj queda en
+##   piezas enlazadas desde los datos de cada uno (ContentData.art, D-047).
 ##
 ## Los archivos intermedios van a la carpeta de trabajo, fuera del proyecto (D-008). Repetir la
 ## importación con los mismos SWF da los mismos archivos.
@@ -27,6 +30,27 @@ const BACKGROUNDS: Dictionary[String, String] = {
 }
 ## Clase de cada SWF de fondo que usa el juego (ExternalLoader.GetNewInstance).
 const BACKGROUND_CLASS: String = "BackgroundAsset"
+## HUD de combate: SWF y clases que usa el juego (BattleHUD, EffectsDisplayer, SkillDisplayer).
+const HUD_SWF: String = "battlehud"
+const HUD_CLASSES: PackedStringArray = [
+	"HUDBattleAsset", "Alien1MarkerAsset", "Alien2MarkerAsset", "SkillDisplayerAsset", "EffectFxInAsset",
+]
+## Clips del HUD que eligen su arte por fotograma según el contenido (D-047): clase → papel (y
+## carpeta de las piezas, art/<papel>/).
+const HUD_SELECTORS: Dictionary[String, String] = {
+	"battlehud_fla.alien_avatar_container_75": "avatar",
+	"battlehud_fla.faceContainercopy_122": "menu_face",
+	"battlehud_fla.faceContainer_20": "swap_face",
+	"battlehud_fla.carasataque_129": "attack_face",
+	"battlehud_fla.carasdefensa_264": "defense_face",
+	"battlehud_fla.option_icon_36": "skill_icon",
+	"battlehud_fla.item_icon_101": "item_icon",
+	"battlehud_fla.FxOnAlien_mc_2": "effect_fx",
+	"battlehud_fla.effectSymbolContainer_8": "effect_icon",
+	"battlehud_fla.watch2_279": "watch",
+}
+## Habilidades de cada tipo con icono en los menús del HUD (opciones 1–4).
+const HUD_SKILL_SLOTS: int = 4
 
 ## Carpeta con las SWF del original (C:\GC_Remake\original).
 var original_dir: String = ""
@@ -44,6 +68,7 @@ var import_aliens: bool = true
 var import_sounds: bool = true
 var import_fonts: bool = true
 var import_backgrounds: bool = true
+var import_interface: bool = true
 ## Solo estos aliens (ids o nombres de archivo); vacío = todos.
 var only_aliens: PackedStringArray = []
 
@@ -84,6 +109,8 @@ func run() -> bool:
 		_import_aliens()
 	if import_backgrounds:
 		_import_backgrounds(jpexs)
+	if import_interface:
+		_import_hud(jpexs)
 	_report("Terminado: %d archivos escritos, %d errores." % [written_files.size(), errors])
 	return errors == 0
 
@@ -104,7 +131,7 @@ func _import_aliens() -> void:
 		var alien_id := StringName(file_id.capitalize().replace(" ", ""))
 		var has_alien := FileAccess.file_exists(alien_path)
 		if has_alien:
-			alien_id = _read_alien_id(alien_path, alien_id)
+			alien_id = _read_content_id(alien_path, alien_id)
 		if not only_aliens.is_empty() and not only_aliens.has(str(alien_id)) and not only_aliens.has(file_id):
 			continue
 		_report("Alien %s…" % alien_id)
@@ -133,8 +160,8 @@ func _import_aliens() -> void:
 		_report("  Listo en %.0f s." % ((Time.get_ticks_msec() - started) / 1000.0))
 
 
-## Id del alien en su archivo de datos (la propiedad id de la sección [resource]).
-static func _read_alien_id(alien_path: String, fallback: StringName) -> StringName:
+## Id del contenido en su archivo de datos (la propiedad id de la sección [resource]).
+static func _read_content_id(alien_path: String, fallback: StringName) -> StringName:
 	var text := FileAccess.get_file_as_string(alien_path)
 	var section := text.find("\n[resource]")
 	if section < 0:
@@ -211,6 +238,139 @@ func _import_backgrounds(jpexs: Jpexs) -> void:
 		else:
 			_report("  Aviso: no existe %s; el fondo no queda enlazado a ningún escenario." % stage_path)
 		_report("  Listo en %.0f s." % ((Time.get_ticks_msec() - started) / 1000.0))
+
+#endregion
+
+#region HUD de combate
+
+## Convierte el HUD de combate (D-044, D-046) y enlaza sus piezas de arte desde los datos (D-047).
+func _import_hud(jpexs: Jpexs) -> void:
+	var swf := original_dir.path_join(HUD_SWF + ".swf")
+	if not FileAccess.file_exists(swf):
+		_error("No existe %s." % swf)
+		return
+	_report("HUD de combate…")
+	var started := Time.get_ticks_msec()
+	var converter := FlashConverter.new()
+	converter.swf_path = swf
+	converter.roots = HUD_CLASSES
+	converter.selectors = HUD_SELECTORS
+	converter.work_dir = work_dir.path_join("flash").path_join(HUD_SWF)
+	converter.output_dir = assets_dir.path_join("sprites/ui").path_join(HUD_SWF)
+	converter.jpexs = jpexs
+	converter.force = force
+	var ok := converter.run()
+	for message: String in converter.messages:
+		_report("  " + message)
+	for warning: String in converter.warnings:
+		_report("  Aviso: " + warning)
+	written_files.append_array(converter.written_files)
+	if not ok:
+		_error("  No se pudo convertir el HUD.")
+		return
+	_link_hud_art(converter.art_pieces)
+	_report("  Listo en %.0f s." % ((Time.get_ticks_msec() - started) / 1000.0))
+
+
+## Enlaza cada pieza del HUD con su contenido, por la etiqueta del fotograma, que es el id del
+## original: retratos y caras (aliens), iconos de habilidades (aliens, por posición en el menú),
+## iconos de objetos, efectos sobre el alien e iconos de estado (efectos) y relojes.
+func _link_hud_art(pieces: Dictionary[String, Dictionary]) -> void:
+	var used: Dictionary[String, bool] = {}
+	var linked := 0
+	for alien_path: String in _data_files("aliens"):
+		var alien_id := _read_content_id(alien_path, &"")
+		var values: Dictionary[StringName, String] = {}
+		_take_piece(pieces, "avatar", alien_id, ArtRoles.HUD_AVATAR, values, used)
+		_take_piece(pieces, "menu_face", alien_id, ArtRoles.HUD_MENU_FACE, values, used)
+		_take_piece(pieces, "swap_face", alien_id, ArtRoles.HUD_SWAP_FACE, values, used)
+		_take_piece(pieces, "attack_face", alien_id, ArtRoles.HUD_ATTACK_FACE, values, used)
+		_take_piece(pieces, "defense_face", alien_id, ArtRoles.HUD_DEFENSE_FACE, values, used)
+		for slot: int in range(1, HUD_SKILL_SLOTS + 1):
+			_take_piece(pieces, "skill_icon", "%sAttack%d" % [alien_id, slot], ArtRoles.hud_attack_icon(slot), values, used)
+			_take_piece(pieces, "skill_icon", "%sDefense%d" % [alien_id, slot], ArtRoles.hud_defense_icon(slot), values, used)
+		linked += _link_art(alien_path, values)
+	for item_path: String in _data_files("items"):
+		var values: Dictionary[StringName, String] = {}
+		_take_piece(pieces, "item_icon", _read_content_id(item_path, &""), ArtRoles.HUD_ICON, values, used)
+		linked += _link_art(item_path, values)
+	for effect_path: String in _data_files("effects"):
+		var effect_id := _read_content_id(effect_path, &"")
+		var values: Dictionary[StringName, String] = {}
+		_take_piece(pieces, "effect_fx", effect_id, ArtRoles.HUD_FX, values, used)
+		_take_piece(pieces, "effect_icon", effect_id, ArtRoles.HUD_ICON, values, used)
+		linked += _link_art(effect_path, values)
+	for watch_path: String in _data_files("watches"):
+		var values: Dictionary[StringName, String] = {}
+		_take_piece(pieces, "watch", _read_content_id(watch_path, &""), ArtRoles.HUD_MARKER, values, used)
+		linked += _link_art(watch_path, values)
+	var unused: PackedStringArray = []
+	for role: String in pieces:
+		for label: String in pieces[role]:
+			if not used.has("%s/%s" % [role, label]):
+				unused.append("%s/%s" % [role, label])
+	_report("  Arte enlazado en %d archivos de datos." % linked)
+	if not unused.is_empty():
+		_report("  Piezas sin contenido que las use (%d): %s" % [unused.size(), ", ".join(unused)])
+
+
+static func _take_piece(pieces: Dictionary[String, Dictionary], role: String, label: String, art_role: StringName, values: Dictionary[StringName, String], used: Dictionary[String, bool]) -> void:
+	var by_label: Dictionary = pieces.get(role, {})
+	if by_label.has(label):
+		values[art_role] = by_label[label]
+		used["%s/%s" % [role, label]] = true
+
+
+## .tres de una carpeta de datos, ordenados.
+func _data_files(folder: String) -> PackedStringArray:
+	var result: PackedStringArray = []
+	var directory := data_dir.path_join(folder)
+	for file_name: String in DirAccess.get_files_at(directory):
+		if file_name.get_extension() == "tres":
+			result.append(directory.path_join(file_name))
+	result.sort()
+	return result
+
+
+## Añade estos papeles al arte de un contenido (ContentData.art), conservando los que ya tenía.
+## Devuelve 1 si el archivo cambió.
+func _link_art(data_path: String, values: Dictionary[StringName, String]) -> int:
+	if values.is_empty():
+		return 0
+	var text := FileAccess.get_file_as_string(data_path)
+	var updated := with_art(text, values)
+	if updated == text:
+		return 0
+	var file := FileAccess.open(data_path, FileAccess.WRITE)
+	if file == null:
+		_error("  No se pudo escribir %s." % data_path)
+		return 0
+	file.store_string(updated)
+	file.close()
+	written_files.append(data_path)
+	return 1
+
+
+## El texto de un .tres de contenido con [param values] añadidos a su propiedad art. Lo escribe
+## como Godot (claves ordenadas, al final del recurso, que es donde Godot guarda las propiedades
+## de ContentData), así que el archivo es el mismo que si se guardara desde el editor; el resto
+## del archivo no cambia.
+static func with_art(text: String, values: Dictionary[StringName, String]) -> String:
+	var merged: Dictionary[StringName, String] = {}
+	var block := RegEx.create_from_string("(?ms)^art = Dictionary\\[StringName, String\\]\\(\\{\\n(.*?)\\n\\}\\)\\n?")
+	var found := block.search(text)
+	var body := text
+	if found != null:
+		for entry: RegExMatch in RegEx.create_from_string("&\"([^\"]*)\": \"([^\"]*)\"").search_all(found.get_string(1)):
+			merged[StringName(entry.get_string(1))] = entry.get_string(2)
+		body = text.substr(0, found.get_start()) + text.substr(found.get_end())
+	merged.merge(values, true)
+	var keys := merged.keys()
+	keys.sort_custom(func(a: StringName, b: StringName) -> bool: return String(a) < String(b))
+	var lines: PackedStringArray = []
+	for key: StringName in keys:
+		lines.append("&\"%s\": \"%s\"" % [key, merged[key]])
+	return body.strip_edges(false, true) + "\nart = Dictionary[StringName, String]({\n%s\n})\n" % ",\n".join(lines)
 
 #endregion
 

@@ -148,3 +148,18 @@ min_level_to_appear = 3500000000000
 skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), SubResource("skill_Attack2"), SubResource("skill_Attack3"), SubResource("skill_Attack4"), SubResource("skill_Defense1"), SubResource("skill_Defense2"), SubResource("skill_Defense3")])
 id = &"Methanosian"
 sort_order = 19
+art = Dictionary[StringName, String]({
+&"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/methanosian.tscn",
+&"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_attack_1.tscn",
+&"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_attack_2.tscn",
+&"hud_attack_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_attack_3.tscn",
+&"hud_attack_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_attack_4.tscn",
+&"hud_avatar": "res://assets/sprites/ui/battlehud/art/avatar/methanosian.tscn",
+&"hud_defense_face": "res://assets/sprites/ui/battlehud/art/defense_face/methanosian.tscn",
+&"hud_defense_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_defense_1.tscn",
+&"hud_defense_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_defense_2.tscn",
+&"hud_defense_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_defense_3.tscn",
+&"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/methanosian_defense_4.tscn",
+&"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/methanosian.tscn",
+&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/methanosian.tscn"
+})

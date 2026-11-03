@@ -15,3 +15,6 @@ effects = Array[ExtResource("schema_effect_application_data")]([SubResource("eff
 use_limit = 1
 id = &"Doubleaction"
 sort_order = 23
+art = Dictionary[StringName, String]({
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/doubleaction.tscn"
+})

@@ -63,6 +63,13 @@ func play_sfx(sound_id: StringName, volume: float = -1.0) -> bool:
 	return true
 
 
+## Para todos los efectos de sonido (la música sigue). Sirve al salir de una pantalla y en las
+## pruebas: un sonido que sigue sonando al cerrar Godot se queda sin liberar y Godot lo avisa.
+func stop_all_sfx() -> void:
+	for player: AudioStreamPlayer in _sfx_players:
+		player.stop()
+
+
 ## Reproduce un sonido con su volumen de datos (por ejemplo, el de una habilidad).
 func play_cue(cue: SoundCueData) -> bool:
 	if cue == null or cue.sound_id.is_empty():

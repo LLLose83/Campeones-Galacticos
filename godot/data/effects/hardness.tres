@@ -11,3 +11,6 @@ consumed_at_from_item = 1
 affected_stat = 4
 id = &"Hardness"
 sort_order = 2
+art = Dictionary[StringName, String]({
+&"hud_fx": "res://assets/sprites/ui/battlehud/art/effect_fx/hardness.tscn"
+})

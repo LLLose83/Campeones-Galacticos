@@ -14,3 +14,6 @@ immediate = true
 is_announceable = true
 id = &"Wipe"
 sort_order = 17
+art = Dictionary[StringName, String]({
+&"hud_fx": "res://assets/sprites/ui/battlehud/art/effect_fx/wipe.tscn"
+})

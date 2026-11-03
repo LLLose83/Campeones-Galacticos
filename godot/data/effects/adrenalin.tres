@@ -10,3 +10,6 @@ consumed_at = 2
 affected_stat = 5
 id = &"Adrenalin"
 sort_order = 3
+art = Dictionary[StringName, String]({
+&"hud_fx": "res://assets/sprites/ui/battlehud/art/effect_fx/adrenalin.tscn"
+})

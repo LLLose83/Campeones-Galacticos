@@ -180,11 +180,58 @@ func test_edit_text_format() -> void:
 	assert_eq(format.color, Color.html("ffd800"))
 	assert_eq(format.align, HORIZONTAL_ALIGNMENT_CENTER)
 	var label := Label.new()
-	format.configure_label(label, FontCatalog.load_default())
-	assert_eq(label.label_settings.font_size, 66, "tamaño × 2")
-	assert_eq(label.position, Vector2(0.0, 0.0), "dentro del margen de 2 píxeles de Flash")
+	var fonts := FontCatalog.load_default()
+	format.configure_label(label, fonts)
+	assert_eq(label.label_settings.font_size, roundi(33.0 * 2.0 * fonts.get_size_scale("THURSTON_erc")), "tamaño × 2 × la escala de la fuente sustituta (D-045)")
+	assert_eq(label.label_settings.font_size, 40)
+	assert_eq(label.position, Vector2(0.0, 0.0), "dentro del margen de 2 píxeles de Flash (sin métricas de la fuente original no se baja la línea base)")
 	assert_eq(label.label_settings.font.resource_path.get_file(), "RussoOne-Regular.ttf", "fuente elegida en D-045")
 	label.free()
+
+
+func test_texts_of_dynamic_text_containers_get_their_key() -> void:
+	var result := FlashTimelineCompiler.new(_model).compile(4)
+	var nodes: Array[Node2D] = [Node2D.new(), FlashText.new()]
+	FlashSceneBuilder._set_text_keys(result, nodes)
+	assert_eq((nodes[1] as FlashText).text_key, &"label_txt", "el nombre del texto es la clave de su texto")
+	for node: Node2D in nodes:
+		node.free()
+
+
+func test_class_extends_reads_the_base_class() -> void:
+	var scripts_dir := WORK_DIR.path_join("scripts")
+	DirAccess.make_dir_recursive_absolute(scripts_dir.path_join("battlehud_fla"))
+	var files: Dictionary[String, String] = {
+		"textoataque.as": "package\n{\n   public dynamic class textoataque extends ContenedorTextosDinamicos\n   {\n   }\n}\n",
+		"battlehud_fla/Test_1.as": SCRIPT,
+	}
+	for file_name: String in files:
+		var file := FileAccess.open(scripts_dir.path_join(file_name), FileAccess.WRITE)
+		file.store_string(files[file_name])
+		file.close()
+	assert_true(FrameScripts.class_extends(scripts_dir, "textoataque", FlashConverter.DYNAMIC_TEXT_CONTAINER))
+	assert_false(FrameScripts.class_extends(scripts_dir, "battlehud_fla.Test_1", FlashConverter.DYNAMIC_TEXT_CONTAINER), "hereda de MovieClip")
+	assert_false(FrameScripts.class_extends(scripts_dir, "no_existe", FlashConverter.DYNAMIC_TEXT_CONTAINER))
+	for file_name: String in files:
+		DirAccess.remove_absolute(scripts_dir.path_join(file_name))
+	DirAccess.remove_absolute(scripts_dir.path_join("battlehud_fla"))
+	DirAccess.remove_absolute(scripts_dir)
+
+
+func test_snapshot_keeps_one_frame() -> void:
+	var compiler := FlashTimelineCompiler.new(_model)
+	var result := compiler.compile(4)
+	var snap := compiler.snapshot(result, 1)
+	assert_eq(snap.frame_count, 1)
+	assert_eq(snap.slots.size(), 2)
+	var box := snap.slots[0]
+	assert_eq(box.keys.size(), 1)
+	assert_eq(box.keys[0].frame, 0, "el fotograma pasa a ser el primero")
+	assert_eq(box.keys[0].transform.origin, Vector2(40.0, 0.0), "con la posición de ese fotograma")
+	assert_eq(box.keys[0].mult.a, 0.5)
+	var masked := compiler.snapshot(compiler.compile(5), 0)
+	assert_eq(masked.slots[1].mask, 0, "la máscara sigue tapando lo suyo")
+	assert_eq(masked.slots[2].mask, -1)
 
 
 func test_frame_scripts_are_translated() -> void:

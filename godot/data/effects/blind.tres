@@ -14,3 +14,6 @@ affected_stat = 3
 lowers_stat = true
 id = &"Blind"
 sort_order = 10
+art = Dictionary[StringName, String]({
+&"hud_fx": "res://assets/sprites/ui/battlehud/art/effect_fx/blind.tscn"
+})

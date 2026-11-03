@@ -16,3 +16,6 @@ effects = Array[ExtResource("schema_effect_application_data")]([SubResource("eff
 use_limit = 2
 id = &"Bonusxp"
 sort_order = 18
+art = Dictionary[StringName, String]({
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/bonusxp.tscn"
+})

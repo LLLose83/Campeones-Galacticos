@@ -5,8 +5,10 @@ extends RefCounted
 ## Cada forma se exporta como PNG a la escala que necesita ([member zooms]: 2 = una unidad del
 ## escenario por píxel). JPEXS hace el PNG con la esquina en los límites de la forma × escala y el
 ## tamaño de los límites redondeado hacia arriba; aquí se recorta lo transparente, se juntan las
-## imágenes repetidas y se colocan en hojas de hasta 4096 px. Los PNG exportados se quedan en la
-## carpeta de trabajo y se reutilizan.
+## imágenes repetidas y se colocan en hojas de hasta 4096 px. Las formas que se transforman (morph)
+## y los textos estáticos se renderizan con [FlashSyntheticRender]; un morph tiene una imagen por
+## cada paso que usa ([member variants]), todas en la misma hoja. Los PNG exportados se quedan en
+## la carpeta de trabajo y se reutilizan.
 
 ## Una forma colocada en una hoja.
 class Leaf:
@@ -14,18 +16,29 @@ class Leaf:
 	var character: int = 0
 	var zoom: float = 2.0
 	var page: int = 0
-	## Rectángulo en la hoja.
+	## Rectángulo en la hoja (el del primer paso, en los morphs).
 	var region: Rect2 = Rect2()
 	## Esquina de la imagen respecto al origen de la forma, en píxeles de la imagen.
 	var offset: Vector2 = Vector2.ZERO
+	## Solo morphs: pasos renderizados (ordenados) y, para cada uno, su rectángulo y su esquina.
+	var ratios: PackedInt32Array = []
+	var variant_regions: Array[Rect2] = []
+	var variant_offsets: PackedVector2Array = []
+	## La forma llena su rectángulo (salvo el suavizado de los bordes): como máscara, puede recortar
+	## con un rectángulo.
+	var is_rectangle: bool = false
 
 
 const IMPORT_SETTINGS: String = "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=true\nmipmaps/generate=false\n"
 const MAX_PAGE_SIZE: int = 4096
+## Separación entre los pasos de un morph dentro de su tira.
+const VARIANT_PADDING: int = 2
 
 var model: FlashSwfModel = null
 var jpexs: Jpexs = null
 var swf_path: String = ""
+## XML de la SWF (JPEXS -swf2xml), para renderizar morphs y textos estáticos.
+var xml_path: String = ""
 ## Carpeta de trabajo de esta SWF (fuera del proyecto).
 var work_dir: String = ""
 ## Carpeta de las hojas (res://…).
@@ -33,14 +46,22 @@ var output_dir: String = ""
 ## Prefijo de las hojas (background1 → background1_0.png…).
 var file_prefix: String = ""
 var force: bool = false
-## Escala de render de cada forma.
+## Escala de render de cada forma, morph o texto estático.
 var zooms: Dictionary[int, float] = {}
+## Pasos (ratio) que usa cada morph.
+var variants: Dictionary[int, PackedInt32Array] = {}
 
 var leaves: Dictionary[int, Leaf] = {}
 ## Texturas de las hojas (referencias por ruta, sin cargar la imagen).
 var page_textures: Array[Texture2D] = []
 var messages: PackedStringArray = []
 var written_files: PackedStringArray = []
+
+# Imágenes únicas que se colocan, con el rectángulo de cada paso dentro de ellas.
+var _images: Array[Image] = []
+var _image_rects: Array[Array] = []
+var _fingerprints: Dictionary[String, int] = {}
+var _image_of: Dictionary[int, int] = {}
 
 
 ## Exporta, recorta y coloca las formas. Devuelve false si algo falla.
@@ -51,48 +72,157 @@ func build() -> bool:
 		if not by_zoom.has(zoom):
 			by_zoom[zoom] = PackedInt32Array()
 		by_zoom[zoom].append(character)
-	var images: Array[Image] = []
-	var pending: Array[Leaf] = []
-	var fingerprints: Dictionary[String, int] = {}
-	var duplicates: Dictionary[int, int] = {}
 	var zoom_values := by_zoom.keys()
 	zoom_values.sort()
 	for zoom: float in zoom_values:
 		var characters := by_zoom[zoom]
 		characters.sort()
-		var directory := work_dir.path_join("formas_x%s" % String.num(zoom, 2).replace(".", "_"))
-		if not _export_shapes(characters, zoom, directory):
-			return false
+		var shapes: PackedInt32Array = []
+		var pieces: Array[FlashSyntheticRender.Item] = []
 		for character: int in characters:
-			var image_path := directory.path_join("%d.png" % character)
-			var image := Image.load_from_file(image_path)
-			if image == null or image.is_empty():
-				messages.append("No se pudo leer la forma %d (%s)." % [character, image_path])
-				continue
-			if image.get_format() != Image.FORMAT_RGBA8:
-				image.convert(Image.FORMAT_RGBA8)
-			var leaf := Leaf.new()
-			leaf.character = character
-			leaf.zoom = zoom
 			var bounds := (model.characters[character] as FlashSwfModel.Character).bounds
-			leaf.offset = bounds.position * zoom
-			var used := image.get_used_rect()
-			if not used.has_area():
-				used = Rect2i(0, 0, 1, 1)
-			leaf.offset += Vector2(used.position)
-			var piece := image.get_region(used)
-			var hashing := HashingContext.new()
-			hashing.start(HashingContext.HASH_MD5)
-			hashing.update(piece.get_data())
-			var fingerprint := "%s@%dx%d" % [hashing.finish().hex_encode(), piece.get_width(), piece.get_height()]
-			leaves[character] = leaf
-			if fingerprints.has(fingerprint):
-				duplicates[character] = fingerprints[fingerprint]
-				continue
-			fingerprints[fingerprint] = pending.size()
-			pending.append(leaf)
-			images.append(piece)
-	return _pack(images, pending, duplicates)
+			match model.get_kind(character):
+				FlashSwfModel.Kind.SHAPE:
+					shapes.append(character)
+				FlashSwfModel.Kind.MORPH:
+					var ratios: PackedInt32Array = variants.get(character, PackedInt32Array([0]))
+					for ratio: int in ratios:
+						pieces.append(FlashSyntheticRender.Item.new(character, ratio, bounds, true))
+				FlashSwfModel.Kind.STATIC_TEXT:
+					pieces.append(FlashSyntheticRender.Item.new(character, 0, bounds, false))
+		var suffix := String.num(zoom, 2).replace(".", "_")
+		if not _add_shapes(shapes, zoom, work_dir.path_join("formas_x%s" % suffix)):
+			return false
+		if not _add_pieces(pieces, zoom, work_dir.path_join("piezas_x%s" % suffix)):
+			return false
+	return _pack()
+
+
+func _add_shapes(characters: PackedInt32Array, zoom: float, directory: String) -> bool:
+	if characters.is_empty():
+		return true
+	if not _export_shapes(characters, zoom, directory):
+		return false
+	for character: int in characters:
+		var image_path := directory.path_join("%d.png" % character)
+		var image := _load(image_path)
+		if image == null:
+			messages.append("No se pudo leer la forma %d (%s)." % [character, image_path])
+			continue
+		var leaf := Leaf.new()
+		leaf.character = character
+		leaf.zoom = zoom
+		var bounds := (model.characters[character] as FlashSwfModel.Character).bounds
+		var used := _used_rect(image)
+		leaf.offset = bounds.position * zoom + Vector2(used.position)
+		var piece := image.get_region(used)
+		leaf.is_rectangle = _fills_rectangle(piece)
+		leaves[character] = leaf
+		_add_image(character, [piece])
+	return true
+
+
+## true si la imagen (recortada) es opaca salvo en el borde de 1 píxel: una forma rectangular con
+## los bordes suavizados.
+static func _fills_rectangle(image: Image) -> bool:
+	if image.get_width() <= 2 or image.get_height() <= 2:
+		return image.detect_alpha() == Image.ALPHA_NONE
+	var inner := image.get_region(Rect2i(1, 1, image.get_width() - 2, image.get_height() - 2))
+	return inner.detect_alpha() == Image.ALPHA_NONE
+
+
+## Morphs y textos estáticos: cada pieza es un fotograma del render, con el origen del personaje
+## en [method FlashSyntheticRender.Item.get_origin] × escala.
+func _add_pieces(pieces: Array[FlashSyntheticRender.Item], zoom: float, directory: String) -> bool:
+	if pieces.is_empty():
+		return true
+	var render := FlashSyntheticRender.new()
+	render.jpexs = jpexs
+	render.xml_path = xml_path
+	render.force = force
+	var ok := render.render(pieces, zoom, directory)
+	messages.append_array(render.messages)
+	if not ok:
+		return false
+	var by_character: Dictionary[int, Array] = {}
+	var order: PackedInt32Array = []
+	for i: int in pieces.size():
+		var item := pieces[i]
+		var image := _load(directory.path_join("%d.png" % (i + 1)))
+		if image == null:
+			messages.append("No se pudo leer la pieza %d del personaje %d." % [i + 1, item.character])
+			return false
+		var used := _used_rect(image)
+		if not by_character.has(item.character):
+			by_character[item.character] = []
+			order.append(item.character)
+		by_character[item.character].append([item.ratio, image.get_region(used), Vector2(used.position) - item.get_origin() * zoom])
+	for character: int in order:
+		var leaf := Leaf.new()
+		leaf.character = character
+		leaf.zoom = zoom
+		var images: Array[Image] = []
+		for entry: Array in by_character[character]:
+			images.append(entry[1] as Image)
+			leaf.variant_offsets.append(entry[2] as Vector2)
+			if model.get_kind(character) == FlashSwfModel.Kind.MORPH:
+				leaf.ratios.append(entry[0] as int)
+		leaf.offset = leaf.variant_offsets[0]
+		leaves[character] = leaf
+		_add_image(character, images)
+	return true
+
+
+## Añade la imagen de un personaje (o la tira con sus pasos, en un morph), sin repetir imágenes
+## iguales.
+func _add_image(character: int, pieces: Array[Image]) -> void:
+	var image := pieces[0]
+	var rects: Array[Rect2i] = [Rect2i(Vector2i.ZERO, image.get_size())]
+	if pieces.size() > 1:
+		var strip := _strip(pieces)
+		image = strip[0] as Image
+		rects = strip[1] as Array[Rect2i]
+	var fingerprint := _fingerprint(image)
+	if _fingerprints.has(fingerprint):
+		_image_of[character] = _fingerprints[fingerprint]
+		return
+	_fingerprints[fingerprint] = _images.size()
+	_image_of[character] = _images.size()
+	_images.append(image)
+	_image_rects.append(rects)
+
+
+## Junta los pasos de un morph en una tira vertical (en columnas si no cabe), con los pasos iguales
+## en el mismo rectángulo. Devuelve [imagen, rectángulos].
+static func _strip(pieces: Array[Image]) -> Array:
+	var rects: Array[Rect2i] = []
+	var unique: Dictionary[String, int] = {}
+	var placed: Array[Image] = []
+	var placed_rects: Array[Rect2i] = []
+	var cursor := Vector2i.ZERO
+	var column_width := 0
+	var size := Vector2i.ZERO
+	var limit := MAX_PAGE_SIZE - 8
+	for piece: Image in pieces:
+		var fingerprint := _fingerprint(piece)
+		if unique.has(fingerprint):
+			rects.append(placed_rects[unique[fingerprint]])
+			continue
+		if cursor.y > 0 and cursor.y + piece.get_height() > limit:
+			cursor = Vector2i(cursor.x + column_width + VARIANT_PADDING, 0)
+			column_width = 0
+		var rect := Rect2i(cursor, piece.get_size())
+		unique[fingerprint] = placed.size()
+		placed.append(piece)
+		placed_rects.append(rect)
+		rects.append(rect)
+		cursor.y += piece.get_height() + VARIANT_PADDING
+		column_width = maxi(column_width, piece.get_width())
+		size = size.max(rect.end)
+	var strip := Image.create_empty(maxi(size.x, 1), maxi(size.y, 1), false, Image.FORMAT_RGBA8)
+	for i: int in placed.size():
+		strip.blit_rect(placed[i], Rect2i(Vector2i.ZERO, placed[i].get_size()), placed_rects[i].position)
+	return [strip, rects]
 
 
 func _export_shapes(characters: PackedInt32Array, zoom: float, directory: String) -> bool:
@@ -113,9 +243,9 @@ func _export_shapes(characters: PackedInt32Array, zoom: float, directory: String
 	return true
 
 
-func _pack(images: Array[Image], pending: Array[Leaf], duplicates: Dictionary[int, int]) -> bool:
+func _pack() -> bool:
 	var sizes: Array[Vector2i] = []
-	for image: Image in images:
+	for image: Image in _images:
 		sizes.append(image.get_size())
 	var packer := SpriteSheetPacker.new()
 	packer.max_size = MAX_PAGE_SIZE
@@ -125,10 +255,8 @@ func _pack(images: Array[Image], pending: Array[Leaf], duplicates: Dictionary[in
 	var pages: Array[Image] = []
 	for page_size: Vector2i in packer.page_sizes:
 		pages.append(Image.create_empty(page_size.x, page_size.y, false, Image.FORMAT_RGBA8))
-	for i: int in images.size():
-		pages[packer.pages[i]].blit_rect(images[i], Rect2i(Vector2i.ZERO, images[i].get_size()), packer.positions[i])
-		pending[i].page = packer.pages[i]
-		pending[i].region = Rect2(packer.positions[i], images[i].get_size())
+	for i: int in _images.size():
+		pages[packer.pages[i]].blit_rect(_images[i], Rect2i(Vector2i.ZERO, _images[i].get_size()), packer.positions[i])
 	DirAccess.make_dir_recursive_absolute(output_dir)
 	for page: int in pages.size():
 		var page_path := output_dir.path_join("%s_%d.png" % [file_prefix, page])
@@ -141,12 +269,16 @@ func _pack(images: Array[Image], pending: Array[Leaf], duplicates: Dictionary[in
 		var texture := CompressedTexture2D.new()
 		texture.take_over_path(page_path)
 		page_textures.append(texture)
-	# Las formas repetidas usan la imagen de la primera.
-	for character: int in duplicates:
-		var source := pending[duplicates[character]]
+	for character: int in leaves:
 		var leaf := leaves[character]
-		leaf.page = source.page
-		leaf.region = source.region
+		var index := _image_of[character]
+		var position := Vector2(packer.positions[index])
+		var rects: Array = _image_rects[index]
+		leaf.page = packer.pages[index]
+		leaf.region = Rect2(position + Vector2((rects[0] as Rect2i).position), (rects[0] as Rect2i).size)
+		if not leaf.ratios.is_empty():
+			for rect: Rect2i in rects:
+				leaf.variant_regions.append(Rect2(position + Vector2(rect.position), rect.size))
 	return true
 
 
@@ -161,3 +293,24 @@ func _write_import_settings(page_path: String) -> void:
 	file.store_string(IMPORT_SETTINGS)
 	file.close()
 	written_files.append(import_path)
+
+
+static func _load(path: String) -> Image:
+	var image := Image.load_from_file(path)
+	if image == null or image.is_empty():
+		return null
+	if image.get_format() != Image.FORMAT_RGBA8:
+		image.convert(Image.FORMAT_RGBA8)
+	return image
+
+
+static func _used_rect(image: Image) -> Rect2i:
+	var used := image.get_used_rect()
+	return used if used.has_area() else Rect2i(0, 0, 1, 1)
+
+
+static func _fingerprint(image: Image) -> String:
+	var hashing := HashingContext.new()
+	hashing.start(HashingContext.HASH_MD5)
+	hashing.update(image.get_data())
+	return "%s@%dx%d" % [hashing.finish().hex_encode(), image.get_width(), image.get_height()]

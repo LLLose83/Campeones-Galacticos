@@ -1,0 +1,647 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_492.tscn" id="clip_clip_492"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_496.tscn" id="clip_clip_496"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_499.tscn" id="clip_clip_499"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_502.tscn" id="clip_clip_502"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_505.tscn" id="clip_clip_505"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_507.tscn" id="clip_clip_507"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_510.tscn" id="clip_clip_510"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_513.tscn" id="clip_clip_513"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_516.tscn" id="clip_clip_516"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_519.tscn" id="clip_clip_519"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_523.tscn" id="clip_clip_523"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_526.tscn" id="clip_clip_526"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_530.tscn" id="clip_clip_530"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_533.tscn" id="clip_clip_533"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_536.tscn" id="clip_clip_536"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_539.tscn" id="clip_clip_539"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_542.tscn" id="clip_clip_542"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_547.tscn" id="clip_clip_547"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_549.tscn" id="clip_clip_549"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_553.tscn" id="clip_clip_553"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_556.tscn" id="clip_clip_556"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_559.tscn" id="clip_clip_559"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_562.tscn" id="clip_clip_562"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_564.tscn" id="clip_clip_564"]
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/battlehud/battlehud_1.png" id="page_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/battlehud/battlehud_2.png" id="page_2"]
+
+[sub_resource type="Resource" id="effect_566"]
+script = ExtResource("flash_effect_data")
+blend = 2
+
+[sub_resource type="Resource" id="filter_566"]
+script = ExtResource("flash_filter_data")
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_566_1"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(11.6171875, 11.6171875)
+strength = 0.87890625
+color = Color(1, 0.4, 0, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_566_1"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_566"), SubResource("filter_566_1")])
+
+[sub_resource type="Resource" id="filter_566_2"]
+script = ExtResource("flash_filter_data")
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_566_2"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_566_2")])
+
+[sub_resource type="Resource" id="effect_566_3"]
+script = ExtResource("flash_effect_data")
+blend = 1
+
+[sub_resource type="Resource" id="effect_566_4"]
+script = ExtResource("flash_effect_data")
+blend = 3
+
+[sub_resource type="Resource" id="filter_566_3"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(13.859375, 13.859375)
+strength = 1.578125
+color = Color(0, 0.8, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_566_5"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_566_3")])
+
+[sub_resource type="Resource" id="filter_566_4"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(10, 10)
+color = Color(0, 0.8, 1, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_566_5"]
+script = ExtResource("flash_filter_data")
+type = 5
+matrix = PackedFloat32Array(1, 0, 0, 0, 32.023438, 0, 1, 0, 0, 32.023438, 0, 0, 1, 0, 32.023438, 0, 0, 0, 1, 0)
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_566_6"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_566_4"), SubResource("filter_566_5")])
+
+[sub_resource type="Resource" id="filter_566_6"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(10, 10)
+color = Color(0.6, 1, 0, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_566_7"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_566_6")])
+
+[sub_resource type="Resource" id="timeline_566"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d2_shape490"), NodePath("d3_clip492"), NodePath("d10_shape493"), NodePath("d12_shape494"), NodePath("d13_clip496"), NodePath("d18_shape497"), NodePath("d19_clip499"), NodePath("d22_shape500"), NodePath("d23_clip502"), NodePath("d28_shape503"), NodePath("d29_clip505"), NodePath("d31_clip507"), NodePath("d36_shape508"), NodePath("d37_clip510"), NodePath("d41_shape511"), NodePath("d42_clip513"), NodePath("d45_shape514"), NodePath("d46_clip516"), NodePath("d49_shape517"), NodePath("d50_clip519"), NodePath("d57_shape520"), NodePath("d61_shape521"), NodePath("d62_clip523"), NodePath("d65_shape524"), NodePath("d66_clip526"), NodePath("d69_shape527"), NodePath("d75_shape528"), NodePath("d76_clip530"), NodePath("d79_shape531"), NodePath("d80_clip533"), NodePath("d89_shape534"), NodePath("d90_clip536"), NodePath("d93_shape537"), NodePath("d94_clip539"), NodePath("d97_shape540"), NodePath("d98_clip542"), NodePath("d102_shape543"), NodePath("d104_shape544"), NodePath("d111_shape545"), NodePath("d112_clip547"), NodePath("d114_clip549"), NodePath("d119_shape550"), NodePath("d121_shape551"), NodePath("d122_clip553"), NodePath("d127_shape554"), NodePath("d128_clip556"), NodePath("d131_shape557"), NodePath("d132_clip559"), NodePath("d137_shape560"), NodePath("d138_clip562"), NodePath("d140_clip564"), NodePath("d143_shape565")])
+slot_flags = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52)
+key_frame = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+key_instance = PackedInt32Array(252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303)
+key_transform = PackedFloat32Array(2.9744873, -1.6835175, 1.6835175, 2.9744873, 145.3, 593.8, 3.0823212, -1.7445526, 1.7445526, 3.0823212, 140.3, 580.1, 2.9744873, -1.6835175, 1.6835175, 2.9744873, 145.3, 593.8, 0.88067627, -3.3023682, 3.3023682, 0.88067627, 360.3, 571.5, 0.91259766, -3.4220886, 3.4220886, 0.91259766, 269.9, 550.9, 0.88067627, -3.3023682, 3.3023682, 0.88067627, 360.3, 571.5, 0.91259766, -3.4220886, 3.4220886, 0.91259766, 377.6, 595.6, 0.88067627, -3.3023682, 3.3023682, 0.88067627, 360.3, 571.5, 0.91259766, -3.4220886, 3.4220886, 0.91259766, 322.6, 519.3, 0.88067627, -3.3023682, 3.3023682, 0.88067627, 360.3, 571.5, 0.91259766, -3.4220886, 3.4220886, 0.91259766, 309.2, 551.1, 0.91259766, -3.4220886, 3.4220886, 0.91259766, 348.7, 563.1, 3.302246, 0.88153076, -0.88153076, 3.302246, -4.7, 714.5, 3.4219666, 0.9134979, -0.9134979, 3.4219666, -80.6, 409.5, 3.302246, 0.88153076, -0.88153076, 3.302246, -4.7, 714.5, 3.4219666, 0.9134979, -0.9134979, 3.4219666, -68.6, 796.1, 3.302246, 0.88153076, -0.88153076, 3.302246, -4.7, 714.5, 3.4219666, 0.9134979, -0.9134979, 3.4219666, -12.6, 861, 3.302246, 0.88153076, -0.88153076, 3.302246, -4.7, 714.5, 3.4219666, 0.9134979, -0.9134979, 3.4219666, 62.1, 833.9, 3.302246, 0.88153076, -0.88153076, 3.302246, -4.7, 714.5, 2.5118408, 2.317871, -2.317871, 2.5118408, -105.2, 529.1, 2.6029053, 2.4019012, -2.4019012, 2.6029053, -101.6, 385.5, 2.5118408, 2.317871, -2.317871, 2.5118408, -105.2, 529.1, 2.6029053, 2.4019012, -2.4019012, 2.6029053, -139.4, 466.4, 2.5118408, 2.317871, -2.317871, 2.5118408, -105.2, 529.1, 3.385376, 0.4705658, -0.4705658, 3.385376, 98.4, 330.2, 3.5081177, 0.48762512, -0.48762512, 3.5081177, -40.7, 191.5, 3.385376, 0.4705658, -0.4705658, 3.385376, 98.4, 330.2, 3.5081177, 0.48762512, -0.48762512, 3.5081177, -27.8, 193.3, 3.385376, 0.4705658, -0.4705658, 3.385376, 98.4, 330.2, 3.5081177, 0.48762512, -0.48762512, 3.5081177, -134.5, 282.9, 3.385376, 0.4705658, -0.4705658, 3.385376, 98.4, 330.2, 3.5081177, 0.48762512, -0.48762512, 3.5081177, 90, 139.5, 3.385376, 0.4705658, -0.4705658, 3.385376, 98.4, 330.2, 3.5081177, 0.48762512, -0.48762512, 3.5081177, 256.4, 322.8, 3.385376, 0.4705658, -0.4705658, 3.385376, 98.4, 330.2, 3.385376, 0.4705658, -0.56585693, 4.0709686, 128.8, 406.9, 3.385376, 0.4705658, -0.4705658, 3.385376, 146.1, 474.1, 3.385376, 0.4705658, -0.4705658, 3.385376, 99.5, 449.4, 3.385376, 0.4705658, -0.4705658, 3.385376, 106.8, 481.1, 3.385376, 0.4705658, -0.4705658, 3.385376, 146.1, 474.1, 0.36602783, -3.3981934, 3.3981934, 0.36602783, -39.5, 593.9, 0.37930298, -3.5213928, 3.5213928, 0.37930298, -253.3, 663.7, 0.36602783, -3.3981934, 3.3981934, 0.36602783, -39.5, 593.9, 0.37930298, -3.5213928, 3.5213928, 0.37930298, -15.7, 688.6, 0.36602783, -3.3981934, 3.3981934, 0.36602783, -39.5, 593.9, 0.37930298, -3.5213928, 3.5213928, 0.37930298, -116.2, 683, 0.36602783, -3.3981934, 3.3981934, 0.36602783, -39.5, 593.9, 0.37930298, -3.5213928, 3.5213928, 0.37930298, -14.8, 663.9, 0.37930298, -3.5213928, 3.5213928, 0.37930298, -83.4, 554.8, 0.36602783, -3.3981934, 3.3981934, 0.36602783, -39.5, 593.9)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.4609375, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.4609375, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.4609375, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.55859375, 0, 0, 0, 0, 1, 1, 1, 0.55859375, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.4609375, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 0.53125, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, 3, -1, -1, 3, -1, 3, -1, 3, -1, 3, 3, -1, 3, -1, 3, -1, 3, -1, 3, -1, -1, 3, -1, 3, -1, -1, 3, -1, 3, -1, 3, -1, 3, -1, 3, -1, -1, -1, 0, 0, -1, -1, 3, -1, 3, -1, 3, -1, 3, 3, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_566"), SubResource("effect_566_1"), SubResource("effect_566_2"), SubResource("effect_566_3"), SubResource("effect_566_4"), SubResource("effect_566_5"), SubResource("effect_566_6"), SubResource("effect_566_7")])
+
+[node name="Splixson" type="Node2D" unique_id=407242471]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_566")
+
+[node name="d2_shape490" type="Sprite2D" parent="." unique_id=1290845895]
+position = Vector2(145.3, 593.8)
+rotation = -0.5150334
+scale = Vector2(1.7089329, 1.7089329)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-8.4, -21)
+region_enabled = true
+region_rect = Rect2(2891, 872, 38, 43)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d3_clip492" parent="." unique_id=1018495841 instance=ExtResource("clip_clip_492")]
+position = Vector2(140.3, 580.1)
+rotation = -0.51503414
+scale = Vector2(3.5417745, 3.5417745)
+timeline_child = true
+
+[node name="d10_shape493" type="Sprite2D" parent="." unique_id=764587769]
+position = Vector2(145.3, 593.8)
+rotation = -0.5150334
+scale = Vector2(1.7089329, 1.7089329)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-36.4, -65)
+region_enabled = true
+region_rect = Rect2(1342, 138, 73, 130)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d12_shape494" type="Sprite2D" parent="." unique_id=900190524]
+position = Vector2(360.3, 571.5)
+rotation = -1.3101813
+scale = Vector2(1.7088904, 1.7088904)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-10.4, -61.8)
+region_enabled = true
+region_rect = Rect2(1786, 930, 43, 31)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d13_clip496" parent="." unique_id=1722485686 instance=ExtResource("clip_clip_496")]
+position = Vector2(269.9, 550.9)
+rotation = -1.3101828
+scale = Vector2(3.541684, 3.541684)
+timeline_child = true
+
+[node name="d18_shape497" type="Sprite2D" parent="." unique_id=1306998789]
+position = Vector2(360.3, 571.5)
+rotation = -1.3101813
+scale = Vector2(1.7088904, 1.7088904)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-89, -96.8)
+region_enabled = true
+region_rect = Rect2(2363, 3374, 125, 194)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d19_clip499" parent="." unique_id=563458495 instance=ExtResource("clip_clip_499")]
+position = Vector2(377.6, 595.6)
+rotation = -1.3101828
+scale = Vector2(3.541684, 3.541684)
+timeline_child = true
+
+[node name="d22_shape500" type="Sprite2D" parent="." unique_id=990153105]
+position = Vector2(360.3, 571.5)
+rotation = -1.3101813
+scale = Vector2(1.7088904, 1.7088904)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(21.8, -32.2)
+region_enabled = true
+region_rect = Rect2(771, 707, 68, 84)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d23_clip502" parent="." unique_id=1790287851 instance=ExtResource("clip_clip_502")]
+position = Vector2(322.6, 519.3)
+rotation = -1.3101828
+scale = Vector2(3.541684, 3.541684)
+timeline_child = true
+
+[node name="d28_shape503" type="Sprite2D" parent="." unique_id=1396961370]
+position = Vector2(360.3, 571.5)
+rotation = -1.3101813
+scale = Vector2(1.7088904, 1.7088904)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-0.4, -45.2)
+region_enabled = true
+region_rect = Rect2(1417, 138, 62, 129)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d29_clip505" parent="." unique_id=631260660 instance=ExtResource("clip_clip_505")]
+position = Vector2(309.2, 551.1)
+rotation = -1.3101828
+scale = Vector2(3.541684, 3.541684)
+timeline_child = true
+
+[node name="d31_clip507" parent="." unique_id=96947983 instance=ExtResource("clip_clip_507")]
+position = Vector2(348.7, 563.1)
+rotation = -1.3101828
+scale = Vector2(3.541684, 3.541684)
+timeline_child = true
+
+[node name="d36_shape508" type="Sprite2D" parent="." unique_id=1351320414]
+position = Vector2(-4.7, 714.5)
+rotation = 0.2608658
+scale = Vector2(1.7089416, 1.7089416)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-91.4, -163.6)
+region_enabled = true
+region_rect = Rect2(1511, 1669, 179, 327)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d37_clip510" parent="." unique_id=1085404463 instance=ExtResource("clip_clip_510")]
+position = Vector2(-80.6, 409.5)
+rotation = 0.26086795
+scale = Vector2(3.541798, 3.541798)
+timeline_child = true
+
+[node name="d41_shape511" type="Sprite2D" parent="." unique_id=1102275348]
+position = Vector2(-4.7, 714.5)
+rotation = 0.2608658
+scale = Vector2(1.7089416, 1.7089416)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-24.2, 53.6)
+region_enabled = true
+region_rect = Rect2(3692, 872, 42, 41)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d42_clip513" parent="." unique_id=2119061838 instance=ExtResource("clip_clip_513")]
+position = Vector2(-68.6, 796.1)
+rotation = 0.26086795
+scale = Vector2(3.541798, 3.541798)
+timeline_child = true
+
+[node name="d45_shape514" type="Sprite2D" parent="." unique_id=1373480859]
+position = Vector2(-4.7, 714.5)
+rotation = 0.2608658
+scale = Vector2(1.7089416, 1.7089416)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(16.2, 81.2)
+region_enabled = true
+region_rect = Rect2(3736, 872, 42, 41)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d46_clip516" parent="." unique_id=1346377045 instance=ExtResource("clip_clip_516")]
+position = Vector2(-12.6, 861)
+rotation = 0.26086795
+scale = Vector2(3.541798, 3.541798)
+timeline_child = true
+
+[node name="d49_shape517" type="Sprite2D" parent="." unique_id=1644686370]
+position = Vector2(-4.7, 714.5)
+rotation = 0.2608658
+scale = Vector2(1.7089416, 1.7089416)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(53.8, 54.6)
+region_enabled = true
+region_rect = Rect2(621, 930, 38, 37)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d50_clip519" parent="." unique_id=425721971 instance=ExtResource("clip_clip_519")]
+position = Vector2(62.1, 833.9)
+rotation = 0.26086795
+scale = Vector2(3.541798, 3.541798)
+timeline_child = true
+
+[node name="d57_shape520" type="Sprite2D" parent="." unique_id=1599045435]
+position = Vector2(-4.7, 714.5)
+rotation = 0.2608658
+scale = Vector2(1.7089416, 1.7089416)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-10.6, 60)
+region_enabled = true
+region_rect = Rect2(429, 872, 98, 53)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d61_shape521" type="Sprite2D" parent="." unique_id=1282198967]
+position = Vector2(-105.2, 529.1)
+rotation = 0.745258
+scale = Vector2(1.7089375, 1.7089375)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-58, -65.6)
+region_enabled = true
+region_rect = Rect2(742, 138, 116, 132)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d62_clip523" parent="." unique_id=107180977 instance=ExtResource("clip_clip_523")]
+position = Vector2(-101.6, 385.5)
+rotation = 0.74525756
+scale = Vector2(3.5417857, 3.5417857)
+timeline_child = true
+
+[node name="d65_shape524" type="Sprite2D" parent="." unique_id=1553404478]
+position = Vector2(-105.2, 529.1)
+rotation = 0.745258
+scale = Vector2(1.7089375, 1.7089375)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-41.6, -17.6)
+region_enabled = true
+region_rect = Rect2(430, 930, 39, 40)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d66_clip526" parent="." unique_id=1481979832 instance=ExtResource("clip_clip_526")]
+position = Vector2(-139.4, 466.4)
+rotation = 0.74525756
+scale = Vector2(3.5417857, 3.5417857)
+timeline_child = true
+
+[node name="d69_shape527" type="Sprite2D" parent="." unique_id=1824609989]
+position = Vector2(-105.2, 529.1)
+rotation = 0.745258
+scale = Vector2(1.7089375, 1.7089375)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-37.4, -13.6)
+region_enabled = true
+region_rect = Rect2(2870, 930, 17, 19)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d75_shape528" type="Sprite2D" parent="." unique_id=1643366275]
+position = Vector2(98.4, 330.2)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-93.8, -70.8)
+region_enabled = true
+region_rect = Rect2(694, 3582, 222, 186)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d76_clip530" parent="." unique_id=1549781236 instance=ExtResource("clip_clip_530")]
+position = Vector2(-40.7, 191.5)
+rotation = 0.13811412
+scale = Vector2(3.5418453, 3.5418453)
+timeline_child = true
+
+[node name="d79_shape531" type="Sprite2D" parent="." unique_id=1914571809]
+position = Vector2(98.4, 330.2)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-86.4, -70.8)
+region_enabled = true
+region_rect = Rect2(1799, 3582, 195, 175)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d80_clip533" parent="." unique_id=629126162 instance=ExtResource("clip_clip_533")]
+position = Vector2(-27.8, 193.3)
+rotation = 0.13811412
+scale = Vector2(3.5418453, 3.5418453)
+timeline_child = true
+
+[node name="d89_shape534" type="Sprite2D" parent="." unique_id=2004533605]
+position = Vector2(98.4, 330.2)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-144, -17)
+region_enabled = true
+region_rect = Rect2(2799, 272, 191, 113)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d90_clip536" parent="." unique_id=696927542 instance=ExtResource("clip_clip_536")]
+position = Vector2(-134.5, 282.9)
+rotation = 0.13811412
+scale = Vector2(3.5418453, 3.5418453)
+timeline_child = true
+
+[node name="d93_shape537" type="Sprite2D" parent="." unique_id=1687687139]
+position = Vector2(98.4, 330.2)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-22, -115)
+region_enabled = true
+region_rect = Rect2(537, 707, 60, 85)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d94_clip539" parent="." unique_id=2071726397 instance=ExtResource("clip_clip_539")]
+position = Vector2(90, 139.5)
+rotation = 0.13811412
+scale = Vector2(3.5418453, 3.5418453)
+timeline_child = true
+
+[node name="d97_shape540" type="Sprite2D" parent="." unique_id=1958892673]
+position = Vector2(98.4, 330.2)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(89, -22.8)
+region_enabled = true
+region_rect = Rect2(372, 872, 55, 54)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d98_clip542" parent="." unique_id=1299041627 instance=ExtResource("clip_clip_542")]
+position = Vector2(256.4, 322.8)
+rotation = 0.13811412
+scale = Vector2(3.5418453, 3.5418453)
+timeline_child = true
+
+[node name="d102_shape543" type="Sprite2D" parent="." unique_id=803504167]
+position = Vector2(98.4, 330.2)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-63, 19)
+region_enabled = true
+region_rect = Rect2(2612, 872, 166, 45)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d104_shape544" type="Sprite2D" parent="." unique_id=939106922]
+position = Vector2(128.8, 406.9)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 2.0550535)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-74, -16.4)
+region_enabled = true
+region_rect = Rect2(1046, 930, 148, 33)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d111_shape545" type="Sprite2D" parent="." unique_id=825664585]
+position = Vector2(146.1, 474.1)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-40.4, -14)
+region_enabled = true
+region_rect = Rect2(889, 930, 68, 34)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d112_clip547" parent="." unique_id=1525002435 instance=ExtResource("clip_clip_547")]
+position = Vector2(99.5, 449.4)
+rotation = 0.1381146
+scale = Vector2(3.4179237, 3.4179237)
+timeline_child = true
+
+[node name="d114_clip549" parent="." unique_id=1138660039 instance=ExtResource("clip_clip_549")]
+position = Vector2(106.8, 481.1)
+rotation = 0.1381146
+scale = Vector2(3.4179237, 3.4179237)
+timeline_child = true
+
+[node name="d119_shape550" type="Sprite2D" parent="." unique_id=1368075629]
+position = Vector2(146.1, 474.1)
+rotation = 0.1381146
+scale = Vector2(1.7089618, 1.7089618)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-37.6, -22.6)
+region_enabled = true
+region_rect = Rect2(2284, 872, 71, 48)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d121_shape551" type="Sprite2D" parent="." unique_id=915626407]
+position = Vector2(-39.5, 593.9)
+rotation = -1.4634975
+scale = Vector2(1.7089247, 1.7089247)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-56.4, -122)
+region_enabled = true
+region_rect = Rect2(824, 3774, 96, 158)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d122_clip553" parent="." unique_id=1592803841 instance=ExtResource("clip_clip_553")]
+position = Vector2(-253.3, 663.7)
+rotation = -1.4634961
+scale = Vector2(3.5417619, 3.5417619)
+timeline_child = true
+
+[node name="d127_shape554" type="Sprite2D" parent="." unique_id=1322434672]
+position = Vector2(-39.5, 593.9)
+rotation = -1.4634975
+scale = Vector2(1.7089247, 1.7089247)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-55.8, -44.4)
+region_enabled = true
+region_rect = Rect2(439, 3774, 114, 160)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d128_clip556" parent="." unique_id=433776650 instance=ExtResource("clip_clip_556")]
+position = Vector2(-15.7, 688.6)
+rotation = -1.4634961
+scale = Vector2(3.5417619, 3.5417619)
+timeline_child = true
+
+[node name="d131_shape557" type="Sprite2D" parent="." unique_id=1005588206]
+position = Vector2(-39.5, 593.9)
+rotation = -1.4634975
+scale = Vector2(1.7089247, 1.7089247)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-57.4, -40.8)
+region_enabled = true
+region_rect = Rect2(2780, 872, 35, 45)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d132_clip559" parent="." unique_id=1660605224 instance=ExtResource("clip_clip_559")]
+position = Vector2(-116.2, 683)
+rotation = -1.4634961
+scale = Vector2(3.5417619, 3.5417619)
+timeline_child = true
+
+[node name="d137_shape560" type="Sprite2D" parent="." unique_id=1412396494]
+position = Vector2(-39.5, 593.9)
+rotation = -1.4634975
+scale = Vector2(1.7089247, 1.7089247)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-52.8, -36.4)
+region_enabled = true
+region_rect = Rect2(765, 3774, 57, 159)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()
+
+[node name="d138_clip562" parent="." unique_id=501578056 instance=ExtResource("clip_clip_562")]
+position = Vector2(-14.8, 663.9)
+rotation = -1.4634961
+scale = Vector2(3.5417619, 3.5417619)
+timeline_child = true
+
+[node name="d140_clip564" parent="." unique_id=2114749027 instance=ExtResource("clip_clip_564")]
+position = Vector2(-83.4, 554.8)
+rotation = -1.4634961
+scale = Vector2(3.5417619, 3.5417619)
+timeline_child = true
+
+[node name="d143_shape565" type="Sprite2D" parent="." unique_id=1231152784]
+position = Vector2(-39.5, 593.9)
+rotation = -1.4634975
+scale = Vector2(1.7089247, 1.7089247)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-10.6, -0.2)
+region_enabled = true
+region_rect = Rect2(2093, 396, 42, 106)
+script = ExtResource("flash_shape")
+texture_scale = 0.5
+variant_offsets = PackedVector2Array()

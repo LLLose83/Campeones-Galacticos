@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_688.tscn" id="clip_clip_688"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_698.tscn" id="clip_clip_698"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/main_hp_bar_17.tscn" id="clip_main_hp_bar_17"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/main_mp_bar_15.tscn" id="clip_main_mp_bar_15"]
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/battlehud/battlehud_2.png" id="page_2"]
+
+[sub_resource type="Resource" id="timeline_739"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape737"), NodePath("d1_shape737/MaskContent/container_mc")])
+slot_flags = PackedInt32Array(1, 0)
+slot_key_start = PackedInt32Array(0, 1, 2)
+key_frame = PackedInt32Array(0, 0)
+key_instance = PackedInt32Array(1, 2)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 15.6, 1.9)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1)
+key_variant = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="timeline_738"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("mp_bar"), NodePath("mp_value"), NodePath("hp_bar"), NodePath("hp_value")])
+slot_flags = PackedInt32Array(0, 0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3, 4)
+key_frame = PackedInt32Array(0, 0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3, 4)
+key_transform = PackedFloat32Array(-0.5238037, 0, 0, 0.5238037, 132.9, -9.9, 0.519989, 0, 0, 0.519989, 35.1, -33.8, -0.5238037, 0, 0, 0.5238037, 137.4, -65.1, 0.519989, 0, 0, 0.519989, 35.6, -39.5)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0)
+
+[node name="Clip739" type="Node2D" unique_id=1923112220]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_739")
+
+[node name="d1_shape737" type="Sprite2D" parent="." unique_id=1209921876]
+clip_children = 1
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(-42.9, -77.3)
+region_enabled = true
+region_rect = Rect2(1311, 508, 180, 99)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+rect_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape737" unique_id=1497641453]
+
+[node name="container_mc" type="Node2D" parent="d1_shape737/MaskContent" unique_id=1702955086]
+position = Vector2(15.6, 1.9)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_738")
+timeline_child = true
+
+[node name="mp_bar" parent="d1_shape737/MaskContent/container_mc" unique_id=1030411982 instance=ExtResource("clip_main_mp_bar_15")]
+position = Vector2(132.9, -9.9)
+rotation = 3.1415927
+scale = Vector2(0.5238037, -0.5238037)
+timeline_child = true
+
+[node name="mp_value" parent="d1_shape737/MaskContent/container_mc" unique_id=1155899990 instance=ExtResource("clip_clip_688")]
+position = Vector2(35.1, -33.8)
+scale = Vector2(0.519989, 0.519989)
+timeline_child = true
+
+[node name="hp_bar" parent="d1_shape737/MaskContent/container_mc" unique_id=834735017 instance=ExtResource("clip_main_hp_bar_17")]
+position = Vector2(137.4, -65.1)
+rotation = 3.1415927
+scale = Vector2(0.5238037, -0.5238037)
+timeline_child = true
+
+[node name="hp_value" parent="d1_shape737/MaskContent/container_mc" unique_id=664566257 instance=ExtResource("clip_clip_698")]
+position = Vector2(35.6, -39.5)
+scale = Vector2(0.519989, 0.519989)
+timeline_child = true

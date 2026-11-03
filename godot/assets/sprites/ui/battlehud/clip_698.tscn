@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-ExtraBold.ttf" id="font_BarlowCondensed-ExtraBold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/battlehud/battlehud_2.png" id="page_2"]
+
+[sub_resource type="Resource" id="filter_698"]
+script = ExtResource("flash_filter_data")
+type = 2
+color = Color(0, 0.1882353, 0.37254903, 1)
+angle = 1.5707855
+distance = 3.015625
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_698_1"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(4, 4)
+strength = 8.96875
+color = Color(0, 0.2, 0.4, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_698_2"]
+script = ExtResource("flash_filter_data")
+type = 3
+blur = Vector2(31.773438, 31.773438)
+strength = 0.3984375
+color = Color(0, 0.1882353, 0.37254903, 1)
+highlight_color = Color(1, 1, 1, 0)
+angle = 1.5707855
+distance = 10.0
+inner = true
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_698"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_698"), SubResource("filter_698_1"), SubResource("filter_698_2")])
+
+[sub_resource type="Resource" id="timeline_698"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("current"), NodePath("max"), NodePath("d3_label687")])
+slot_flags = PackedInt32Array(0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3)
+key_frame = PackedInt32Array(0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3)
+key_transform = PackedFloat32Array(0.37200928, 0, 0, 0.37200928, -122.6, -22.8, 0.3000946, 0, 0, 0.3000946, 7.2, -14.8, 0.3000946, 0, 0, 0.3000946, -33.7, -15.6)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0, 0, 0)
+key_variant = PackedInt32Array(0, 0, 0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_698")])
+
+[sub_resource type="LabelSettings" id="label_696"]
+line_spacing = -22.0
+font = ExtResource("font_BarlowCondensed-ExtraBold")
+font_size = 133
+
+[sub_resource type="LabelSettings" id="label_697"]
+line_spacing = -22.0
+font = ExtResource("font_BarlowCondensed-ExtraBold")
+font_size = 133
+
+[node name="Clip698" type="Node2D" unique_id=2128055460]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_698")
+
+[node name="current" type="Node2D" parent="." unique_id=2066903925]
+position = Vector2(-122.6, -22.8)
+scale = Vector2(0.37200928, 0.37200928)
+script = ExtResource("flash_text")
+initial_text = "9999"
+
+[node name="Label" type="Label" parent="current" unique_id=1421810599]
+auto_translate_mode = 2
+offset_left = 32.0
+offset_top = -32.5
+offset_right = 331.7
+offset_bottom = 141.7
+text = "9999"
+label_settings = SubResource("label_696")
+horizontal_alignment = 2
+
+[node name="max" type="Node2D" parent="." unique_id=1231011320]
+position = Vector2(7.2, -14.8)
+scale = Vector2(0.3000946, 0.3000946)
+script = ExtResource("flash_text")
+initial_text = "9999"
+
+[node name="Label" type="Label" parent="max" unique_id=1966256874]
+auto_translate_mode = 2
+offset_left = 32.1
+offset_top = -32.5
+offset_right = 331.9
+offset_bottom = 141.5
+text = "9999"
+label_settings = SubResource("label_697")
+
+[node name="d3_label687" type="Sprite2D" parent="." unique_id=1754983501]
+position = Vector2(-33.7, -15.6)
+scale = Vector2(0.3000946, 0.3000946)
+texture = ExtResource("page_2")
+centered = false
+offset = Vector2(124, 7)
+region_enabled = true
+region_rect = Rect2(3600, 508, 39, 95)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

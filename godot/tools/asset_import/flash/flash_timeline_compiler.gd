@@ -147,6 +147,49 @@ func compile(sprite_id: int, scripts: Dictionary[int, PackedStringArray] = {}) -
 	return result
 
 
+## El clip compilado [param result] en el fotograma [param frame] (desde 0), como un clip de un
+## solo fotograma: cada objeto presente con su estado en ese fotograma. Sirve para separar en piezas
+## los clips que eligen su arte por fotograma (D-047).
+func snapshot(result: Result, frame: int) -> Result:
+	var snap := Result.new()
+	snap.sprite_id = result.sprite_id
+	snap.frame_count = 1
+	snap.effects = result.effects
+	var mapping: Dictionary[int, int] = {}
+	for i: int in result.slots.size():
+		var slot := result.slots[i]
+		var key := _key_at(slot, frame)
+		if key == null or key.instance == 0:
+			continue
+		var copy := Slot.new()
+		copy.depth = slot.depth
+		copy.character = slot.character
+		copy.instance_name = slot.instance_name
+		copy.node_name = slot.node_name
+		copy.clip_depth = key.clip_depth
+		copy.uses_color_add = slot.uses_color_add
+		var first := _copy_key(key)
+		first.frame = 0
+		copy.keys = [first]
+		copy.ratios = PackedInt32Array([first.ratio])
+		mapping[i] = snap.slots.size()
+		snap.slots.append(copy)
+	for i: int in mapping:
+		var mask := result.slots[i].mask
+		snap.slots[mapping[i]].mask = mapping.get(mask, -1) if mask >= 0 else -1
+	return snap
+
+
+## Tramo de [param slot] en el fotograma [param frame], o null si aún no ha aparecido.
+static func _key_at(slot: Slot, frame: int) -> KeyState:
+	var found: KeyState = null
+	for key: KeyState in slot.keys:
+		if key.frame > frame:
+			break
+		found = key
+	return found
+
+
 func _new_state(character: int, instance: int) -> Dictionary:
 	return {
 		"character": character, "instance": instance, "matrix": Transform2D.IDENTITY,
@@ -283,9 +326,14 @@ static func _effect_signature(effect: FlashEffectData) -> String:
 
 ## Nombres de nodo, máscaras, banderas y ratios de los huecos.
 func _finish_slots(result: Result) -> void:
+	for slot: Slot in result.slots:
+		for key: KeyState in slot.keys:
+			if key.instance != 0:
+				slot.clip_depth = maxi(slot.clip_depth, key.clip_depth)
+	_assign_masks(result)
 	var used_names: Dictionary[String, int] = {}
 	for slot: Slot in result.slots:
-		var base := _sanitize(slot.instance_name)
+		var base := sanitize_node_name(slot.instance_name)
 		if base.is_empty():
 			base = "d%d_%s%d" % [slot.depth, _kind_prefix(model.get_kind(slot.character)), slot.character]
 		var node_name := base
@@ -298,27 +346,118 @@ func _finish_slots(result: Result) -> void:
 		for key: KeyState in slot.keys:
 			if key.instance == 0:
 				continue
-			slot.clip_depth = maxi(slot.clip_depth, key.clip_depth)
 			if not (is_zero_approx(key.add.r) and is_zero_approx(key.add.g) and is_zero_approx(key.add.b)):
 				slot.uses_color_add = true
 			ratios[key.ratio] = true
 		var sorted_ratios := PackedInt32Array(ratios.keys())
 		sorted_ratios.sort()
 		slot.ratios = sorted_ratios
-	# Máscaras: cada hueco cuelga de la máscara más cercana (la de mayor profundidad) que lo cubre.
+
+
+## Cada hueco cuelga de la máscara que lo recorta: la de mayor profundidad entre las que cubren su
+## profundidad en ese fotograma. Flash decide en cada fotograma: si la máscara desaparece y el
+## objeto sigue, se ve entero. Como aquí lo enmascarado es hijo del nodo de la máscara, un hueco que
+## en unos fotogramas está bajo una máscara y en otros no (o bajo otra) se parte en un hueco por
+## máscara.
+func _assign_masks(result: Result) -> void:
+	var masks: PackedInt32Array = []
+	for i: int in result.slots.size():
+		result.slots[i].mask = -1
+		if result.slots[i].clip_depth > 0:
+			masks.append(i)
+	if masks.is_empty():
+		return
+	var frame_count := result.frame_count
+	var presence: Array[PackedByteArray] = []
+	for slot: Slot in result.slots:
+		presence.append(_presence(slot, frame_count))
+	var parts: Array[Slot] = []
+	var part_origin: PackedInt32Array = []
+	var part_cover: PackedInt32Array = []
 	for i: int in result.slots.size():
 		var slot := result.slots[i]
-		var best := -1
-		for j: int in result.slots.size():
-			var mask := result.slots[j]
-			if j == i or mask.clip_depth <= 0:
-				continue
-			if slot.depth > mask.depth and slot.depth <= mask.clip_depth and _overlaps(slot, mask):
-				if best < 0 or mask.depth > result.slots[best].depth:
-					best = j
-		slot.mask = best
-		if best >= 0 and _frames_outside(slot, result.slots[best], result.frame_count) > 0:
-			result.warnings.append("Clip %d: %s se ve a veces sin su máscara %s." % [result.sprite_id, slot.node_name, result.slots[best].node_name])
+		var cover := PackedInt32Array()
+		cover.resize(frame_count)
+		var groups: PackedInt32Array = []
+		for frame: int in frame_count:
+			var best := -1
+			if presence[i][frame] == 1:
+				for j: int in masks:
+					var mask := result.slots[j]
+					if j == i or presence[j][frame] == 0 or slot.depth <= mask.depth or slot.depth > mask.clip_depth:
+						continue
+					if best < 0 or mask.depth > result.slots[best].depth:
+						best = j
+				if not groups.has(best):
+					groups.append(best)
+			cover[frame] = best
+		if groups.size() <= 1:
+			parts.append(slot)
+			part_origin.append(i)
+			part_cover.append(groups[0] if not groups.is_empty() else -1)
+			continue
+		for group: int in groups:
+			parts.append(_slot_part(slot, cover, group, presence[i]))
+			part_origin.append(i)
+			part_cover.append(group)
+	# Índice de la máscara en la lista nueva (si la máscara también se partió, la parte que coincide).
+	for n: int in parts.size():
+		if part_cover[n] < 0:
+			continue
+		for m: int in parts.size():
+			if part_origin[m] == part_cover[n] and _overlaps(parts[n], parts[m]):
+				parts[n].mask = m
+				break
+	result.slots = parts
+
+
+## Parte de [param slot] con los fotogramas en que lo recorta la máscara [param group] (vacía en el
+## resto).
+func _slot_part(slot: Slot, cover: PackedInt32Array, group: int, presence: PackedByteArray) -> Slot:
+	var part := Slot.new()
+	part.depth = slot.depth
+	part.character = slot.character
+	part.instance_name = slot.instance_name
+	part.clip_depth = slot.clip_depth
+	part.first_frame = -1
+	var key_index := -1
+	for frame: int in cover.size():
+		while key_index + 1 < slot.keys.size() and slot.keys[key_index + 1].frame <= frame:
+			key_index += 1
+		var key := KeyState.new()
+		if presence[frame] == 1 and cover[frame] == group and key_index >= 0:
+			key = _copy_key(slot.keys[key_index])
+			if part.first_frame < 0:
+				part.first_frame = frame
+		key.frame = frame
+		_add_key(part, key)
+	return part
+
+
+static func _copy_key(source: KeyState) -> KeyState:
+	var key := KeyState.new()
+	key.frame = source.frame
+	key.instance = source.instance
+	key.transform = source.transform
+	key.mult = source.mult
+	key.add = source.add
+	key.effect = source.effect
+	key.ratio = source.ratio
+	key.clip_depth = source.clip_depth
+	key.visible = source.visible
+	return key
+
+
+## 1 en los fotogramas en que el hueco tiene un objeto.
+static func _presence(slot: Slot, frame_count: int) -> PackedByteArray:
+	var result := PackedByteArray()
+	result.resize(frame_count)
+	var key_index := -1
+	for frame: int in frame_count:
+		while key_index + 1 < slot.keys.size() and slot.keys[key_index + 1].frame <= frame:
+			key_index += 1
+		result[frame] = 1 if key_index >= 0 and slot.keys[key_index].instance != 0 else 0
+	return result
 
 
 ## true si dos huecos están presentes en algún fotograma común.
@@ -338,24 +477,6 @@ func _overlaps(a: Slot, b: Slot) -> bool:
 	return false
 
 
-## Fotogramas en que [param slot] está y [param mask] no.
-func _frames_outside(slot: Slot, mask: Slot, frame_count: int) -> int:
-	var count := 0
-	for frame: int in frame_count:
-		if _present(slot, frame) and not _present(mask, frame):
-			count += 1
-	return count
-
-
-static func _present(slot: Slot, frame: int) -> bool:
-	var result := false
-	for key: KeyState in slot.keys:
-		if key.frame > frame:
-			break
-		result = key.instance != 0
-	return result
-
-
 static func _kind_prefix(kind: FlashSwfModel.Kind) -> String:
 	match kind:
 		FlashSwfModel.Kind.SHAPE:
@@ -372,7 +493,7 @@ static func _kind_prefix(kind: FlashSwfModel.Kind) -> String:
 
 
 ## Nombre válido para un nodo (Godot no admite . : @ / " %).
-static func _sanitize(text: String) -> String:
+static func sanitize_node_name(text: String) -> String:
 	var result := text
 	for character: String in [".", ":", "@", "/", "\"", "%"]:
 		result = result.replace(character, "_")

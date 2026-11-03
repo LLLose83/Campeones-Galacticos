@@ -7,9 +7,16 @@ extends Node2D
 ## texto inicial. Los filtros (resplandor, sombra…) se aplican al texto como en los clips: el nodo
 ## se dibuja como grupo. El color combinado con el de sus clips padres ([FlashGroup]) va en el
 ## Label o, si el texto es un grupo, en el material del grupo.
+##
+## En el original, algunos clips (los de la clase ContenedorTextosDinamicos) ponían al crearse en
+## cada texto suyo el texto del juego cuya clave es el nombre del texto («ActionsMenuAttack» →
+## «ATAQUE»). Esos textos guardan la clave en [member text_key] y empiezan con su traducción.
 
 ## Texto con el que empieza (el del original).
 @export var initial_text: String = ""
+## Clave del texto del juego con que empieza, si tiene (vacía si no). Si no hay texto con esa
+## clave se usa [member initial_text], como en el original.
+@export var text_key: StringName = &""
 
 var text: String:
 	get:
@@ -32,11 +39,23 @@ var _grouped: bool = false
 
 
 func _ready() -> void:
+	if not text_key.is_empty():
+		flash_reset()
 	refresh_color()
 
 
 func flash_reset() -> void:
-	text = initial_text
+	text = get_initial_text()
+
+
+## Texto con el que empieza una instancia nueva: el del juego con la clave [member text_key] o, si
+## no hay, el del original.
+func get_initial_text() -> String:
+	if not text_key.is_empty():
+		var translated := tr(text_key)
+		if translated != String(text_key):
+			return translated
+	return initial_text
 
 
 func flash_set_transform(value: Transform2D) -> void:

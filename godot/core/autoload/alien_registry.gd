@@ -1,6 +1,6 @@
 extends Node
 ## Catálogo del contenido del juego (principio 1; D-033): aliens, efectos, objetos, torneos,
-## escenarios, insignias, tienda, balance, reglas, partida nueva y configuración general.
+## escenarios, insignias, relojes, tienda, balance, reglas, partida nueva y configuración general.
 ##
 ## Al arrancar carga los Resources de res://data/ y registra los textos del juego
 ## (res://data/texts/*.translation) en el idioma de GameConfig (D-034). El resto del juego pide el
@@ -35,12 +35,14 @@ var _items: Dictionary[StringName, ItemData] = {}
 var _tournaments: Dictionary[StringName, TournamentData] = {}
 var _stages: Dictionary[StringName, StageData] = {}
 var _badges: Dictionary[StringName, BadgeData] = {}
+var _watches: Dictionary[StringName, WatchData] = {}
 var _alien_list: Array[AlienData] = []
 var _effect_list: Array[EffectData] = []
 var _item_list: Array[ItemData] = []
 var _tournament_list: Array[TournamentData] = []
 var _stage_list: Array[StageData] = []
 var _badge_list: Array[BadgeData] = []
+var _watch_list: Array[WatchData] = []
 
 
 func _init() -> void:
@@ -63,12 +65,14 @@ func load_content(data_dir: String) -> bool:
 	_alien_list.assign(_load_folder("aliens", AlienData, "alien"))
 	_tournament_list.assign(_load_folder("tournaments", TournamentData, "torneo"))
 	_badge_list.assign(_load_folder("badges", BadgeData, "insignia"))
+	_watch_list.assign(_load_folder("watches", WatchData, "reloj"))
 	_effects.assign(_index(_effect_list))
 	_stages.assign(_index(_stage_list))
 	_items.assign(_index(_item_list))
 	_aliens.assign(_index(_alien_list))
 	_tournaments.assign(_index(_tournament_list))
 	_badges.assign(_index(_badge_list))
+	_watches.assign(_index(_watch_list))
 	balance = _load_single("balance/balance.tres", BalanceData) as BalanceData
 	rules = _load_single("balance/rules.tres", GameRules) as GameRules
 	new_game = _load_single("balance/new_game.tres", NewGameData) as NewGameData
@@ -192,6 +196,20 @@ func get_badge(badge_id: StringName) -> BadgeData:
 func get_badges() -> Array[BadgeData]:
 	return _badge_list.duplicate()
 
+
+## Reloj con ese id, o null si no existe.
+func get_watch(watch_id: StringName) -> WatchData:
+	return _watches.get(watch_id) as WatchData
+
+
+func has_watch(watch_id: StringName) -> bool:
+	return _watches.has(watch_id)
+
+
+## Relojes en el orden del original (Watch1–Watch8).
+func get_watches() -> Array[WatchData]:
+	return _watch_list.duplicate()
+
 #endregion
 
 #region Carga
@@ -204,12 +222,14 @@ func _clear() -> void:
 	_tournaments.clear()
 	_stages.clear()
 	_badges.clear()
+	_watches.clear()
 	_alien_list.clear()
 	_effect_list.clear()
 	_item_list.clear()
 	_tournament_list.clear()
 	_stage_list.clear()
 	_badge_list.clear()
+	_watch_list.clear()
 	balance = null
 	rules = null
 	new_game = null
@@ -284,6 +304,9 @@ func _load_single(relative_path: String, type: Script) -> Resource:
 ## tiene el script de su comportamiento (D-039) y que existen las animaciones de cada alien que
 ## las indica (D-041; no se cargan aquí, solo al usarlas).
 func _validate() -> void:
+	for list: Array in [_effect_list, _stage_list, _item_list, _alien_list, _tournament_list, _badge_list, _watch_list]:
+		for content: ContentData in list:
+			_check_art(content)
 	for effect: EffectData in _effect_list:
 		if not EffectBehaviors.exists(effect.behavior):
 			_errors.append("el efecto %s usa un comportamiento que no existe: %s." % [effect.id, EffectBehaviors.script_path(effect.behavior)])
@@ -317,6 +340,14 @@ func _validate() -> void:
 		_check_alien(new_game.default_first_alien, "la partida nueva")
 	if rules != null:
 		_check_item(rules.ai_emergency_item, "las reglas")
+
+
+## Comprueba que existen las escenas del arte que indica el contenido (D-047; no se cargan aquí).
+func _check_art(content: ContentData) -> void:
+	for role: StringName in content.art:
+		var path := content.art[role]
+		if path.is_empty() or not ResourceLoader.exists(path):
+			_errors.append("%s indica un arte «%s» que no existe: %s." % [content.resource_path.get_file(), role, path])
 
 
 func _check_tournament(tournament: TournamentData) -> void:

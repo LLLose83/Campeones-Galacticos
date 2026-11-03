@@ -34,3 +34,18 @@ fonts = Dictionary[String, Font]({
 "THURSTON_erc": ExtResource("font_RussoOne-Regular")
 })
 fallback = ExtResource("font_LiberationSans-Regular")
+size_scales = Dictionary[String, float]({
+"Aldo the Apache": 1.08,
+"Arial": 1.02,
+"Arial Black": 1.02,
+"DIN Next LT Pro Black Condensed": 0.99,
+"DIN Next LT Pro Bold": 0.98,
+"DIN Next LT Pro Bold Condensed": 0.96,
+"DIN Next LT Pro Condensed": 0.94,
+"DIN Next LT Pro Heavy": 0.99,
+"DIN Next LT Pro Heavy Condensed": 0.97,
+"DIN Next LT Pro Italic": 0.97,
+"DIN Next LT Pro Medium Condensed": 0.95,
+"Stroke Regular": 0.97,
+"THURSTON_erc": 0.6
+})

@@ -47,11 +47,11 @@ func test_import_counts_match_design() -> void:
 	var expected: Dictionary[StringName, int] = {
 		&"effects": 24, &"stages": 3, &"items": 24, &"aliens": 26, &"tournaments": 8,
 		&"shop": 1, &"balance": 1, &"new_game": 1, &"rules": 1, &"config": 1, &"badges": 6,
-		&"texts": 251,
+		&"watches": 8, &"texts": 251,
 	}
 	for kind: StringName in expected:
 		assert_eq(_report.get_count(kind), expected[kind], str(kind))
-	assert_eq(_report.written_files.size(), 97)
+	assert_eq(_report.written_files.size(), 105)
 
 
 func test_written_files_exist() -> void:

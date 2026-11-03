@@ -30,6 +30,15 @@ signal flash_event(event_name: StringName)
 
 const _UNSET: int = -2
 
+## Ejecutar los scripts de fotograma (stop, gotoAndPlay…). Las herramientas lo desactivan para ver
+## las líneas de tiempo enteras, como las renderiza JPEXS (que no ejecuta el código); el juego
+## siempre los ejecuta.
+static var scripts_enabled: bool = true
+## Fotograma del reloj común que procesa el clip que está avanzando, o −1. Si un clip avanza varios
+## fotogramas de golpe (un fotograma lento del juego), los hijos que coloca a mitad empiezan en ese
+## fotograma y después avanzan los que les faltan, como en Flash.
+static var _stepping_tick: int = -1
+
 var _frame: int = 0
 var _playing: bool = true
 var _started: bool = false
@@ -49,6 +58,10 @@ var _grouped: bool = false
 
 
 func _ready() -> void:
+	if timeline == null:
+		# Contenedor vacío (el de una pieza de arte, D-047): no tiene nada que reproducir.
+		set_process(false)
+		return
 	if not timeline_child and not _started:
 		flash_restart()
 
@@ -69,9 +82,14 @@ func _process(delta: float) -> void:
 
 ## Avanza los fotogramas que le faltan hasta el reloj común ([FlashClock]).
 func flash_catch_up() -> void:
+	if timeline == null:
+		return
 	while _playing and _last_tick < FlashClock.tick:
 		_last_tick += 1
+		var outer_tick := _stepping_tick
+		_stepping_tick = _last_tick
 		_step()
+		_stepping_tick = outer_tick
 	if not _playing:
 		_last_tick = FlashClock.tick
 
@@ -122,7 +140,7 @@ func play() -> void:
 	if _playing:
 		return
 	_playing = true
-	_last_tick = FlashClock.tick
+	_last_tick = _now()
 	_update_processing()
 
 
@@ -156,6 +174,17 @@ func get_child_by_name(instance_name: StringName) -> Node2D:
 	if _slot_names.has(instance_name):
 		return _slot_names[instance_name]
 	return get_node_or_null(NodePath(instance_name)) as Node2D
+
+
+## Hijos de la línea de tiempo en orden de dibujo (getChildAt de 0 a numChildren − 1), estén o
+## no en el fotograma actual.
+func get_timeline_children() -> Array[Node2D]:
+	_ensure_slots()
+	var result: Array[Node2D] = []
+	for node: Node2D in _slots:
+		if node != null:
+			result.append(node)
+	return result
 
 
 ## Subclip por su nombre de instancia, o null.
@@ -203,7 +232,7 @@ func flash_restart() -> void:
 	_script_controlled.fill(0)
 	for slot: int in _slots.size():
 		_apply_key(slot, timeline.key_at(slot, 0))
-	_last_tick = FlashClock.tick
+	_last_tick = _now()
 	_run_scripts(0)
 	_update_processing()
 
@@ -292,7 +321,7 @@ func _goto(target: Variant, playing: bool) -> void:
 	if not _started:
 		flash_restart()
 	_playing = playing
-	_last_tick = FlashClock.tick
+	_last_tick = _now()
 	if frame != _frame:
 		_enter_frame(frame, true)
 	_update_processing()
@@ -385,6 +414,8 @@ func _apply_key(slot: int, key: int) -> void:
 
 
 func _run_scripts(frame: int) -> void:
+	if not scripts_enabled:
+		return
 	var commands := timeline.get_commands(frame)
 	if commands.is_empty():
 		return
@@ -411,6 +442,11 @@ func _run_scripts(frame: int) -> void:
 			FlashTimelineData.Command.SET_VISIBLE:
 				target.visible = command[2]
 	_goto_depth -= 1
+
+
+## Fotograma actual del reloj para este clip: el que procesa el clip que está avanzando, si lo hay.
+static func _now() -> int:
+	return _stepping_tick if _stepping_tick >= 0 else FlashClock.tick
 
 
 ## Clip padre (el que contiene a este en Flash), saltando los nodos auxiliares de las máscaras.

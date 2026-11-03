@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/RussoOne-Regular.ttf" id="font_RussoOne-Regular"]
+
+[sub_resource type="Resource" id="filter_637"]
+script = ExtResource("flash_filter_data")
+type = 2
+angle = 1.5707855
+distance = 2.0
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_637_1"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 10.0
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_637"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_637"), SubResource("filter_637_1")])
+
+[sub_resource type="Resource" id="timeline_637"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("SwapButtonsTitle")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(0.99942017, 0.03404236, -0.03404236, 0.99942017, -109.1, -34.3)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0)
+key_variant = PackedInt32Array(0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_637")])
+
+[sub_resource type="LabelSettings" id="label_636"]
+line_spacing = 13.169922
+font = ExtResource("font_RussoOne-Regular")
+font_size = 28
+
+[node name="swapAliensText" type="Node2D" unique_id=1284846237]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_637")
+
+[node name="SwapButtonsTitle" type="Node2D" parent="." unique_id=449313514]
+position = Vector2(-109.1, -34.3)
+rotation = 0.034048945
+scale = Vector2(0.99999976, 0.99999976)
+script = ExtResource("flash_text")
+initial_text = "ALIENS"
+text_key = &"SwapButtonsTitle"
+
+[node name="Label" type="Label" parent="SwapButtonsTitle" unique_id=729120572]
+auto_translate_mode = 2
+offset_top = 7.5117188
+offset_right = 200.0
+offset_bottom = 58.811718
+text = "ALIENS"
+label_settings = SubResource("label_636")

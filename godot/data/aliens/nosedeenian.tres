@@ -121,3 +121,17 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 view_path = "res://assets/sprites/aliens/nosedeenian/nosedeenian_view.tres"
 id = &"Nosedeenian"
 sort_order = 1
+art = Dictionary[StringName, String]({
+&"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/nosedeenian.tscn",
+&"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_attack_1.tscn",
+&"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_attack_2.tscn",
+&"hud_attack_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_attack_3.tscn",
+&"hud_avatar": "res://assets/sprites/ui/battlehud/art/avatar/nosedeenian.tscn",
+&"hud_defense_face": "res://assets/sprites/ui/battlehud/art/defense_face/nosedeenian.tscn",
+&"hud_defense_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_defense_1.tscn",
+&"hud_defense_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_defense_2.tscn",
+&"hud_defense_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_defense_3.tscn",
+&"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_defense_4.tscn",
+&"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/nosedeenian.tscn",
+&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/nosedeenian.tscn"
+})

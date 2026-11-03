@@ -9,3 +9,6 @@ name_key = &"Item_SwitchE_Name"
 special = 2
 id = &"SwitchE"
 sort_order = 21
+art = Dictionary[StringName, String]({
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/switch_e.tscn"
+})

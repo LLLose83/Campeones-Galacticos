@@ -449,6 +449,36 @@ static func _apply_logo_layers(shown: Color, layers: Array[Image], x: int) -> Co
 	return result
 
 
+func test_art_block_is_written_as_the_editor_saves_it() -> void:
+	# D-047: el arte se enlaza en los datos editando el texto (para no regenerarlos); el bloque debe
+	# quedar igual que si el editor guardara el recurso, así guardar en el editor no cambia nada.
+	var watch := WatchData.new()
+	watch.id = &"WatchX"
+	watch.sort_order = 3
+	watch.name_key = &"WatchXName"
+	DirAccess.make_dir_recursive_absolute(WORK_DIR)
+	var plain_path := WORK_DIR.path_join("art_plain.tres")
+	var full_path := WORK_DIR.path_join("art_full.tres")
+	assert_eq(ResourceSaver.save(watch, plain_path), OK)
+	var art: Dictionary[StringName, String] = {&"hud_marker": "res://b.tscn", &"hud_icon": "res://a.tscn", &"hud_avatar": "res://c.tscn"}
+	watch.art = art
+	assert_eq(ResourceSaver.save(watch, full_path), OK)
+	var merged := AssetImporter.with_art(FileAccess.get_file_as_string(plain_path), art)
+	assert_eq(_resource_section(merged), _resource_section(FileAccess.get_file_as_string(full_path)))
+	var again := AssetImporter.with_art(merged, {&"hud_icon": "res://d.tscn"} as Dictionary[StringName, String])
+	assert_string_contains(again, "&\"hud_icon\": \"res://d.tscn\"")
+	assert_string_contains(again, "&\"hud_marker\": \"res://b.tscn\"", "lo que ya tenía se conserva")
+	assert_eq(again.count("art = "), 1, "un solo bloque")
+	DirAccess.remove_absolute(plain_path)
+	DirAccess.remove_absolute(full_path)
+
+
+## Sección [resource] de un .tres, sin los ids de los recursos externos (son al azar).
+static func _resource_section(text: String) -> String:
+	var section := text.substr(text.find("[resource]"))
+	return RegEx.create_from_string("ExtResource\\(\"[^\"]*\"\\)").sub(section, "ExtResource()", true)
+
+
 func _source() -> AlienViewSource:
 	var document := SwfDocument.load_file(WORK_DIR.path_join("sample.xml"))
 	return AlienViewSource.analyze(document, WORK_DIR.path_join("scripts"))

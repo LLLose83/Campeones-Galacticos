@@ -52,7 +52,8 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-044 | 2026-10-30 | **Fondos e interfaz:** se convierten en escenas de Godot con una herramienta que traduce las líneas de tiempo de Flash (capas, movimientos, filtros y modos de fusión). Se construye en el hito 5 con los fondos de combate y el HUD, y se usa en el hito 6 para las pantallas. En el hito 4 no se copian a `res://assets/` | Los fondos tienen decenas de animaciones superpuestas con filtros y modos de fusión; renderizarlos enteros como vídeo no cabe en memoria y perdería la sensación. Cada pantalla se convierte cuando se construye (D-008: solo lo necesario). Avisado al director al empezar el hito 4 |
 | D-045 | 2026-11-02 | **Fuentes elegidas:** el director eligió en la hoja comparativa una alternativa libre para cada una de las 15 fuentes del original: Barlow Condensed para las DIN Next condensadas, Barlow para las DIN Next normales, Russo One para THURSTON, Squada One para Aldo the Apache, Archivo Black para Arial Black y Liberation Sans para Arial, Helvetica y Stroke. Las 12 fuentes van a `res://assets/fonts/` con su licencia OFL, y `FontCatalog` (`res://data/config/fonts.tres`) indica cuál sustituye a cada fuente del original. Detalle abajo | Aplica D-019. Por datos: la herramienta que convierte las pantallas (D-044) y el código que crea textos piden la fuente por el nombre del original, y cambiar una elección solo cambia el catálogo |
 | D-046 | 2026-11-02 | **Conversor y reproductor de líneas de tiempo:** un paso de la herramienta de importación (D-043) lee cada SWF con JPEXS (su XML y su código) y genera una escena de Godot por cada clip que usa el juego, con sus formas e imágenes, sus textos dinámicos (`Label` con las fuentes de D-045), sus subclips y su línea de tiempo (movimientos, colores, etiquetas, filtros, modos de fusión, máscaras y scripts de fotograma). `FlashClip` (`res://core/flash/`) la reproduce a 30 fps con las reglas de Flash y el código de la interfaz maneja los clips por su nombre, como el original. Las escenas generadas no se editan a mano: lo que haya que adaptar va en escenas propias que las contienen, y la conversión siempre da el mismo resultado. Detalle abajo | Aplica D-044. Aprobada por el director el 2026-11-02 con el plan del hito 5 |
-| D-047 | 2026-11-02 | **Arte del HUD en los datos:** el arte que el original elige por fotograma según el alien, la habilidad, el efecto o el reloj (caras de los carteles de ataque y defensa, retratos, avatares, iconos y el reloj del marcador de turno) se separa al convertir en una pieza por cada uno, enlazada desde sus datos | Principio 1 (data-driven): un alien nuevo (Fase 3) trae su arte del HUD sin tocar el HUD. Aprobada por el director el 2026-11-02 con el plan del hito 5 |
+| D-047 | 2026-11-02 | **Arte del HUD en los datos:** el arte que el original elige por fotograma según el alien, la habilidad, el efecto o el reloj (caras de los carteles de ataque y defensa, retratos, avatares, iconos y el reloj del marcador de turno) se separa al convertir en una pieza por cada uno, enlazada desde sus datos. Los relojes pasan a ser contenido (`WatchData`). Detalle abajo | Principio 1 (data-driven): un alien nuevo (Fase 3) trae su arte del HUD sin tocar el HUD. Aprobada por el director el 2026-11-02 con el plan del hito 5 |
+| D-048 | 2026-11-03 | **HUD de combate:** `BattleHud` (`res://ui/battle/`) porta `BattleHUD` del original, con `EffectsHUD`, `EffectsDisplayer` y `SkillDisplayer`, sobre la escena convertida de `battlehud.swf` (D-046), con los mismos nombres de métodos en inglés. Lo que muestra de cada alien sale de una copia propia (`BattleHudAlien`) que la escena de combate actualiza con cada evento, no del estado de la pelea. Los menús se abren con las peticiones del proveedor del jugador 1 y solo dejan elegir las opciones de la petición. Se maneja con ratón, teclado o mando. Detalle abajo | Aplica D-025: cuando la escena muestra una tanda de eventos, la lógica ya va por delante. Principio 3: el HUD no conoce las reglas, las opciones vienen de la lógica. Teclado y mando no estaban en el original; se añaden sin cambiar su aspecto con el ratón |
 
 ## Pendientes
 
@@ -291,6 +292,8 @@ Elección del director en la hoja comparativa (`res://tools/font_compare/`), el 
 
 - **Archivos:** `res://assets/fonts/`, con las 12 fuentes y la licencia OFL de cada familia. Las alternativas descartadas solo quedan en la hoja comparativa.
 - **Catálogo:** `FontCatalog` (`res://data/schema/font_catalog.gd`), guardado en `res://data/config/fonts.tres`, relaciona el nombre de cada fuente en el original con la que la sustituye. Una fuente que no está en el catálogo usa Liberation Sans.
+- **Tamaño** (añadido con el HUD, 2026-11-03). Las sustitutas no miden lo mismo que las originales: al mismo tamaño, Russo One ocupa 1,7 veces lo que THURSTON. El catálogo guarda, por fuente del original, un factor para su tamaño (`size_scales`): la media geométrica entre la relación de anchos de las mayúsculas y la de su altura, medidas con las fuentes extraídas (que siguen solo en la carpeta de trabajo) y las sustitutas. Va de 0,6 (THURSTON) a 1,08 (Aldo the Apache); DIN Next LT Pro Black y Helvetica se quedan en 1.
+- **Línea base e interlineado:** los textos se colocan con la línea base de la fuente original (su ascendente, guardado en la SWF) y con su interlineado, para que no suban ni bajen al cambiar de fuente.
 - **Pruebas:** comprueban que el catálogo tiene la elegida para cada fuente de la hoja y que cada fuente lleva su licencia.
 
 ### D-046 · Conversor y reproductor de líneas de tiempo
@@ -343,8 +346,94 @@ Aprobada por el director con el plan del hito 5 (2026-11-02).
 - Los 3 fondos coinciden salvo en bordes (dibujo a posiciones de subpíxel) y en el contorno de los resplandores.
 - Los escenarios enlazan su fondo en `StageData.scene_path`.
 
-**Pendiente para el HUD**, si aparece al convertirlo:
+**Añadido al convertir el HUD** (2026-11-03):
 
-- máscaras hechas con un clip (3 en `battlehud.swf`);
-- formas que se transforman (*morph*, 3);
-- modos que leen lo que hay detrás en clips de varias formas (ahora se dibujan como normales, con un aviso).
+- **Máscaras.**
+  - Una máscara hecha con un clip de una sola forma quieta usa esa forma.
+  - En el renderizador Compatibilidad, `clip_children` no recorta cuando la máscara está dentro de otra máscara o de un clip dibujado como grupo (pinta la máscara en blanco). En esos casos, y con las máscaras rectangulares, se recorta con un rectángulo de tijera, que sí funciona.
+  - Godot borra ese recorte cada vez que vuelve a dibujar el nodo: al mostrar otra vez el clip que lo contiene o al cambiar de variante. La máscara lo vuelve a poner cada vez que se dibuja, como hace `Control` con `clip_contents` (2026-11-03, tras ver la vida de los aliens en reserva fuera de su ficha).
+  - Un hueco que pasa de una máscara a otra a lo largo de la línea de tiempo se divide en un nodo por máscara.
+- **Formas que se transforman (*morph*) y textos estáticos.** JPEXS los renderiza en una SWF generada con un fotograma por paso (`FlashSyntheticRender`). Los pasos de un morph van en una tira, a menos escala si no caben en 2048 × 2048 píxeles.
+- **Textos.**
+  - Tamaño con el factor de D-045 y línea base del original.
+  - Los textos de los clips de la clase `ContenedorTextosDinamicos` empiezan con el texto del juego cuya clave es su nombre (`FlashText.text_key`), como hacía el constructor de esa clase: el cartel de habilidad dice «ATAQUECK» en la SWF y «ATAQUE» en el juego.
+  - Los `Label` no se traducen solos: el código pone el texto que toca.
+- **Avance de varios fotogramas de golpe.** Los hijos que un clip coloca a mitad del salto empiezan en el fotograma en que aparecen, como en Flash (antes empezaban en el último).
+- **Botones** (`FlashButton`). Un botón transparente del tamaño de las formas del `hitArea_mc`. El foco hace de «ratón encima» y aceptar de clic, así que se manejan también con teclado y mando.
+- **Arte por contenido:** D-047.
+- **Verificación del HUD.**
+  - Capturas sin scripts de fotograma contra JPEXS en 7 fotogramas (del 1 al 60): error medio de 12,3 niveles de color, con un 7,2 % de píxeles con más de 48 de diferencia.
+  - Las diferencias son la fase de los efectos en bucle de los contenedores de arte (que ahora van vacíos) y los textos de ejemplo de la SWF.
+  - El menú de ataque solo: 2,8.
+- Los modos que leen lo que hay detrás en clips de varias formas no aparecen en el HUD.
+
+### D-047 · Arte del HUD en los datos
+
+Aprobada por el director con el plan del hito 5 (2026-11-02).
+
+- **Qué se separa.** El original elige parte del arte del HUD con `gotoAndStop(<id>)` en un clip que tiene un fotograma por alien, habilidad, objeto, efecto o reloj. En `battlehud.swf` son 10 clips (`AssetImporter.HUD_SELECTORS`):
+  - retrato de la ficha y caras del menú de aliens, del botón de cambio y de los carteles de ataque y defensa;
+  - icono de habilidad, de objeto y de efecto, y el efecto que se ve sobre el alien;
+  - reloj del marcador de turno.
+- **Conversión.** Cada fotograma con etiqueta se guarda como una pieza: `res://assets/sprites/ui/battlehud/art/<papel>/<etiqueta>.tscn`.
+  - Las etiquetas que comparten fotograma comparten pieza. Los fotogramas vacíos no tienen pieza.
+  - En la escena del HUD el clip queda como un contenedor vacío.
+- **Datos.**
+  - `ContentData.art` relaciona un papel (`ArtRoles`: `hud_avatar`, `hud_icon`…) con la escena de su pieza.
+  - Los relojes pasan a ser contenido: `WatchData`, uno por reloj en `res://data/watches/` (8), creados por el importador de datos con su nombre del original.
+- **Enlace.**
+  - El paso del HUD de la herramienta de assets escribe el bloque `art` en 76 archivos de datos (26 aliens, 24 objetos, 18 efectos y 8 relojes).
+  - Edita su texto (`AssetImporter.with_art`) con el mismo formato con que los guarda el editor, sin regenerarlos (D-035): los ids de los archivos no cambian.
+  - El importador de datos conserva el bloque si se sobrescriben los datos.
+- **Uso.** `FlashArt.set_piece(contenedor, escena)` hace lo que el `gotoAndStop` del original: si la pieza ya está puesta, la deja como está (salvo que se pida volver a empezarla).
+- **Validación.** `AlienRegistry` comprueba que existe la escena de cada pieza que indican los datos.
+- **Piezas sin datos.** El hueco vacío de los iconos de estado y el de las habilidades (fotograma «none») los usa el HUD directamente.
+
+### D-048 · HUD de combate
+
+**Piezas** (`res://ui/battle/`). Los métodos tienen el nombre del original en inglés (`ShowAliensMenuForItem` → `show_aliens_menu_for_item`):
+
+- `BattleHud`: fichas, barras, paneles de stats, botones de cambio, menús y marcadores de turno.
+- `EffectsHud`: iconos de estado bajo las barras de cada alien, con su nombre al pasar el ratón.
+- `EffectsDisplayer`: avisos sobre los aliens («-12», «¡ESQUIVADO!», «VENENO»…) y efecto sobre el alien.
+- `SkillDisplayer`: cartel de la habilidad.
+- `BattleHudAlien`: lo que el HUD muestra de cada alien.
+
+**Conexión con la pelea.**
+
+- `setup(estado, proveedor)` recibe el estado de la pelea y el `LocalInputProvider` del jugador 1.
+- Al pedir una decisión se abre el menú de acciones (lo que hacía `BattleState_ActionMenu` al entrar) o, si su alien cayó, el menú para elegir el siguiente.
+- Cada opción se habilita si está en la petición. La elección se entrega al proveedor como una `PlayerAction`.
+- Después el HUD queda bloqueado y sin los botones de cambio (lo que hacía el estado al salir).
+- Si la petición se retira, también se bloquea.
+
+**Valores.** `BattleHudAlien` guarda vida, MP, stats, estados y si está atrapado.
+
+- La escena de combate los cambia con los datos de cada evento antes de pedir la animación (`animate_hp_bar`, `primary_stats_change`…).
+- Al llegar una petición ya no quedan eventos pendientes, así que se copian del estado.
+
+**Controles.**
+
+- Ratón: como en el original.
+- Teclado y mando: la primera tecla enfoca el primer botón del menú que se ve. Las flechas o la cruceta mueven el foco y aceptar elige. Cancelar cierra el menú abierto, como el clic fuera del menú.
+- Con el ratón no se enfoca nada, así los botones se ven como en el original.
+
+**Pasar turno** (D-040): botón provisional con la fuente del juego (texto `BattlePassTurn` en `texts_remake.csv`) hasta tener su arte.
+
+**Diferencias con el original, a propósito:**
+
+1. Las opciones se habilitan con la petición; el original solo miraba los MP y `CanItemBeUsed`. Con las reglas del original el resultado es el mismo.
+2. Cada aviso de `EffectsDisplayer` y cada entrada de un icono de estado llevan su propia cuenta y avisan una sola vez. En el original, dos avisos seguidos compartían una sola función de aviso y la pelea podía quedarse esperando.
+3. Si se cierra el menú de objetos mientras sale, ya no se abre el de elegir a quién se da.
+4. Peticiones que llegan antes de que acabe de salir un menú (2026-11-03). En el original, las animaciones de la pelea daban tiempo a que saliera; en la herramienta de prueba, o en un turno sin animaciones, la petición siguiente llega antes.
+   - Al terminar de salir, se esconde el menú que sale, no el activo (el original escondía el activo).
+   - Una petición de acción nueva cancela el desvanecimiento pendiente de los botones de acción.
+
+**Se conservan del original:**
+
+- Las flechas de stats de un objeto no salen en el menú de aliens: el original comprobaba un menú que no existe («aliensItems»).
+- Quemar suena también como Veneno (falta un `break`).
+- El nivel sale como «6» al elegir a quién se da un objeto y como «LVL 6» al elegir quién entra.
+
+**Herramienta de prueba** (`res://tools/battle_hud_preview/`, F6). Una pelea contra la IA con el HUD. Mientras no haya escena de combate (parte 3), los eventos se aplican al HUD de golpe y se escriben en un registro. Tiene botones para ver las animaciones del HUD.
+

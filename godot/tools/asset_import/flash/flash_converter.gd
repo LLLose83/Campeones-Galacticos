@@ -14,6 +14,15 @@ extends RefCounted
 
 ## Escala máxima de render de las formas.
 const MAX_ZOOM: float = 4.0
+## Píxeles que pueden ocupar todos los pasos de un morph. Los morphs grandes suelen ser degradados
+## y sombras que no pierden nada a menos escala; sin este límite, uno de 30 pasos llenaría hojas
+## enteras.
+const MORPH_PIXEL_BUDGET: float = 2048.0 * 2048.0
+## Escala mínima de render de un morph.
+const MIN_MORPH_ZOOM: float = 0.5
+## Clase del original cuyos clips ponen al crearse el texto del juego en sus textos (por la clave
+## que es el nombre de cada texto; ver [member FlashText.text_key]).
+const DYNAMIC_TEXT_CONTAINER: String = "ContenedorTextosDinamicos"
 
 var swf_path: String = ""
 ## Carpeta de trabajo de esta SWF (C:\GC_Remake\extraccion\assets\flash\<swf>).
@@ -22,6 +31,12 @@ var work_dir: String = ""
 var output_dir: String = ""
 ## Clases que se convierten (BackgroundAsset…).
 var roots: PackedStringArray = []
+## Clips que eligen su arte por fotograma según el contenido (D-047): clase → papel. Cada fotograma
+## con etiqueta se guarda como una pieza (art/<papel>/<etiqueta>.tscn) y, en los clips que lo
+## contienen, el clip queda como un contenedor vacío donde el juego pone la pieza (FlashArt).
+var selectors: Dictionary[String, String] = {}
+## Piezas creadas: papel → (etiqueta → escena). Las etiquetas de fotogramas vacíos no están.
+var art_pieces: Dictionary[String, Dictionary] = {}
 var jpexs: Jpexs = null
 var force: bool = false
 ## Escena de cada clase pedida.
@@ -32,6 +47,8 @@ var written_files: PackedStringArray = []
 
 var _model: FlashSwfModel = null
 var _results: Dictionary[int, FlashTimelineCompiler.Result] = {}
+## Clips de la clase [constant DYNAMIC_TEXT_CONTAINER].
+var _text_containers: PackedInt32Array = []
 
 
 func run() -> bool:
@@ -60,12 +77,22 @@ func run() -> bool:
 		root_ids.append(root_id)
 	var sprite_ids := _model.reachable_sprites(root_ids)
 	_compile(sprite_ids, scripts_dir.path_join("scripts"))
-	var zooms := _compute_zooms(root_ids, sprite_ids)
+	var selector_roles: Dictionary[int, String] = {}
+	for selector_class: String in selectors:
+		var selector_id := _model.find_class(selector_class)
+		if selector_id < 0 or not _results.has(selector_id):
+			messages.append("%s no tiene el clip %s (o no lo usan las clases pedidas)." % [swf_name, selector_class])
+			return false
+		selector_roles[selector_id] = selectors[selector_class]
+	var variants := _morph_ratios()
+	var zooms := _compute_zooms(root_ids, sprite_ids, variants)
 	var atlas := FlashLeafAtlas.new()
 	atlas.model = _model
 	atlas.jpexs = jpexs
 	atlas.swf_path = swf_path
+	atlas.xml_path = xml_path
 	atlas.work_dir = work_dir
+	atlas.variants = variants
 	atlas.output_dir = output_dir
 	atlas.file_prefix = swf_name
 	atlas.force = force
@@ -75,7 +102,7 @@ func run() -> bool:
 	written_files.append_array(atlas.written_files)
 	if not atlas_ok:
 		return false
-	return _save_scenes(root_ids, sprite_ids, atlas)
+	return _save_scenes(root_ids, sprite_ids, atlas, selector_roles)
 
 
 func _compile(sprite_ids: PackedInt32Array, scripts_dir: String) -> void:
@@ -88,6 +115,8 @@ func _compile(sprite_ids: PackedInt32Array, scripts_dir: String) -> void:
 			commands = scripts.get_commands()
 			for statement: String in scripts.get_unknown():
 				warnings.append("%s, fotograma %s (instrucción no traducida)" % [class_name_text, statement])
+			if FrameScripts.class_extends(scripts_dir, class_name_text, DYNAMIC_TEXT_CONTAINER):
+				_text_containers.append(sprite_id)
 		var result := compiler.compile(sprite_id, commands)
 		for warning: String in result.warnings:
 			warnings.append(warning)
@@ -95,8 +124,9 @@ func _compile(sprite_ids: PackedInt32Array, scripts_dir: String) -> void:
 
 
 ## Escala de render de cada forma: 2 (una unidad del escenario por píxel) o más si algún clip la
-## amplía, hasta [constant MAX_ZOOM] y sin pasar de 4096 px.
-func _compute_zooms(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array) -> Dictionary[int, float]:
+## amplía, hasta [constant MAX_ZOOM] y sin pasar de 4096 px. Los morphs bajan la escala si sus
+## pasos no caben en [constant MORPH_PIXEL_BUDGET].
+func _compute_zooms(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, variants: Dictionary[int, PackedInt32Array]) -> Dictionary[int, float]:
 	var order := _topological_order(root_ids)
 	var max_scale: Dictionary[int, float] = {}
 	for root: int in root_ids:
@@ -113,9 +143,7 @@ func _compute_zooms(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array) ->
 	var zooms: Dictionary[int, float] = {}
 	for character: int in max_scale:
 		var kind := _model.get_kind(character)
-		if kind != FlashSwfModel.Kind.SHAPE:
-			if kind in [FlashSwfModel.Kind.MORPH, FlashSwfModel.Kind.STATIC_TEXT]:
-				warnings.append("El personaje %d (%s) aún no se puede renderizar." % [character, _model.characters[character].type])
+		if kind not in [FlashSwfModel.Kind.SHAPE, FlashSwfModel.Kind.MORPH, FlashSwfModel.Kind.STATIC_TEXT]:
 			continue
 		var scale := max_scale[character]
 		var zoom := 2.0
@@ -127,8 +155,34 @@ func _compute_zooms(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array) ->
 		var longest := maxf(bounds.size.x, bounds.size.y)
 		if longest > 0.0:
 			zoom = minf(zoom, floorf((FlashLeafAtlas.MAX_PAGE_SIZE - 8) / longest * 4.0) / 4.0)
+		var steps: int = variants.get(character, PackedInt32Array()).size()
+		var area := bounds.size.x * bounds.size.y * steps
+		if kind == FlashSwfModel.Kind.MORPH and area > 0.0:
+			var fitting := floorf(sqrt(MORPH_PIXEL_BUDGET / area) * 4.0) / 4.0
+			zoom = maxf(minf(zoom, fitting), MIN_MORPH_ZOOM)
 		zooms[character] = clampf(zoom, 0.25, MAX_ZOOM)
 	return zooms
+
+
+## Pasos (ratio) que usa cada morph, ordenados.
+func _morph_ratios() -> Dictionary[int, PackedInt32Array]:
+	var found: Dictionary[int, Dictionary] = {}
+	for sprite_id: int in _results:
+		for slot: FlashTimelineCompiler.Slot in _results[sprite_id].slots:
+			if _model.get_kind(slot.character) != FlashSwfModel.Kind.MORPH:
+				continue
+			if not found.has(slot.character):
+				found[slot.character] = {}
+			for ratio: int in slot.ratios:
+				found[slot.character][ratio] = true
+	var result: Dictionary[int, PackedInt32Array] = {}
+	var characters := found.keys()
+	characters.sort()
+	for character: int in characters:
+		var ratios := PackedInt32Array(found[character].keys())
+		ratios.sort()
+		result[character] = ratios
+	return result
 
 
 ## Clips en orden: cada uno después de todos los que lo contienen.
@@ -151,15 +205,22 @@ func _visit(sprite_id: int, visited: Dictionary[int, bool], post_order: PackedIn
 	post_order.append(sprite_id)
 
 
-func _save_scenes(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, atlas: FlashLeafAtlas) -> bool:
-	# Clips con escena propia: las clases pedidas y los que aparecen en más de un hueco.
+func _save_scenes(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, atlas: FlashLeafAtlas, selector_roles: Dictionary[int, String]) -> bool:
+	# Clips con escena propia: las clases pedidas y los que aparecen en más de un hueco (salvo los
+	# que eligen su arte por fotograma, que se guardan en piezas).
 	var uses: Dictionary[int, int] = {}
 	for sprite_id: int in sprite_ids:
 		for slot: FlashTimelineCompiler.Slot in _results[sprite_id].slots:
-			if _model.get_kind(slot.character) == FlashSwfModel.Kind.SPRITE:
-				uses[slot.character] = uses.get(slot.character, 0) + 1
+			if _model.get_kind(slot.character) != FlashSwfModel.Kind.SPRITE:
+				continue
+			# Las máscaras de una sola forma se convierten en esa forma (no instancian el clip).
+			if FlashSceneBuilder.mask_shape_of(slot, _results, _model) != null:
+				continue
+			uses[slot.character] = uses.get(slot.character, 0) + 1
 	var own_scene: Dictionary[int, String] = {}
 	for sprite_id: int in sprite_ids:
+		if selector_roles.has(sprite_id):
+			continue
 		if root_ids.has(sprite_id) or uses.get(sprite_id, 0) > 1:
 			own_scene[sprite_id] = output_dir.path_join(_scene_file_name(sprite_id))
 	var builder := FlashSceneBuilder.new()
@@ -167,6 +228,8 @@ func _save_scenes(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, atla
 	builder.atlas = atlas
 	builder.model = _model
 	builder.fonts = FontCatalog.load_default()
+	builder.selector_ids = PackedInt32Array(selector_roles.keys())
+	builder.text_containers = _text_containers
 	# De abajo arriba: una escena se guarda después de las que instancia.
 	var order := _topological_order(root_ids)
 	order.reverse()
@@ -178,6 +241,8 @@ func _save_scenes(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, atla
 			ok = false
 			break
 		builder.scene_paths[sprite_id] = own_scene[sprite_id]
+	if ok:
+		ok = _save_art_pieces(builder, selector_roles)
 	messages.append_array(builder.messages)
 	written_files.append_array(builder.written_files)
 	for root: String in roots:
@@ -186,6 +251,45 @@ func _save_scenes(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, atla
 			root_scenes[root] = own_scene[root_id]
 	messages.append("%s: %d clips, %d escenas, %d formas en %d hojas." % [swf_path.get_file(), sprite_ids.size(), own_scene.size(), atlas.leaves.size(), atlas.page_textures.size()])
 	return ok
+
+
+## Una pieza por fotograma con etiqueta de cada clip que elige su arte por fotograma (D-047).
+## Las etiquetas del mismo fotograma comparten pieza, que se llama como la más larga (la más
+## concreta: InsectoidAttack1 y no Insectoid); los fotogramas vacíos no tienen.
+func _save_art_pieces(builder: FlashSceneBuilder, selector_roles: Dictionary[int, String]) -> bool:
+	var compiler := FlashTimelineCompiler.new(_model)
+	var selector_ids := selector_roles.keys()
+	selector_ids.sort()
+	for selector_id: int in selector_ids:
+		var role := selector_roles[selector_id]
+		var result := _results[selector_id]
+		var labels_by_frame: Dictionary[int, PackedStringArray] = {}
+		for label: StringName in result.labels:
+			var frame: int = result.labels[label]
+			if not labels_by_frame.has(frame):
+				labels_by_frame[frame] = PackedStringArray()
+			labels_by_frame[frame].append(String(label))
+		var frames := labels_by_frame.keys()
+		frames.sort()
+		var pieces: Dictionary = {}
+		for frame: int in frames:
+			var labels := labels_by_frame[frame]
+			labels.sort()
+			var snapshot := compiler.snapshot(result, frame)
+			if snapshot.slots.is_empty():
+				continue
+			var name_label := labels[0]
+			for label: String in labels:
+				if label.length() > name_label.length():
+					name_label = label
+			var path := output_dir.path_join("art").path_join(role).path_join(name_label.to_snake_case() + ".tscn")
+			if not builder.save_result_scene(snapshot, path, FlashTimelineCompiler.sanitize_node_name(name_label)):
+				return false
+			for label: String in labels:
+				pieces[label] = path
+		art_pieces[role] = pieces
+		messages.append("%s: %d piezas de «%s»." % [swf_path.get_file(), pieces.size(), role])
+	return true
 
 
 ## Nombre del archivo de la escena de un clip: el de su clase en minúsculas con guiones bajos, o

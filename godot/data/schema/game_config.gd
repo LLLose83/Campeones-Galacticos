@@ -19,6 +19,13 @@ extends Resource
 ## Volumen de cada sonido por id (Volume_<id>). Un sonido que no aparece suena a volumen 1.
 @export var sound_volumes: Dictionary[StringName, float] = {}
 
+@export_group("HUD de combate")
+## Cuánto se esconden hacia el borde los paneles de stats del HUD, en píxeles del original
+## (StatsDeltaX).
+@export var hud_stats_slide: float = 210.0
+## Cuánto se esconden los botones de cambio de alien (SwapsDeltaX).
+@export var hud_swaps_slide: float = 160.0
+
 @export_group("Tutorial")
 ## Voz de Ben en cada introducción del tutorial: clave del original → id del sonido
 ## (Tutorial*BenVoice).

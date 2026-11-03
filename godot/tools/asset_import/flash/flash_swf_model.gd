@@ -26,8 +26,11 @@ class Character:
 	## Solo textos dinámicos: atributos de DefineEditText y color.
 	var attributes: Dictionary[String, String] = {}
 	var text_color: Color = Color.BLACK
-	## Solo fuentes: nombre.
+	## Solo fuentes: nombre, y ascendente y descendente en fracciones del tamaño (de DefineFont2/3;
+	## 0 si la fuente no los indica).
 	var font_name: String = ""
+	var font_ascent: float = 0.0
+	var font_descent: float = 0.0
 
 
 ## Una colocación (PlaceObject2/3) o retirada (RemoveObject) en un fotograma.
@@ -123,6 +126,22 @@ func find_class(qualified_name: String) -> int:
 func get_kind(character_id: int) -> Kind:
 	var character := characters.get(character_id) as Character
 	return character.kind if character != null else Kind.OTHER
+
+
+## Fuente por su nombre (la primera con ese nombre que tenga medidas), o null.
+func find_font(font_name: String) -> Character:
+	var found: Character = null
+	for font_id: int in font_names:
+		if font_names[font_id] != font_name:
+			continue
+		var font := characters.get(font_id) as Character
+		if font == null:
+			continue
+		if font.font_ascent > 0.0:
+			return font
+		if found == null:
+			found = font
+	return found
 
 
 ## Clips alcanzables desde estos clips (incluidos), sin repetir.
@@ -227,9 +246,14 @@ func _open_top(attributes: Dictionary[String, String], depth: int) -> void:
 		return
 	if type.begins_with("DefineFont") and attributes.has("fontName"):
 		var font_id := int(attributes.get("fontID", attributes.get("fontId", "-1")))
-		_add_character(font_id, Kind.FONT, type)
+		var font := _add_character(font_id, Kind.FONT, type)
+		# DefineFont3 mide en un cuadrado de 20480 unidades; DefineFont2, en uno de 1024.
+		var em := 20480.0 if type == "DefineFont3Tag" else 1024.0
+		font.font_ascent = int(attributes.get("fontAscent", "0")) / em
+		font.font_descent = int(attributes.get("fontDescent", "0")) / em
 		if not font_names.has(font_id):
-			font_names[font_id] = attributes.get("fontName", "")
+			# JPEXS escribe el carácter nulo final del nombre como «\u0000».
+			font_names[font_id] = attributes.get("fontName", "").replace("\\u0000", "")
 		return
 	var kind := _kind_for(type)
 	if kind == Kind.OTHER:

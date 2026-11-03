@@ -158,3 +158,18 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 view_path = "res://assets/sprites/aliens/aracnochimpance/aracnochimpance_view.tres"
 id = &"Aracnochimpance"
 sort_order = 6
+art = Dictionary[StringName, String]({
+&"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/aracnochimpance.tscn",
+&"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_attack_1.tscn",
+&"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_attack_2.tscn",
+&"hud_attack_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_attack_3.tscn",
+&"hud_attack_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_attack_4.tscn",
+&"hud_avatar": "res://assets/sprites/ui/battlehud/art/avatar/aracnochimpance.tscn",
+&"hud_defense_face": "res://assets/sprites/ui/battlehud/art/defense_face/aracnochimpance.tscn",
+&"hud_defense_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_defense_1.tscn",
+&"hud_defense_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_defense_2.tscn",
+&"hud_defense_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_defense_3.tscn",
+&"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_defense_4.tscn",
+&"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/aracnochimpance.tscn",
+&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/aracnochimpance.tscn"
+})

@@ -17,3 +17,6 @@ targetable = true
 effects = Array[ExtResource("schema_effect_application_data")]([SubResource("effect_0")])
 id = &"Recharge_1"
 sort_order = 12
+art = Dictionary[StringName, String]({
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/recharge_1.tscn"
+})

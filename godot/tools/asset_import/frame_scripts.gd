@@ -128,6 +128,20 @@ static func load_class(scripts_dir: String, qualified_name: String) -> FrameScri
 	return parse(FileAccess.get_file_as_string(file_path))
 
 
+## true si la clase [param qualified_name] de la carpeta de scripts que exporta JPEXS hereda
+## directamente de [param base_name] (por ejemplo, ContenedorTextosDinamicos).
+static func class_extends(scripts_dir: String, qualified_name: String, base_name: String) -> bool:
+	var file_path := scripts_dir.path_join(qualified_name.replace(".", "/") + ".as")
+	if not FileAccess.file_exists(file_path):
+		return false
+	var pattern := RegEx.create_from_string("\\bclass\\s+\\w+\\s+extends\\s+([\\w.]+)")
+	var found := pattern.search(FileAccess.get_file_as_string(file_path))
+	if found == null:
+		return false
+	var base := found.get_string(1)
+	return base.substr(base.rfind(".") + 1) == base_name
+
+
 ## Primer fotograma con stop(), o 0 si el clip nunca se para.
 func first_stop() -> int:
 	var result := 0

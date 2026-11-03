@@ -77,10 +77,13 @@ func xml_to_swf(xml_path: String, swf_path: String) -> bool:
 
 ## Exporta los fotogramas de la línea de tiempo principal como PNG (1.png, 2.png…).
 ## [param frames] limita la exportación (formato de -select, por ejemplo "1-5,9"); vacío = todos.
-func export_frames(swf_path: String, output_dir: String, zoom: float, frames: String = "") -> bool:
+## Con [param transparent], sin el color de fondo de la SWF.
+func export_frames(swf_path: String, output_dir: String, zoom: float, frames: String = "", transparent: bool = false) -> bool:
 	var arguments: PackedStringArray = ["-zoom", _number(zoom)]
 	if not frames.is_empty():
 		arguments.append_array(["-select", frames])
+	if transparent:
+		arguments.append("-ignorebackground")
 	arguments.append_array(["-format", "frame:png", "-export", "frame", output_dir, swf_path])
 	return run(arguments)
 

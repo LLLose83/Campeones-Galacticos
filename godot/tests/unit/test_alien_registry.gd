@@ -75,9 +75,9 @@ func test_missing_data_folder_is_reported() -> void:
 	assert_false(registry.call("load_content", "user://carpeta_que_no_existe"))
 	var logged := GameLog.stop_capture()
 	var errors: PackedStringArray = registry.call("get_load_errors")
-	assert_eq(errors.size(), 11, "6 carpetas y 5 archivos")
+	assert_eq(errors.size(), 12, "7 carpetas y 5 archivos")
 	assert_eq(logged.size(), 1, "todos los errores en un solo mensaje")
-	assert_eq(GameLog.count_entries(logged, GameLog.Level.ERROR, "errores al cargar user://carpeta_que_no_existe (11)"), 1)
+	assert_eq(GameLog.count_entries(logged, GameLog.Level.ERROR, "errores al cargar user://carpeta_que_no_existe (12)"), 1)
 	assert_null(registry.get("balance"))
 
 
@@ -97,6 +97,39 @@ func test_duplicate_ids_are_reported() -> void:
 	assert_eq(GameLog.count_entries(logged, GameLog.Level.ERROR, "alien repetido"), 1)
 	var aliens: Array = registry.call("get_aliens")
 	assert_eq(aliens.size(), 26, "se queda solo con el primero")
+
+
+func test_watches_have_their_marker_art() -> void:
+	assert_eq(AlienRegistry.get_watches().size(), 8)
+	var watch := AlienRegistry.get_watch(&"Watch3")
+	assert_not_null(watch)
+	assert_eq(watch.name_key, &"Watch3Name")
+	assert_true(watch.has_art(ArtRoles.HUD_MARKER))
+	assert_true(ResourceLoader.exists(watch.get_art(ArtRoles.HUD_MARKER)))
+	assert_null(AlienRegistry.get_watch(&"Watch9"))
+
+
+func test_missing_art_is_reported_and_kept_on_reimport() -> void:
+	_remove_dir(FIXTURE_DIR)
+	var report := DataImporter.new().run(DataImporter.DEFAULT_SOURCE_DIR, FIXTURE_DIR)
+	assert_true(report.is_ok(), report.get_summary())
+	var watch_path := FIXTURE_DIR.path_join("watches/watch_2.tres")
+	var broken: Dictionary[StringName, String] = {ArtRoles.HUD_MARKER: "res://no_existe.tscn"}
+	var text := AssetImporter.with_art(FileAccess.get_file_as_string(watch_path), broken)
+	var file := FileAccess.open(watch_path, FileAccess.WRITE)
+	file.store_string(text)
+	file.close()
+	var registry := _new_registry()
+	GameLog.start_capture()
+	assert_false(registry.call("load_content", FIXTURE_DIR))
+	GameLog.stop_capture()
+	var errors: PackedStringArray = registry.call("get_load_errors")
+	assert_eq(errors.size(), 1)
+	if errors.size() == 1:
+		assert_string_contains(errors[0], "watch_2.tres indica un arte «hud_marker» que no existe")
+	report = DataImporter.new().run(DataImporter.DEFAULT_SOURCE_DIR, FIXTURE_DIR, true)
+	assert_true(report.is_ok(), report.get_summary())
+	assert_string_contains(FileAccess.get_file_as_string(watch_path), "res://no_existe.tscn", "volver a importar los datos no quita los enlaces al arte")
 
 
 func test_imported_folder_loads_without_errors() -> void:

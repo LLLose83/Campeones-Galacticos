@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/battlehud/clip_3.tscn" id="clip_clip_3"]
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+
+[sub_resource type="Resource" id="timeline_4"]
+script = ExtResource("flash_timeline_data")
+frame_count = 20
+labels = Dictionary[StringName, int]({
+&"idle": 10,
+&"in": 1,
+&"out": 11
+})
+scripts = Dictionary[int, PackedStringArray]({
+0: PackedStringArray("stop"),
+10: PackedStringArray("stop", "dispatch:wristInOver"),
+19: PackedStringArray("stop", "dispatch:wristOutOver")
+})
+slot_paths = Array[NodePath]([NodePath("d1_clip3")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 18)
+key_frame = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19)
+key_instance = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69, 1, 0, 0, 1, 477, -69)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0.125, 0, 0, 0, 0, 1, 1, 1, 0.25, 0, 0, 0, 0, 1, 1, 1, 0.375, 0, 0, 0, 0, 1, 1, 1, 0.5, 0, 0, 0, 0, 1, 1, 1, 0.625, 0, 0, 0, 0, 1, 1, 1, 0.75, 0, 0, 0, 0, 1, 1, 1, 0.875, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.875, 0, 0, 0, 0, 1, 1, 1, 0.75, 0, 0, 0, 0, 1, 1, 1, 0.625, 0, 0, 0, 0, 1, 1, 1, 0.5, 0, 0, 0, 0, 1, 1, 1, 0.375, 0, 0, 0, 0, 1, 1, 1, 0.25, 0, 0, 0, 0, 1, 1, 1, 0.125, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="Alien2MarkerAsset" type="Node2D" unique_id=1835581086]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_4")
+
+[node name="d1_clip3" parent="." unique_id=1069936621 instance=ExtResource("clip_clip_3")]
+position = Vector2(477, -69)
+timeline_child = true
