@@ -69,10 +69,10 @@ static func translate_statement(statement: String) -> String:
 		return prefix + "stop"
 	if text == "play()":
 		return prefix + "play"
-	var call := RegEx.create_from_string("^(gotoAndStop|gotoAndPlay)\\((.+)\\)$").search(text)
-	if call != null:
-		var command := "goto_and_stop" if call.get_string(1) == "gotoAndStop" else "goto_and_play"
-		var argument := call.get_string(2)
+	var goto_match := RegEx.create_from_string("^(gotoAndStop|gotoAndPlay)\\((.+)\\)$").search(text)
+	if goto_match != null:
+		var command := "goto_and_stop" if goto_match.get_string(1) == "gotoAndStop" else "goto_and_play"
+		var argument := goto_match.get_string(2)
 		if argument.begins_with("\"") and argument.ends_with("\""):
 			argument = argument.substr(1, argument.length() - 2)
 		elif not argument.is_valid_int():

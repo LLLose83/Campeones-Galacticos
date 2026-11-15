@@ -1,0 +1,87 @@
+extends GutTest
+## Grupos anidados en el arte convertido (D-050). Godot 4.7.2 no dibuja un grupo dentro de otro (se
+## ve un rectángulo blanco), así que se recorren todas las escenas convertidas de Flash buscando
+## clips que pueden dibujarse como grupo con otro posible grupo dentro. Cada caso tiene que estar
+## resuelto: o el efecto del de fuera es solo una matriz de color (la reparte y no es un grupo) o
+## es uno de los casos conocidos, en los que el de dentro se dibuja sin sus filtros mientras tanto.
+## Si un arte nuevo trae otro caso, esta prueba lo dice.
+
+const ART_ROOT := "res://assets/sprites"
+const HUD_SCENE := "res://assets/sprites/ui/battlehud/hud_battle_asset.tscn"
+## Clips que se dibujan como grupo y cuyos grupos de dentro pierden los filtros mientras tanto. La
+## luz del escenario 2 tiene un desenfoque con resplandor y, un instante cada 6,5 s, chispas con su
+## propio resplandor: se ven con el de la luz.
+const KNOWN_SUPPRESSING: Dictionary[String, Array] = {
+	"res://assets/sprites/stages/background2/background_asset.tscn": [^"d44_clip55"],
+}
+
+
+func test_every_nested_group_in_the_converted_art_is_handled() -> void:
+	var files: Array[String] = []
+	_collect(ART_ROOT, files)
+	assert_gt(files.size(), 100, "escenas convertidas")
+	var unhandled: PackedStringArray = []
+	var spreading: PackedStringArray = []
+	var suppressing: PackedStringArray = []
+	for path: String in files:
+		var root := (load(path) as PackedScene).instantiate()
+		var marks: Dictionary[Node, Array] = {}
+		_mark(root, marks)
+		for outer: Node in marks:
+			if not _has_marked_descendant(outer, marks):
+				continue
+			var where := "%s: %s" % [path.get_file(), root.get_path_to(outer)]
+			if _all_color_only(marks[outer]):
+				spreading.append(where)
+			elif root.get_path_to(outer) in KNOWN_SUPPRESSING.get(path, []):
+				suppressing.append(where)
+			else:
+				unhandled.append(where)
+		root.free()
+	assert_eq(unhandled, PackedStringArray(), "clips con grupos dentro sin resolver")
+	assert_true("hud_battle_asset.tscn: ActionsButtons/attack_btn/textContainer" in spreading, "el texto del botón de ataque bloqueado reparte el gris (%s)" % [spreading])
+	assert_true("hud_battle_asset.tscn: ActionsButtons/defend_btn/textContainer" in spreading, "el texto del botón de defensa bloqueado reparte el gris")
+	assert_eq(suppressing.size(), 1, "la luz del escenario 2 (%s)" % [suppressing])
+
+
+func _collect(dir_path: String, out: Array[String]) -> void:
+	for sub: String in DirAccess.get_directories_at(dir_path):
+		_collect(dir_path.path_join(sub), out)
+	for file_name: String in DirAccess.get_files_at(dir_path):
+		if file_name.get_extension() == "tscn":
+			out.append(dir_path.path_join(file_name))
+
+
+## Anota en [param marks] los nodos que algún fotograma de la línea de tiempo de su clip padre
+## dibuja como grupo, con esos efectos.
+func _mark(node: Node, marks: Dictionary[Node, Array]) -> void:
+	if node is FlashClip and (node as FlashClip).timeline != null:
+		var clip := node as FlashClip
+		var timeline := clip.timeline
+		for slot: int in timeline.get_slot_count():
+			var target := clip.get_node_or_null(timeline.slot_paths[slot])
+			if target == null:
+				continue
+			for key: int in range(timeline.slot_key_start[slot], timeline.slot_key_start[slot + 1]):
+				var effect := timeline.get_effect(key)
+				if effect != null and effect.needs_group(true):
+					if not marks.has(target):
+						marks[target] = []
+					if not (effect in marks[target]):
+						marks[target].append(effect)
+	for child: Node in node.get_children():
+		_mark(child, marks)
+
+
+static func _has_marked_descendant(node: Node, marks: Dictionary[Node, Array]) -> bool:
+	for other: Node in marks:
+		if other != node and node.is_ancestor_of(other):
+			return true
+	return false
+
+
+static func _all_color_only(effects: Array) -> bool:
+	for effect: FlashEffectData in effects:
+		if not effect.is_color_only():
+			return false
+	return true

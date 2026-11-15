@@ -52,7 +52,7 @@ func show_skill(skill: SkillData, player: int, alien: AlienData, on_done: Callab
 
 ## Nombre visible de una habilidad.
 static func tr_skill_name(skill: SkillData) -> String:
-	return TranslationServer.translate(skill.name_key) if not skill.name_key.is_empty() else String(skill.id)
+	return String(TranslationServer.translate(skill.name_key)) if not skill.name_key.is_empty() else String(skill.id)
 
 
 func _on_view_event(event_name: StringName) -> void:

@@ -9,7 +9,8 @@ extends Sprite2D
 ## una sola forma le pasa el suyo (ver [FlashClip]).
 ##
 ## El color es el combinado con el de sus clips padres ([FlashGroup]): va en self_modulate (la
-## multiplicación) y en el material (la suma y los modos de fusión que leen lo que hay detrás).
+## multiplicación) y en el material (la suma y los modos de fusión que leen lo que hay detrás). Si
+## un clip de encima reparte una matriz de color, la transformación entera va en el material.
 
 ## Escala de la imagen respecto a las unidades del escenario (2 / zoom del render).
 @export var texture_scale: float = 1.0
@@ -128,9 +129,14 @@ func refresh_color() -> void:
 		self_modulate = Color(1, 1, 1, 0) if _rect_clip else Color.WHITE
 		material = null
 		return
-	var colors := FlashGroup.chain(self, _own_mult, _own_add)
-	self_modulate = colors[0]
-	material = FlashShaders.get_leaf_material(_blend, colors[1])
+	var colors := FlashGroup.chain_diagonal(self, _own_mult, _own_add)
+	if not colors.is_empty():
+		self_modulate = colors[0]
+		material = FlashShaders.get_leaf_material(_blend, colors[1])
+	else:
+		# Un clip de encima reparte una matriz de color (ver FlashGroup).
+		self_modulate = Color.WHITE
+		material = FlashShaders.get_leaf_matrix_material(_blend, FlashGroup.chain(self, _own_mult, _own_add))
 
 
 func _update_mask_mode() -> void:

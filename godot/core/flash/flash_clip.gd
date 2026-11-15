@@ -55,6 +55,12 @@ var _own_mult: Color = Color.WHITE
 var _own_add: Color = Color(0, 0, 0, 0)
 var _effect: FlashEffectData = null
 var _grouped: bool = false
+## El efecto pide dibujar el clip como grupo (aunque no lo sea si está dentro de otro grupo; ver
+## [FlashGroup]).
+var _wants_group: bool = false
+## Matriz de color que el clip reparte en lo que contiene en vez de dibujarse como grupo (vacía si
+## no reparte ninguna; ver [FlashGroup]).
+var _spread_matrix: PackedFloat32Array = []
 
 
 func _ready() -> void:
@@ -282,6 +288,27 @@ func is_grouped() -> bool:
 	return _grouped
 
 
+## Matriz de color que reparte en lo que contiene, o vacía (ver [FlashGroup]).
+func get_spread_matrix() -> PackedFloat32Array:
+	return _spread_matrix
+
+
+## Vuelve a decidir si se dibuja como grupo, cuando un clip de encima empieza o deja de serlo
+## (dentro de un grupo no puede serlo; ver [FlashGroup]).
+func flash_refresh_group() -> void:
+	var grouped := _wants_group and FlashGroup.get_group_ancestor(self) == null
+	if grouped == _grouped:
+		return
+	_grouped = grouped
+	FlashGroup.set_grouped(self, _effect, grouped)
+	if grouped:
+		FlashGroup.suppress_groups_below(self)
+	else:
+		FlashGroup.restore_groups_below(self)
+	refresh_color()
+	FlashGroup.refresh_subtree(self)
+
+
 func _update_group() -> void:
 	var blend := _effect.blend if _effect != null else FlashEffectData.Blend.NORMAL
 	var leaf := _single_shape()
@@ -289,13 +316,28 @@ func _update_group() -> void:
 		and blend != FlashEffectData.Blend.NORMAL and blend != FlashEffectData.Blend.LAYER
 	if leaf != null:
 		leaf.flash_set_parent_blend(blend if push else FlashEffectData.Blend.NORMAL)
-	var grouped := not push and _effect != null and _effect.needs_group(_own_mult.a < 0.999)
+	var wants := not push and _effect != null and _effect.needs_group(_own_mult.a < 0.999)
+	# Una matriz de color sola se reparte si dentro puede haber otro grupo (Godot no dibuja un grupo
+	# dentro de otro).
+	var spread := PackedFloat32Array()
+	if wants and _effect.is_color_only() and FlashGroup.subtree_may_group(self):
+		spread = _effect.get_color_matrix()
+		wants = false
+	var spread_changed := spread != _spread_matrix
+	_spread_matrix = spread
+	_wants_group = wants
+	var grouped := wants and FlashGroup.get_group_ancestor(self) == null
 	var changed := grouped != _grouped
 	if grouped or changed:
 		_grouped = grouped
 		FlashGroup.set_grouped(self, _effect, grouped)
+		if changed:
+			if grouped:
+				FlashGroup.suppress_groups_below(self)
+			else:
+				FlashGroup.restore_groups_below(self)
 	refresh_color()
-	if changed:
+	if changed or spread_changed:
 		FlashGroup.refresh_subtree(self)
 
 

@@ -562,9 +562,9 @@ func _input(event: InputEvent) -> void:
 	if mouse:
 		if _keyboard_mode:
 			_keyboard_mode = false
-			var owner := get_viewport().gui_get_focus_owner()
-			if owner != null and owner != _blocker and view.is_ancestor_of(owner):
-				owner.release_focus()
+			var focused := get_viewport().gui_get_focus_owner()
+			if focused != null and focused != _blocker and view.is_ancestor_of(focused):
+				focused.release_focus()
 		return
 	var navigation := event is InputEventKey or event is InputEventJoypadButton \
 		or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5)

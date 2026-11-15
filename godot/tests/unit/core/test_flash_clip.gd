@@ -243,7 +243,9 @@ func test_colors_combine_from_the_leaf_to_the_first_group() -> void:
 	var group_material := inner.material as ShaderMaterial
 	assert_not_null(group_material)
 	if group_material != null:
-		assert_eq(group_material.get_shader_parameter(&"group_mult"), half)
+		var expected := FlashGroup.get_projection(FlashGroup.from_mult_add(half, Color(0, 0, 0, 0)))
+		assert_eq(group_material.get_shader_parameter(&"group_matrix"), expected)
+		assert_eq(group_material.get_shader_parameter(&"group_offset"), Vector4.ZERO)
 	assert_eq(inner.modulate, Color.WHITE, "no se usa el modulate heredado de Godot")
 
 
@@ -275,3 +277,147 @@ func test_layer_blend_groups_only_when_translucent() -> void:
 	blur.blur = Vector2(0.5, 0.5)
 	assert_true(blur.is_identity(), "un desenfoque de menos de 1 no cambia nada")
 	assert_almost_eq(FlashShaders.box_blur_sigma(10.0, 3), sqrt(3.0 * 99.0 / 12.0), 0.0001)
+
+
+#region Grupos anidados (D-050)
+
+## Matriz de gris del botón de ataque bloqueado del HUD.
+const GREY_MATRIX: PackedFloat32Array = [
+	0.3086, 0.6094, 0.082, 0.0, 0.0,
+	0.3086, 0.6094, 0.082, 0.0, 0.0,
+	0.3086, 0.6094, 0.082, 0.0, 0.0,
+	0.0, 0.0, 0.0, 1.0, 0.0,
+]
+
+
+static func _effect(filter_type: FlashFilterData.Type) -> FlashEffectData:
+	var filter := FlashFilterData.new()
+	filter.type = filter_type
+	match filter_type:
+		FlashFilterData.Type.COLOR_MATRIX:
+			filter.matrix = GREY_MATRIX
+		FlashFilterData.Type.GLOW:
+			filter.blur = Vector2(6.0, 6.0)
+			filter.strength = 2.0
+			filter.color = Color.RED
+		FlashFilterData.Type.BLUR:
+			filter.blur = Vector2(8.0, 8.0)
+	var effect := FlashEffectData.new()
+	effect.filters = [filter] as Array[FlashFilterData]
+	return effect
+
+
+## Raíz → «outer» → «inner» → forma «a», con «b» como otra forma de «outer». [param outer_keys] y
+## [param inner_keys] son los tramos de cada clip en la línea de tiempo de su padre; los efectos
+## (índice 0) son [param outer_effect] e [param inner_effect].
+func _nested(outer_keys: Array, outer_effect: FlashEffectData, inner_keys: Array, inner_effect: FlashEffectData) -> Dictionary:
+	var root_timeline := _timeline(4, [["outer", outer_keys]])
+	root_timeline.effects = [outer_effect] as Array[FlashEffectData]
+	var outer_timeline := _timeline(4, [["inner", inner_keys], ["b", [[0, 1, 0.0]]]])
+	outer_timeline.effects = [inner_effect] as Array[FlashEffectData]
+	var root := _clip("Root", root_timeline, false)
+	var outer := _clip("outer", outer_timeline, true)
+	var inner := _clip("inner", _timeline(1, [["a", [[0, 1, 0.0]]]]), true)
+	var shape := _shape("a")
+	var other := _shape("b")
+	inner.add_child(shape)
+	outer.add_child(inner)
+	outer.add_child(other)
+	root.add_child(outer)
+	_start(root)
+	return {"root": root, "outer": outer, "inner": inner, "shape": shape, "other": other}
+
+
+func test_color_transforms_combine_like_flash() -> void:
+	var mult := Color(0.5, 0.25, 1.0, 0.8)
+	var add := Color(0.1, 0.2, 0.0, 0.0)
+	var parent_mult := Color(0.5, 0.5, 0.5, 0.5)
+	var parent_add := Color(0.0, 0.0, 0.3, 0.0)
+	var combined := FlashGroup.compose(FlashGroup.from_mult_add(parent_mult, parent_add), FlashGroup.from_mult_add(mult, add))
+	assert_true(FlashGroup.is_diagonal(combined))
+	assert_eq(FlashGroup.get_mult(combined), mult * parent_mult)
+	var expected_add := Color(add.r * parent_mult.r + parent_add.r, add.g * parent_mult.g + parent_add.g, add.b * parent_mult.b + parent_add.b, 0.0)
+	assert_true(FlashGroup.get_add(combined).is_equal_approx(expected_add))
+	var grey := FlashGroup.compose(FlashGroup.from_filter_matrix(GREY_MATRIX), FlashGroup.from_mult_add(Color.WHITE, Color(0, 0, 0, 0)))
+	assert_false(FlashGroup.is_diagonal(grey), "el gris mezcla los canales")
+	var red := FlashGroup.get_projection(grey) * Vector4(1.0, 0.0, 0.0, 1.0) + FlashGroup.get_offset(grey)
+	assert_true(red.is_equal_approx(Vector4(0.3086, 0.3086, 0.3086, 1.0)), "rojo puro en gris: %s" % red)
+	var filter := FlashFilterData.new()
+	filter.type = FlashFilterData.Type.COLOR_MATRIX
+	filter.matrix = GREY_MATRIX
+	assert_true(filter.is_alpha_safe())
+	var alpha_matrix := GREY_MATRIX.duplicate()
+	alpha_matrix[18] = 0.5
+	filter.matrix = alpha_matrix
+	assert_false(filter.is_alpha_safe(), "cambia la transparencia")
+
+
+func test_grey_clip_with_a_group_inside_spreads_its_matrix() -> void:
+	var nodes := _nested([[0, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0]], _effect(FlashFilterData.Type.COLOR_MATRIX),
+		[[0, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0]], _effect(FlashFilterData.Type.GLOW))
+	var outer := nodes["outer"] as FlashClip
+	var inner := nodes["inner"] as FlashClip
+	assert_false(outer.is_grouped(), "no se dibuja como grupo: tiene otro grupo dentro")
+	assert_eq(outer.get_spread_matrix(), FlashGroup.from_filter_matrix(GREY_MATRIX))
+	assert_true(inner.is_grouped(), "el de dentro sí, con su resplandor")
+	assert_true(FlashGroup.find_nested_groups(nodes["root"] as Node).is_empty(), "ningún grupo dentro de otro")
+	var group_material := inner.material as ShaderMaterial
+	assert_not_null(group_material)
+	if group_material != null:
+		assert_eq(group_material.get_shader_parameter(&"group_matrix"), FlashGroup.get_projection(FlashGroup.from_filter_matrix(GREY_MATRIX)), "el grupo de dentro aplica el gris")
+	var other := nodes["other"] as FlashShape
+	var leaf_material := other.material as ShaderMaterial
+	assert_not_null(leaf_material, "la otra forma lleva el gris en su material")
+	if leaf_material != null:
+		assert_eq(leaf_material.get_shader_parameter(&"color_matrix"), FlashGroup.get_projection(FlashGroup.from_filter_matrix(GREY_MATRIX)))
+	assert_eq(other.self_modulate, Color.WHITE)
+
+
+func test_grey_clip_without_groups_inside_is_still_a_group() -> void:
+	var nodes := _nested([[0, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0]], _effect(FlashFilterData.Type.COLOR_MATRIX),
+		[[0, 1, 0.0]], _effect(FlashFilterData.Type.GLOW))
+	# La línea de tiempo de «outer» tiene un resplandor (aunque no lo use): su contenido puede tener
+	# grupos, así que reparte el gris. Sin efectos en la línea de tiempo, es un grupo.
+	assert_false((nodes["outer"] as FlashClip).is_grouped())
+	var root_timeline := _timeline(1, [["outer", [[0, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0]]]])
+	root_timeline.effects = [_effect(FlashFilterData.Type.COLOR_MATRIX)] as Array[FlashEffectData]
+	var root := _clip("Root2", root_timeline, false)
+	var outer := _clip("outer", _timeline(1, [["a", [[0, 1, 0.0]]]]), true)
+	outer.add_child(_shape("a"))
+	root.add_child(outer)
+	_start(root)
+	assert_true(outer.is_grouped(), "solo con formas, el gris se aplica al conjunto")
+	assert_true(outer.get_spread_matrix().is_empty())
+
+
+func test_group_inside_a_group_waits_until_the_outer_one_ends() -> void:
+	# «outer» tiene desenfoque en los fotogramas 1 y 2; «inner», resplandor siempre.
+	var nodes := _nested([[0, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0], [2, 1, 0.0]], _effect(FlashFilterData.Type.BLUR),
+		[[0, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0]], _effect(FlashFilterData.Type.GLOW))
+	var root := nodes["root"] as FlashClip
+	var outer := nodes["outer"] as FlashClip
+	var inner := nodes["inner"] as FlashClip
+	assert_true(outer.is_grouped())
+	assert_false(inner.is_grouped(), "dentro de un grupo se dibuja sin su resplandor")
+	assert_true(FlashGroup.find_nested_groups(root).is_empty(), "ningún grupo dentro de otro")
+	FlashClip.advance_tree(root, 2)
+	assert_false(outer.is_grouped(), "el de fuera ya no tiene efecto")
+	assert_true(inner.is_grouped(), "el de dentro recupera su resplandor")
+	assert_eq(inner.material.get_shader_parameter(&"group_matrix"), FlashGroup.get_projection(FlashGroup.IDENTITY))
+
+
+func test_outer_group_that_starts_later_takes_the_inner_effect_away() -> void:
+	# «outer» empieza sin efecto y tiene desenfoque desde el fotograma 2.
+	var nodes := _nested([[0, 1, 0.0], [1, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0]], _effect(FlashFilterData.Type.BLUR),
+		[[0, 1, 0.0, Color.WHITE, Color(0, 0, 0, 0), 0]], _effect(FlashFilterData.Type.GLOW))
+	var root := nodes["root"] as FlashClip
+	var inner := nodes["inner"] as FlashClip
+	assert_true(inner.is_grouped())
+	FlashClip.advance_tree(root)
+	assert_true((nodes["outer"] as FlashClip).is_grouped())
+	assert_false(inner.is_grouped())
+	assert_true(FlashGroup.find_nested_groups(root).is_empty(), "ningún grupo dentro de otro")
+	var shape := nodes["shape"] as FlashShape
+	assert_eq(shape.self_modulate, Color.WHITE)
+
+#endregion

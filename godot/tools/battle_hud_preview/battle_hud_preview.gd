@@ -5,10 +5,11 @@ extends Control
 ## convertido del original, con ratón, teclado o mando (flechas o cruceta para moverte, Intro o A
 ## para elegir, Escape o B para cerrar un menú).
 ##
-## Todavía no hay escena de combate (hito 5, parte 3): los aliens no se ven y lo que pasa en cada
-## tanda de eventos se aplica al HUD de golpe y se escribe en el registro de la derecha. Los botones
-## de «Animaciones» lanzan a mano las del HUD que usará la escena de combate (cartel de habilidad,
-## golpes, efectos, cambios de stats) para verlas sin esperar a que ocurran.
+## No usa la escena de combate: los aliens no se ven y lo que pasa en cada tanda de eventos se
+## aplica al HUD de golpe y se escribe en el registro de la derecha. Los botones de «Animaciones»
+## lanzan a mano las del HUD que usa la escena de combate (cartel de habilidad, golpes, efectos,
+## cambios de stats) para verlas sin esperar a que ocurran. Las peleas completas se juegan con el
+## lanzador (res://tools/battle_launcher/, D-049).
 
 ## Ancho del panel de la derecha.
 const PANEL_WIDTH: float = 470.0
@@ -216,7 +217,7 @@ func _demo_skill(attack: bool) -> void:
 
 func _demo_hit(critical: bool) -> void:
 	var alien := _hud.get_active_alien(2)
-	var damage := mini(alien.max_hp / 5 + 1, alien.hp)
+	var damage := mini(floori(alien.max_hp / 5.0) + 1, alien.hp)
 	alien.hp -= damage
 	_hud.effects_displayer.show_attack_hit(2, -damage, critical, _write.bind("Aviso del golpe terminado."))
 	_hud.animate_hp_bar(2)

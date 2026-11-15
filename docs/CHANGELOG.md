@@ -2,13 +2,76 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
-## [Sin publicar]
+## [0.5.0] - 2026-11-03 · Fase 1, hito 5: combate jugable
 
-Hito 5 (combate jugable), en curso. Se entrega en tres partes:
+Se entregó en tres partes:
 
 1. Conversor de Flash, visor y fondos de combate. Entregada el 2026-11-02 y comprobada en tu equipo: pasan las 341 pruebas y los 3 fondos van a 60 fps.
-2. HUD de combate. Entregada el 2026-11-03. En tu equipo pasaron las 371 pruebas y la herramienta de prueba del HUD mostró dos fallos, corregidos en el arreglo de abajo.
-3. Escena de combate y lanzador.
+2. HUD de combate. Entregada el 2026-11-03. En tu equipo pasaron las 371 pruebas y la herramienta de prueba del HUD mostró dos fallos. Comprobada el mismo día tras el arreglo de abajo.
+3. Escena de combate y lanzador. Entregada el 2026-11-03. En tu equipo, con tu alien Paralizado, el botón de ataque se veía como un rectángulo blanco. Arreglado el 2026-11-15 (abajo).
+
+### Arreglo de la tercera entrega
+
+Lo que viste al jugar en el lanzador (Godot 4.7.2): con tu alien Paralizado, el botón de ataque se veía como un rectángulo blanco. El depurador mostraba 4 avisos de GDScript, sin relación con el fallo.
+
+#### Corregido
+- Botones de ataque bloqueado (Paralizado) y de defensa bloqueada (Indefenso): se veía un rectángulo blanco en vez del botón en gris.
+  - El original pone gris el botón con un filtro de matriz de color sobre el clip de su texto, y el texto ya tiene su bisel y su resplandor. Aquí eran dos grupos de dibujo, uno dentro de otro.
+  - Godot 4.7.2 no dibuja un grupo dentro de otro: en el renderizador Compatibilidad, el de dentro lee una imagen blanca.
+  - Ahora un clip con solo una matriz de color, si puede tener grupos dentro, la reparte en lo que contiene (formas, textos y grupos de dentro) y no se dibuja como grupo (D-050). Se ve igual que en el original.
+  - No poder atacar es lo correcto: Paralizado bloquea el ataque mientras dura, como en el original (DISEÑO §7). Puedes defender, usar un objeto (Amber Ogía lo quita) o cambiar de alien.
+- La luz del escenario 2 dejaba rectángulos blancos borrosos un instante cada 6,5 s: dentro de la luz, que está desenfocada, aparecen chispas con su propio resplandor. Ahora, mientras la luz se dibuja como grupo, las chispas se dibujan sin su resplandor y se ven con el de la luz (D-050).
+- Las formas y textos con suma de color o con un modo de fusión (multiplicar, trama, superponer…) se veían más oscuros: su sombreador multiplicaba dos veces el color de la imagen. Se nota un poco en las pantallas del escenario 3.
+- Los 9 avisos de GDScript del proyecto, los 4 que viste y otros 5 en las herramientas: variables que tapaban nombres de Godot, un operador ternario con tipos distintos, una división entera, un entero usado como enumerado y dos parámetros sin usar. No cambia ningún comportamiento.
+
+#### Añadido
+- `FlashGroup`: las transformaciones de color también como matrices de 4 × 5 (para repartir las matrices), y `find_nested_groups()` para las pruebas.
+- Pruebas nuevas (10):
+  - `test_flash_clip.gd`: matrices de color; clip gris con un grupo dentro (reparte el gris); clip gris sin grupos dentro (sigue siendo grupo); grupo dentro de otro (espera a que acabe el de fuera) y grupo de fuera que empieza después;
+  - `test_flash_nested_groups.gd`: recorre las 574 escenas convertidas y comprueba que cada clip con otro grupo dentro está resuelto. Si un arte nuevo trae otro caso, falla;
+  - `test_flash_group_render.gd`, con el renderizador: sin rectángulo blanco con un gris o un desenfoque sobre un resplandor; la suma de color no oscurece la forma; los botones de ataque y defensa bloqueados del HUD se ven grises. En modo headless el archivo se salta.
+
+#### Comprobado antes de entregar
+- Reproducido aquí con un alien Paralizado: el rectángulo blanco cubría el 90 % del botón. Con el arreglo, el botón se ve gris (capturas con el ataque bloqueado y con ataque y defensa bloqueados).
+- Las pruebas de render fallan con el código anterior (rectángulos blancos y el gris al 25 % en vez del 50 %) y pasan con el arreglo.
+- Capturas antes y después de los 3 fondos (3 momentos de cada uno) y de 11 estados del HUD. El HUD y el escenario 1 no cambian. En el escenario 2 desaparecen los rectángulos blancos. En el 3, las pantallas se ven un poco más claras.
+- Recalcular el color de todo el HUD (663 formas) tarda lo mismo que antes, dentro del ruido de la medida.
+- Pasan las 395 pruebas con el renderizador, como en la ventana de pruebas (385 + 10 nuevas). En modo headless pasan 388 y se saltan los 2 archivos que necesitan el renderizador.
+- Los 197 scripts del proyecto cargan sin errores ni avisos, también con el depurador activo (así salen los avisos de GDScript).
+
+#### Decisiones
+- D-050 (grupos de dibujo anidados), nueva. Ampliada D-046 (color de las formas con suma o modo de fusión).
+
+### Tercera entrega · Escena de combate y lanzador
+
+#### Añadido
+- Pantalla de combate `res://ui/battle/battle_screen.tscn` (D-049): el fondo del escenario, los aliens con los marcadores de turno y el HUD, en el encuadre del juego.
+  - Crea la pelea y la conecta con el jugador (el HUD) y con la IA.
+  - Avisa cuando se ha visto el final. Las pantallas de victoria y derrota llegan en el hito 6.
+- `BattlePresenter`: reproduce cada tanda de eventos de la pelea con las secuencias y los tiempos del original (DISEÑO §6.4):
+  - entrada de los aliens, marcador de turno y la pausa de 1 s de la IA;
+  - cartel de la habilidad, animación de ataque y, en su impacto, golpe o esquiva con su cartel y la barra de PV;
+  - defensa, momentos de efectos E1–E4, objetos (también sobre aliens del banquillo, en el menú de aliens), cambios de alien y fin de turno;
+  - música de la pelea y, al ganar, la de las pantallas.
+- `BattleAlienActor`: los estados de animación de cada alien (entrar, reposo, atacar, golpe, bloqueo, golpe de veneno, esquiva, defensa, caída y salida), con sus sonidos.
+- Lanzador de peleas `res://tools/battle_launcher/` (F6):
+  - eliges los dos equipos (aliens con arte y nivel), los relojes, el escenario, la música, los objetos de prueba y la semilla;
+  - juegas contra la IA en la pantalla de combate y al terminar repites la pelea, juegas otra o vuelves;
+  - recuerda la última elección.
+- Pruebas nuevas: estados de animación de un alien; una pelea entera de la IA contra la IA en la pantalla de combate; un turno del jugador con el HUD (objeto sobre el alien en combate y sobre uno del banquillo, Omnitrix y ataque).
+
+#### Cambiado
+- Versión 0.5.0.
+- La herramienta de prueba del HUD remite al lanzador para jugar peleas completas.
+
+#### Decisiones
+- D-049 (escena de combate), nueva.
+
+#### Comprobado antes de entregar
+- Capturas de una pelea a velocidad real con el renderizador: entrada de los aliens, cartel de defensa del jugador y su pose, panel de stats con la subida de agilidad, marcador de turno de cada jugador, cartel de ataque del rival y golpe bloqueado con su cartel y la barra de PV.
+- Peleas de la IA contra la IA en la pantalla de combate, aceleradas x10, con 4 semillas (5 peleas): todas terminan. En la primera, justo después de importar el proyecto, la entrada de los aliens no avisó de su final y el vigilante siguió a los 15 s; no se repitió en las demás ni en las pruebas. Si lo ves, el aviso dice en qué estado estaba cada alien.
+- Pasan las 385 pruebas con el renderizador, como en la ventana de pruebas (377 + 8 nuevas). En modo headless pasan 382 y se salta el archivo de las máscaras. Sin errores, avisos ni nodos huérfanos.
+- Los 195 scripts del proyecto cargan sin errores.
 
 ### Arreglo de la segunda entrega
 

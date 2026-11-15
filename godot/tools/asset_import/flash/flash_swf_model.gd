@@ -332,7 +332,7 @@ func _end_place(_immediate: bool) -> void:
 	_place_depth = -1
 
 
-func _open_place_child(parser: XMLParser, element: String, attributes: Dictionary[String, String], depth: int) -> void:
+func _open_place_child(_parser: XMLParser, element: String, attributes: Dictionary[String, String], depth: int) -> void:
 	var level := depth - _place_depth
 	if level == 1:
 		match element:

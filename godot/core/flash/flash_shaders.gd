@@ -8,7 +8,8 @@ extends RefCounted
 ##   de la misma varianza que el desenfoque de caja de Flash, sobre los mipmaps de esa imagen. Los
 ##   filtros encadenados se aproximan en una sola pasada.
 ## - Hoja: una forma con un modo de fusión que necesita lo que hay detrás (pantalla, superponer…)
-##   lee la pantalla; una forma o un texto con suma de color usa un sombreador que suma.
+##   lee la pantalla; una forma o un texto con suma de color usa un sombreador que suma, y uno con
+##   una matriz de color repartida por un clip de encima ([FlashGroup], D-050), uno que la aplica.
 ##
 ## Los sombreadores se generan según la forma del efecto y se guardan para reutilizarlos. Cada grupo
 ## tiene su propio material (lleva su color); los de las hojas se comparten.
@@ -34,11 +35,11 @@ static func set_px_per_unit(value: float) -> void:
 		return
 	px_per_unit = value
 	var alive: Array[WeakRef] = []
-	for reference: WeakRef in _group_materials:
-		var material := reference.get_ref() as ShaderMaterial
+	for material_ref: WeakRef in _group_materials:
+		var material := material_ref.get_ref() as ShaderMaterial
 		if material != null:
 			material.set_shader_parameter(&"px_per_unit", px_per_unit)
-			alive.append(reference)
+			alive.append(material_ref)
 	_group_materials = alive
 	for template: ShaderMaterial in _group_templates.values():
 		template.set_shader_parameter(&"px_per_unit", px_per_unit)
@@ -65,9 +66,9 @@ static func get_group_material(effect: FlashEffectData) -> ShaderMaterial:
 	material.set_shader_parameter(&"px_per_unit", px_per_unit)
 	if _group_materials.size() > 2048:
 		var alive: Array[WeakRef] = []
-		for reference: WeakRef in _group_materials:
-			if reference.get_ref() != null:
-				alive.append(reference)
+		for material_ref: WeakRef in _group_materials:
+			if material_ref.get_ref() != null:
+				alive.append(material_ref)
 		_group_materials = alive
 	_group_materials.append(weakref(material))
 	return material
@@ -88,6 +89,25 @@ static func get_leaf_material(blend: FlashEffectData.Blend, color_add: Color) ->
 	var material := ShaderMaterial.new()
 	material.shader = shader
 	material.set_shader_parameter(&"color_add", color_add)
+	if _leaf_materials.size() > 512:
+		_leaf_materials.clear()
+	_leaf_materials[key] = material
+	return material
+
+
+## Material para una forma o un texto con una transformación de color que mezcla canales (la de
+## [method FlashGroup.chain] cuando un clip de encima reparte una matriz de color) y su modo de
+## fusión.
+static func get_leaf_matrix_material(blend: FlashEffectData.Blend, color: PackedFloat32Array) -> ShaderMaterial:
+	var key := "m%d|%s" % [blend, color]
+	if _leaf_materials.has(key):
+		return _leaf_materials[key]
+	var signature := "lm|%d" % blend
+	var shader := _get_shader(signature, func() -> String: return _leaf_code(blend, true))
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	material.set_shader_parameter(&"color_matrix", FlashGroup.get_projection(color))
+	material.set_shader_parameter(&"color_offset", FlashGroup.get_offset(color))
 	if _leaf_materials.size() > 512:
 		_leaf_materials.clear()
 	_leaf_materials[key] = material
@@ -185,8 +205,8 @@ render_mode unshaded%s;
 
 uniform sampler2D content : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 uniform float px_per_unit = 1.0;
-uniform vec4 group_mult = vec4(1.0);
-uniform vec4 group_add = vec4(0.0);
+uniform mat4 group_matrix = mat4(1.0);
+uniform vec4 group_offset = vec4(0.0);
 """
 
 const _GAUSS_FUNCTIONS: String = """
@@ -269,8 +289,8 @@ static func _group_code(blend: FlashEffectData.Blend, filters: Array[FlashFilter
 	# El contenido ya lleva el modulate de los nodos del juego que contienen el clip (Godot lo
 	# hereda a los hijos); COLOR no se usa para no aplicarlo dos veces (ver FlashGroup).
 	code += "\tvec3 rgb = c.a > 0.0001 ? c.rgb / c.a : vec3(0.0);\n"
-	code += "\trgb = clamp(rgb * group_mult.rgb + group_add.rgb, 0.0, 1.0);\n"
-	code += "\tfloat alpha = clamp(c.a * group_mult.a, 0.0, 1.0);\n"
+	code += "\tvec4 u = clamp(group_matrix * vec4(rgb, c.a) + group_offset, 0.0, 1.0);\n"
+	code += "\trgb = u.rgb;\n\tfloat alpha = u.a;\n"
 	match blend:
 		FlashEffectData.Blend.MULTIPLY:
 			code += "\tCOLOR = vec4(mix(vec3(1.0), rgb, alpha), 1.0);\n"
@@ -337,16 +357,27 @@ static func _filter_code(index: int, filter: FlashFilterData) -> String:
 	return code
 
 
-static func _leaf_code(blend: FlashEffectData.Blend) -> String:
+## Código del sombreador de una hoja. [param use_matrix]: aplica una transformación de color entera
+## (color_matrix y color_offset) en vez de solo sumar (color_add; la multiplicación va en
+## self_modulate).
+static func _leaf_code(blend: FlashEffectData.Blend, use_matrix: bool = false) -> String:
 	var fixed := _leaf_fixed_blend(blend)
 	var code := "shader_type canvas_item;\nrender_mode unshaded%s;\n\n" % (", " + fixed if not fixed.is_empty() else "")
-	code += "uniform vec4 color_add = vec4(0.0);\n"
+	if use_matrix:
+		code += "uniform mat4 color_matrix = mat4(1.0);\nuniform vec4 color_offset = vec4(0.0);\n"
+	else:
+		code += "uniform vec4 color_add = vec4(0.0);\n"
 	var reads_screen := leaf_blend_reads_screen(blend)
 	if reads_screen:
 		code += "uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;\n"
 	code += "\nvoid fragment() {\n"
-	code += "\tvec4 source = texture(TEXTURE, UV) * COLOR;\n"
-	code += "\tsource.rgb = clamp(source.rgb + color_add.rgb, 0.0, 1.0);\n"
+	# COLOR ya trae el color de la textura (Godot lo multiplica antes de fragment()); volver a
+	# multiplicarlo oscurecía la forma.
+	code += "\tvec4 source = COLOR;\n"
+	if use_matrix:
+		code += "\tsource = clamp(color_matrix * source + color_offset, 0.0, 1.0);\n"
+	else:
+		code += "\tsource.rgb = clamp(source.rgb + color_add.rgb, 0.0, 1.0);\n"
 	if reads_screen:
 		code += "\tvec3 dst = texture(screen_texture, SCREEN_UV).rgb;\n\tvec3 src = source.rgb;\n\tvec3 mixed;\n"
 		match blend:

@@ -36,6 +36,9 @@ var _own_mult: Color = Color.WHITE
 var _own_add: Color = Color(0, 0, 0, 0)
 var _effect: FlashEffectData = null
 var _grouped: bool = false
+## El efecto pide dibujar el texto como grupo (aunque no lo sea dentro de otro grupo; ver
+## [FlashGroup]).
+var _wants_group: bool = false
 
 
 func _ready() -> void:
@@ -91,18 +94,35 @@ func is_grouped() -> bool:
 func refresh_color() -> void:
 	if label == null:
 		return
-	var colors := FlashGroup.chain(self, _own_mult, _own_add)
 	if _grouped:
-		FlashGroup.set_group_color(self, colors)
+		FlashGroup.set_group_color(self, FlashGroup.chain(self, _own_mult, _own_add))
 		label.self_modulate = Color.WHITE
 		label.material = null
-	else:
+		return
+	var colors := FlashGroup.chain_diagonal(self, _own_mult, _own_add)
+	if not colors.is_empty():
 		label.self_modulate = colors[0]
 		label.material = FlashShaders.get_leaf_material(FlashEffectData.Blend.NORMAL, colors[1])
+	else:
+		# Un clip de encima reparte una matriz de color (ver FlashGroup).
+		label.self_modulate = Color.WHITE
+		label.material = FlashShaders.get_leaf_matrix_material(FlashEffectData.Blend.NORMAL, FlashGroup.chain(self, _own_mult, _own_add))
+
+
+## Vuelve a decidir si se dibuja como grupo, cuando un clip de encima empieza o deja de serlo
+## (dentro de un grupo no puede serlo; ver [FlashGroup]).
+func flash_refresh_group() -> void:
+	var grouped := _wants_group and FlashGroup.get_group_ancestor(self) == null
+	if grouped == _grouped:
+		return
+	_grouped = grouped
+	FlashGroup.set_grouped(self, _effect, grouped)
+	refresh_color()
 
 
 func _update_group() -> void:
-	var grouped := _effect != null and _effect.needs_group(_own_mult.a < 0.999)
+	_wants_group = _effect != null and _effect.needs_group(_own_mult.a < 0.999)
+	var grouped := _wants_group and FlashGroup.get_group_ancestor(self) == null
 	if grouped == _grouped and not grouped:
 		return
 	_grouped = grouped

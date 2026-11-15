@@ -75,6 +75,17 @@ func is_identity() -> bool:
 	return false
 
 
+## true si es una matriz de color que deja la transparencia como está (fila del alfa 0, 0, 0, 1, 0)
+## y cuyos colores no dependen de ella (columna del alfa a 0). Todas las del juego original lo son.
+func is_alpha_safe() -> bool:
+	if type != Type.COLOR_MATRIX or matrix.size() != 20:
+		return false
+	for i: int in [3, 8, 13, 15, 16, 17, 19]:
+		if absf(matrix[i]) > 0.0001:
+			return false
+	return absf(matrix[18] - 1.0) <= 0.0001
+
+
 ## Hasta dónde llega el efecto fuera del contenido, en unidades del escenario (para el margen del
 ## grupo que lo dibuja).
 func get_extent() -> float:

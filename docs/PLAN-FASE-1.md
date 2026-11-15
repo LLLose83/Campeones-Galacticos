@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Estado | Aprobado por el director el 2026-10-24. Hito 5 en curso (plan aprobado el 2026-11-02) |
+| Estado | Aprobado por el director el 2026-10-24. Hito 5 entregado el 2026-11-03 (plan aprobado el 2026-11-02); falta comprobarlo en tu equipo |
 | Objetivo | El juego original completo en Godot, con el mismo contenido, números y sensación, exportado a `.exe` de Windows |
-| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-048) |
+| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-050) |
 
 ## Alcance
 
@@ -58,6 +58,6 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | H2 · Datos | 0.2.0 | Comprobado el 2026-10-29 en tu equipo: versión 0.2.0, pasan las 112 pruebas y los datos se ven en el Inspector. Los `.tres` se entregaron ya generados por el importador (D-035) |
 | H3 · Reglas sin gráficos | 0.3.0 | Comprobado el 2026-10-30 en tu equipo: versión 0.3.0, sin errores en el depurador y el simulador da el mismo resultado que en el entorno de desarrollo |
 | H4 · Assets | 0.4.0 | Comprobado el 2026-11-02 en tu equipo: versión 0.4.0, pasan las 319 pruebas, el visor de animaciones y el tablero de sonidos funcionan, y fuentes elegidas (D-045). Las animaciones de los 11 aliens se comprobaron antes píxel a píxel contra los renders de JPEXS |
-| H5 · Combate jugable | 0.5.0 | En curso: plan aprobado el 2026-11-02 (D-046, D-047). Se entrega en tres partes. 1) Conversor, visor y fondos: entregada y comprobada en tu equipo el 2026-11-02 (pasan las 341 pruebas y los 3 fondos van a 60 fps). 2) HUD: entregada el 2026-11-03 (D-048). 3) Escena de combate y lanzador |
+| H5 · Combate jugable | 0.5.0 | Entregado el 2026-11-03; falta comprobarlo en tu equipo. Plan aprobado el 2026-11-02 (D-046, D-047). Se entregó en tres partes. 1) Conversor, visor y fondos: comprobada en tu equipo el 2026-11-02 (pasan las 341 pruebas y los 3 fondos van a 60 fps). 2) HUD (D-048): comprobada en tu equipo el 2026-11-03, tras arreglar los botones de acción y las fichas de los aliens en reserva. 3) Escena de combate y lanzador (D-049): entregada el 2026-11-03. El 2026-11-15 se arregló el botón de ataque bloqueado, que salía blanco (D-050) |
 | H6 · Pantallas y progreso | 0.6.0 | Pendiente |
 | H7 · Paridad y .exe | 1.0.0 | Pendiente |

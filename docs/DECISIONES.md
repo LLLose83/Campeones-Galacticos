@@ -54,6 +54,8 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-046 | 2026-11-02 | **Conversor y reproductor de líneas de tiempo:** un paso de la herramienta de importación (D-043) lee cada SWF con JPEXS (su XML y su código) y genera una escena de Godot por cada clip que usa el juego, con sus formas e imágenes, sus textos dinámicos (`Label` con las fuentes de D-045), sus subclips y su línea de tiempo (movimientos, colores, etiquetas, filtros, modos de fusión, máscaras y scripts de fotograma). `FlashClip` (`res://core/flash/`) la reproduce a 30 fps con las reglas de Flash y el código de la interfaz maneja los clips por su nombre, como el original. Las escenas generadas no se editan a mano: lo que haya que adaptar va en escenas propias que las contienen, y la conversión siempre da el mismo resultado. Detalle abajo | Aplica D-044. Aprobada por el director el 2026-11-02 con el plan del hito 5 |
 | D-047 | 2026-11-02 | **Arte del HUD en los datos:** el arte que el original elige por fotograma según el alien, la habilidad, el efecto o el reloj (caras de los carteles de ataque y defensa, retratos, avatares, iconos y el reloj del marcador de turno) se separa al convertir en una pieza por cada uno, enlazada desde sus datos. Los relojes pasan a ser contenido (`WatchData`). Detalle abajo | Principio 1 (data-driven): un alien nuevo (Fase 3) trae su arte del HUD sin tocar el HUD. Aprobada por el director el 2026-11-02 con el plan del hito 5 |
 | D-048 | 2026-11-03 | **HUD de combate:** `BattleHud` (`res://ui/battle/`) porta `BattleHUD` del original, con `EffectsHUD`, `EffectsDisplayer` y `SkillDisplayer`, sobre la escena convertida de `battlehud.swf` (D-046), con los mismos nombres de métodos en inglés. Lo que muestra de cada alien sale de una copia propia (`BattleHudAlien`) que la escena de combate actualiza con cada evento, no del estado de la pelea. Los menús se abren con las peticiones del proveedor del jugador 1 y solo dejan elegir las opciones de la petición. Se maneja con ratón, teclado o mando. Detalle abajo | Aplica D-025: cuando la escena muestra una tanda de eventos, la lógica ya va por delante. Principio 3: el HUD no conoce las reglas, las opciones vienen de la lógica. Teclado y mando no estaban en el original; se añaden sin cambiar su aspecto con el ratón |
+| D-049 | 2026-11-03 | **Escena de combate:** `BattleScreen` (`res://ui/battle/battle_screen.tscn`) muestra la pelea en el escenario de 1700 × 1100: el fondo del escenario, la capa del juego (marcadores de turno y aliens) y el HUD. `BattlePresenter` reproduce cada tanda de eventos de `BattleRunner` con las secuencias y los tiempos del original (la parte visual de `Battle` y los `BattleState_*`, DISEÑO §6.4) y después deja seguir a la pelea. `BattleAlienActor` porta los estados de animación de cada alien (`AlienState_*`). Lanzador de depuración en `res://tools/battle_launcher/`. Detalle abajo | Aplica D-025 y D-048: la lógica no espera a la vista y la vista no decide nada. Un vigilante impide que la pelea se quede parada si una animación no avisa de su final |
+| D-050 | 2026-11-15 | **Grupos de dibujo anidados:** Godot 4.7.2 no dibuja un grupo de dibujo (D-046) dentro de otro: en el renderizador Compatibilidad, el de dentro lee una imagen blanca y se ve un rectángulo blanco. Un clip cuyo efecto solo es una matriz de color que no toca la transparencia, y que puede tener grupos dentro, no se dibuja como grupo: reparte la matriz en la transformación de color de lo que contiene. En los demás casos, lo que está dentro de un grupo se dibuja sin sus filtros mientras el de fuera lo sea. Una prueba recorre el arte convertido y avisa de cualquier caso nuevo. Detalle abajo | Encontrado en tu equipo: el botón de ataque bloqueado (Paralizado) salía blanco. Repartir la matriz da el mismo resultado que el grupo. Dibujar el de dentro aparte (en otro viewport) costaría más y complicaría las escenas convertidas, y el único caso del segundo tipo es la luz del escenario 2 durante un instante |
 
 ## Pendientes
 
@@ -331,10 +333,11 @@ Aprobada por el director con el plan del hito 5 (2026-11-02).
   - Si el código mueve un hijo, la línea de tiempo deja de moverlo (como en Flash).
   - La API imita la de MovieClip para portar el código del original: fotogramas desde 1, destinos por número o etiqueta, `get_child_by_name`.
 - **Color.**
-  - Las transformaciones de Flash (multiplicación y suma) se combinan desde cada forma o texto hasta el primer clip dibujado como grupo, y el grupo aplica la suya.
+  - Las transformaciones de Flash (multiplicación y suma) se combinan desde cada forma o texto hasta el primer clip dibujado como grupo, y el grupo aplica la suya. Si un clip de por medio reparte una matriz de color (D-050), se combinan como matrices de 4 × 5.
   - No se usa el modulate heredado de Godot: en un grupo aplicaría la transparencia dos veces.
+  - El sombreador de las formas y textos con suma de color o con modo de fusión parte de `COLOR`, que en Godot ya trae el color de la imagen. Hasta el 2026-11-15 lo volvía a multiplicar por la imagen y esas formas se veían más oscuras.
 - **Filtros y modos de fusión.**
-  - Un clip con filtros, o con un modo de fusión que lo necesita, se dibuja como grupo: el mecanismo de CanvasGroup, activado en el propio nodo.
+  - Un clip con filtros, o con un modo de fusión que lo necesita, se dibuja como grupo: el mecanismo de CanvasGroup, activado en el propio nodo. Nunca hay un grupo dentro de otro (D-050).
   - Un sombreador generado aplica desenfoque, resplandor, sombra, bisel o matriz de color. Los desenfoques son gaussianos con la misma varianza que el desenfoque de caja de Flash, y se miden en la pantalla, como en Flash.
   - Multiplicar, sumar y restar se hacen en el grupo.
   - Los modos que leen lo que hay detrás (pantalla, superponer…) pasan a la forma si el clip solo contiene una, con una copia de la pantalla justo antes. La copia de un rectángulo no funciona en el renderizador Compatibilidad, así que se copia la pantalla entera.
@@ -435,5 +438,78 @@ Aprobada por el director con el plan del hito 5 (2026-11-02).
 - Quemar suena también como Veneno (falta un `break`).
 - El nivel sale como «6» al elegir a quién se da un objeto y como «LVL 6» al elegir quién entra.
 
-**Herramienta de prueba** (`res://tools/battle_hud_preview/`, F6). Una pelea contra la IA con el HUD. Mientras no haya escena de combate (parte 3), los eventos se aplican al HUD de golpe y se escriben en un registro. Tiene botones para ver las animaciones del HUD.
+**Herramienta de prueba** (`res://tools/battle_hud_preview/`, F6). Una pelea contra la IA con el HUD, sin escena de combate: los eventos se aplican al HUD de golpe y se escriben en un registro. Tiene botones para ver las animaciones del HUD. Para jugar peleas completas está el lanzador de D-049.
 
+### D-049 · Escena de combate
+
+**Piezas** (`res://ui/battle/`):
+
+- `BattleScreen` (`battle_screen.tscn`): la pantalla. Se muestra en el encuadre del juego (`StageFrame.show_screen`).
+  - `start(setup, música, proveedor_1, proveedor_2)` crea la pelea (`BattleEngine`), la conecta con quien decide en cada bando (`BattleRunner` con `hold_after_events`) y la muestra con el presentador.
+  - Por defecto el jugador 1 juega con el HUD (`LocalInputProvider`) y el 2 es la IA, con un generador propio que sale de la semilla de la pelea: la misma semilla y las mismas decisiones repiten la pelea.
+  - Avisa con `battle_finished(result)` cuando ya se vio el final. Las pantallas de victoria y derrota llegan en el hito 6.
+  - Capas, de abajo arriba: el fondo del escenario (un color liso si no tiene fondo convertido), la capa del juego (los marcadores de turno al fondo y los aliens; el que ataca pasa delante) y el HUD (sus carteles van bajo sus menús).
+- `BattlePresenter`: reproduce cada tanda de eventos y después pide la siguiente decisión.
+- `BattleAlienActor`: los estados de animación de cada alien sobre su `AlienView`, con sus sonidos. Al terminar una animación pasa solo al estado que toca y luego avisa a quien espera ese final:
+  - entra en (240, 393) px (el rival en (610, 393), reflejado) y queda en reposo;
+  - reposo `idle`, o `idlePoison` si sufre un estado negativo del rival;
+  - ataque `attack1`…`attack4` con los sonidos de la habilidad: avisa del primer impacto y vuelve al estado anterior;
+  - golpe: en guardia bloquea (`defend`, `AttackHitDefense`); si no, `hitted` con `AttackHit` y su sonido de daño. Vuelve al estado anterior, o cae si se quedó sin PV;
+  - golpe de un efecto (`poisonHitted`), esquiva (`miss`, `AttackMissed`), defensa (`defenseIdle`);
+  - caída (`killed`, `AlienDefeated`) y salida (`out`, `AlienExit`): al terminar, sale de la escena.
+
+**Cada tanda** (los tiempos son los de DISEÑO §6.4):
+
+| Eventos | Lo que se ve | Original |
+|---|---|---|
+| `BATTLE_STARTED` | Suena la música, el HUD presenta los aliens y los dos entran | `BattleState_Intro` |
+| `TURN_STARTED` | Entra el marcador del jugador (`AlienMarkerSnd`) y su alien deja la defensa. La IA espera además 1 s | `BattleState_BeginTurn` |
+| `EFFECTS_PHASE` (E1–E4) y sus eventos | Efectos nuevos, efectos que actúan, PV y MP (con el golpe del veneno y la caída), efectos que se van y stats. Si cambió algún stat, 1 s | `BattleState_UpdateEffects` |
+| `SKILL_USED` de ataque y su resultado | Cartel, animación de ataque y, en su impacto, golpe o esquiva con su cartel y la barra de PV; 0,2 s | `BattleState_Attack` |
+| `SKILL_USED` de defensa | Cartel, pose de defensa y barra de MP; 0,2 s | `BattleState_Defense` |
+| `ITEM_USED` y sus efectos | Sobre el alien en combate, o en su opción del menú de aliens si está en el banquillo; 1 s y sale el menú de aliens | `BattleState_UpdateItemEffects` |
+| `ALIEN_SWAPPED` | Sale el alien que estaba (si sigue vivo) y entra el nuevo; el HUD cambia su ficha, sus botones de cambio y sus iconos | `BattleState_Swap` |
+| `TURN_ENDED` | Sale el marcador y pasa 1 s | `BattleState_EndTurn` |
+| `BATTLE_ENDED` | Se apaga la música y se oculta el HUD. Si gana el jugador, suena `MusicScreens` | `Battle.BattleIsOver` |
+| `TURN_PASSED` (D-040) | 0,2 s | — |
+
+**Valores.** Lo que muestra el HUD de cada alien se cambia con los datos de los eventos. En los momentos de efectos se cambia todo al empezar, como el original (`ApplyAffects`), y el daño de un ataque en su impacto. Al acabar cada tanda se copia del estado de la pelea (no cambia nada si se mostró todo).
+
+**Lo que hacían los efectos en la vista.** En el original, Atrapado cambiaba los botones de cambio de alien al actuar y al irse, y Revivir los actualizaba. Aquí lo hace el presentador.
+
+**Vigilante.** Cada espera tiene un límite de 15 s de tiempo real. Si algo no avisa de su final (una animación sin su evento), la pelea sigue y queda un aviso en el registro con el estado de los aliens.
+
+**Diferencias con el original, a propósito:**
+
+1. El objeto de emergencia de la IA (D-015) se ve como un objeto del jugador sobre su alien en combate. La IA del original nunca usaba objetos.
+2. Si una animación de ataque no tiene fotograma de impacto, el golpe llega al terminarla.
+3. El vigilante.
+
+**Lanzador** (`res://tools/battle_launcher/`, F6):
+
+- Eliges el equipo de cada lado (hasta 3 de los aliens con arte, con su nivel), los relojes, el escenario (o al azar), la música (pelea rápida, torneo o final de torneo), si llevas objetos de prueba y la semilla.
+- La pelea se juega en el encuadre real del juego. Es de exhibición: no da recompensas ni gasta nada de una partida.
+- Al terminar puedes repetirla con la misma semilla, jugar otra o volver. «Abandonar» la corta.
+- Recuerda la última elección en `user://battle_launcher.cfg`.
+
+### D-050 · Grupos de dibujo anidados
+
+Encontrado en tu equipo el 2026-11-15: con tu alien Paralizado, el botón de ataque se veía como un rectángulo blanco.
+
+**El problema.**
+
+- El original pone gris el botón bloqueado (ataque con Paralizado, defensa con Indefenso) con un filtro de matriz de color en el clip de su texto. El texto ya tiene su bisel y su resplandor, así que aquí eran dos grupos de dibujo, uno dentro del otro.
+- En el renderizador Compatibilidad, Godot 4.7.2 llena la imagen del grupo de fuera y, mientras tanto, dibuja el de dentro como una forma más. Esa forma lee una imagen blanca en lugar de su contenido.
+- Lo mismo pasaba en la luz del escenario 2: tiene desenfoque y resplandor, y entre los fotogramas 40 y 50 de su bucle de 195 contiene chispas con resplandor propio.
+
+**La solución** (`FlashGroup`, `FlashClip`, `FlashText`). Nunca hay un grupo dentro de otro:
+
+- **Matriz repartida.** Un clip no se dibuja como grupo si cumple tres cosas: su efecto solo tiene matrices de color que no tocan la transparencia (fila del alfa 0, 0, 0, 1, 0 y colores que no dependen del alfa; todas las del original lo son), no tiene modo de fusión y puede tener grupos dentro (lo dicen los efectos de las líneas de tiempo de su contenido). En su lugar, su matriz entra en la transformación de color de lo que contiene:
+  - las transformaciones de color se combinan como matrices afines de 4 × 5; las de Flash (multiplicación y suma) son el caso diagonal, que sigue por el camino rápido de antes;
+  - las formas y los textos con una matriz que mezcla canales la aplican en su sombreador, y los grupos de dentro al final del suyo;
+  - da el mismo resultado que el grupo, salvo con el clip semitransparente donde sus partes se solapan;
+  - un clip con matriz de color y sin grupos posibles dentro sigue dibujándose como grupo, como antes.
+- **Grupo suspendido.** En los demás casos, un clip o texto dentro de un grupo se dibuja sin sus filtros mientras el de fuera lo sea, y los recupera cuando deja de serlo. Solo pasa en la luz del escenario 2: las chispas se ven con el desenfoque y el resplandor de la luz.
+- **Control.** `test_flash_nested_groups.gd` recorre las escenas convertidas y busca clips que pueden dibujarse como grupo con otro posible grupo dentro. Cada uno tiene que repartir su matriz o estar en la lista de casos conocidos (la luz del escenario 2). Un arte nuevo con otro caso hace fallar la prueba. `FlashGroup.find_nested_groups()` comprueba lo mismo en un árbol en marcha.
+
+**Descartado.** Dibujar el grupo de dentro en otro viewport: funcionaría en todos los casos, pero cada uno costaría una imagen más y obligaría a sacar nodos de las escenas convertidas, que no se editan a mano (D-046).

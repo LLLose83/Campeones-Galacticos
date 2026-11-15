@@ -245,7 +245,7 @@ func _add_key(slot: Slot, key: KeyState) -> void:
 ## Índice del efecto (modo de fusión y filtros), o -1 si no hay ninguno.
 func _effect_index(blend: int, filters: Array, result: Result) -> int:
 	var effect := FlashEffectData.new()
-	effect.blend = clampi(blend - 1, 0, FlashEffectData.Blend.size() - 1) if blend > 0 else FlashEffectData.Blend.NORMAL
+	effect.blend = (clampi(blend - 1, 0, FlashEffectData.Blend.size() - 1) as FlashEffectData.Blend) if blend > 0 else FlashEffectData.Blend.NORMAL
 	for filter_attributes: Variant in filters:
 		var filter := _filter_from(filter_attributes as Dictionary, result)
 		if filter != null:

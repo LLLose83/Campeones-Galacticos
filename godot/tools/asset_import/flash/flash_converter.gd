@@ -126,7 +126,7 @@ func _compile(sprite_ids: PackedInt32Array, scripts_dir: String) -> void:
 ## Escala de render de cada forma: 2 (una unidad del escenario por píxel) o más si algún clip la
 ## amplía, hasta [constant MAX_ZOOM] y sin pasar de 4096 px. Los morphs bajan la escala si sus
 ## pasos no caben en [constant MORPH_PIXEL_BUDGET].
-func _compute_zooms(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, variants: Dictionary[int, PackedInt32Array]) -> Dictionary[int, float]:
+func _compute_zooms(root_ids: PackedInt32Array, _sprite_ids: PackedInt32Array, variants: Dictionary[int, PackedInt32Array]) -> Dictionary[int, float]:
 	var order := _topological_order(root_ids)
 	var max_scale: Dictionary[int, float] = {}
 	for root: int in root_ids:
