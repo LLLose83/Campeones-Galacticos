@@ -86,7 +86,13 @@ func test_screens_keep_the_original_layer_order() -> void:
 	var menu := factory.main_menu
 	var map := factory.map
 	var warning := factory.new_game_warning
-	var bottom_to_top: Array[ScreenWidget] = [map, menu, reward, warning, transition]
+	var shop := factory.shop
+	var watches := factory.watch_selection
+	var cards := factory.cards_screen
+	var training := factory.alien_training
+	var confirmation := factory.buy_confirmation
+	var no_gold := factory.no_gold_warning
+	var bottom_to_top: Array[ScreenWidget] = [map, shop, watches, cards, menu, reward, warning, training, confirmation, no_gold, transition]
 	for index: int in bottom_to_top.size() - 1:
 		var below := bottom_to_top[index]
 		var above := bottom_to_top[index + 1]
@@ -94,7 +100,7 @@ func test_screens_keep_the_original_layer_order() -> void:
 	for widget: ScreenWidget in bottom_to_top:
 		assert_false(widget.view.visible, "%s empieza oculta" % widget.name)
 	assert_null(factory.get_top_screen())
-	assert_false(ScreenFactory.has_screen(&"Shop"), "la tienda llega en la parte 2")
+	assert_false(ScreenFactory.has_screen(&"TeamSelection"), "la selección de equipo llega en la parte 3")
 
 
 func test_continue_is_enabled_only_with_a_saved_game() -> void:

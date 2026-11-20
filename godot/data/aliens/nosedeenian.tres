@@ -122,6 +122,7 @@ view_path = "res://assets/sprites/aliens/nosedeenian/nosedeenian_view.tres"
 id = &"Nosedeenian"
 sort_order = 1
 art = Dictionary[StringName, String]({
+&"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/nosedeenian.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/nosedeenian.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_attack_2.tscn",
@@ -134,5 +135,8 @@ art = Dictionary[StringName, String]({
 &"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/nosedeenian_defense_4.tscn",
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/nosedeenian.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/nosedeenian.tscn",
-&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/nosedeenian.tscn"
+&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/nosedeenian.tscn",
+&"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/nosedeenian.tscn",
+&"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/nosedeenian.tscn",
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/nosedeenian.tscn"
 })

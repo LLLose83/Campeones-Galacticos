@@ -151,6 +151,7 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"GeocheloneAerio"
 sort_order = 4
 art = Dictionary[StringName, String]({
+&"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/geochelone_aerio.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/geochelone_aerio.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/geochelone_aerio_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/geochelone_aerio_attack_2.tscn",
@@ -163,5 +164,8 @@ art = Dictionary[StringName, String]({
 &"hud_defense_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/geochelone_aerio_defense_3.tscn",
 &"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/geochelone_aerio_defense_4.tscn",
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/geochelone_aerio.tscn",
-&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/geochelone_aerio.tscn"
+&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/geochelone_aerio.tscn",
+&"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/geochelone_aerio.tscn",
+&"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/geochelone_aerio.tscn",
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/geochelone_aerio.tscn"
 })

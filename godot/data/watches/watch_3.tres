@@ -9,5 +9,7 @@ id = &"Watch3"
 sort_order = 3
 art = Dictionary[StringName, String]({
 &"hud_marker": "res://assets/sprites/ui/battlehud/art/watch/watch_3.tscn",
-&"map_watch": "res://assets/sprites/ui/screens/map/art/watch/watch_3.tscn"
+&"map_watch": "res://assets/sprites/ui/screens/map/art/watch/watch_3.tscn",
+&"watch_selection_option": "res://assets/sprites/ui/screens/watchselectionscreen/art/watch/watch_3.tscn",
+&"watch_selection_wrist": "res://assets/sprites/ui/screens/watchselectionscreen/art/wrist/watch_3.tscn"
 })

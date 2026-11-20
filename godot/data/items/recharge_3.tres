@@ -18,6 +18,8 @@ effects = Array[ExtResource("schema_effect_application_data")]([SubResource("eff
 id = &"Recharge_3"
 sort_order = 14
 art = Dictionary[StringName, String]({
+&"buy_icon": "res://assets/sprites/ui/screens/buyscreen/art/item_icon/recharge_3.tscn",
 &"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/recharge_3.tscn",
-&"map_reward_item": "res://assets/sprites/ui/screens/mapreward/art/item_icon/recharge_3.tscn"
+&"map_reward_item": "res://assets/sprites/ui/screens/mapreward/art/item_icon/recharge_3.tscn",
+&"shop_icon": "res://assets/sprites/ui/screens/shopscreen/art/item_icon/recharge_3.tscn"
 })

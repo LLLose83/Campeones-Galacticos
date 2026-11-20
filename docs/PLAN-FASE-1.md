@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | Aprobado por el director el 2026-10-24. Hito 5 comprobado en tu equipo el 2026-11-15. Hito 6: plan aprobado por el director el 2026-11-15 (D-051 a D-054); parte 1 comprobada en tu equipo el 2026-11-20 |
+| Estado | Aprobado por el director el 2026-10-24. Hito 5 comprobado en tu equipo el 2026-11-15. Hito 6: plan aprobado por el director el 2026-11-15 (D-051 a D-054); parte 1 comprobada en tu equipo el 2026-11-20; parte 2 entregada el 2026-11-20 |
 | Objetivo | El juego original completo en Godot, con el mismo contenido, números y sensación, exportado a `.exe` de Windows |
 | Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-054) |
 
@@ -77,5 +77,5 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | H3 · Reglas sin gráficos | 0.3.0 | Comprobado el 2026-10-30 en tu equipo: versión 0.3.0, sin errores en el depurador y el simulador da el mismo resultado que en el entorno de desarrollo |
 | H4 · Assets | 0.4.0 | Comprobado el 2026-11-02 en tu equipo: versión 0.4.0, pasan las 319 pruebas, el visor de animaciones y el tablero de sonidos funcionan, y fuentes elegidas (D-045). Las animaciones de los 11 aliens se comprobaron antes píxel a píxel contra los renders de JPEXS |
 | H5 · Combate jugable | 0.5.0 | Comprobado el 2026-11-15 en tu equipo: peleas completas en el lanzador y el botón de ataque bloqueado se ve bien. Plan aprobado el 2026-11-02 (D-046, D-047). Se entregó en tres partes. 1) Conversor, visor y fondos: comprobada en tu equipo el 2026-11-02 (pasan las 341 pruebas y los 3 fondos van a 60 fps). 2) HUD (D-048): comprobada en tu equipo el 2026-11-03, tras arreglar los botones de acción y las fichas de los aliens en reserva. 3) Escena de combate y lanzador (D-049): entregada el 2026-11-03; el 2026-11-15 se arregló el botón de ataque bloqueado, que salía blanco (D-050), y se comprobó en tu equipo |
-| H6 · Pantallas y progreso | 0.6.0 | En curso. Plan aprobado el 2026-11-15 (D-051 a D-054), en cuatro partes (arriba). 1) Entrada y mapa: comprobada en tu equipo el 2026-11-20 (pasan las 425 pruebas; «Continuar» y el aviso de partida nueva funcionan). La tecla de premios de prueba pasó de F9 a R, porque F9 pausa el juego desde el editor |
+| H6 · Pantallas y progreso | 0.6.0 | En curso. Plan aprobado el 2026-11-15 (D-051 a D-054), en cuatro partes (arriba). 1) Entrada y mapa: comprobada en tu equipo el 2026-11-20 (pasan las 425 pruebas; «Continuar» y el aviso de partida nueva funcionan). La tecla de premios de prueba pasó de F9 a R, porque F9 pausa el juego desde el editor (comprobado en tu equipo). 2) Ventanas del mapa: entregada el 2026-11-20 (451 pruebas con el renderizador) |
 | H7 · Paridad y .exe | 1.0.0 | Pendiente |

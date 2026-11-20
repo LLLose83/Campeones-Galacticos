@@ -147,5 +147,8 @@ art = Dictionary[StringName, String]({
 &"hud_defense_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/orishan_defense_3.tscn",
 &"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/orishan_defense_4.tscn",
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/orishan.tscn",
-&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/orishan.tscn"
+&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/orishan.tscn",
+&"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/orishan.tscn",
+&"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/orishan.tscn",
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/orishan.tscn"
 })

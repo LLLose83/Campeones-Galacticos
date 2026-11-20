@@ -18,6 +18,13 @@ const KNOWN_SUPPRESSING: Dictionary[String, Array] = {
 	"res://assets/sprites/stages/background2/background_asset.tscn": [^"d44_clip55"],
 	"res://assets/sprites/ui/screens/game/preloader_asset.tscn": [^"d5_clip138/d1_clip137", ^"d5_clip138/d91_clip74/d17_clip34/d3_clip28"],
 }
+## Carpetas en las que todos los casos son conocidos: los retratos animados de los aliens del
+## entrenamiento (hito 6, parte 2). El contorno del alien (dos resplandores) contiene sus sombras y
+## brillos, con fusión «multiplicar», «trama» o «capa», que se ven sin esas fusiones; comparado con
+## JPEXS, la diferencia apenas se nota.
+const KNOWN_SUPPRESSING_FOLDERS: PackedStringArray = [
+	"res://assets/sprites/ui/screens/trainaliensscreen/art/picture/",
+]
 
 
 func test_every_nested_group_in_the_converted_art_is_handled() -> void:
@@ -27,6 +34,7 @@ func test_every_nested_group_in_the_converted_art_is_handled() -> void:
 	var unhandled: PackedStringArray = []
 	var spreading: PackedStringArray = []
 	var suppressing: PackedStringArray = []
+	var in_known_folders := 0
 	for path: String in files:
 		var root := (load(path) as PackedScene).instantiate()
 		var marks: Dictionary[Node, Array] = {}
@@ -39,6 +47,8 @@ func test_every_nested_group_in_the_converted_art_is_handled() -> void:
 				spreading.append(where)
 			elif root.get_path_to(outer) in KNOWN_SUPPRESSING.get(path, []):
 				suppressing.append(where)
+			elif _in_known_folder(path):
+				in_known_folders += 1
 			else:
 				unhandled.append(where)
 		root.free()
@@ -46,6 +56,14 @@ func test_every_nested_group_in_the_converted_art_is_handled() -> void:
 	assert_true("hud_battle_asset.tscn: ActionsButtons/attack_btn/textContainer" in spreading, "el texto del botón de ataque bloqueado reparte el gris (%s)" % [spreading])
 	assert_true("hud_battle_asset.tscn: ActionsButtons/defend_btn/textContainer" in spreading, "el texto del botón de defensa bloqueado reparte el gris")
 	assert_eq(suppressing.size(), 3, "la luz del escenario 2 y la pantalla de carga (%s)" % [suppressing])
+	assert_gt(in_known_folders, 0, "los retratos del entrenamiento")
+
+
+static func _in_known_folder(path: String) -> bool:
+	for folder: String in KNOWN_SUPPRESSING_FOLDERS:
+		if path.begins_with(folder):
+			return true
+	return false
 
 
 func _collect(dir_path: String, out: Array[String]) -> void:

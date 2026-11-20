@@ -71,6 +71,15 @@ static func add_alien(profile: PlayerProfile, alien: AlienData) -> bool:
 	return true
 
 
+## Cambia el reloj del jugador (UIWatchSelectionScreen.OnAcceptButtonClick). Devuelve false, sin
+## cambiar nada, si el reloj no está en los datos.
+static func set_watch(profile: PlayerProfile, watch_id: StringName) -> bool:
+	if not AlienRegistry.has_watch(watch_id):
+		return false
+	profile.watch_id = watch_id
+	return true
+
+
 ## true si el jugador tiene todos los aliens disponibles (insignia "Coleccionista").
 static func has_all_available_aliens(profile: PlayerProfile) -> bool:
 	for alien: AlienData in AlienRegistry.get_available_aliens():

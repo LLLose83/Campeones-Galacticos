@@ -155,6 +155,7 @@ func test_game_config_comes_from_config_xml() -> void:
 	assert_eq(config.tutorial_voices.size(), 6)
 	assert_eq(config.tutorial_voices.get(&"TutorialIntroBenVoice"), &"TutorialBenVoice1")
 	assert_eq(config.tutorial_voices.get(&"TutorialCongratulationsBenVoice"), &"TutorialBenVoice6")
+	assert_eq(config.shop_item_info_offset, Vector2(-2.0, -4.0), "ItemInfoOffsetX e ItemInfoOffsetY")
 
 
 func test_stages_are_the_three_backgrounds() -> void:

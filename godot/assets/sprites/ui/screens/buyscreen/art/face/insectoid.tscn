@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/buyscreen/buyscreen_0.png" id="page_0"]
+
+[sub_resource type="Resource" id="timeline_88"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape77")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1)
+key_variant = PackedInt32Array(0)
+
+[node name="Insectoid" type="Node2D" unique_id=1529543979]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_88")
+
+[node name="d1_shape77" type="Sprite2D" parent="." unique_id=494821561]
+texture = ExtResource("page_0")
+centered = false
+region_enabled = true
+region_rect = Rect2(292, 2348, 138, 122)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

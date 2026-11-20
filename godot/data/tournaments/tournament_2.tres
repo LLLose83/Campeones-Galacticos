@@ -51,5 +51,6 @@ fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_
 id = &"Tournament2"
 sort_order = 1
 art = Dictionary[StringName, String]({
+&"cards_screen_card": "res://assets/sprites/ui/screens/tournamentcardsscreen/art/card/card_2.tscn",
 &"map_reward_card": "res://assets/sprites/ui/screens/mapreward/art/card/card_2.tscn"
 })

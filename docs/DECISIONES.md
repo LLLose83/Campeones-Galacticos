@@ -513,20 +513,21 @@ Encontrado en tu equipo el 2026-11-15: con tu alien Paralizado, el botón de ata
   - las formas y los textos con una matriz que mezcla canales la aplican en su sombreador, y los grupos de dentro al final del suyo;
   - da el mismo resultado que el grupo, salvo con el clip semitransparente donde sus partes se solapan;
   - un clip con matriz de color y sin grupos posibles dentro sigue dibujándose como grupo, como antes.
-- **Grupo suspendido.** En los demás casos, un clip o texto dentro de un grupo se dibuja sin sus filtros mientras el de fuera lo sea, y los recupera cuando deja de serlo. Pasa en dos sitios:
+- **Grupo suspendido.** En los demás casos, un clip o texto dentro de un grupo se dibuja sin sus filtros mientras el de fuera lo sea, y los recupera cuando deja de serlo. Pasa en tres sitios:
   - la luz del escenario 2: las chispas se ven con el desenfoque y el resplandor de la luz;
   - desde el hito 6, la animación de la pantalla de carga: el contorno negro del alien que se transforma (un resplandor) contiene sombras con fusión «multiplicar», y un brillo con «capa» está dentro de un clip con «multiplicar». Se ven sin esas fusiones; comparado con JPEXS, la diferencia apenas se nota.
-- **Control.** `test_flash_nested_groups.gd` recorre las escenas convertidas y busca clips que pueden dibujarse como grupo con otro posible grupo dentro. Cada uno tiene que repartir su matriz o estar en la lista de casos conocidos (los dos de arriba). Un arte nuevo con otro caso hace fallar la prueba. `FlashGroup.find_nested_groups()` comprueba lo mismo en un árbol en marcha.
+  - desde la parte 2 del hito 6, los retratos animados del entrenamiento: el contorno del alien (dos resplandores) contiene sus sombras y brillos, con fusión «multiplicar», «trama» o «capa». Se ven sin esas fusiones; comparado con JPEXS, solo cambia un poco el tono de algunas sombras.
+- **Control.** `test_flash_nested_groups.gd` recorre las escenas convertidas y busca clips que pueden dibujarse como grupo con otro posible grupo dentro. Cada uno tiene que repartir su matriz o estar en la lista de casos conocidos (los de arriba; los retratos del entrenamiento, por su carpeta). Un arte nuevo con otro caso hace fallar la prueba. `FlashGroup.find_nested_groups()` comprueba lo mismo en un árbol en marcha.
 
 **Descartado.** Dibujar el grupo de dentro en otro viewport: funcionaría en todos los casos, pero cada uno costaría una imagen más y obligaría a sacar nodos de las escenas convertidas, que no se editan a mano (D-046).
 
 ### D-051 · Pantallas y flujo
 
-Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, aviso de partida nueva, transición, mapa y ventana de premio. Las partes 2 a 4 añaden sus pantallas con el mismo esquema.
+Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, aviso de partida nueva, transición, mapa y ventana de premio. Parte 2 (2026-11-20): tienda, confirmación de compra, aviso «Necesitas más oro», entrenamiento, selección de reloj y cartas. Las partes 3 y 4 añaden sus pantallas con el mismo esquema.
 
 **Cómo está hecho.**
 
-- **Vista y clase.** Cada pantalla es la escena convertida de su SWF (`res://assets/sprites/ui/screens/<swf>/`, D-046) y una clase en `res://ui/screens/` que hereda de `ScreenWidget` (port de `UIWidget`) y porta la del original con los mismos métodos: `UIMainMenu` → `MainMenuScreen`, `UINewGameWarning` → `NewGameWarningScreen`, `UISimpleTransition` → `SimpleTransitionScreen`, `UIMap` → `MapScreen` y `UIMapReward` → `MapRewardScreen`. La clase maneja la vista por los nombres de instancia de sus clips, como el original. La escena no se toca.
+- **Vista y clase.** Cada pantalla es la escena convertida de su SWF (`res://assets/sprites/ui/screens/<swf>/`, D-046) y una clase en `res://ui/screens/` que hereda de `ScreenWidget` (port de `UIWidget`) y porta la del original con los mismos métodos: `UIMainMenu` → `MainMenuScreen`, `UINewGameWarning` → `NewGameWarningScreen`, `UISimpleTransition` → `SimpleTransitionScreen`, `UIMap` → `MapScreen`, `UIMapReward` → `MapRewardScreen` y, en la parte 2, `UIShop` → `ShopScreen`, `UIBuyConfirmation` → `BuyConfirmationScreen`, `UINoGoldScreen` → `NoGoldScreen`, `UIAlienTraining` → `AlienTrainingScreen`, `UIWatchSelectionScreen` → `WatchSelectionScreen` y `UICardsScreen` → `CardsScreen`. La clase maneja la vista por los nombres de instancia de sus clips, como el original. La escena no se toca.
 - **Fábrica.** `ScreenFactory` (port de `UIFactory`) crea cada pantalla la primera vez que se pide y la deja en la pila en el orden de capas del original. Conoce las 21 pantallas, también las que faltan, para que el orden no cambie cuando lleguen.
 - **Flujo.** `GameFlow` (port de `MainApp` y de la parte de `GameManager` que crea y continúa la partida) es lo que muestra la escena principal: las capas del juego, la pantalla de carga, los eventos entre pantallas (`on_game_event`, con los nombres del original: «NewGameClicked», «ContinueClicked»…) y las transiciones (`play_transition`). No hay autoload nuevo.
 - **Pantalla de carga.** Carga en segundo plano las escenas de las pantallas, con el porcentaje del original (de 1 a 99 mientras carga y 100 al terminar), y después reproduce su salida.
@@ -534,6 +535,12 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 - **Eventos de los clips.** `FlashClip.add_event_listener`, `remove_event_listener` y `dispatch_event`, como en Flash. Los scripts de fotograma (`parent.dispatchEvent(new Event("updateXP"))`) llegan a quien escucha. Las constantes de evento del original (`new Event(UIWidget.FADE_IN)`) se leen de sus clases al convertir. Los clips de idioma (`MovieClipConFramePorIdioma`) quedan en el fotograma «esp».
 - **Desenfoque.** Las ventanas emergentes ponen detrás una imagen fija de lo que se veía, desenfocada como en el original (3 px de Flash, calidad 3; `ScreenModifier`). En modo headless no hay imagen.
 - **Mapa.** Nivel, barra de XP, oro, cartas, reloj, botón de sonido y premios pendientes. Los premios se entregan uno a uno al abrir el mapa (`Rewards.deliver_next`); cada uno vuela hasta su sitio y el mapa lo actualiza al llegar.
+- **Ventanas del mapa (parte 2).** Lo que cambia la partida lo hace la lógica, y después se guarda (D-052): la compra, `Shop.buy`; el entrenamiento, `Training.train`; el reloj, `Progression.set_watch`. Las pantallas muestran y piden.
+  - Las listas se llenan en el orden de los datos: las opciones de la tienda (`ShopData`), los huecos del entrenamiento por el orden de los menús (`AlienData.menu_order`, AlienMenuOption de config.xml), y los relojes y las cartas por su orden.
+  - Arte por contenido (D-047), con papeles nuevos: caras de la tienda, de la compra y del entrenamiento, retrato animado del entrenamiento, iconos de objeto de la tienda y de la compra, relojes de la selección de reloj (lista y muñeca) y cartas de la pantalla de cartas. Enlazado en 66 archivos de datos.
+  - Retrato del entrenamiento: el original guardaba el reloj del jugador en el retrato (AlienViewScreen) y cada logo del Omnitrix de dentro se ponía en ese reloj al crearse (OmnitrixAsset). Aquí la pantalla pone el reloj en el contenedor del retrato, y la herramienta pone en los clips del logo su port, `FlashOmnitrixLogo`.
+  - La ficha de un objeto en la tienda sale junto a su opción, con el desplazamiento de config.xml (ItemInfoOffsetX e ItemInfoOffsetY, ahora `GameConfig.shop_item_info_offset`).
+  - Las barras de XP y de stats y las zonas activas de las listas, que el original repetía en varias pantallas, están una vez en `ScreenWidget` (`update_xp_bar`, `update_stat_bar` y `set_area_active`).
 
 **Diferencias con el original, a propósito.**
 
@@ -543,7 +550,12 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 - `BlurBack`, `UnBlurBack` y `RemoveBlur`, que el original repetía en casi todas las pantallas, están una sola vez, en `ScreenWidget`.
 - «Código» se ve desactivado hasta la fase 3.
 - El tutorial llega en la parte 4. Hasta entonces, la partida nueva empieza sin tutorial, con el primer alien por defecto (Insectoide), y queda marcada como sin tutorial pendiente.
-- Los botones del mapa que abren pantallas de las partes 2 y 3 (tienda, pelea rápida, torneos y aliens) todavía no hacen nada.
+- Los botones de pelea rápida y de torneos del mapa todavía no hacen nada: sus pantallas llegan en la parte 3.
+- Teclado y mando en las ventanas del mapa (parte 2): empiezan en lo principal de cada una. En la tienda, la primera opción que se puede comprar; en la compra, «aceptar» si alcanza el oro (si no, cerrar); en el entrenamiento, el primer «entrenar» activo; en el reloj, el tuyo; en las cartas y en el aviso de oro, «aceptar». Las cartas solo reaccionan al ratón, como en el original.
+- La confirmación de compra no porta SetUpBuyTournamentEntry: nadie la llamaba y su SWF no tiene el clip «tournament» que usa, así que habría fallado. La cuota de los torneos llega en la parte 3 (D-023). El título de la compra de un alien sale del texto buyConfirmationTitleShop («COMPRAR»); el original lo escribía en el código.
+- El aviso «Necesitas más oro» está portado, pero, como en el original, no llega a salir: la confirmación desactiva «aceptar» cuando no alcanza el oro.
+- Al abrir el entrenamiento queda elegido tu primer alien sin marcar su hueco, como en el original.
+- Las insignias «Entrenador» (10 puntos entrenados en un alien) y «Equipo completo» (todos los objetos de la tienda) llegan con los logros, en la parte 4.
 - Tecla R, solo en compilaciones de depuración, como las teclas de prueba de `MainApp`: da premios de ejemplo en el mapa para probarlo antes de que haya peleas. Al principio era F9, pero al ejecutar el juego desde el editor, la barra de juego de Godot (desde la 4.4) usa F9 para pausar el juego y F10 para avanzar un fotograma, aunque el juego tenga el foco (cambiada el 2026-11-20).
 - El arte de cada pantalla se convierte y se entrega con la parte que la usa. La herramienta ya admite las 22 SWF de pantallas.
 
@@ -555,6 +567,6 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 ### D-052 · Guardado automático
 
 - `GameState.new_game(con_tutorial)` crea el perfil (`Progression.new_profile`) y lo guarda. `continue_game()` lo lee de la ranura y `save_game()` guarda el perfil entero (`SaveManager`, una ranura, D-024).
-- Parte 1 del hito 6: se guarda al empezar la partida y cada vez que el mapa entrega un premio, que es cuando el original lo cobraba. Los demás momentos (reloj, compra, entrenamiento, pelea, cuota del torneo y tutorial) llegan con sus pantallas en las partes 2 a 4.
+- Parte 1 del hito 6: se guarda al empezar la partida y cada vez que el mapa entrega un premio, que es cuando el original lo cobraba. Parte 2: también al comprar, al entrenar y al aceptar un reloj. Los demás momentos (pelea, cuota del torneo y tutorial) llegan con sus pantallas en las partes 3 y 4.
 - «Continuar» solo se activa si hay una partida guardada. «Nuevo juego» con una partida guardada muestra antes el aviso del original; «Cancelar» vuelve al menú sin tocar nada.
 - Si la partida guardada no se puede leer, «Continuar» no hace nada y el error queda en el registro (`GameLog`).

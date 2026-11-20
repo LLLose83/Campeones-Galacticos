@@ -296,6 +296,61 @@ static func _set_clip_frame(frame: float, clip: FlashClip) -> void:
 	if is_instance_valid(clip):
 		clip.goto_and_stop(maxi(roundi(frame), 1))
 
+
+## buttonMode de las zonas activas que no son botones (hitArea_mc de las opciones de una lista, el
+## reloj o las cartas del mapa): con false no responden al ratón ni reciben el foco.
+static func set_area_active(area: FlashButton, active: bool) -> void:
+	if area == null:
+		return
+	area.disabled = not active
+	area.focusable = active
+	area.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
+
+
+## Barra de XP (UpdateXPBar, que el original repetía en varias pantallas): textos con la XP dentro
+## del nivel y barra en el fotograma 1 (vacía) a 101 (llena). Con [param animate], la barra se
+## mueve en medio segundo con su sonido y después llama a [param on_complete].
+func update_xp_bar(min_xp: int, max_xp: int, current_xp: int, value: FlashClip, bar: FlashClip,
+		animate: bool = false, on_complete: Callable = Callable()) -> void:
+	var frame := 101
+	if min_xp < max_xp:
+		frame = mini(ceili(float(current_xp - min_xp) / float(max_xp - min_xp) * 100.0) + 1, 101)
+	if value != null:
+		_set_child_text(value, &"current", str(current_xp - min_xp))
+		_set_child_text(value, &"max", str(max_xp - min_xp))
+	_move_bar(bar, frame, animate, on_complete)
+
+
+## Barra de un stat (UpdateStatBar): textos con el valor y el máximo, y barra en el fotograma del
+## porcentaje más uno. Con [param animate], como [method update_xp_bar].
+func update_stat_bar(max_value: int, current_value: int, value: FlashClip, bar: FlashClip,
+		animate: bool = false, on_complete: Callable = Callable()) -> void:
+	if value != null:
+		_set_child_text(value, &"current", str(current_value))
+		_set_child_text(value, &"max", str(max_value))
+	var frame := 1
+	if max_value > 0:
+		frame = ceili(float(current_value) / float(max_value) * 100.0) + 1
+	_move_bar(bar, frame, animate, on_complete)
+
+
+func _move_bar(bar: FlashClip, frame: int, animate: bool, on_complete: Callable) -> void:
+	if bar == null:
+		return
+	if not animate:
+		bar.goto_and_stop(frame)
+	elif frame != bar.get_current_frame():
+		AudioManager.play_sfx(&"BarUpSnd" if frame > bar.get_current_frame() else &"BarDownSnd", -1.0, false)
+		tween_frame(bar, 0.5, frame, on_complete)
+	elif on_complete.is_valid():
+		on_complete.call()
+
+
+static func _set_child_text(holder: FlashClip, text_name: StringName, value: String) -> void:
+	var text := holder.get_text(text_name)
+	if text != null:
+		text.text = value
+
 #endregion
 
 

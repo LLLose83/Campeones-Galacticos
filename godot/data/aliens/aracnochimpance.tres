@@ -159,6 +159,7 @@ view_path = "res://assets/sprites/aliens/aracnochimpance/aracnochimpance_view.tr
 id = &"Aracnochimpance"
 sort_order = 6
 art = Dictionary[StringName, String]({
+&"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/aracnochimpance.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/aracnochimpance.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_attack_2.tscn",
@@ -172,5 +173,8 @@ art = Dictionary[StringName, String]({
 &"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/aracnochimpance_defense_4.tscn",
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/aracnochimpance.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/aracnochimpance.tscn",
-&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/aracnochimpance.tscn"
+&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/aracnochimpance.tscn",
+&"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/aracnochimpance.tscn",
+&"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/aracnochimpance.tscn",
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/aracnochimpance.tscn"
 })

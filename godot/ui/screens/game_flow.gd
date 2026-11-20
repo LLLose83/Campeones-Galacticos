@@ -10,8 +10,9 @@ extends Node2D
 ## Las pantallas avisan de lo que pasa con [method on_game_event] y los mismos nombres de evento
 ## que el original («NewGameClicked», «ContinueClicked»…), y este nodo decide a dónde se va.
 ##
-## Hito 6, parte 1: están el arranque, el menú, la partida nueva, continuar y el mapa. Las peleas,
-## los torneos y la salida (partes 2 a 4) añaden sus eventos aquí.
+## Hito 6: el arranque, el menú, la partida nueva, continuar y el mapa (parte 1); las ventanas del
+## mapa (parte 2) se abren entre ellas, sin eventos. Las peleas, los torneos y la salida (partes 3 y
+## 4) añaden sus eventos aquí.
 
 ## Una pantalla avisó de un evento (para las pruebas y la depuración).
 signal game_event(event_name: StringName)

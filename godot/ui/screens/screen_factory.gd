@@ -27,6 +27,12 @@ const SCREEN_SCRIPTS: Dictionary[StringName, String] = {
 	&"NewGameWarning": "res://ui/screens/new_game_warning_screen.gd",
 	&"Map": "res://ui/screens/map_screen.gd",
 	&"MapReward": "res://ui/screens/map_reward_screen.gd",
+	&"Shop": "res://ui/screens/shop_screen.gd",
+	&"BuyConfirmation": "res://ui/screens/buy_confirmation_screen.gd",
+	&"NoGoldWarning": "res://ui/screens/no_gold_screen.gd",
+	&"AlienTraining": "res://ui/screens/alien_training_screen.gd",
+	&"WatchSelection": "res://ui/screens/watch_selection_screen.gd",
+	&"CardsScreen": "res://ui/screens/cards_screen.gd",
 }
 ## … y su vista: la escena convertida de su SWF.
 const SCREEN_SCENES: Dictionary[StringName, String] = {
@@ -35,6 +41,12 @@ const SCREEN_SCENES: Dictionary[StringName, String] = {
 	&"NewGameWarning": ART_DIR + "/newgamewarningscreen/new_game_warning_asset.tscn",
 	&"Map": ART_DIR + "/map/map_asset.tscn",
 	&"MapReward": ART_DIR + "/mapreward/map_reward_asset.tscn",
+	&"Shop": ART_DIR + "/shopscreen/shop_screen_asset.tscn",
+	&"BuyConfirmation": ART_DIR + "/buyscreen/buy_screen_asset.tscn",
+	&"NoGoldWarning": ART_DIR + "/nogoldscreen/no_gold_asset.tscn",
+	&"AlienTraining": ART_DIR + "/trainaliensscreen/train_aliens_screen_asset.tscn",
+	&"WatchSelection": ART_DIR + "/watchselectionscreen/watch_selection_asset.tscn",
+	&"CardsScreen": ART_DIR + "/tournamentcardsscreen/tournament_cards_screen_asset.tscn",
 }
 ## Acciones de teclado y mando que mueven el foco o pulsan un botón.
 const NAVIGATION_ACTIONS: Array[StringName] = [
@@ -59,6 +71,24 @@ var map: MapScreen:
 var map_reward: MapRewardScreen:
 	get:
 		return get_screen(&"MapReward") as MapRewardScreen
+var shop: ShopScreen:
+	get:
+		return get_screen(&"Shop") as ShopScreen
+var buy_confirmation: BuyConfirmationScreen:
+	get:
+		return get_screen(&"BuyConfirmation") as BuyConfirmationScreen
+var no_gold_warning: NoGoldScreen:
+	get:
+		return get_screen(&"NoGoldWarning") as NoGoldScreen
+var alien_training: AlienTrainingScreen:
+	get:
+		return get_screen(&"AlienTraining") as AlienTrainingScreen
+var watch_selection: WatchSelectionScreen:
+	get:
+		return get_screen(&"WatchSelection") as WatchSelectionScreen
+var cards_screen: CardsScreen:
+	get:
+		return get_screen(&"CardsScreen") as CardsScreen
 
 var _flow: GameFlow = null
 var _widgets: Dictionary[StringName, ScreenWidget] = {}

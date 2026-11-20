@@ -12,6 +12,7 @@ extends RefCounted
 const CLASS_SCRIPTS: Dictionary[String, String] = {
 	"RollOutBtn": "res://core/flash/flash_rollout_button.gd",
 	"SoundButton": "res://core/flash/flash_sound_button.gd",
+	"OmnitrixAsset": "res://core/flash/flash_omnitrix_logo.gd",
 }
 ## Fotograma de los clips que cambian con el idioma (MovieClipConFramePorIdioma): el texto
 ## frame_label_default de texts-eng.xml, que está en español.
@@ -79,6 +80,41 @@ static func all() -> Array[Source]:
 			ArtLink.new("face", "aliens", ArtRoles.MAP_REWARD_FACE),
 			ArtLink.new("item_icon", "items", ArtRoles.MAP_REWARD_ITEM),
 			ArtLink.new("card", "tournaments", ArtRoles.MAP_REWARD_CARD, "card_id"),
+		]),
+		# Parte 2: ventanas del mapa.
+		Source.new("shopscreen", ["ShopScreenAsset"], {
+			"shopscreen_fla.item_icon_37": "item_icon",
+			"shopscreen_fla.faceContainercopy_58": "face",
+		}, [
+			ArtLink.new("item_icon", "items", ArtRoles.SHOP_ICON),
+			ArtLink.new("face", "aliens", ArtRoles.SHOP_FACE),
+		]),
+		Source.new("buyscreen", ["BuyScreenAsset"], {
+			"buyscreen_fla.faceContainer_43": "face",
+			"buyscreen_fla.item_icon_47": "item_icon",
+		}, [
+			ArtLink.new("face", "aliens", ArtRoles.BUY_FACE),
+			ArtLink.new("item_icon", "items", ArtRoles.BUY_ICON),
+		]),
+		Source.new("nogoldscreen", ["NoGoldAsset"]),
+		Source.new("trainaliensscreen", ["TrainAliensScreenAsset"], {
+			"trainaliensscreen_fla.faceContainer_282": "face",
+			"players.aliens.AlienViewScreen": "picture",
+		}, [
+			ArtLink.new("face", "aliens", ArtRoles.TRAINING_FACE),
+			ArtLink.new("picture", "aliens", ArtRoles.TRAINING_PICTURE),
+		]),
+		Source.new("watchselectionscreen", ["WatchSelectionAsset"], {
+			"watchselectionscreen_fla.watchbase_38": "watch",
+			"watchselectionscreen_fla.wristwatchbase_35": "wrist",
+		}, [
+			ArtLink.new("watch", "watches", ArtRoles.WATCH_SELECTION_OPTION),
+			ArtLink.new("wrist", "watches", ArtRoles.WATCH_SELECTION_WRIST),
+		]),
+		Source.new("tournamentcardsscreen", ["TournamentCardsScreenAsset"], {
+			"tournamentcardsscreen_fla.cardbase_35": "card",
+		}, [
+			ArtLink.new("card", "tournaments", ArtRoles.CARDS_SCREEN_CARD, "card_id"),
 		]),
 	]
 

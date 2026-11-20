@@ -123,6 +123,7 @@ view_path = "res://assets/sprites/aliens/splixson/splixson_view.tres"
 id = &"Splixson"
 sort_order = 2
 art = Dictionary[StringName, String]({
+&"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/splixson.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/splixson.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/splixson_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/splixson_attack_2.tscn",
@@ -136,5 +137,8 @@ art = Dictionary[StringName, String]({
 &"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/splixson_defense_4.tscn",
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/splixson.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/splixson.tscn",
-&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/splixson.tscn"
+&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/splixson.tscn",
+&"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/splixson.tscn",
+&"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/splixson.tscn",
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/splixson.tscn"
 })

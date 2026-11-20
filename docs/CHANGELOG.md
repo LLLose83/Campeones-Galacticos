@@ -6,7 +6,44 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 Se entrega en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15). La versión sube a 0.6.0 con la cuarta.
 
-1. Entrada y mapa. Entregada el 2026-11-20 y comprobada en tu equipo el mismo día: pasan las 425 pruebas, y «Continuar» y el aviso de partida nueva funcionan. La tecla de premios de prueba pasó de F9 a R (abajo).
+1. Entrada y mapa. Entregada el 2026-11-20 y comprobada en tu equipo el mismo día: pasan las 425 pruebas, y «Continuar» y el aviso de partida nueva funcionan. La tecla de premios de prueba pasó de F9 a R (abajo), comprobado en tu equipo el mismo día.
+2. Ventanas del mapa. Entregada el 2026-11-20.
+
+### Segunda entrega · Ventanas del mapa
+
+#### Añadido
+- Tienda (D-051): la lista de compra de seis en seis con sus flechas, «MIS ITEMS» con lo que tienes y, al pasar por un objeto, su ficha con los stats que cambia. Lo que pide más nivel sale bloqueado con su nivel; un alien que ya tienes, o un objeto con 99 unidades, sale como lleno.
+- Confirmación de compra y de entrenamiento: el coste, + y − para elegir cuántas unidades o puntos, y «aceptar» desactivado si no alcanza el oro. Al comprar, el objeto destella en «MIS ITEMS» (el alien, en su opción) y el oro baja en la tienda y en el mapa.
+- Aviso «Necesitas más oro», portado como en el original: no llega a salir, porque «aceptar» está desactivado si no alcanza el oro.
+- Entrenamiento: tus aliens en los 26 huecos del original y el elegido, animado y con el logo de tu reloj, con su nivel, su XP y sus stats. «Entrenar» sube fuerza, defensa o agilidad hasta el máximo de su nivel, a 25 de oro el punto.
+- Selección de reloj: los 8 relojes con su nombre, el tuyo marcado y en la muñeca el que miras. Al aceptar, el mapa muestra el reloj nuevo.
+- Cartas de héroe: las de los torneos ganados, con su nombre; las demás, bloqueadas con su número.
+- Guardado automático (D-052) al comprar, al entrenar y al aceptar un reloj.
+- Teclado y mando en las seis ventanas, empezando en lo principal de cada una (D-051).
+- `FlashOmnitrixLogo` (port de OmnitrixAsset): el logo del Omnitrix de los retratos toma el reloj del jugador. La herramienta lo pone en los clips de esa clase.
+- `Progression.set_watch`, y `GameConfig.shop_item_info_offset` (ItemInfoOffsetX e ItemInfoOffsetY de config.xml) con su importación.
+- `ScreenWidget`: `update_xp_bar`, `update_stat_bar` y `set_area_active`, que usan el mapa y las ventanas.
+- Herramienta de importación: 6 SWF más en `ScreenSources` (shopscreen, buyscreen, nogoldscreen, trainaliensscreen, watchselectionscreen y tournamentcardsscreen) y 9 papeles nuevos de arte por contenido (`ArtRoles`).
+- Arte convertido de esas 6 SWF en `res://assets/sprites/ui/screens/` (231 archivos), y sus piezas enlazadas en 66 archivos de datos: 26 aliens, 24 objetos, 8 relojes y 8 torneos.
+- Pruebas nuevas (25):
+  - `test_map_windows.gd` (20): tienda (ofertas, «MIS ITEMS», flechas, compra de objetos y de un alien, cantidades, oro insuficiente, aviso de oro, ficha de los objetos y cerrar), entrenamiento (tus aliens y su ficha, logo del reloj, pasar y elegir, entrenar con guardado, stat al máximo y cerrar), reloj (lista, elegir con guardado y cerrar sin cambiar), cartas, y el foco inicial del teclado en cada ventana;
+  - `test_screen_sources.gd` (4): SWF de la parte 2, arte enlazado en los datos, logos de los retratos y reloj del contenedor;
+  - `test_profile.gd` (1): solo se cambia a un reloj de los datos.
+
+#### Cambiado
+- Mapa: la tienda, «Aliens» (entrenamiento), el reloj y las cartas abren sus ventanas.
+- `test_screens.gd`: el orden de capas incluye las ventanas nuevas.
+- `test_flash_nested_groups.gd`: los retratos del entrenamiento son casos conocidos de grupo suspendido (D-050).
+- `test_content_catalog.gd`: comprueba el desplazamiento de la ficha de la tienda.
+
+#### Comprobado antes de entregar
+- Recorrido completo con capturas: comprar 4 Fuerza Tiranopede y a Nosedeenian, entrenar la fuerza de Nosedeenian (+2), cambiar al reloj 5 (el mapa lo muestra), ver las cartas con 2 ganadas y el aviso de oro.
+- Comparado con JPEXS: las 6 ventanas en su fotograma «FadedIn», y los retratos de Insectoid, Nosedeenian y Splixson. Por el grupo suspendido solo cambia un poco el tono de algunas sombras.
+- Pasan las 451 pruebas con el renderizador (426 + 25 nuevas). En modo headless pasan 444 y se saltan los 2 archivos que necesitan el renderizador.
+- Los 225 scripts del proyecto cargan sin errores ni avisos.
+
+#### Decisiones
+- Ampliadas D-051 (ventanas del mapa), D-052 (guardado al comprar, al entrenar y al cambiar de reloj) y D-050 (los retratos del entrenamiento, tercer caso de grupo suspendido).
 
 ### Arreglo de la primera entrega
 

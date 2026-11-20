@@ -9,8 +9,8 @@ extends ScreenWidget
 ## - Qué premio toca y cómo cambia la partida lo decide la lógica ([method Rewards.deliver_next]);
 ##   el original lo hacía aquí (CheckNewRewards). Tras cada premio se guarda la partida (D-052).
 ## - El reloj es una pieza de arte de sus datos (D-047).
-## - Hito 6, parte 1: las pantallas que abre el mapa llegan en las partes 2 y 3. Hasta entonces sus
-##   botones no hacen nada.
+## - Hito 6: la tienda, el entrenamiento, el reloj y las cartas están desde la parte 2. La pelea
+##   rápida y los torneos llegan en la parte 3; hasta entonces sus botones no hacen nada.
 
 const SHOP_BUTTON: String = "shop_btn"
 const QUICK_FIGHT_BUTTON: String = "quick_fight_btn"
@@ -44,8 +44,8 @@ func _construct() -> void:
 	var blocker := view.get_child_by_name(CLICK_BLOCKER)
 	if blocker != null:
 		FlashButton.attach(blocker, true)
-	_set_area_active(_watch_area, false)
-	_set_area_active(_medals_area, false)
+	set_area_active(_watch_area, false)
+	set_area_active(_medals_area, false)
 
 
 func on_fade_in_over() -> void:
@@ -91,12 +91,12 @@ func _add_listeners_to_buttons() -> void:
 	add_listener(get_button(TOURNAMENT_BUTTON).hit_area.pressed, _on_tournament_click)
 	add_listener(get_button(ALIENS_BUTTON).hit_area.pressed, _on_aliens_button_click)
 	if _medals_area != null:
-		_set_area_active(_medals_area, true)
+		set_area_active(_medals_area, true)
 		add_listener(_medals_area.pressed, _on_medals_click)
 		add_listener(_medals_area.hovered, _on_medals_over)
 		add_listener(_medals_area.unhovered, _on_medals_out)
 	if _watch_area != null:
-		_set_area_active(_watch_area, true)
+		set_area_active(_watch_area, true)
 		add_listener(_watch_area.pressed, _on_watch_click)
 		add_listener(_watch_area.hovered, _on_watch_over)
 		add_listener(_watch_area.unhovered, _on_watch_out)
@@ -112,10 +112,8 @@ func _on_medals_out() -> void:
 
 
 func _on_medals_click() -> void:
-	if not ScreenFactory.has_screen(&"CardsScreen"):
-		return # Las cartas llegan en la parte 2 del hito 6.
 	AudioManager.play_sfx(&"ClickSnd")
-	_factory.get_screen(&"CardsScreen").fade_in()
+	_factory.cards_screen.fade_in()
 
 
 func _on_watch_over() -> void:
@@ -128,10 +126,8 @@ func _on_watch_out() -> void:
 
 
 func _on_watch_click() -> void:
-	if not ScreenFactory.has_screen(&"WatchSelection"):
-		return # La selección de reloj llega en la parte 2 del hito 6.
 	AudioManager.play_sfx(&"ClickOmnitrix")
-	_factory.get_screen(&"WatchSelection").fade_in()
+	_factory.watch_selection.fade_in()
 
 
 func _remove_listeners_from_buttons() -> void:
@@ -141,22 +137,20 @@ func _remove_listeners_from_buttons() -> void:
 	remove_listener(get_button(TOURNAMENT_BUTTON).hit_area.pressed, _on_tournament_click)
 	remove_listener(get_button(ALIENS_BUTTON).hit_area.pressed, _on_aliens_button_click)
 	if _medals_area != null:
-		_set_area_active(_medals_area, false)
+		set_area_active(_medals_area, false)
 		remove_listener(_medals_area.pressed, _on_medals_click)
 		remove_listener(_medals_area.hovered, _on_medals_over)
 		remove_listener(_medals_area.unhovered, _on_medals_out)
 	if _watch_area != null:
-		_set_area_active(_watch_area, false)
+		set_area_active(_watch_area, false)
 		remove_listener(_watch_area.pressed, _on_watch_click)
 		remove_listener(_watch_area.hovered, _on_watch_over)
 		remove_listener(_watch_area.unhovered, _on_watch_out)
 
 
 func _on_shop_button_click() -> void:
-	if not ScreenFactory.has_screen(&"Shop"):
-		return # La tienda llega en la parte 2 del hito 6.
 	AudioManager.play_sfx(&"MapOpenShopSnd")
-	_factory.get_screen(&"Shop").fade_in()
+	_factory.shop.fade_in()
 
 
 func _on_tournament_click() -> void:
@@ -184,14 +178,12 @@ func _on_quick_fight_button_click() -> void:
 
 
 func _on_aliens_button_click() -> void:
-	if not ScreenFactory.has_screen(&"AlienTraining"):
-		return # El entrenamiento llega en la parte 2 del hito 6.
 	var tutorial := _flow.tutorial
 	if tutorial.is_active():
 		tutorial.step_complete(TutorialManager.STEP_TRAINING_INTRO)
 		_enable_area_buttons()
 		tutorial.hide_all()
-	_factory.get_screen(&"AlienTraining").fade_in()
+	_factory.alien_training.fade_in()
 	AudioManager.play_sfx(&"MapOpenTrainingSnd")
 
 
@@ -285,7 +277,7 @@ func _on_bar_to_100() -> void:
 func _update_player_xp_bar(animate: bool) -> void:
 	var formulas := AlienRegistry.formulas
 	var level := _player_level()
-	_update_xp_bar(formulas.player_level_xp(level - 1), formulas.player_level_xp(level), GameState.profile.xp,
+	update_xp_bar(formulas.player_level_xp(level - 1), formulas.player_level_xp(level), GameState.profile.xp,
 		get_clip(LEVEL_INFO + "/lvl_value"), get_clip(LEVEL_INFO + "/lvl_bar"), animate)
 
 
@@ -304,30 +296,6 @@ func _check_watch_tutorial_visibility() -> void:
 		var shown := tutorial.get_step() >= TutorialManager.STEP_WATCH_SELECTION
 		view.get_child_by_name(WATCH).visible = shown
 		get_clip(LEVEL_INFO).visible = shown
-
-
-## Barra de XP: fotograma 1 vacía y 101 llena (UpdateXPBar).
-func _update_xp_bar(min_xp: int, max_xp: int, current_xp: int, value: FlashClip, bar: FlashClip,
-		animate: bool = false, on_complete: Callable = Callable()) -> void:
-	var frame := 101
-	if min_xp < max_xp:
-		frame = mini(ceili(float(current_xp - min_xp) / float(max_xp - min_xp) * 100.0) + 1, 101)
-	if value != null:
-		var current_text := value.get_text(&"current")
-		var max_text := value.get_text(&"max")
-		if current_text != null:
-			current_text.text = str(current_xp - min_xp)
-		if max_text != null:
-			max_text.text = str(max_xp - min_xp)
-	if bar == null:
-		return
-	if not animate:
-		bar.goto_and_stop(frame)
-	elif frame != bar.get_current_frame():
-		AudioManager.play_sfx(&"BarUpSnd" if frame > bar.get_current_frame() else &"BarDownSnd", -1.0, false)
-		tween_frame(bar, 0.5, frame, on_complete)
-	elif on_complete.is_valid():
-		on_complete.call()
 
 
 ## Entrega el siguiente premio pendiente en su ventana; cuando no quedan, deja usar el mapa.
@@ -397,12 +365,3 @@ func _enable_only(enabled_button: String) -> void:
 			get_button(button_name).enable()
 		else:
 			get_button(button_name).disable()
-
-
-## buttonMode de las zonas activas que no son botones (reloj y cartas): con false no responden.
-static func _set_area_active(area: FlashButton, active: bool) -> void:
-	if area == null:
-		return
-	area.disabled = not active
-	area.focusable = active
-	area.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE

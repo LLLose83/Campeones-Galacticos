@@ -26,6 +26,11 @@ extends Resource
 ## Cuánto se esconden los botones de cambio de alien (SwapsDeltaX).
 @export var hud_swaps_slide: float = 160.0
 
+@export_group("Tienda")
+## Desplazamiento de la ficha de un objeto respecto a su opción al pasar el ratón, en píxeles del
+## original (ItemInfoOffsetX e ItemInfoOffsetY).
+@export var shop_item_info_offset: Vector2 = Vector2(-2.0, -4.0)
+
 @export_group("Tutorial")
 ## Voz de Ben en cada introducción del tutorial: clave del original → id del sonido
 ## (Tutorial*BenVoice).

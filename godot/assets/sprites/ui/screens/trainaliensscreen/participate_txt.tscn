@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-ExtraBold.ttf" id="font_BarlowCondensed-ExtraBold"]
+
+[sub_resource type="Resource" id="filter_50"]
+script = ExtResource("flash_filter_data")
+type = 4
+blur = Vector2(25.304688, 25.304688)
+angle = 1.5707855
+distance = 13.4453125
+inner = true
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray(0.6, 1, 0, 0.5411765, 0.49019608, 0.57254905, 0.3647059, 0.20392157, 0.45882353, 0.45882353, 0.45882353, 0)
+gradient_ratios = PackedFloat32Array(0, 0.40392157, 0.5019608)
+
+[sub_resource type="Resource" id="filter_50_1"]
+script = ExtResource("flash_filter_data")
+type = 2
+strength = 0.6171875
+angle = 1.5707855
+distance = 2.0
+inner = true
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_50_2"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 6.0
+color = Color(0.8, 1, 0, 0.49019608)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_50"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_50"), SubResource("filter_50_1"), SubResource("filter_50_2")])
+
+[sub_resource type="Resource" id="timeline_50"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("trainingTrainstat")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 77.4, 3)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0)
+key_variant = PackedInt32Array(0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_50")])
+
+[sub_resource type="LabelSettings" id="label_49"]
+line_spacing = -8.0
+font = ExtResource("font_BarlowCondensed-ExtraBold")
+font_size = 40
+font_color = Color(0, 0.2, 0, 1)
+
+[node name="ParticipateTxt" type="Node2D" unique_id=1322723730]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_50")
+
+[node name="trainingTrainstat" type="Node2D" parent="." unique_id=1027301295]
+position = Vector2(77.4, 3)
+script = ExtResource("flash_text")
+initial_text = "ENTRENAR"
+text_key = &"trainingTrainstat"
+
+[node name="Label" type="Label" parent="trainingTrainstat" unique_id=1949855073]
+auto_translate_mode = 2
+offset_top = -10.0
+offset_right = 254.5
+offset_bottom = 92.6
+text = "ENTRENAR"
+label_settings = SubResource("label_49")
+horizontal_alignment = 1
+autowrap_mode = 3

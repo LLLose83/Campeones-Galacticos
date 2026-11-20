@@ -623,6 +623,7 @@ func _import_game_config() -> void:
 	game_config.master_volume = _config_terms.get("master_volume", "1").to_float()
 	game_config.hud_stats_slide = _config_terms.get("StatsDeltaX", "210").to_float()
 	game_config.hud_swaps_slide = _config_terms.get("SwapsDeltaX", "160").to_float()
+	game_config.shop_item_info_offset = Vector2(_config_terms.get("ItemInfoOffsetX", "-2").to_float(), _config_terms.get("ItemInfoOffsetY", "-4").to_float())
 	var volumes: Dictionary[StringName, float] = {}
 	var voices: Dictionary[StringName, StringName] = {}
 	var voice_key := RegEx.create_from_string("^Tutorial\\w+BenVoice$")

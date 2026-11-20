@@ -182,6 +182,7 @@ view_path = "res://assets/sprites/aliens/pyronite/pyronite_view.tres"
 id = &"Pyronite"
 sort_order = 3
 art = Dictionary[StringName, String]({
+&"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/pyronite.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/pyronite.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_attack_2.tscn",
@@ -195,5 +196,8 @@ art = Dictionary[StringName, String]({
 &"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/pyronite_defense_4.tscn",
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/pyronite.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/pyronite.tscn",
-&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/pyronite.tscn"
+&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/pyronite.tscn",
+&"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/pyronite.tscn",
+&"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/pyronite.tscn",
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/pyronite.tscn"
 })

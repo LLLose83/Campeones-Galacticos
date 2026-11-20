@@ -1,7 +1,8 @@
 extends GutTest
-## Pantallas convertidas (hito 6, parte 1): qué SWF se convierten ([ScreenSources]), que su arte y
-## sus clases están en el proyecto, qué piezas se enlazan con los datos, y las constantes de evento
-## de los scripts de fotograma (new Event(UIWidget.FADE_IN)).
+## Pantallas convertidas (hito 6, partes 1 y 2): qué SWF se convierten ([ScreenSources]), que su
+## arte y sus clases están en el proyecto, qué piezas se enlazan con los datos, el logo del Omnitrix
+## de los retratos y las constantes de evento de los scripts de fotograma
+## (new Event(UIWidget.FADE_IN)).
 
 const SCRIPTS_DIR := "user://test_frame_scripts"
 
@@ -28,6 +29,12 @@ func test_part_1_screens_are_converted() -> void:
 	assert_null(ScreenSources.find("no_existe"))
 
 
+func test_part_2_screens_are_converted() -> void:
+	for swf: String in ["shopscreen", "buyscreen", "nogoldscreen", "trainaliensscreen", "watchselectionscreen", "tournamentcardsscreen"]:
+		assert_not_null(ScreenSources.find(swf), "%s en la parte 2" % swf)
+	assert_eq(ScreenSources.CLASS_SCRIPTS.get("OmnitrixAsset", ""), "res://core/flash/flash_omnitrix_logo.gd")
+
+
 func test_every_ported_screen_has_its_class_and_its_scene() -> void:
 	for screen_id: StringName in ScreenFactory.SCREEN_SCRIPTS:
 		var widget_script := load(ScreenFactory.SCREEN_SCRIPTS[screen_id]) as GDScript
@@ -46,6 +53,59 @@ func test_map_and_reward_art_is_linked_in_the_data() -> void:
 	_assert_art(AlienRegistry.get_available_aliens(), ArtRoles.MAP_REWARD_FACE)
 	_assert_art(AlienRegistry.get_items(), ArtRoles.MAP_REWARD_ITEM)
 	_assert_art(AlienRegistry.get_tournaments(), ArtRoles.MAP_REWARD_CARD)
+
+
+func test_part_2_art_is_linked_in_the_data() -> void:
+	var sold_aliens: Array[AlienData] = []
+	var sold_items: Array[ItemData] = []
+	for entry: ShopEntryData in AlienRegistry.shop.entries:
+		if entry.is_alien():
+			if entry.alien.available:
+				sold_aliens.append(entry.alien)
+		else:
+			sold_items.append(entry.item)
+	_assert_art(sold_aliens, ArtRoles.SHOP_FACE)
+	_assert_art(sold_aliens, ArtRoles.BUY_FACE)
+	_assert_art(sold_items, ArtRoles.SHOP_ICON)
+	_assert_art(sold_items, ArtRoles.BUY_ICON)
+	_assert_art(AlienRegistry.shop.inventory_order, ArtRoles.SHOP_ICON)
+	_assert_art(AlienRegistry.get_available_aliens(), ArtRoles.TRAINING_FACE)
+	_assert_art(AlienRegistry.get_available_aliens(), ArtRoles.TRAINING_PICTURE)
+	_assert_art(AlienRegistry.get_watches(), ArtRoles.WATCH_SELECTION_OPTION)
+	_assert_art(AlienRegistry.get_watches(), ArtRoles.WATCH_SELECTION_WRIST)
+	_assert_art(AlienRegistry.get_tournaments(), ArtRoles.CARDS_SCREEN_CARD)
+
+
+## Cada retrato del entrenamiento lleva el logo del Omnitrix con un fotograma por reloj.
+func test_training_pictures_carry_the_omnitrix_logo() -> void:
+	for alien: AlienData in AlienRegistry.get_available_aliens():
+		var piece := (load(alien.get_art(ArtRoles.TRAINING_PICTURE)) as PackedScene).instantiate()
+		var logos: Array[FlashOmnitrixLogo] = []
+		_find_logos(piece, logos)
+		assert_gt(logos.size(), 0, String(alien.id))
+		for logo: FlashOmnitrixLogo in logos:
+			for watch: WatchData in AlienRegistry.get_watches():
+				assert_true(logo.has_label(watch.id), "%s: %s" % [alien.id, watch.id])
+		piece.free()
+
+
+static func _find_logos(node: Node, found: Array[FlashOmnitrixLogo]) -> void:
+	if node is FlashOmnitrixLogo:
+		found.append(node as FlashOmnitrixLogo)
+	for child: Node in node.get_children():
+		_find_logos(child, found)
+
+
+func test_omnitrix_logo_reads_the_watch_of_its_container() -> void:
+	var container := Node2D.new()
+	var middle := Node2D.new()
+	var child := Node2D.new()
+	container.add_child(middle)
+	middle.add_child(child)
+	assert_eq(FlashOmnitrixLogo.find_watch(child), FlashOmnitrixLogo.DEFAULT_WATCH, "sin reloj, el de AlienViewScreen")
+	FlashOmnitrixLogo.set_watch(container, &"Watch7")
+	assert_eq(FlashOmnitrixLogo.find_watch(child), &"Watch7")
+	container.free()
 
 
 func _assert_art(entries: Array, role: StringName) -> void:

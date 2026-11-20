@@ -17,6 +17,8 @@ targetable = true
 effects = Array[ExtResource("schema_effect_application_data")]([SubResource("effect_0")])
 id = &"Heal_1"
 art = Dictionary[StringName, String]({
+&"buy_icon": "res://assets/sprites/ui/screens/buyscreen/art/item_icon/heal_1.tscn",
 &"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/heal_1.tscn",
-&"map_reward_item": "res://assets/sprites/ui/screens/mapreward/art/item_icon/heal_1.tscn"
+&"map_reward_item": "res://assets/sprites/ui/screens/mapreward/art/item_icon/heal_1.tscn",
+&"shop_icon": "res://assets/sprites/ui/screens/shopscreen/art/item_icon/heal_1.tscn"
 })

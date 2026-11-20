@@ -53,6 +53,14 @@ func test_new_alien_arrives_with_its_offsets() -> void:
 	assert_eq(profile.aliens.size(), 2)
 
 
+func test_watch_changes_only_to_a_watch_in_the_data() -> void:
+	var profile := _new_profile()
+	assert_true(Progression.set_watch(profile, &"Watch6"))
+	assert_eq(profile.watch_id, &"Watch6")
+	assert_false(Progression.set_watch(profile, &"Watch99"), "no existe")
+	assert_eq(profile.watch_id, &"Watch6", "no cambia")
+
+
 func test_collecting_all_available_aliens() -> void:
 	var profile := _new_profile()
 	assert_false(Progression.has_all_available_aliens(profile))
