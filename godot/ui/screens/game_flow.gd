@@ -17,7 +17,10 @@ extends Node2D
 signal game_event(event_name: StringName)
 
 ## Tecla de prueba: premios de ejemplo en el mapa. Solo en compilaciones de depuración.
-const DEBUG_REWARDS_KEY: Key = KEY_F9
+## No es una tecla de función: al ejecutar el juego desde el editor, la barra de juego de Godot
+## (desde la 4.4) usa F9 para pausar el juego y F10 para avanzar un fotograma, aunque el juego
+## tenga el foco. Hasta el 2026-11-20 era F9: pausaba el juego y había que pulsarla otra vez.
+const DEBUG_REWARDS_KEY: Key = KEY_R
 ## Oro de los premios de ejemplo.
 const DEBUG_REWARD_GOLD: int = 250
 

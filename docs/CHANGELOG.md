@@ -6,7 +6,24 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 
 Se entrega en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15). La versión sube a 0.6.0 con la cuarta.
 
-1. Entrada y mapa. Entregada el 2026-11-20, pendiente de comprobar en tu equipo.
+1. Entrada y mapa. Entregada el 2026-11-20 y comprobada en tu equipo el mismo día: pasan las 425 pruebas, y «Continuar» y el aviso de partida nueva funcionan. La tecla de premios de prueba pasó de F9 a R (abajo).
+
+### Arreglo de la primera entrega
+
+Lo que viste en tu equipo (sin mensajes en el depurador): al pulsar F9 en el mapa se paraba la música, y había que pulsarla otra vez para que llegaran los premios.
+
+#### Corregido
+- La tecla de premios de prueba pasa de F9 a R.
+  - Al ejecutar el juego desde el editor, la barra de juego de Godot (desde la 4.4) usa F9 para pausar el juego y F10 para avanzar un fotograma, aunque el juego tenga el foco.
+  - Tu vídeo lo muestra: con la primera pulsación se activa el botón de pausa de esa barra, y el juego se queda quieto, sin música y con la ventana del premio a medio abrir. La segunda pulsación lo reanuda.
+  - El juego también recibía la tecla, por eso los premios llegaban bien y sin duplicarse.
+
+#### Añadido
+- Prueba nueva en `test_screens.gd`: F9 y F10 no dan premios y R sí.
+
+#### Comprobado antes de entregar
+- Pasan las 426 pruebas con el renderizador (425 + 1 nueva). En modo headless pasan 419 y se saltan los 2 archivos que necesitan el renderizador.
+- Los 217 scripts del proyecto cargan sin errores ni avisos.
 
 ### Primera entrega · Entrada y mapa
 

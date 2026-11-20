@@ -171,7 +171,7 @@ func test_continue_loads_the_saved_game() -> void:
 	assert_eq(_map_text("player_gold_info/gold_number"), "777")
 
 
-## Con F9 (premios de prueba) llegan, uno detrás de otro, XP para subir de nivel, oro, una carta,
+## Con la tecla de premios de prueba llegan, uno detrás de otro, XP para subir de nivel, oro, una carta,
 ## un alien y un objeto. Cada uno vuela hasta su sitio, el mapa lo muestra y la partida se guarda.
 func test_rewards_show_one_by_one_update_the_map_and_save() -> void:
 	var profile := GameState.new_game(false)
@@ -208,3 +208,25 @@ func test_debug_rewards_need_the_open_map() -> void:
 	assert_false(_flow.debug_grant_rewards(), "sin partida")
 	GameState.new_game(false)
 	assert_false(_flow.debug_grant_rewards(), "sin el mapa abierto")
+
+
+## La tecla de premios de prueba es la R. F9 y F10 son de la barra de juego del editor de Godot
+## (pausar y avanzar un fotograma), que las recibe aunque el juego tenga el foco.
+func test_debug_rewards_key_is_r() -> void:
+	var profile := GameState.new_game(false)
+	_flow.factory.map.show_faded_in()
+	for keycode: Key in [KEY_F9, KEY_F10]:
+		_flow._unhandled_key_input(_key_event(keycode))
+	assert_true(profile.pending_rewards.is_empty(), "F9 y F10 no dan premios")
+	assert_false(_flow.factory.is_created(&"MapReward"), "ni abren la ventana de premio")
+	_flow._unhandled_key_input(_key_event(GameFlow.DEBUG_REWARDS_KEY))
+	assert_eq(GameFlow.DEBUG_REWARDS_KEY, KEY_R)
+	assert_true(_flow.factory.is_created(&"MapReward") and _flow.factory.map_reward.view.visible, "R abre la ventana del primer premio")
+	assert_false(profile.pending_rewards.is_empty(), "y deja los demás pendientes")
+
+
+func _key_event(keycode: Key) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.keycode = keycode
+	event.pressed = true
+	return event

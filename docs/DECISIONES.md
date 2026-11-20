@@ -544,7 +544,7 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 - «Código» se ve desactivado hasta la fase 3.
 - El tutorial llega en la parte 4. Hasta entonces, la partida nueva empieza sin tutorial, con el primer alien por defecto (Insectoide), y queda marcada como sin tutorial pendiente.
 - Los botones del mapa que abren pantallas de las partes 2 y 3 (tienda, pelea rápida, torneos y aliens) todavía no hacen nada.
-- Tecla F9, solo en compilaciones de depuración, como las teclas de prueba de `MainApp`: da premios de ejemplo en el mapa para probarlo antes de que haya peleas.
+- Tecla R, solo en compilaciones de depuración, como las teclas de prueba de `MainApp`: da premios de ejemplo en el mapa para probarlo antes de que haya peleas. Al principio era F9, pero al ejecutar el juego desde el editor, la barra de juego de Godot (desde la 4.4) usa F9 para pausar el juego y F10 para avanzar un fotograma, aunque el juego tenga el foco (cambiada el 2026-11-20).
 - El arte de cada pantalla se convierte y se entrega con la parte que la usa. La herramienta ya admite las 22 SWF de pantallas.
 
 **Arreglos del conversor encontrados al probar.** Afectan a las escenas que se vuelvan a convertir:
