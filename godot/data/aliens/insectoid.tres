@@ -134,5 +134,6 @@ art = Dictionary[StringName, String]({
 &"hud_defense_icon_3": "res://assets/sprites/ui/battlehud/art/skill_icon/insectoid_defense_3.tscn",
 &"hud_defense_icon_4": "res://assets/sprites/ui/battlehud/art/skill_icon/insectoid_defense_4.tscn",
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/insectoid.tscn",
-&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/insectoid.tscn"
+&"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/insectoid.tscn",
+&"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/insectoid.tscn"
 })

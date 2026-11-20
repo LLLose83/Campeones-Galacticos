@@ -14,6 +14,11 @@ extends RefCounted
 
 ## Escala máxima de render de las formas.
 const MAX_ZOOM: float = 4.0
+## Ampliación a partir de la cual un rectángulo de un solo color se dibuja con su rectángulo
+## exacto en vez de con su imagen ([member FlashLeafAtlas.Leaf.is_solid_rectangle]): con más, el
+## borde suavizado de la imagen ocupa varios píxeles de pantalla. Es el caso del fundido a negro de
+## las transiciones, una forma de 69 × 3 px ampliada hasta tapar el escenario.
+const EXACT_RECTANGLE_MIN_SCALE: float = 6.0
 ## Píxeles que pueden ocupar todos los pasos de un morph. Los morphs grandes suelen ser degradados
 ## y sombras que no pierden nada a menos escala; sin este límite, uno de 30 pasos llenaría hojas
 ## enteras.
@@ -23,6 +28,9 @@ const MIN_MORPH_ZOOM: float = 0.5
 ## Clase del original cuyos clips ponen al crearse el texto del juego en sus textos (por la clave
 ## que es el nombre de cada texto; ver [member FlashText.text_key]).
 const DYNAMIC_TEXT_CONTAINER: String = "ContenedorTextosDinamicos"
+## Clase del original cuyos clips se quedan al crearse en el fotograma de su idioma (ver
+## [member language_frame]).
+const LANGUAGE_FRAME_CLASS: String = "MovieClipConFramePorIdioma"
 
 var swf_path: String = ""
 ## Carpeta de trabajo de esta SWF (C:\GC_Remake\extraccion\assets\flash\<swf>).
@@ -37,6 +45,15 @@ var roots: PackedStringArray = []
 var selectors: Dictionary[String, String] = {}
 ## Piezas creadas: papel → (etiqueta → escena). Las etiquetas de fotogramas vacíos no están.
 var art_pieces: Dictionary[String, Dictionary] = {}
+## Clases del original con comportamiento propio (hito 6, D-051): clase → script que la porta
+## (RollOutBtn → res://core/flash/flash_rollout_button.gd). Los clips de esa clase, o de una que
+## hereda de ella, llevan ese script (que extiende [FlashClip]) en vez de FlashClip: es lo que hacía
+## Flash al enlazar un símbolo de la biblioteca con una clase.
+var class_scripts: Dictionary[String, String] = {}
+## Etiqueta del fotograma en que se quedan al crearse los clips de la clase
+## [constant LANGUAGE_FRAME_CLASS] (en el original, el texto frame_label_default: «esp»). Vacía =
+## no se tocan.
+var language_frame: String = ""
 var jpexs: Jpexs = null
 var force: bool = false
 ## Escena de cada clase pedida.
@@ -49,6 +66,10 @@ var _model: FlashSwfModel = null
 var _results: Dictionary[int, FlashTimelineCompiler.Result] = {}
 ## Clips de la clase [constant DYNAMIC_TEXT_CONTAINER].
 var _text_containers: PackedInt32Array = []
+## Script de los clips con comportamiento propio (id del clip → ruta del script).
+var _clip_scripts: Dictionary[int, String] = {}
+## Mayor ampliación con la que se ve cada forma o clip (la de sus clips padres por la suya).
+var _max_scale: Dictionary[int, float] = {}
 
 
 func run() -> bool:
@@ -97,6 +118,9 @@ func run() -> bool:
 	atlas.file_prefix = swf_name
 	atlas.force = force
 	atlas.zooms = zooms
+	for character: int in zooms:
+		if _max_scale.get(character, 0.0) >= EXACT_RECTANGLE_MIN_SCALE and _model.get_kind(character) == FlashSwfModel.Kind.SHAPE:
+			atlas.magnified[character] = true
 	var atlas_ok := atlas.build()
 	messages.append_array(atlas.messages)
 	written_files.append_array(atlas.written_files)
@@ -117,10 +141,30 @@ func _compile(sprite_ids: PackedInt32Array, scripts_dir: String) -> void:
 				warnings.append("%s, fotograma %s (instrucción no traducida)" % [class_name_text, statement])
 			if FrameScripts.class_extends(scripts_dir, class_name_text, DYNAMIC_TEXT_CONTAINER):
 				_text_containers.append(sprite_id)
+			var simple_name := class_name_text.get_slice(".", class_name_text.get_slice_count(".") - 1)
+			for base: String in class_scripts:
+				if simple_name == base or FrameScripts.class_extends(scripts_dir, class_name_text, base):
+					_clip_scripts[sprite_id] = class_scripts[base]
+			if _stops_at_language_frame(sprite_id, scripts_dir, class_name_text):
+				# El constructor de la clase va al fotograma del idioma antes de cualquier script.
+				var first: PackedStringArray = ["goto_and_stop:" + language_frame]
+				first.append_array(commands.get(0, PackedStringArray()))
+				commands[0] = first
 		var result := compiler.compile(sprite_id, commands)
 		for warning: String in result.warnings:
 			warnings.append(warning)
 		_results[sprite_id] = result
+
+
+## true si el clip es de la clase [constant LANGUAGE_FRAME_CLASS] y tiene el fotograma del idioma.
+func _stops_at_language_frame(sprite_id: int, scripts_dir: String, class_name_text: String) -> bool:
+	if language_frame.is_empty() or not FrameScripts.class_extends(scripts_dir, class_name_text, LANGUAGE_FRAME_CLASS):
+		return false
+	var sprite := _model.sprites.get(sprite_id) as FlashSwfModel.Sprite
+	if sprite == null or not sprite.labels.has(language_frame):
+		warnings.append("%s no tiene el fotograma del idioma «%s»." % [class_name_text, language_frame])
+		return false
+	return true
 
 
 ## Escala de render de cada forma: 2 (una unidad del escenario por píxel) o más si algún clip la
@@ -128,7 +172,8 @@ func _compile(sprite_ids: PackedInt32Array, scripts_dir: String) -> void:
 ## pasos no caben en [constant MORPH_PIXEL_BUDGET].
 func _compute_zooms(root_ids: PackedInt32Array, _sprite_ids: PackedInt32Array, variants: Dictionary[int, PackedInt32Array]) -> Dictionary[int, float]:
 	var order := _topological_order(root_ids)
-	var max_scale: Dictionary[int, float] = {}
+	var max_scale := _max_scale
+	max_scale.clear()
 	for root: int in root_ids:
 		max_scale[root] = 1.0
 	for sprite_id: int in order:
@@ -230,6 +275,12 @@ func _save_scenes(root_ids: PackedInt32Array, sprite_ids: PackedInt32Array, atla
 	builder.fonts = FontCatalog.load_default()
 	builder.selector_ids = PackedInt32Array(selector_roles.keys())
 	builder.text_containers = _text_containers
+	for sprite_id: int in _clip_scripts:
+		var clip_script := ResourceLoader.load(_clip_scripts[sprite_id], "Script") as Script
+		if clip_script == null:
+			messages.append("No se pudo cargar el script %s." % _clip_scripts[sprite_id])
+			return false
+		builder.clip_scripts[sprite_id] = clip_script
 	# De abajo arriba: una escena se guarda después de las que instancia.
 	var order := _topological_order(root_ids)
 	order.reverse()

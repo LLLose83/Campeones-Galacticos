@@ -18,5 +18,6 @@ effects = Array[ExtResource("schema_effect_application_data")]([SubResource("eff
 id = &"Courage_3"
 sort_order = 5
 art = Dictionary[StringName, String]({
-&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/courage_3.tscn"
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/courage_3.tscn",
+&"map_reward_item": "res://assets/sprites/ui/screens/mapreward/art/item_icon/courage_3.tscn"
 })

@@ -149,3 +149,6 @@ reward_xp = 4000
 fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_0"), SubResource("fight_1"), SubResource("fight_2"), SubResource("fight_3")])
 id = &"Tournament8"
 sort_order = 7
+art = Dictionary[StringName, String]({
+&"map_reward_card": "res://assets/sprites/ui/screens/mapreward/art/card/card_8.tscn"
+})

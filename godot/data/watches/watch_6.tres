@@ -8,5 +8,6 @@ name_key = &"Watch6Name"
 id = &"Watch6"
 sort_order = 6
 art = Dictionary[StringName, String]({
-&"hud_marker": "res://assets/sprites/ui/battlehud/art/watch/watch_6.tscn"
+&"hud_marker": "res://assets/sprites/ui/battlehud/art/watch/watch_6.tscn",
+&"map_watch": "res://assets/sprites/ui/screens/map/art/watch/watch_6.tscn"
 })

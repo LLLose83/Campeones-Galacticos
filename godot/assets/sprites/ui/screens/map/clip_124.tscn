@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/map/map_0.png" id="page_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/map/map_1.png" id="page_1"]
+
+[sub_resource type="Resource" id="timeline_124"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape110"), NodePath("d2_shape112"), NodePath("d3_shape115"), NodePath("d4_shape117"), NodePath("d5_shape118"), NodePath("d6_shape118"), NodePath("d7_shape119")])
+slot_flags = PackedInt32Array(0, 0, 0, 0, 0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
+key_frame = PackedInt32Array(0, 0, 0, 0, 0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3, 4, 5, 6, 7)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 197, 225, 1, 0, 0, 1, 254, 134, 1, 0, 0, 1, 341, 298, 1, 0, 0, 1, 346, 248, 1, 0, 0, 1, 420.9, 295, 1, 0, 0, 1, 120.9, 263, 1, 0, 0, 1, 81.9, 260.9)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0)
+
+[node name="Clip124" type="Node2D" unique_id=1574490692]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_124")
+
+[node name="d1_shape110" type="Sprite2D" parent="." unique_id=1245918553]
+position = Vector2(197, 225)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-197, -55)
+region_enabled = true
+region_rect = Rect2(639, 2, 394, 110)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d2_shape112" type="Sprite2D" parent="." unique_id=1313719932]
+position = Vector2(254, 134)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-178, -134)
+region_enabled = true
+region_rect = Rect2(877, 3098, 356, 268)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d3_shape115" type="Sprite2D" parent="." unique_id=1381521312]
+position = Vector2(341, 298)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-91, -30)
+region_enabled = true
+region_rect = Rect2(872, 288, 182, 60)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d4_shape117" type="Sprite2D" parent="." unique_id=1449322691]
+position = Vector2(346, 248)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-88, -80)
+region_enabled = true
+region_rect = Rect2(790, 3887, 176, 160)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d5_shape118" type="Sprite2D" parent="." unique_id=1517124069]
+position = Vector2(420.9, 295)
+scale = Vector2(0.6666667, 0.6666667)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-88.5, -40.5)
+region_enabled = true
+region_rect = Rect2(1561, 204, 177, 81)
+script = ExtResource("flash_shape")
+texture_scale = 0.6666666666666666
+variant_offsets = PackedVector2Array()
+
+[node name="d6_shape118" type="Sprite2D" parent="." unique_id=1584925446]
+position = Vector2(120.9, 263)
+scale = Vector2(0.6666667, 0.6666667)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-88.5, -40.5)
+region_enabled = true
+region_rect = Rect2(1561, 204, 177, 81)
+script = ExtResource("flash_shape")
+texture_scale = 0.6666666666666666
+variant_offsets = PackedVector2Array()
+
+[node name="d7_shape119" type="Sprite2D" parent="." unique_id=1652726824]
+position = Vector2(81.9, 260.9)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-44, -47)
+region_enabled = true
+region_rect = Rect2(1659, 2, 88, 94)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

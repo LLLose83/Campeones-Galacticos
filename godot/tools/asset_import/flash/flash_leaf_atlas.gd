@@ -27,6 +27,12 @@ class Leaf:
 	## La forma llena su rectángulo (salvo el suavizado de los bordes): como máscara, puede recortar
 	## con un rectángulo.
 	var is_rectangle: bool = false
+	## La forma es un rectángulo de un solo color que algún clip amplía mucho
+	## ([member FlashLeafAtlas.magnified]): se dibuja con su rectángulo exacto, sin el borde
+	## suavizado de la imagen, que ampliado se vería como una franja medio transparente.
+	var is_solid_rectangle: bool = false
+	## Límites de la forma en píxeles de Flash.
+	var bounds: Rect2 = Rect2()
 
 
 const IMPORT_SETTINGS: String = "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=true\nmipmaps/generate=false\n"
@@ -50,6 +56,8 @@ var force: bool = false
 var zooms: Dictionary[int, float] = {}
 ## Pasos (ratio) que usa cada morph.
 var variants: Dictionary[int, PackedInt32Array] = {}
+## Formas que algún clip amplía más de lo que da su imagen (ver [member Leaf.is_solid_rectangle]).
+var magnified: Dictionary[int, bool] = {}
 
 var leaves: Dictionary[int, Leaf] = {}
 ## Texturas de las hojas (referencias por ruta, sin cargar la imagen).
@@ -116,7 +124,9 @@ func _add_shapes(characters: PackedInt32Array, zoom: float, directory: String) -
 		var used := _used_rect(image)
 		leaf.offset = bounds.position * zoom + Vector2(used.position)
 		var piece := image.get_region(used)
+		leaf.bounds = bounds
 		leaf.is_rectangle = _fills_rectangle(piece)
+		leaf.is_solid_rectangle = leaf.is_rectangle and magnified.has(character) and _is_solid(piece)
 		leaves[character] = leaf
 		_add_image(character, [piece])
 	return true
@@ -129,6 +139,21 @@ static func _fills_rectangle(image: Image) -> bool:
 		return image.detect_alpha() == Image.ALPHA_NONE
 	var inner := image.get_region(Rect2i(1, 1, image.get_width() - 2, image.get_height() - 2))
 	return inner.detect_alpha() == Image.ALPHA_NONE
+
+
+## true si la imagen (recortada), sin su borde de 1 píxel, es toda del mismo color.
+static func _is_solid(image: Image) -> bool:
+	if image.get_width() <= 2 or image.get_height() <= 2:
+		return false
+	var inner := image.get_region(Rect2i(1, 1, image.get_width() - 2, image.get_height() - 2))
+	if inner.get_format() != Image.FORMAT_RGBA8:
+		inner.convert(Image.FORMAT_RGBA8)
+	var data := inner.get_data()
+	var expected := data.slice(0, 4)
+	while expected.size() < data.size():
+		expected.append_array(expected.duplicate())
+	expected.resize(data.size())
+	return data == expected
 
 
 ## Morphs y textos estáticos: cada pieza es un fotograma del render, con el origen del personaje

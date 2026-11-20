@@ -9,6 +9,9 @@ extends RefCounted
 ## Para convertir clips en escenas (hito 5, D-046) también traduce cada instrucción a una orden de
 ## [FlashTimelineData]: stop, play, gotoAndStop, gotoAndPlay, dispatchEvent y visible, en el propio
 ## clip o en su padre. Las instrucciones que no conoce quedan en [member Frame.unknown].
+##
+## Las pantallas (hito 6) lanzan sus eventos con una constante: new Event(UIWidget.FADE_IN).
+## [method load_class] la sustituye por su texto, que lee de la clase en la misma carpeta de scripts.
 
 
 ## Lo que ocurre en un fotograma.
@@ -23,6 +26,11 @@ class Frame:
 	## Instrucciones que no se pudieron traducir.
 	var unknown: PackedStringArray = []
 
+
+## Constantes ya leídas: «carpeta|Clase.CONSTANTE» → texto ("" si no existe).
+static var _constants: Dictionary[String, String] = {}
+## Archivo de cada clase ya buscada: «carpeta|Clase» → ruta ("" si no existe).
+static var _class_files: Dictionary[String, String] = {}
 
 ## Fotogramas con script (empezando en 1) → [Frame].
 var frames: Dictionary[int, Frame] = {}
@@ -125,7 +133,58 @@ static func load_class(scripts_dir: String, qualified_name: String) -> FrameScri
 	var file_path := scripts_dir.path_join(qualified_name.replace(".", "/") + ".as")
 	if not FileAccess.file_exists(file_path):
 		return FrameScripts.new()
-	return parse(FileAccess.get_file_as_string(file_path))
+	return parse(resolve_event_constants(FileAccess.get_file_as_string(file_path), scripts_dir))
+
+
+## Sustituye en [param source] cada new Event(Clase.CONSTANTE) por new Event("texto"), con el texto
+## de la constante en la clase de [param scripts_dir] (por ejemplo UIWidget.FADE_IN → "OnFadeIn").
+## Las constantes que no encuentra se quedan como están.
+static func resolve_event_constants(source: String, scripts_dir: String) -> String:
+	var pattern := RegEx.create_from_string("new Event\\(\\s*([A-Za-z_][\\w.]*)\\.([A-Za-z_]\\w*)\\s*\\)")
+	var result := source
+	for found: RegExMatch in pattern.search_all(source):
+		var value := class_constant(scripts_dir, found.get_string(1), found.get_string(2))
+		if not value.is_empty():
+			result = result.replace(found.get_string(0), "new Event(\"%s\")" % value)
+	return result
+
+
+## Texto de la constante [param constant_name] (static const … :String = "…") de la clase
+## [param class_reference] (con o sin paquete) en la carpeta de scripts, o "" si no existe.
+static func class_constant(scripts_dir: String, class_reference: String, constant_name: String) -> String:
+	var simple_name := class_reference.substr(class_reference.rfind(".") + 1)
+	var key := "%s|%s.%s" % [scripts_dir, simple_name, constant_name]
+	if _constants.has(key):
+		return _constants[key]
+	var value := ""
+	var file_path := _find_class_file(scripts_dir, simple_name)
+	if not file_path.is_empty():
+		var pattern := RegEx.create_from_string("static\\s+const\\s+" + constant_name + "\\s*:\\s*String\\s*=\\s*\"([^\"]*)\"")
+		var found := pattern.search(FileAccess.get_file_as_string(file_path))
+		if found != null:
+			value = found.get_string(1)
+	_constants[key] = value
+	return value
+
+
+## Archivo <Clase>.as dentro de la carpeta de scripts (en cualquier paquete), o "".
+static func _find_class_file(scripts_dir: String, simple_name: String) -> String:
+	var key := "%s|%s" % [scripts_dir, simple_name]
+	if not _class_files.has(key):
+		_class_files[key] = _search_file(scripts_dir, simple_name + ".as")
+	return _class_files[key]
+
+
+static func _search_file(directory: String, file_name: String) -> String:
+	if FileAccess.file_exists(directory.path_join(file_name)):
+		return directory.path_join(file_name)
+	var sub_dirs := DirAccess.get_directories_at(directory)
+	sub_dirs.sort()
+	for sub_dir: String in sub_dirs:
+		var found := _search_file(directory.path_join(sub_dir), file_name)
+		if not found.is_empty():
+			return found
+	return ""
 
 
 ## true si la clase [param qualified_name] de la carpeta de scripts que exporta JPEXS hereda

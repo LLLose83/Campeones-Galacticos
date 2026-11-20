@@ -2,13 +2,63 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
+## [Sin publicar] · Fase 1, hito 6: pantallas y progreso
+
+Se entrega en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15). La versión sube a 0.6.0 con la cuarta.
+
+1. Entrada y mapa. Entregada el 2026-11-20, pendiente de comprobar en tu equipo.
+
+### Primera entrega · Entrada y mapa
+
+#### Añadido
+- El juego arranca con su entrada (F5): pantalla de carga con su porcentaje, menú principal con su música, «Nuevo juego», «Continuar», aviso de partida nueva con el fondo desenfocado, transición y mapa (D-051).
+- Mapa: nivel y barra de XP, oro, cartas conseguidas de 8, reloj del jugador y botón de sonido. Los premios pendientes se entregan uno a uno, cada uno con su ventana; al aceptarlo vuela hasta su sitio y el mapa se actualiza.
+- Guardado automático (D-052): al empezar la partida y al entregar cada premio. «Continuar» solo se activa si hay una partida guardada. «Nuevo juego» con una partida guardada pide confirmación antes de borrarla.
+- Pantallas portadas de las clases del original, con los mismos métodos (D-051), en `res://ui/screens/`: `ScreenWidget` (UIWidget), `ScreenFactory` (UIFactory), `GameFlow` (MainApp y GameManager), `PreloaderScreen`, `TransitionScreen`, `SimpleTransitionScreen`, `MainMenuScreen`, `NewGameWarningScreen`, `MapScreen`, `MapRewardScreen` y `ScreenModifier` (desenfoque).
+- `TutorialManager` (`res://ui/tutorial/`): de momento, inactivo. El tutorial llega en la parte 4.
+- Botones del original: `FlashRolloutButton` (RollOutBtn) y `FlashSoundButton` (SoundButton), que la herramienta pone en los clips de esas clases.
+- `FlashClip`: eventos como en Flash (`add_event_listener`, `remove_event_listener` y `dispatch_event`), construcción de los clips con clase (`_flash_init`) y opacidad desde el código (`flash_set_alpha`).
+- `FlashButton`: foco por pantallas. Solo los botones de la pantalla de arriba reciben el foco del teclado y del mando.
+- `AudioManager`: `stop_sfx`, `is_sfx_playing`, `fade_music`, `is_music_playing` y `play_sfx` sin reiniciar un sonido que ya suena.
+- `GameState`: `new_game`, `continue_game` y `save_game`. `AlienRegistry.get_tournament_by_card`.
+- Herramienta de importación: paso «Pantallas» (`--steps=…p`, `--screens=swf,swf`) con su lista de SWF (`ScreenSources`). Admite las 22 SWF de pantallas; el arte se convierte y se entrega con la parte que lo usa.
+  - Pone en los clips de las clases `RollOutBtn` y `SoundButton` sus botones portados.
+  - Lee de sus clases las constantes de evento del original (`new Event(UIWidget.FADE_IN)` → «OnFadeIn»).
+  - Deja los clips de idioma (`MovieClipConFramePorIdioma`) en el fotograma «esp».
+- Arte convertido de 6 SWF en `res://assets/sprites/ui/screens/` (game, splash, transitions, newgamewarningscreen, map y mapreward; 94 archivos), y sus piezas enlazadas en 51 archivos de datos: 8 relojes (reloj del mapa), 11 aliens (cara en la ventana de premio), 24 objetos (icono en la ventana de premio) y 8 torneos (carta en la ventana de premio).
+- Tecla F9, solo en compilaciones de depuración: con el mapa abierto, da premios de ejemplo (XP para subir un nivel, 250 de oro, una carta, un alien y un objeto) para probar el mapa antes de que haya peleas.
+- Pruebas nuevas (30):
+  - `test_screens.gd`: orden de capas, «Continuar» según haya partida, partida nueva hasta el mapa, aviso de partida nueva (cancelar y aceptar), continuar, premios uno a uno con el mapa y el guardado, y F9 solo con el mapa abierto;
+  - `test_game_state.gd`: partida nueva, continuar con y sin partida guardada, y guardar sin partida;
+  - `test_flash_rollout_button.gd`: clases de los botones convertidos, estados normal, por encima, pulsado, saliendo y desactivado, y botón de sonido;
+  - `test_flash_clip_events.gd`: eventos de los clips, también desde los scripts de fotograma, y opacidad desde el código;
+  - `test_screen_sources.gd`: arte y clases de las pantallas, piezas enlazadas en los datos y constantes de evento de los scripts;
+  - `test_audio_manager.gd`: apagar la música poco a poco y parar un sonido por su nombre.
+
+#### Cambiado
+- `main.gd` muestra el flujo del juego (`res://ui/screens/game_flow.tscn`). La pantalla de arranque del hito 1 sigue en `res://ui/boot/`.
+- HUD de combate: los botones ocultos no reciben el foco (usa el foco por pantallas de `FlashButton`).
+- `test_flash_nested_groups.gd`: la animación de la pantalla de carga es un caso conocido de grupo suspendido (D-050).
+
+#### Corregido (conversor)
+- Un rectángulo de un solo color muy ampliado se dibuja con su rectángulo exacto. El fundido a negro de la transición dejaba ver el fondo en una franja arriba y abajo (D-051).
+
+#### Comprobado antes de entregar
+- Recorrido completo con capturas, dos veces. Partida nueva: carga, menú, transición, mapa y los 5 premios de F9 con su vuelo; el mapa termina en nivel 2, con 350 de oro y 1 carta de 8. Continuar: el aviso de partida nueva aparece con el fondo desenfocado y el foco del teclado en «Cancelar»; cancelar vuelve al menú y «Continuar» abre el mapa como se dejó.
+- Comparado con JPEXS: el mapa durante su entrada, los efectos de vuelo de los premios (son siluetas de color, como en el original) y la animación de la pantalla de carga, donde la diferencia por el grupo suspendido apenas se nota.
+- Pasan las 425 pruebas con el renderizador (395 + 30 nuevas). En modo headless pasan 418 y se saltan los 2 archivos que necesitan el renderizador.
+- Los 217 scripts del proyecto cargan sin errores ni avisos, también con el depurador activo.
+
+#### Decisiones
+- Detalle de D-051 (pantallas y flujo) y D-052 (guardado automático). Ampliada D-050 (la pantalla de carga, segundo caso de grupo suspendido).
+
 ## [0.5.0] - 2026-11-03 · Fase 1, hito 5: combate jugable
 
 Se entregó en tres partes:
 
 1. Conversor de Flash, visor y fondos de combate. Entregada el 2026-11-02 y comprobada en tu equipo: pasan las 341 pruebas y los 3 fondos van a 60 fps.
 2. HUD de combate. Entregada el 2026-11-03. En tu equipo pasaron las 371 pruebas y la herramienta de prueba del HUD mostró dos fallos. Comprobada el mismo día tras el arreglo de abajo.
-3. Escena de combate y lanzador. Entregada el 2026-11-03. En tu equipo, con tu alien Paralizado, el botón de ataque se veía como un rectángulo blanco. Arreglado el 2026-11-15 (abajo).
+3. Escena de combate y lanzador. Entregada el 2026-11-03. En tu equipo, con tu alien Paralizado, el botón de ataque se veía como un rectángulo blanco. Arreglado el 2026-11-15 (abajo) y comprobado en tu equipo el mismo día: el botón bloqueado se ve bien.
 
 ### Arreglo de la tercera entrega
 

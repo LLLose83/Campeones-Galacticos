@@ -13,6 +13,10 @@ extends RefCounted
 ##   el original elegía según el alien, la habilidad, el objeto, el efecto o el reloj queda en
 ##   piezas enlazadas desde los datos de cada uno (ContentData.art, D-047).
 ##
+## - Pantallas (hito 6, D-051): las SWF de [ScreenSources], convertidas a
+##   res://assets/sprites/ui/screens/<swf>/, con sus botones ([FlashRolloutButton]) y su arte por
+##   contenido enlazado desde los datos, como el del HUD.
+##
 ## Los archivos intermedios van a la carpeta de trabajo, fuera del proyecto (D-008). Repetir la
 ## importación con los mismos SWF da los mismos archivos.
 
@@ -69,8 +73,11 @@ var import_sounds: bool = true
 var import_fonts: bool = true
 var import_backgrounds: bool = true
 var import_interface: bool = true
+var import_screens: bool = true
 ## Solo estos aliens (ids o nombres de archivo); vacío = todos.
 var only_aliens: PackedStringArray = []
+## Solo estas SWF de pantallas (nombres sin extensión); vacío = todas las de [ScreenSources].
+var only_screens: PackedStringArray = []
 
 var messages: PackedStringArray = []
 var written_files: PackedStringArray = []
@@ -111,6 +118,8 @@ func run() -> bool:
 		_import_backgrounds(jpexs)
 	if import_interface:
 		_import_hud(jpexs)
+	if import_screens:
+		_import_screens(jpexs)
 	_report("Terminado: %d archivos escritos, %d errores." % [written_files.size(), errors])
 	return errors == 0
 
@@ -162,11 +171,16 @@ func _import_aliens() -> void:
 
 ## Id del contenido en su archivo de datos (la propiedad id de la sección [resource]).
 static func _read_content_id(alien_path: String, fallback: StringName) -> StringName:
-	var text := FileAccess.get_file_as_string(alien_path)
+	return _read_string_name(alien_path, "id", fallback)
+
+
+## Valor de una propiedad de tipo StringName del recurso de un .tres (id, card_id…).
+static func _read_string_name(data_path: String, property: String, fallback: StringName) -> StringName:
+	var text := FileAccess.get_file_as_string(data_path)
 	var section := text.find("\n[resource]")
 	if section < 0:
 		return fallback
-	var found := RegEx.create_from_string("(?m)^id = &\"([^\"]+)\"").search(text, section)
+	var found := RegEx.create_from_string("(?m)^" + property + " = &\"([^\"]+)\"").search(text, section)
 	return StringName(found.get_string(1)) if found != null else fallback
 
 
@@ -371,6 +385,68 @@ static func with_art(text: String, values: Dictionary[StringName, String]) -> St
 	for key: StringName in keys:
 		lines.append("&\"%s\": \"%s\"" % [key, merged[key]])
 	return body.strip_edges(false, true) + "\nart = Dictionary[StringName, String]({\n%s\n})\n" % ",\n".join(lines)
+
+#endregion
+
+#region Pantallas
+
+## Convierte las SWF de pantallas de [ScreenSources] (D-051) y enlaza su arte por contenido desde
+## los datos (D-047).
+func _import_screens(jpexs: Jpexs) -> void:
+	for source: ScreenSources.Source in ScreenSources.all():
+		if not only_screens.is_empty() and not only_screens.has(source.swf):
+			continue
+		var swf := original_dir.path_join(source.swf + ".swf")
+		if not FileAccess.file_exists(swf):
+			_error("No existe %s." % swf)
+			continue
+		_report("Pantallas de %s…" % source.swf)
+		var started := Time.get_ticks_msec()
+		var converter := FlashConverter.new()
+		converter.swf_path = swf
+		converter.roots = source.roots
+		converter.selectors = source.selectors
+		converter.class_scripts = ScreenSources.CLASS_SCRIPTS
+		converter.language_frame = ScreenSources.LANGUAGE_FRAME
+		converter.work_dir = work_dir.path_join("flash").path_join(source.swf)
+		converter.output_dir = assets_dir.path_join(ScreenSources.OUTPUT_DIR).path_join(source.swf)
+		converter.jpexs = jpexs
+		converter.force = force
+		var ok := converter.run()
+		for message: String in converter.messages:
+			_report("  " + message)
+		for warning: String in converter.warnings:
+			_report("  Aviso: " + warning)
+		written_files.append_array(converter.written_files)
+		if not ok:
+			_error("  No se pudo convertir %s." % source.swf)
+			continue
+		_link_screen_art(source, converter.art_pieces)
+		_report("  Listo en %.0f s." % ((Time.get_ticks_msec() - started) / 1000.0))
+
+
+## Enlaza las piezas de una SWF de pantallas con su contenido, según su tabla: la etiqueta del
+## fotograma es el id del contenido (o la propiedad que indique el enlace).
+func _link_screen_art(source: ScreenSources.Source, pieces: Dictionary[String, Dictionary]) -> void:
+	var used: Dictionary[String, bool] = {}
+	var linked := 0
+	for link: ScreenSources.ArtLink in source.links:
+		for data_path: String in _data_files(link.data_folder):
+			var label := String(_read_string_name(data_path, link.id_property, &""))
+			if label.is_empty():
+				continue
+			var values: Dictionary[StringName, String] = {}
+			_take_piece(pieces, link.piece_role, label, link.art_role, values, used)
+			linked += _link_art(data_path, values)
+	var unused: PackedStringArray = []
+	for role: String in pieces:
+		for label: String in pieces[role]:
+			if not used.has("%s/%s" % [role, label]):
+				unused.append("%s/%s" % [role, label])
+	if not source.links.is_empty():
+		_report("  Arte enlazado en %d archivos de datos." % linked)
+	if not unused.is_empty():
+		_report("  Piezas sin contenido que las use (%d): %s" % [unused.size(), ", ".join(unused)])
 
 #endregion
 

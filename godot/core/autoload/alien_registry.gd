@@ -177,6 +177,14 @@ func get_tournaments() -> Array[TournamentData]:
 	return _tournament_list.duplicate()
 
 
+## Torneo que da esa carta de héroe (TournamentData.card_id), o null.
+func get_tournament_by_card(card_id: StringName) -> TournamentData:
+	for tournament: TournamentData in _tournament_list:
+		if tournament.card_id == card_id:
+			return tournament
+	return null
+
+
 ## Escenario con ese id, o null si no existe.
 func get_stage(stage_id: StringName) -> StageData:
 	return _stages.get(stage_id)

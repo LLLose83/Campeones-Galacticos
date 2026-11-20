@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/transitions/transitions_0.png" id="page_0"]
+
+[sub_resource type="Resource" id="timeline_1075"]
+script = ExtResource("flash_timeline_data")
+frame_count = 45
+labels = Dictionary[StringName, int]({
+&"End": 15,
+&"FadedIn": 14,
+&"Start": 1
+})
+scripts = Dictionary[int, PackedStringArray]({
+0: PackedStringArray("stop"),
+1: PackedStringArray("dispatch:OnFadeIn", "play"),
+14: PackedStringArray("dispatch:OnFadeInOver"),
+16: PackedStringArray("dispatch:OnFadeOut"),
+44: PackedStringArray("stop", "dispatch:OnFadeOutOver")
+})
+slot_paths = Array[NodePath]([NodePath("d1_shape1049")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 29)
+key_frame = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)
+key_instance = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+key_transform = PackedFloat32Array(12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550, 12.239014, 0, 0, 183.35, 849.3, 550)
+key_color = PackedColorArray(1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0.1484375, 0, 0, 0, 0, 1, 1, 1, 0.28515625, 0, 0, 0, 0, 1, 1, 1, 0.41015625, 0, 0, 0, 0, 1, 1, 1, 0.51953125, 0, 0, 0, 0, 1, 1, 1, 0.62109375, 0, 0, 0, 0, 1, 1, 1, 0.7109375, 0, 0, 0, 0, 1, 1, 1, 0.78515625, 0, 0, 0, 0, 1, 1, 1, 0.8515625, 0, 0, 0, 0, 1, 1, 1, 0.90625, 0, 0, 0, 0, 1, 1, 1, 0.9453125, 0, 0, 0, 0, 1, 1, 1, 0.9765625, 0, 0, 0, 0, 1, 1, 1, 0.9921875, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.87109375, 0, 0, 0, 0, 1, 1, 1, 0.75, 0, 0, 0, 0, 1, 1, 1, 0.640625, 0, 0, 0, 0, 1, 1, 1, 0.5390625, 0, 0, 0, 0, 1, 1, 1, 0.4453125, 0, 0, 0, 0, 1, 1, 1, 0.359375, 0, 0, 0, 0, 1, 1, 1, 0.28515625, 0, 0, 0, 0, 1, 1, 1, 0.21875, 0, 0, 0, 0, 1, 1, 1, 0.16015625, 0, 0, 0, 0, 1, 1, 1, 0.109375, 0, 0, 0, 0, 1, 1, 1, 0.0703125, 0, 0, 0, 0, 1, 1, 1, 0.0390625, 0, 0, 0, 0, 1, 1, 1, 0.01953125, 0, 0, 0, 0, 1, 1, 1, 0.00390625, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="SimpleTransitionAsset" type="Node2D" unique_id=1151494767]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_1075")
+
+[node name="d1_shape1049" type="Sprite2D" parent="." unique_id=1811669258]
+visible = false
+position = Vector2(849.3, 550)
+scale = Vector2(7.3434086, 110.01001)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-115.666664, -5)
+region_enabled = true
+region_rect = Rect2(25.250008, 3, 231.49998, 10)
+script = ExtResource("flash_shape")
+texture_scale = 0.6
+variant_offsets = PackedVector2Array()

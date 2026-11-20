@@ -17,5 +17,6 @@ use_limit = 2
 id = &"Bonusgold"
 sort_order = 19
 art = Dictionary[StringName, String]({
-&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/bonusgold.tscn"
+&"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/bonusgold.tscn",
+&"map_reward_item": "res://assets/sprites/ui/screens/mapreward/art/item_icon/bonusgold.tscn"
 })

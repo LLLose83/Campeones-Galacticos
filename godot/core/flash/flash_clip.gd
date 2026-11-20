@@ -6,10 +6,13 @@ extends Node2D
 ##   nuevo (instancia nueva) vuelve a empezar desde su primer fotograma; uno que sigue en su sitio
 ##   sigue su propia animación, también al volver al principio del bucle.
 ## - Los scripts de fotograma (stop, gotoAndPlay, dispatchEvent…) se ejecutan al entrar en el
-##   fotograma. dispatchEvent llega como la señal [signal flash_event].
+##   fotograma. dispatchEvent llega como la señal [signal flash_event] y a quien escucha ese evento
+##   ([method add_event_listener]).
 ## - Si el código mueve un hijo que anima la línea de tiempo, la línea de tiempo deja de moverlo
 ##   (como en Flash, el código manda).
 ## - Los hijos que no están en el fotograma se ocultan y no se procesan.
+## - Los clips cuya clase del original tenía comportamiento propio (los botones RollOutBtn…) llevan
+##   un script que extiende este y porta esa clase; su constructor es [method _flash_init].
 ## - El color, los filtros y los modos de fusión se aplican como explica [FlashGroup]. Un modo de
 ##   fusión en un clip que solo contiene una forma (y sin filtros) pasa a la forma: así no hace
 ##   falta dibujarlo como grupo y funcionan también los modos que leen lo que hay detrás.
@@ -54,6 +57,8 @@ var _script_controlled: PackedByteArray = []
 var _own_mult: Color = Color.WHITE
 var _own_add: Color = Color(0, 0, 0, 0)
 var _effect: FlashEffectData = null
+## Quién escucha cada evento del clip ([method add_event_listener]).
+var _listeners: Dictionary[StringName, Array] = {}
 var _grouped: bool = false
 ## El efecto pide dibujar el clip como grupo (aunque no lo sea si está dentro de otro grupo; ver
 ## [FlashGroup]).
@@ -173,6 +178,39 @@ func prev_frame() -> void:
 	goto_and_stop(maxi(_frame, 1))
 
 
+## addEventListener(evento, función): llama a [param listener] cada vez que el clip lanza
+## [param event_name]. Como en Flash, añadir dos veces la misma función no la duplica.
+func add_event_listener(event_name: StringName, listener: Callable) -> void:
+	if not _listeners.has(event_name):
+		_listeners[event_name] = []
+	if not _listeners[event_name].has(listener):
+		_listeners[event_name].append(listener)
+
+
+## removeEventListener(evento, función).
+func remove_event_listener(event_name: StringName, listener: Callable) -> void:
+	if not _listeners.has(event_name):
+		return
+	_listeners[event_name].erase(listener)
+	if _listeners[event_name].is_empty():
+		_listeners.erase(event_name)
+
+
+func has_event_listener(event_name: StringName, listener: Callable) -> bool:
+	return _listeners.has(event_name) and _listeners[event_name].has(listener)
+
+
+## dispatchEvent(new Event(nombre)): emite [signal flash_event] y llama a quien escucha el evento.
+## Una función que se quita o se añade mientras se reparte el evento no cambia este reparto.
+func dispatch_event(event_name: StringName) -> void:
+	flash_event.emit(event_name)
+	if not _listeners.has(event_name):
+		return
+	for listener: Callable in _listeners[event_name].duplicate():
+		if listener.is_valid():
+			listener.call()
+
+
 ## Hijo de la línea de tiempo por su nombre de instancia (getChildByName), aunque esté dentro de
 ## una máscara. Si no lo encuentra, busca entre los hijos directos (los que añade el código).
 func get_child_by_name(instance_name: StringName) -> Node2D:
@@ -239,8 +277,17 @@ func flash_restart() -> void:
 	for slot: int in _slots.size():
 		_apply_key(slot, timeline.key_at(slot, 0))
 	_last_tick = _now()
+	_flash_init()
 	_run_scripts(0)
 	_update_processing()
+
+
+## Constructor de la clase del clip en el original. Se llama cada vez que el clip empieza como una
+## instancia nueva, con sus hijos del primer fotograma ya colocados y antes de los scripts de ese
+## fotograma, que es el orden de Flash. Lo redefinen los clips cuya clase tenía comportamiento
+## propio ([FlashRolloutButton], [FlashSoundButton]…).
+func _flash_init() -> void:
+	pass
 
 
 func flash_set_transform(value: Transform2D) -> void:
@@ -261,6 +308,17 @@ func flash_set_color(mult: Color, add: Color) -> void:
 	refresh_color()
 	if not _grouped:
 		FlashGroup.refresh_subtree(self)
+
+
+## clip.alpha = valor desde el código: cambia solo la opacidad propia del clip, sin tocar el resto
+## de su color. La línea de tiempo del padre no la repone mientras el color de sus claves no cambie.
+func flash_set_alpha(alpha: float) -> void:
+	flash_set_color(Color(_own_mult.r, _own_mult.g, _own_mult.b, clampf(alpha, 0.0, 1.0)), _own_add)
+
+
+## Opacidad propia del clip (clip.alpha).
+func flash_get_alpha() -> float:
+	return _own_mult.a
 
 
 func flash_set_effect(effect: FlashEffectData) -> void:
@@ -480,7 +538,7 @@ func _run_scripts(frame: int) -> void:
 			FlashTimelineData.Command.GOTO_AND_PLAY:
 				target.goto_and_play(command[2])
 			FlashTimelineData.Command.DISPATCH:
-				target.flash_event.emit(command[2])
+				target.dispatch_event(command[2])
 			FlashTimelineData.Command.SET_VISIBLE:
 				target.visible = command[2]
 	_goto_depth -= 1

@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-ExtraBold.ttf" id="font_BarlowCondensed-ExtraBold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/map/map_1.png" id="page_1"]
+
+[sub_resource type="Resource" id="filter_78"]
+script = ExtResource("flash_filter_data")
+type = 4
+blur = Vector2(25.304688, 25.304688)
+angle = 1.5707855
+distance = 13.4453125
+inner = true
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray(0.6, 1, 0, 0.53333336, 0.49019608, 0.57254905, 0.3647059, 0.20392157, 0.45882353, 0.45882353, 0.45882353, 0)
+gradient_ratios = PackedFloat32Array(0, 0.40392157, 0.5019608)
+
+[sub_resource type="Resource" id="filter_78_1"]
+script = ExtResource("flash_filter_data")
+type = 2
+strength = 0.6171875
+angle = 1.5707855
+distance = 2.0
+inner = true
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_78_2"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 6.0
+color = Color(0.8, 1, 0, 0.49019608)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_78"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_78"), SubResource("filter_78_1"), SubResource("filter_78_2")])
+
+[sub_resource type="Resource" id="timeline_78"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape76"), NodePath("mapAreaShop")])
+slot_flags = PackedInt32Array(0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2)
+key_frame = PackedInt32Array(0, 0)
+key_instance = PackedInt32Array(1, 2)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 0.99438477, 0.1053772, -0.1053772, 0.99438477, -171.9, 164.3)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, 0)
+key_variant = PackedInt32Array(0, 0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_78")])
+
+[sub_resource type="LabelSettings" id="label_77"]
+line_spacing = -8.0
+font = ExtResource("font_BarlowCondensed-ExtraBold")
+font_size = 36
+font_color = Color(0, 0.2, 0, 1)
+
+[node name="textopelearapidacopy3" type="Node2D" unique_id=1530362906]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_78")
+
+[node name="d1_shape76" type="Sprite2D" parent="." unique_id=655933167]
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-159.9, 155.4)
+region_enabled = true
+region_rect = Rect2(2353, 2, 285, 87)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="mapAreaShop" type="Node2D" parent="." unique_id=500738894]
+position = Vector2(-171.9, 164.3)
+rotation = 0.105578214
+scale = Vector2(0.9999527, 0.9999527)
+script = ExtResource("flash_text")
+initial_text = "SHOP"
+text_key = &"mapAreaShop"
+
+[node name="Label" type="Label" parent="mapAreaShop" unique_id=560413952]
+auto_translate_mode = 2
+offset_top = -9.0
+offset_right = 311.9
+offset_bottom = 37.0
+text = "SHOP"
+label_settings = SubResource("label_77")
+horizontal_alignment = 1

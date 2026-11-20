@@ -103,3 +103,6 @@ reward_alien = ExtResource("aliens_tetramand")
 fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_0"), SubResource("fight_1"), SubResource("fight_2")])
 id = &"Tournament6"
 sort_order = 5
+art = Dictionary[StringName, String]({
+&"map_reward_card": "res://assets/sprites/ui/screens/mapreward/art/card/card_6.tscn"
+})

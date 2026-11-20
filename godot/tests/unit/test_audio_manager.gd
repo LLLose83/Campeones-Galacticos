@@ -114,6 +114,33 @@ func test_music_loops_with_its_volume() -> void:
 	AudioManager.stop_music()
 
 
+## Hito 6: la música del mapa sustituye a la del menú apagando esta poco a poco (Sfx.FadeSound).
+func test_fade_music_turns_the_music_down_and_forgets_it() -> void:
+	assert_true(AudioManager.play_music(&"MusicSplash"))
+	var music_player := AudioManager.get_node("MusicPlayer") as AudioStreamPlayer
+	var volume := music_player.volume_db
+	AudioManager.fade_music(0.1)
+	assert_eq(AudioManager.get_current_music(), &"", "ya no cuenta como la música actual")
+	assert_true(AudioManager.is_music_playing(), "sigue sonando mientras se apaga")
+	await wait_seconds(0.3)
+	assert_false(AudioManager.is_music_playing(), "apagada")
+	# Al pedirla otra vez empieza de nuevo, con su volumen.
+	assert_true(AudioManager.play_music(&"MusicSplash"))
+	assert_almost_eq(music_player.volume_db, volume, 0.01)
+	AudioManager.stop_music()
+
+
+## Hito 6: los botones paran su sonido de «por encima» antes de volver a ponerlo (Sfx.StopSound).
+func test_sfx_can_be_stopped_by_name() -> void:
+	assert_true(AudioManager.play_sfx(&"RollOverSnd"))
+	var player := _last_sfx_player()
+	AudioManager.stop_sfx(&"ClickSnd")
+	assert_true(player.playing, "parar otro sonido no lo para")
+	AudioManager.stop_sfx(&"RollOverSnd")
+	assert_false(player.playing)
+	assert_false(AudioManager.is_sfx_playing(&"RollOverSnd"))
+
+
 static func _sound_ids(directory: String) -> PackedStringArray:
 	var result: PackedStringArray = []
 	for entry: String in ResourceLoader.list_directory(directory):

@@ -23,6 +23,9 @@ var selector_ids: PackedInt32Array = []
 ## Clips de la clase ContenedorTextosDinamicos: sus textos del primer fotograma empiezan con el
 ## texto del juego cuya clave es su nombre ([member FlashText.text_key]).
 var text_containers: PackedInt32Array = []
+## Script de los clips cuya clase del original tiene comportamiento propio (id del clip → script
+## que extiende [FlashClip]; ver [member FlashConverter.class_scripts]).
+var clip_scripts: Dictionary[int, Script] = {}
 var fonts: FontCatalog = null
 var messages: PackedStringArray = []
 var written_files: PackedStringArray = []
@@ -111,7 +114,7 @@ func _build_clip(sprite_id: int, node_name: String) -> FlashClip:
 
 func _build_clip_result(result: FlashTimelineCompiler.Result, node_name: String) -> FlashClip:
 	var sprite_id := result.sprite_id
-	var clip := FlashClip.new()
+	var clip := _new_clip(sprite_id)
 	clip.name = node_name
 	var timeline := FlashTimelineData.new()
 	timeline.resource_scene_unique_id = _unique_id("timeline_%d" % sprite_id)
@@ -175,6 +178,17 @@ func _build_clip_result(result: FlashTimelineCompiler.Result, node_name: String)
 	for i: int in result.slots.size():
 		_apply_initial_state(nodes[i], result.slots[i])
 	return clip
+
+
+## Un FlashClip, o el nodo de la clase que porta la del clip en el original (botones…).
+func _new_clip(sprite_id: int) -> FlashClip:
+	var clip_script := clip_scripts.get(sprite_id) as GDScript
+	if clip_script != null:
+		var clip := clip_script.new() as FlashClip
+		if clip != null:
+			return clip
+		messages.append("El script %s no extiende FlashClip." % clip_script.resource_path)
+	return FlashClip.new()
 
 
 func _build_slot(slot: FlashTimelineCompiler.Slot) -> Node2D:
@@ -254,7 +268,25 @@ func _build_shape(character: int, slot: FlashTimelineCompiler.Slot) -> FlashShap
 		if not shape.variant_regions.is_empty():
 			shape.region_rect = shape.variant_regions[0]
 			shape.offset = shape.variant_offsets[0]
+	elif leaf.is_solid_rectangle:
+		_fit_exact_rectangle(shape, leaf)
 	return shape
+
+
+## Rectángulo de un solo color muy ampliado: usa un trozo del interior de su imagen, con las mismas
+## proporciones que la forma, estirado hasta sus límites exactos. Así los bordes quedan nítidos,
+## como en Flash, en vez de una franja medio transparente (el borde suavizado de la imagen,
+## ampliado).
+static func _fit_exact_rectangle(shape: FlashShape, leaf: FlashLeafAtlas.Leaf) -> void:
+	var exact := leaf.bounds.size * leaf.zoom
+	var inner := leaf.region.grow(-1.0)
+	if exact.x <= 0.0 or exact.y <= 0.0 or inner.size.x <= 0.0 or inner.size.y <= 0.0:
+		return
+	var fit := minf(minf(inner.size.x / exact.x, inner.size.y / exact.y), 1.0)
+	var size := exact * fit
+	shape.region_rect = Rect2(inner.get_center() - size / 2.0, size)
+	shape.offset = leaf.bounds.position * leaf.zoom * fit
+	shape.texture_scale = FlashTimelineCompiler.STAGE_SCALE / (leaf.zoom * fit)
 
 
 ## true si la máscara es una forma rectangular que nunca se gira ni se inclina: puede recortar con
@@ -367,6 +399,8 @@ func _assign_external_ids(path: String) -> void:
 	(FlashTimelineData as Script).set_id_for_path(path, "flash_timeline_data")
 	(FlashEffectData as Script).set_id_for_path(path, "flash_effect_data")
 	(FlashFilterData as Script).set_id_for_path(path, "flash_filter_data")
+	for clip_script: Script in clip_scripts.values():
+		clip_script.set_id_for_path(path, clip_script.resource_path.get_file().get_basename())
 	if atlas != null:
 		for page: int in atlas.page_textures.size():
 			atlas.page_textures[page].set_id_for_path(path, "page_%d" % page)

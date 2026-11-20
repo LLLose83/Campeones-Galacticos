@@ -1377,7 +1377,7 @@ func set_swaps_visibility(player: int, shown: bool, immediately: bool = false) -
 	if player == 1:
 		for number: int in range(1, SWAP_BUTTONS + 1):
 			var area := swaps.get_clip(StringName("alien%d" % number)).get_child_by_name(&"hitArea_mc")
-			FlashButton.attach(area).focus_mode = Control.FOCUS_ALL if shown else Control.FOCUS_NONE
+			FlashButton.attach(area).focusable = shown
 
 
 ## true si los botones de cambio del jugador están a la vista (o entrando).

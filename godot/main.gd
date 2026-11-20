@@ -1,10 +1,10 @@
 extends Control
 ## Escena de arranque del juego.
 ##
-## Hito 1: muestra la pantalla de prueba del encuadre. En el hito 6 arrancará el flujo real del
-## juego (pantalla de carga → menú principal).
+## Muestra en el encuadre ([StageFrame]) el flujo del juego ([GameFlow], hito 6): pantalla de carga,
+## menú principal, mapa… La pantalla de prueba del hito 1 sigue en res://ui/boot/boot_screen.tscn.
 
-const FIRST_SCREEN: PackedScene = preload("res://ui/boot/boot_screen.tscn")
+const FIRST_SCREEN: PackedScene = preload("res://ui/screens/game_flow.tscn")
 
 @onready var _stage_frame: StageFrame = $StageFrame
 

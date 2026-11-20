@@ -8,11 +8,15 @@ extends GutTest
 
 const ART_ROOT := "res://assets/sprites"
 const HUD_SCENE := "res://assets/sprites/ui/battlehud/hud_battle_asset.tscn"
-## Clips que se dibujan como grupo y cuyos grupos de dentro pierden los filtros mientras tanto. La
-## luz del escenario 2 tiene un desenfoque con resplandor y, un instante cada 6,5 s, chispas con su
-## propio resplandor: se ven con el de la luz.
+## Clips que se dibujan como grupo y cuyos grupos de dentro pierden los filtros mientras tanto:
+## - La luz del escenario 2 tiene un desenfoque con resplandor y, un instante cada 6,5 s, chispas con
+##   su propio resplandor: se ven con el de la luz.
+## - En la animación de la pantalla de carga, el contorno negro del alien (un resplandor) contiene una
+##   sombra con fusión «multiplicar», y un clip con «multiplicar» contiene otro con «capa». Se ven sin
+##   esas fusiones; comparado con JPEXS, la diferencia apenas se nota (hito 6).
 const KNOWN_SUPPRESSING: Dictionary[String, Array] = {
 	"res://assets/sprites/stages/background2/background_asset.tscn": [^"d44_clip55"],
+	"res://assets/sprites/ui/screens/game/preloader_asset.tscn": [^"d5_clip138/d1_clip137", ^"d5_clip138/d91_clip74/d17_clip34/d3_clip28"],
 }
 
 
@@ -41,7 +45,7 @@ func test_every_nested_group_in_the_converted_art_is_handled() -> void:
 	assert_eq(unhandled, PackedStringArray(), "clips con grupos dentro sin resolver")
 	assert_true("hud_battle_asset.tscn: ActionsButtons/attack_btn/textContainer" in spreading, "el texto del botón de ataque bloqueado reparte el gris (%s)" % [spreading])
 	assert_true("hud_battle_asset.tscn: ActionsButtons/defend_btn/textContainer" in spreading, "el texto del botón de defensa bloqueado reparte el gris")
-	assert_eq(suppressing.size(), 1, "la luz del escenario 2 (%s)" % [suppressing])
+	assert_eq(suppressing.size(), 3, "la luz del escenario 2 y la pantalla de carga (%s)" % [suppressing])
 
 
 func _collect(dir_path: String, out: Array[String]) -> void:

@@ -50,3 +50,6 @@ reward_item = ExtResource("items_heal_2")
 fights = Array[ExtResource("schema_tournament_fight_data")]([SubResource("fight_0"), SubResource("fight_1")])
 id = &"Tournament2"
 sort_order = 1
+art = Dictionary[StringName, String]({
+&"map_reward_card": "res://assets/sprites/ui/screens/mapreward/art/card/card_2.tscn"
+})

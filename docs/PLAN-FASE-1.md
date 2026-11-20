@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Estado | Aprobado por el director el 2026-10-24. Hito 5 entregado el 2026-11-03 (plan aprobado el 2026-11-02); falta comprobarlo en tu equipo |
+| Estado | Aprobado por el director el 2026-10-24. Hito 5 comprobado en tu equipo el 2026-11-15. Hito 6: plan aprobado por el director el 2026-11-15 (D-051 a D-054); parte 1 entregada el 2026-11-20, pendiente de comprobar en tu equipo |
 | Objetivo | El juego original completo en Godot, con el mismo contenido, números y sensación, exportado a `.exe` de Windows |
-| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-050) |
+| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-054) |
 
 ## Alcance
 
@@ -50,6 +50,24 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | D-025 (P-016) | Combate resuelto en la lógica, que produce eventos; la escena los reproduce con los tiempos del original |
 | D-026 (P-017) | Godot 4.7.2 (solo parches 4.7.x durante la fase) y GUT 9.7.1 (corregido: la 9.6.1 es para Godot 4.6) |
 
+## Hito 6 · plan aprobado (2026-11-15)
+
+**Qué añade:** el juego entero jugable: pantalla de carga, menú principal y aviso de partida nueva; mapa con sus ventanas de premios; tienda y compra, entrenamiento, reloj y cartas; selección de equipo, selección de torneo y cuadro; pantalla VS, victoria, derrota y confirmación de salida; tutorial. Con guardado automático (D-052) y las 6 insignias como logros locales (D-054).
+
+**Decisiones aprobadas con el plan:** D-051 (pantallas y flujo), D-052 (guardado automático), D-053 (cuadro del torneo en la lógica) y D-054 (logros locales).
+
+**Diferencias a propósito con el original:**
+- El botón «Código» queda desactivado hasta la Fase 3. En este build ningún código funciona (DISEÑO §11).
+- Teclado y mando en todas las pantallas, como en el HUD (D-048).
+- «Reintentar» una pelea rápida mantiene los mismos rivales, con una semilla nueva.
+
+| Parte | Qué incluye | Cómo lo pruebas |
+|---|---|---|
+| 1 · Entrada y mapa | Paso «Pantallas» de la herramienta de importación, que convierte las 22 SWF con su arte por contenido. Base de pantallas y botones, botón de sonido, transiciones y desenfoque. Pantalla de carga, menú principal, aviso de partida nueva, partida nueva y continuar con guardado automático. Mapa con nivel, oro, medallas y reloj, y ventanas de premios | Con F5 vas del menú al mapa. Cierras el juego, eliges «Continuar» y el mapa sale como lo dejaste |
+| 2 · Ventanas del mapa | Tienda, confirmación de compra, «no tienes oro», entrenamiento, selección de reloj y cartas | Compras, entrenas y cambias de reloj. Al continuar, todo sigue ahí |
+| 3 · Peleas | Selección de equipo, pelea rápida, pantalla VS, la pelea del hito 5, victoria y derrota con reintentar, HUD de la pelea con su ventana de salir y la pausa. Selección de torneo con requisitos y cuota, cuadro, peleas seguidas, final y premios | Peleas rápidas y un torneo completo, comparando los números con el vídeo |
+| 4 · Tutorial y cierre | Las 6 secciones del tutorial con Ben y sus voces, elección del primer alien, logros, versión 0.6.0 y una prueba automática que recorre el juego | Partida nueva y el recorrido del vídeo de pruebas hasta el Torneo 2 |
+
 ## Estado de los hitos
 
 | Hito | Versión | Estado |
@@ -58,6 +76,6 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | H2 · Datos | 0.2.0 | Comprobado el 2026-10-29 en tu equipo: versión 0.2.0, pasan las 112 pruebas y los datos se ven en el Inspector. Los `.tres` se entregaron ya generados por el importador (D-035) |
 | H3 · Reglas sin gráficos | 0.3.0 | Comprobado el 2026-10-30 en tu equipo: versión 0.3.0, sin errores en el depurador y el simulador da el mismo resultado que en el entorno de desarrollo |
 | H4 · Assets | 0.4.0 | Comprobado el 2026-11-02 en tu equipo: versión 0.4.0, pasan las 319 pruebas, el visor de animaciones y el tablero de sonidos funcionan, y fuentes elegidas (D-045). Las animaciones de los 11 aliens se comprobaron antes píxel a píxel contra los renders de JPEXS |
-| H5 · Combate jugable | 0.5.0 | Entregado el 2026-11-03; falta comprobarlo en tu equipo. Plan aprobado el 2026-11-02 (D-046, D-047). Se entregó en tres partes. 1) Conversor, visor y fondos: comprobada en tu equipo el 2026-11-02 (pasan las 341 pruebas y los 3 fondos van a 60 fps). 2) HUD (D-048): comprobada en tu equipo el 2026-11-03, tras arreglar los botones de acción y las fichas de los aliens en reserva. 3) Escena de combate y lanzador (D-049): entregada el 2026-11-03. El 2026-11-15 se arregló el botón de ataque bloqueado, que salía blanco (D-050) |
-| H6 · Pantallas y progreso | 0.6.0 | Pendiente |
+| H5 · Combate jugable | 0.5.0 | Comprobado el 2026-11-15 en tu equipo: peleas completas en el lanzador y el botón de ataque bloqueado se ve bien. Plan aprobado el 2026-11-02 (D-046, D-047). Se entregó en tres partes. 1) Conversor, visor y fondos: comprobada en tu equipo el 2026-11-02 (pasan las 341 pruebas y los 3 fondos van a 60 fps). 2) HUD (D-048): comprobada en tu equipo el 2026-11-03, tras arreglar los botones de acción y las fichas de los aliens en reserva. 3) Escena de combate y lanzador (D-049): entregada el 2026-11-03; el 2026-11-15 se arregló el botón de ataque bloqueado, que salía blanco (D-050), y se comprobó en tu equipo |
+| H6 · Pantallas y progreso | 0.6.0 | En curso. Plan aprobado el 2026-11-15 (D-051 a D-054), en cuatro partes (arriba). 1) Entrada y mapa: entregada el 2026-11-20, pendiente de comprobar en tu equipo |
 | H7 · Paridad y .exe | 1.0.0 | Pendiente |

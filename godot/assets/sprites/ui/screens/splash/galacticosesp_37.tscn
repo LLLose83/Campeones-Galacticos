@@ -1,0 +1,225 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/splash/splash_0.png" id="page_0"]
+
+[sub_resource type="Resource" id="timeline_24"]
+script = ExtResource("flash_timeline_data")
+frame_count = 13
+scripts = Dictionary[int, PackedStringArray]({
+12: PackedStringArray("stop")
+})
+slot_paths = Array[NodePath]([NodePath("d1_shape14"), NodePath("d1_shape17"), NodePath("d1_shape18"), NodePath("d1_shape19"), NodePath("d1_shape20"), NodePath("d1_shape21"), NodePath("d1_shape22"), NodePath("d1_shape23"), NodePath("d1_shape14/MaskContent/d2_shape16"), NodePath("d1_shape17/MaskContent/d2_shape16_2"), NodePath("d1_shape18/MaskContent/d2_shape16_3"), NodePath("d1_shape19/MaskContent/d2_shape16_4"), NodePath("d1_shape20/MaskContent/d2_shape16_5"), NodePath("d1_shape21/MaskContent/d2_shape16_6"), NodePath("d1_shape22/MaskContent/d2_shape16_7"), NodePath("d1_shape23/MaskContent/d2_shape16_8")])
+slot_flags = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+slot_key_start = PackedInt32Array(0, 2, 4, 6, 8, 10, 12, 14, 15, 17, 19, 21, 23, 25, 27, 29, 30)
+key_frame = PackedInt32Array(0, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12, 0, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 12, 12)
+key_instance = PackedInt32Array(1, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 238, 21)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="galacticosesp_37" type="Node2D" unique_id=1459706525]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_24")
+
+[node name="d1_shape14" type="Sprite2D" parent="." unique_id=1486014649]
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-37, -53.8)
+region_enabled = true
+region_rect = Rect2(581, 3548, 577, 154)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape14" unique_id=384448562]
+
+[node name="d2_shape16" type="Sprite2D" parent="d1_shape14/MaskContent" unique_id=127775246]
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d1_shape17" type="Sprite2D" parent="." unique_id=1486014652]
+visible = false
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-37, -54.8)
+region_enabled = true
+region_rect = Rect2(2, 3548, 577, 155)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape17" unique_id=84366517]
+
+[node name="d2_shape16_2" type="Sprite2D" parent="d1_shape17/MaskContent" unique_id=1933218658]
+visible = false
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d1_shape18" type="Sprite2D" parent="." unique_id=1486014653]
+visible = false
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-67.5, -56)
+region_enabled = true
+region_rect = Rect2(2455, 3389, 608, 156)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape18" unique_id=1415994934]
+
+[node name="d2_shape16_3" type="Sprite2D" parent="d1_shape18/MaskContent" unique_id=576538244]
+visible = false
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d1_shape19" type="Sprite2D" parent="." unique_id=1486014654]
+visible = false
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-67.5, -56)
+region_enabled = true
+region_rect = Rect2(2, 3389, 609, 157)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape19" unique_id=600139703]
+
+[node name="d2_shape16_4" type="Sprite2D" parent="d1_shape19/MaskContent" unique_id=1367341478]
+visible = false
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d1_shape20" type="Sprite2D" parent="." unique_id=1486014678]
+visible = false
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-67.5, -56)
+region_enabled = true
+region_rect = Rect2(613, 3389, 611, 157)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape20" unique_id=346966991]
+
+[node name="d2_shape16_5" type="Sprite2D" parent="d1_shape20/MaskContent" unique_id=1019266239]
+visible = false
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d1_shape21" type="Sprite2D" parent="." unique_id=1486014679]
+visible = false
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-67.5, -56)
+region_enabled = true
+region_rect = Rect2(1226, 3389, 611, 157)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape21" unique_id=1678595408]
+
+[node name="d2_shape16_6" type="Sprite2D" parent="d1_shape21/MaskContent" unique_id=1810069473]
+visible = false
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d1_shape22" type="Sprite2D" parent="." unique_id=1486014680]
+visible = false
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-67.5, -56)
+region_enabled = true
+region_rect = Rect2(1839, 3389, 614, 157)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape22" unique_id=862740177]
+
+[node name="d2_shape16_7" type="Sprite2D" parent="d1_shape22/MaskContent" unique_id=453389059]
+visible = false
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d1_shape23" type="Sprite2D" parent="." unique_id=1486014681]
+visible = false
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-67.5, -56.9)
+region_enabled = true
+region_rect = Rect2(2365, 3180, 614, 158)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape23" unique_id=46884946]
+
+[node name="d2_shape16_8" type="Sprite2D" parent="d1_shape23/MaskContent" unique_id=1244192293]
+visible = false
+position = Vector2(238, 21)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-339, -112)
+region_enabled = true
+region_rect = Rect2(2165, 2670, 678, 224)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

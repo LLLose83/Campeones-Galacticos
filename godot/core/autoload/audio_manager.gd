@@ -24,8 +24,12 @@ const SFX_VOICES: int = 8
 
 var _music_player: AudioStreamPlayer
 var _sfx_players: Array[AudioStreamPlayer] = []
+## Sonido que reproduce (o reprodujo por última vez) cada reproductor de efectos.
+var _sfx_ids: Array[StringName] = []
 var _next_sfx_player: int = 0
 var _current_music: StringName = &""
+## Apagado gradual de la música en curso ([method fade_music]), o null.
+var _music_fade: Tween = null
 ## Sonidos ya cargados, por ruta.
 var _streams: Dictionary[String, AudioStream] = {}
 ## Sonidos que no se encontraron, para avisar una sola vez de cada uno.
@@ -47,20 +51,41 @@ func _ready() -> void:
 		player.bus = SFX_BUS
 		add_child(player)
 		_sfx_players.append(player)
+		_sfx_ids.append(&"")
 
 
 ## Reproduce un efecto de sonido. Con [param volume] negativo usa el volumen configurado para ese
-## sonido. Devuelve false si no existe.
-func play_sfx(sound_id: StringName, volume: float = -1.0) -> bool:
+## sonido. Con [param restart] a false no hace nada si ese sonido ya está sonando (PlaySound con
+## restart = false en el original: las barras que suben). Devuelve false si no existe.
+func play_sfx(sound_id: StringName, volume: float = -1.0, restart: bool = true) -> bool:
 	var stream := _find_stream(SFX_DIR, sound_id)
 	if stream == null:
 		return false
-	var player := _sfx_players[_next_sfx_player]
+	if not restart and is_sfx_playing(sound_id):
+		return true
+	var index := _next_sfx_player
 	_next_sfx_player = (_next_sfx_player + 1) % _sfx_players.size()
+	var player := _sfx_players[index]
+	_sfx_ids[index] = sound_id
 	player.stream = stream
 	player.volume_db = _to_db(_final_volume(sound_id, volume))
 	player.play()
 	return true
+
+
+## Para un efecto de sonido si está sonando (Sfx.StopSound).
+func stop_sfx(sound_id: StringName) -> void:
+	for index: int in _sfx_players.size():
+		if _sfx_ids[index] == sound_id and _sfx_players[index].playing:
+			_sfx_players[index].stop()
+
+
+## true si ese efecto de sonido está sonando (Sfx.IsPlaying).
+func is_sfx_playing(sound_id: StringName) -> bool:
+	for index: int in _sfx_players.size():
+		if _sfx_ids[index] == sound_id and _sfx_players[index].playing:
+			return true
+	return false
 
 
 ## Para todos los efectos de sonido (la música sigue). Sirve al salir de una pantalla y en las
@@ -91,6 +116,7 @@ func play_music(music_id: StringName) -> bool:
 	var stream := _find_stream(MUSIC_DIR, music_id)
 	if stream == null:
 		return false
+	_cancel_music_fade()
 	_current_music = music_id
 	_set_loop(stream)
 	_music_player.stream = stream
@@ -100,8 +126,29 @@ func play_music(music_id: StringName) -> bool:
 
 
 func stop_music() -> void:
+	_cancel_music_fade()
 	_current_music = &""
 	_music_player.stop()
+
+
+## Apaga poco a poco la música en curso, en [param seconds] segundos (Sfx.FadeSound con la música
+## actual). Desde este momento ya no cuenta como la música actual, igual que en el original: si se
+## vuelve a pedir, empieza de nuevo.
+func fade_music(seconds: float = 1.0) -> void:
+	_current_music = &""
+	if not _music_player.playing or _music_fade != null:
+		return
+	if seconds <= 0.0:
+		_music_player.stop()
+		return
+	_music_fade = create_tween()
+	_music_fade.tween_method(_set_music_volume, db_to_linear(_music_player.volume_db), 0.0, seconds)
+	_music_fade.finished.connect(_on_music_fade_finished)
+
+
+## true si suena alguna música (también mientras se apaga).
+func is_music_playing() -> bool:
+	return _music_player.playing
 
 
 ## Nombre de la música actual (vacío si no suena ninguna).
@@ -131,6 +178,21 @@ func _final_volume(sound_id: StringName, volume: float) -> float:
 	var base := volume if volume >= 0.0 else get_configured_volume(sound_id)
 	var config := _config()
 	return base * (config.master_volume if config != null else 1.0)
+
+
+func _set_music_volume(linear: float) -> void:
+	_music_player.volume_db = _to_db(linear)
+
+
+func _on_music_fade_finished() -> void:
+	_music_fade = null
+	_music_player.stop()
+
+
+func _cancel_music_fade() -> void:
+	if _music_fade != null:
+		_music_fade.kill()
+		_music_fade = null
 
 
 static func _to_db(linear: float) -> float:
@@ -169,7 +231,7 @@ func _find_stream(directory: String, sound_id: StringName) -> AudioStream:
 
 ## La música se repite al terminar (para los formatos sin bucle propio, como WAV).
 func _on_music_finished() -> void:
-	if _current_music != &"":
+	if _current_music != &"" or _music_fade != null:
 		_music_player.play()
 
 

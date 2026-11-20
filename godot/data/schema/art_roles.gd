@@ -6,6 +6,8 @@ extends RefCounted
 
 #region Alien (AlienData)
 
+## Cara en la ventana de premio del mapa (alien nuevo).
+const MAP_REWARD_FACE: StringName = &"map_reward_face"
 ## Retrato junto a las barras de PV y MP del HUD de combate.
 const HUD_AVATAR: StringName = &"hud_avatar"
 ## Cara en el menú de aliens del HUD (cambio de alien y objetos con objetivo).
@@ -31,6 +33,8 @@ static func hud_defense_icon(slot: int) -> StringName:
 
 #region Objeto (ItemData) y efecto (EffectData)
 
+## Icono del objeto en la ventana de premio del mapa.
+const MAP_REWARD_ITEM: StringName = &"map_reward_item"
 ## Icono del objeto (menú de objetos) o del estado (iconos de efectos bajo las barras).
 const HUD_ICON: StringName = &"hud_icon"
 ## Animación del efecto sobre el alien.
@@ -42,5 +46,14 @@ const HUD_FX: StringName = &"hud_fx"
 
 ## Reloj en la muñeca del marcador de turno.
 const HUD_MARKER: StringName = &"hud_marker"
+## Reloj del mapa (abajo a la izquierda).
+const MAP_WATCH: StringName = &"map_watch"
+
+#endregion
+
+#region Torneo (TournamentData)
+
+## Carta de héroe del torneo en la ventana de premio del mapa.
+const MAP_REWARD_CARD: StringName = &"map_reward_card"
 
 #endregion
