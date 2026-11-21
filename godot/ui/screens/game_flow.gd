@@ -217,14 +217,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 ## Da premios de ejemplo (XP para subir un nivel, oro, la primera carta, un alien y un objeto que
-## falten) y los entrega en el mapa, como al volver de una pelea. Solo funciona con el mapa abierto
-## y sin ventanas encima. Sirve para probar el mapa antes de que existan las peleas.
+## falten) y los entrega en el mapa, como al volver de una pelea. Solo funciona con el mapa abierto y
+## sin ventanas encima, también justo después de cerrar una ([method MapScreen.is_open]). Sirve
+## para probar el mapa antes de que existan las peleas.
 func debug_grant_rewards() -> bool:
 	var profile := GameState.profile
 	if profile == null or not factory.is_created(&"Map"):
 		return false
 	var map_screen := factory.map
-	if factory.get_top_screen() != map_screen or not map_screen.is_completely_faded_in():
+	if factory.get_top_screen() != map_screen or not map_screen.is_open():
 		return false
 	var pending := profile.pending_rewards
 	var formulas := AlienRegistry.formulas

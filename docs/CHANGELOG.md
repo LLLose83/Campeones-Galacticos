@@ -7,7 +7,24 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 Se entrega en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15). La versión sube a 0.6.0 con la cuarta.
 
 1. Entrada y mapa. Entregada el 2026-11-20 y comprobada en tu equipo el mismo día: pasan las 425 pruebas, y «Continuar» y el aviso de partida nueva funcionan. La tecla de premios de prueba pasó de F9 a R (abajo), comprobado en tu equipo el mismo día.
-2. Ventanas del mapa. Entregada el 2026-11-20.
+2. Ventanas del mapa. Entregada el 2026-11-20 y probada en tu equipo el mismo día: pasan las 451 pruebas, y comprar y entrenar funcionan. La tecla de premios de prueba dejaba de responder después de abrir una ventana del mapa; arreglada el mismo día (abajo), pendiente de comprobar en tu equipo.
+
+### Arreglo de la segunda entrega
+
+Lo que viste en tu equipo: al pulsar R en el mapa no llegaban los premios, aunque se podía comprar y entrenar.
+
+#### Corregido
+- La tecla R vuelve a dar premios después de cerrar la tienda, el entrenamiento, el reloj o las cartas.
+  - Al cerrarse una ventana, el mapa reproduce su animación PopUpOUT y se para al final de ella, no en FadedIn. La tecla solo aceptaba el mapa en FadedIn, así que, después de abrir cualquier ventana, no hacía nada y no avisaba de nada.
+  - Ahora vale el mapa en FadedIn o en PopUpOUT, también mientras se recoloca (`MapScreen.is_open`). Solo afectaba a esta tecla de prueba: nada más del juego usa esa comprobación.
+
+#### Añadido
+- Prueba nueva en `test_map_windows.gd`: R da premios después de cerrar cada una de las cuatro ventanas, y no con una abierta. Sin el arreglo, falla.
+
+#### Comprobado antes de entregar
+- Con la tecla pulsada de verdad (por el viewport): da los 5 premios con el mapa recién abierto, otra vez después de cobrarlos y después de cerrar cada ventana.
+- Pasan las 452 pruebas con el renderizador (451 + 1 nueva). En modo headless pasan 445 y se saltan los 2 archivos que necesitan el renderizador.
+- Los 225 scripts del proyecto cargan sin errores ni avisos.
 
 ### Segunda entrega · Ventanas del mapa
 

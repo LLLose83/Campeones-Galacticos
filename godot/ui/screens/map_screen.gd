@@ -71,6 +71,16 @@ func pop_up_close() -> void:
 		add_clip_listener(watch_clip, EVENT_OMNITRIX_TURN_ON, _on_omnitrix_turn_on)
 
 
+## El mapa está abierto: terminó de entrar (se para en FadedIn) o se cerró la ventana que tenía
+## encima (PopUpOUT, también mientras se recoloca; al acabar se para ahí, no vuelve a FadedIn).
+## No lo está mientras entra o sale, ni con una ventana encima (PopUpIN).
+func is_open() -> bool:
+	if not view.visible:
+		return false
+	var label := view.get_current_label()
+	return label == LABEL_FADED_IN or label == LABEL_POP_UP_OUT
+
+
 func hide() -> void:
 	_remove_listeners_from_buttons()
 	super()

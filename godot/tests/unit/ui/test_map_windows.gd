@@ -595,3 +595,51 @@ func test_cards_show_the_won_ones_and_lock_the_rest() -> void:
 	assert_eq(_flow.factory.get_top_screen(), _flow.factory.map)
 
 #endregion
+
+
+#region Tecla de premios de prueba
+
+## La tecla R sigue dando premios después de cerrar cualquier ventana del mapa, también mientras el
+## mapa se recoloca. Al cerrarse una ventana, el mapa reproduce PopUpOUT y se para al final, no en
+## FadedIn (encontrado en el equipo del director el 2026-11-20: R no hacía nada tras abrir la
+## tienda o el entrenamiento).
+func test_debug_rewards_work_after_closing_each_window() -> void:
+	var profile := _start(100)
+	var map := _flow.factory.map
+	var windows: Array[ScreenWidget] = [
+		_flow.factory.shop, _flow.factory.alien_training, _flow.factory.watch_selection, _flow.factory.cards_screen,
+	]
+	var openers: Array[Callable] = [
+		func() -> void: _press(map, "shop_btn"),
+		func() -> void: _press(map, "aliens_btn"),
+		func() -> void: map.call("_on_watch_click"),
+		func() -> void: map.call("_on_medals_click"),
+	]
+	for index: int in windows.size():
+		var widget := windows[index]
+		_open(widget, openers[index])
+		assert_false(_flow.debug_grant_rewards(), "con %s encima no da premios" % widget.name)
+		_close(widget, "close_btn")
+		assert_eq(map.view.get_current_label(), MapScreen.LABEL_POP_UP_OUT, "el mapa vuelve con PopUpOUT")
+		assert_true(map.is_open(), "el mapa cuenta como abierto tras cerrar %s" % widget.name)
+		var gold := profile.gold
+		assert_true(_flow.debug_grant_rewards(), "R da premios tras cerrar %s" % widget.name)
+		_collect_rewards()
+		assert_eq(profile.gold, gold + GameFlow.DEBUG_REWARD_GOLD, "oro cobrado tras cerrar %s" % widget.name)
+		assert_true(profile.pending_rewards.is_empty())
+		assert_eq(_flow.factory.get_top_screen(), map)
+
+
+## Acepta una tras otra las ventanas de premio y espera a que el último llegue a su sitio. Entre un
+## premio y el siguiente la ventana no llega a ocultarse: se cierra y vuelve a entrar en el mismo paso.
+func _collect_rewards() -> void:
+	var reward := _flow.factory.map_reward
+	for index: int in 10:
+		_advance_until(func() -> bool: return reward.is_completely_faded_in() or not reward.view.visible, "ventana de premio")
+		if not reward.view.visible:
+			break
+		_press(reward, "accept_btn")
+		_advance(1)
+	_advance(90)
+
+#endregion
