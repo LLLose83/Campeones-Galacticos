@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/teamselectionscreen/teamselectionscreen_0.png" id="page_0"]
+
+[sub_resource type="Resource" id="timeline_1057"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape1037"), NodePath("d1_shape1037/MaskContent/d2_clip1042")])
+slot_flags = PackedInt32Array(1, 0)
+slot_key_start = PackedInt32Array(0, 1, 2)
+key_frame = PackedInt32Array(0, 0)
+key_instance = PackedInt32Array(3, 6)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, -60.5, -39.5)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1)
+key_variant = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="timeline_1042"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape1036")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1)
+key_variant = PackedInt32Array(0)
+
+[node name="Appoplexian" type="Node2D" unique_id=900312777]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_1057")
+
+[node name="d1_shape1037" type="Sprite2D" parent="." unique_id=1368951445]
+clip_children = 1
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(-124.9, -38.5)
+region_enabled = true
+region_rect = Rect2(2624, 3289, 317, 108)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+is_mask = true
+
+[node name="MaskContent" type="Node2D" parent="d1_shape1037" unique_id=1900669774]
+
+[node name="d2_clip1042" type="Node2D" parent="d1_shape1037/MaskContent" unique_id=9802465]
+position = Vector2(-60.5, -39.5)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_1042")
+timeline_child = true
+
+[node name="d1_shape1036" type="Sprite2D" parent="d1_shape1037/MaskContent/d2_clip1042" unique_id=2099946655]
+texture = ExtResource("page_0")
+centered = false
+region_enabled = true
+region_rect = Rect2(3104, 3168, 232, 112)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

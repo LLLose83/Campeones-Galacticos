@@ -249,6 +249,25 @@ func test_colors_combine_from_the_leaf_to_the_first_group() -> void:
 	assert_eq(inner.modulate, Color.WHITE, "no se usa el modulate heredado de Godot")
 
 
+## Lo que recorta una máscara cuelga de la forma; también sigue el color de los clips de encima
+## (las caras pequeñas de la pantalla VS se ponían con la pantalla aún transparente y no se veían).
+func test_masked_content_follows_the_color_of_its_clips() -> void:
+	var root := _clip("Root", null, false)
+	var mask := _shape("mask")
+	mask.is_mask = true
+	var content := Node2D.new()
+	content.name = "MaskContent"
+	mask.add_child(content)
+	var masked := _shape("masked")
+	content.add_child(masked)
+	root.add_child(mask)
+	_start(root)
+	root.flash_set_color(Color(1, 1, 1, 0), Color(0, 0, 0, 0))
+	assert_almost_eq(masked.self_modulate.a, 0.0, 0.001, "transparente con su clip")
+	root.flash_set_color(Color.WHITE, Color(0, 0, 0, 0))
+	assert_almost_eq(masked.self_modulate.a, 1.0, 0.001, "y se ve cuando el clip aparece")
+
+
 func test_blend_of_a_single_shape_clip_goes_to_the_shape() -> void:
 	var effect := FlashEffectData.new()
 	effect.blend = FlashEffectData.Blend.MULTIPLY

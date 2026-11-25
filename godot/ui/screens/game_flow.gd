@@ -1,18 +1,30 @@
 class_name GameFlow
 extends Node2D
 ## Flujo del juego: porta MainApp del original (arranque, eventos entre pantallas y transiciones)
-## y la parte de GameManager que crea y continúa la partida (hito 6, D-051).
+## y la parte de GameManager que crea y continúa la partida y lleva las peleas (hito 6, D-051).
 ##
 ## Es la pantalla que muestra la escena principal ([StageFrame]) y dura toda la sesión. Contiene
 ## las capas del original (LayerFactory), de abajo arriba: la pelea, su HUD, las pantallas
 ## ([ScreenFactory]), el tutorial y la pantalla de carga.
 ##
 ## Las pantallas avisan de lo que pasa con [method on_game_event] y los mismos nombres de evento
-## que el original («NewGameClicked», «ContinueClicked»…), y este nodo decide a dónde se va.
+## que el original («NewGameClicked», «TeamForQuickBattleSelected», «BattleWon»…), y este nodo
+## decide a dónde se va.
 ##
 ## Hito 6: el arranque, el menú, la partida nueva, continuar y el mapa (parte 1); las ventanas del
-## mapa (parte 2) se abren entre ellas, sin eventos. Las peleas, los torneos y la salida (partes 3 y
-## 4) añaden sus eventos aquí.
+## mapa, que se abren entre ellas, sin eventos (parte 2); las peleas rápidas y los torneos, con la
+## pantalla VS, la pausa para salir, la victoria y la derrota (parte 3). El tutorial llega en la
+## parte 4.
+##
+## Peleas (GameManager): la pelea en curso es un [BattleGame] (lógica) y se muestra en una
+## [BattleScreen] en la capa de la pelea. Mientras la pantalla VS tapa el juego se cargan sus
+## recursos ([ResourceBatch]) y se prepara; al destaparla, empieza. En pausa (la ventana de salir,
+## la victoria o la derrota encima) la pantalla de combate no se procesa: la pelea, sus animaciones y
+## sus esperas se quedan quietas.
+##
+## Guardado automático (D-052): al terminar una pelea (lo gastado y lo ganado), al cobrar la cuota
+## de un torneo, al sumar los premios de un torneo ganado y al volver al mapa, también si se
+## abandona.
 
 ## Una pantalla avisó de un evento (para las pruebas y la depuración).
 signal game_event(event_name: StringName)
@@ -33,6 +45,17 @@ const DEBUG_REWARD_GOLD: int = 250
 var factory: ScreenFactory = null
 ## Tutorial (TutorialManager.Instance).
 var tutorial: TutorialManager = TutorialManager.new()
+## HUD de la pelea: salir, sonido y pausa (HUDManager.Instance).
+var hud_manager: HudManager = null
+## Pelea rápida o torneo en curso (GameManager.battleGame); null en el mapa.
+var battle_game: BattleGame = null
+## Pantalla de la pelea en curso (GameManager.battle); null si no hay.
+var battle_screen: BattleScreen = null
+## Equipo elegido en la selección de equipo (Player.AliensChosen).
+var aliens_chosen: Array[StringName] = []
+## Para pruebas y demostraciones: crea quien decide por el jugador 1 en cada pelea (sin argumentos,
+## devuelve un [InputProvider]). Vacío: el jugador juega con el HUD.
+var player_1_provider_factory: Callable = Callable()
 
 var _battle_layer: Node2D = null
 var _hud_layer: Node2D = null
@@ -45,16 +68,25 @@ var _initialized: bool = false
 var _on_transition_fade_in_over: Callable = Callable()
 var _on_transition_fade_out_begin: Callable = Callable()
 var _on_transition_fade_out_over: Callable = Callable()
+## Recursos de la pelea en curso: se conservan hasta volver al mapa (así reintentar no carga nada).
+var _battle_batch: ResourceBatch = null
+## Pantalla VS que espera la carga (_preloaderTransition).
+var _preloader_transition: LevelLoadingTransitionScreen = null
+## Resultado de la última pelea terminada.
+var _last_result: BattleResult = null
+## La pelea está en pausa (GameManager.paused).
+var _paused: bool = true
 
 
 func _init() -> void:
-	# Capas de LayerFactory (BACKGROUND … FOREGROUND son la pelea, parte 3).
+	# Capas de LayerFactory (BACKGROUND … FOREGROUND son la pelea).
 	_battle_layer = _add_layer("BattleLayer")
 	_hud_layer = _add_layer("HudLayer")
 	factory = ScreenFactory.new()
 	add_child(factory)
 	_tutorial_layer = _add_layer("TutorialLayer")
 	_preloader_layer = _add_layer("PreloaderLayer")
+	set_process(false)
 
 
 func _ready() -> void:
@@ -78,7 +110,9 @@ func start_preloader() -> void:
 	_preloader = PreloaderScreen.new()
 	add_child(_preloader)
 	_preloader.load_complete.connect(_on_cache_complete, CONNECT_ONE_SHOT)
-	_preloader.start(_preloader_layer, ScreenFactory.get_scene_paths())
+	var paths := ScreenFactory.get_scene_paths()
+	paths.append(HudManager.SCENE)
+	_preloader.start(_preloader_layer, paths)
 
 
 func _on_cache_complete() -> void:
@@ -88,13 +122,16 @@ func _on_cache_complete() -> void:
 	_preloader.fade_out()
 
 
-## Prepara el juego (Initialize): capas, fábrica de pantallas y tutorial. Lo llama la pantalla de
-## carga al terminar; las pruebas pueden llamarlo directamente.
+## Prepara el juego (Initialize): capas, fábrica de pantallas, HUD de la pelea y tutorial. Lo llama
+## la pantalla de carga al terminar; las pruebas pueden llamarlo directamente.
 func initialize() -> void:
 	if _initialized:
 		return
 	_initialized = true
 	factory.initialize(self)
+	hud_manager = HudManager.new()
+	add_child(hud_manager)
+	hud_manager.initialize(self, _hud_layer)
 
 
 func _on_preloader_animation_end() -> void:
@@ -148,6 +185,43 @@ func on_game_event(event_name: StringName) -> void:
 		&"ContinueClicked":
 			if create_continue_player():
 				play_transition(factory.simple_transition, factory.main_menu.hide, factory.map.fade_in)
+		&"BackToMapFromPreloader":
+			_battle_load_canceled()
+		&"TeamForQuickBattleSelected":
+			if create_quick_battle():
+				load_prepare_and_start_battle()
+		&"TeamForTournamentSelected":
+			if create_tournament():
+				play_transition(factory.simple_transition, factory.fixture.show_faded_in, _hide_all_for_fixture)
+		&"FixturePlayClicked":
+			load_prepare_and_start_battle()
+		&"StartNextTournamentBattle":
+			factory.game_won.hide()
+			play_transition(factory.simple_transition, factory.fixture.show_faded_in)
+		&"BattleWon":
+			toggle_pause(true)
+			_apply_battle_win()
+			factory.game_won.fade_in()
+		&"TournamentFinished":
+			play_transition(factory.simple_transition, factory.game_won.hide, factory.fixture.show_faded_in)
+		&"GoBackToMapFromBattle":
+			play_transition(factory.simple_transition, _go_back_to_map)
+		&"BattleLost":
+			toggle_pause(true)
+			if battle_game != null:
+				battle_game.record_loss()
+			factory.game_lost.fade_in()
+		&"BattleLostPlayClicked":
+			play_transition(factory.simple_transition, _restart_battle)
+		&"OnExitBtnClick":
+			toggle_pause(true, true)
+			factory.exit.fade_in()
+		&"ExitNoBtnClick":
+			factory.exit.fade_out()
+			toggle_pause(false)
+		&"ExitYesBtnClick":
+			factory.exit.fade_out()
+			play_transition(factory.simple_transition, _go_back_to_map)
 		&"SimpleTransitionFadeInOver", &"LevelLoadingTransitionFadeInOver", &"PostLevelTransitionFadeInOver":
 			_transition_fade_in_over()
 		&"SimpleTransitionFadeOutBegin", &"LevelLoadingTransitionFadeOutBegin", &"PostLevelTransitionFadeOutBegin":
@@ -156,24 +230,28 @@ func on_game_event(event_name: StringName) -> void:
 			_transition_fade_out_over()
 
 
-# Como el original: primero se llama a la función guardada y después se olvida.
+# La función guardada se olvida antes de llamarla (el original la olvidaba después): así, si la
+# función empieza otra transición, la de la nueva no se pierde.
 
 func _transition_fade_in_over() -> void:
-	if _on_transition_fade_in_over.is_valid():
-		_on_transition_fade_in_over.call()
+	var callback := _on_transition_fade_in_over
 	_on_transition_fade_in_over = Callable()
+	if callback.is_valid():
+		callback.call()
 
 
 func _transition_fade_out_begin() -> void:
-	if _on_transition_fade_out_begin.is_valid():
-		_on_transition_fade_out_begin.call()
+	var callback := _on_transition_fade_out_begin
 	_on_transition_fade_out_begin = Callable()
+	if callback.is_valid():
+		callback.call()
 
 
 func _transition_fade_out_over() -> void:
-	if _on_transition_fade_out_over.is_valid():
-		_on_transition_fade_out_over.call()
+	var callback := _on_transition_fade_out_over
 	_on_transition_fade_out_over = Callable()
+	if callback.is_valid():
+		callback.call()
 
 #endregion
 
@@ -196,11 +274,283 @@ func create_continue_player() -> bool:
 #endregion
 
 
+#region Peleas (GameManager y MainApp)
+
+## Pelea rápida con el equipo elegido (GameManager.CreateQuickBattle). Devuelve false si el equipo
+## no vale.
+func create_quick_battle() -> bool:
+	var profile := GameState.profile
+	if profile == null:
+		return false
+	var check := QuickBattle.check_team(profile, aliens_chosen, tutorial.is_active())
+	if check != QuickBattle.TeamResult.OK:
+		GameLog.warning("GameFlow: equipo de pelea rápida no válido (%s): %s." % [aliens_chosen, QuickBattle.TeamResult.find_key(check)])
+		return false
+	destroy_current_battle_game()
+	battle_game = BattleGame.create_quick_battle(aliens_chosen)
+	return true
+
+
+## Torneo con el equipo elegido (GameManager.CreateTournament): sortea sus rivales y su cuadro, y
+## se lo pasa al cuadro. Devuelve false si el equipo no vale.
+func create_tournament() -> bool:
+	var profile := GameState.profile
+	var tournament := factory.team_selection.tournament
+	if profile == null or tournament == null:
+		return false
+	var check := TournamentRules.check_team(profile, tournament, aliens_chosen)
+	if check != TournamentRules.TeamResult.OK:
+		GameLog.warning("GameFlow: equipo no válido para %s (%s): %s." % [tournament.id, aliens_chosen, TournamentRules.TeamResult.find_key(check)])
+		return false
+	destroy_current_battle_game()
+	battle_game = BattleGame.create_tournament(profile, tournament, aliens_chosen, GameState.rng, AlienRegistry.formulas)
+	factory.fixture.tournament_created(battle_game)
+	return true
+
+
+## Prepara la pelea que toca, abre la pantalla VS y carga lo que necesita
+## (LoadPrepareAndStartBattle). Con la pantalla tapada se ocultan el mapa y las ventanas; al
+## destaparla empieza la pelea.
+func load_prepare_and_start_battle() -> void:
+	if battle_game == null or GameState.profile == null:
+		return
+	battle_game.prepare_battle(GameState.profile, GameState.rng, AlienRegistry.formulas)
+	_preloader_transition = factory.level_loading_transition
+	if _battle_batch == null:
+		_battle_batch = ResourceBatch.new()
+	_battle_batch.start(battle_resource_paths(battle_game.current_setup))
+	_preloader_transition.batch = _battle_batch
+	_preloader_transition.prepare_to_load_level()
+	play_transition(_preloader_transition, _hide_all_for_battle, Callable(), start_current_battle)
+	set_process(true)
+
+
+func _process(_delta: float) -> void:
+	if _battle_batch == null or _battle_batch.is_canceled():
+		set_process(false)
+		return
+	if _battle_batch.poll():
+		set_process(false)
+		_on_level_loaded()
+
+
+## Terminó la carga (OnLevelLoaded): se prepara la pelea y aparece «Participar».
+func _on_level_loaded() -> void:
+	prepare_battle()
+	if _preloader_transition != null:
+		_preloader_transition.load_complete()
+
+
+## Lo que carga la pantalla VS para una pelea: el HUD de combate y sus marcadores, el escenario y
+## las animaciones de los aliens de los dos equipos con el logo de su reloj.
+static func battle_resource_paths(setup: BattleSetup) -> PackedStringArray:
+	var paths := PackedStringArray([BattleHud.HUD_SCENE])
+	paths.append_array(BattleHud.MARKER_SCENES)
+	if setup == null:
+		return paths
+	if setup.stage != null and not setup.stage.scene_path.is_empty():
+		paths.append(setup.stage.scene_path)
+	for side: BattleSideSetup in [setup.player_1, setup.player_2]:
+		for spec: AlienSpec in side.team:
+			if spec.alien == null or spec.alien.view_path.is_empty() or not ResourceLoader.exists(spec.alien.view_path):
+				continue
+			var view := load(spec.alien.view_path) as AlienViewData
+			if view == null:
+				continue
+			paths.append(view.frames_path)
+			var logo: String = view.watch_logo_paths.get(side.watch_id, "")
+			if not logo.is_empty():
+				paths.append(logo)
+	return paths
+
+
+## Prepara la pelea actual en la capa de la pelea (GameManager.PrepareBattle): se ve el fondo.
+func prepare_battle() -> void:
+	_destroy_battle()
+	if battle_game == null or battle_game.current_setup == null:
+		return
+	battle_screen = (load(BattleScreen.SCENE_PATH) as PackedScene).instantiate() as BattleScreen
+	_battle_layer.add_child(battle_screen)
+	var provider_1: InputProvider = player_1_provider_factory.call() if player_1_provider_factory.is_valid() else null
+	battle_screen.prepare(battle_game.current_setup, battle_game.get_music(), provider_1)
+	battle_screen.battle_finished.connect(_on_battle_finished)
+
+
+## Empieza la pelea preparada (GameManager.StartCurrentBattle): el HUD aparece y empieza la
+## presentación.
+func start_current_battle() -> void:
+	if battle_screen == null:
+		return
+	toggle_pause(false)
+	hud_manager.show_hud()
+	battle_screen.begin()
+
+
+## Pausa o reanuda la pelea (TogglePause). Con [param show_pause], el HUD aparece de golpe con el
+## cartel de pausa (al abrir la ventana de salir).
+func toggle_pause(pause: bool, show_pause: bool = false) -> void:
+	if pause == _paused:
+		return
+	if pause:
+		_paused = true
+		if battle_screen != null:
+			battle_screen.process_mode = Node.PROCESS_MODE_DISABLED
+		if show_pause:
+			hud_manager.hide_hud(true)
+			hud_manager.show_hud(true)
+			hud_manager.on_pause()
+	else:
+		_do_resume()
+
+
+func _do_resume() -> void:
+	if battle_screen != null:
+		battle_screen.process_mode = Node.PROCESS_MODE_INHERIT
+		FlashClip.skip_missed_ticks(battle_screen)
+	hud_manager.on_resume()
+	_paused = false
+
+
+## La pelea está en pausa.
+func is_paused() -> bool:
+	return _paused
+
+
+## Se vio el final de la pelea (Battle.BattleIsOver): se ocultan los botones del HUD, se guarda lo
+## gastado y se avisa de la victoria o la derrota.
+func _on_battle_finished(result: BattleResult) -> void:
+	_last_result = result
+	hud_manager.hide_hud(true)
+	GameState.save_game()
+	# Las insignias (D-054) y el tutorial llegan en la parte 4 del hito 6.
+	if result != null and result.player_1_won():
+		on_game_event(&"BattleWon")
+	else:
+		on_game_event(&"BattleLost")
+
+
+## Recompensas de la pelea ganada (UIGameWon.UpdateRewards): la XP del jugador y el oro quedan
+## pendientes, la XP de aliens se reparte entre el equipo, y se guarda la partida.
+func _apply_battle_win() -> void:
+	var profile := GameState.profile
+	if battle_game == null or profile == null:
+		return
+	var formulas := AlienRegistry.formulas
+	var rewards := battle_game.get_battle_rewards(_last_result, formulas)
+	battle_game.last_gains = Rewards.apply_battle_win(profile, battle_game.team, rewards, formulas)
+	GameState.save_game()
+
+
+## «Continuar» en la victoria (GameManager.CheckNextBattle): al mapa tras una pelea rápida; en un
+## torneo, al cuadro con la pelea siguiente o, si era la última, con el torneo ganado.
+func check_next_battle() -> void:
+	if battle_game == null:
+		on_game_event(&"GoBackToMapFromBattle")
+	elif not battle_game.is_tournament():
+		on_game_event(&"GoBackToMapFromBattle")
+	elif battle_game.run.is_last_fight():
+		battle_game.record_win()
+		on_game_event(&"TournamentFinished")
+	else:
+		_advance_tournament()
+
+
+## Pasa a la pelea siguiente del torneo (GameManager.AdvanceTournament).
+func _advance_tournament() -> void:
+	_destroy_battle()
+	battle_game.record_win()
+	on_game_event(&"StartNextTournamentBattle")
+
+
+## Cobra la cuota del torneo si toca (UITournamentSelection.ChargeFee, D-023) y guarda la partida.
+func charge_tournament_fee() -> void:
+	var profile := GameState.profile
+	if battle_game == null or profile == null:
+		return
+	if battle_game.charge_fee(profile, AlienRegistry.rules) > 0:
+		GameState.save_game()
+		if factory.is_created(&"Map"):
+			factory.map.update_player_gold()
+
+
+## Suma a los pendientes los premios del torneo ganado, una vez, y guarda la partida
+## (UIFixture.UpdateRewards).
+func add_tournament_rewards() -> void:
+	if battle_game != null and GameState.profile != null and battle_game.add_completion_rewards(GameState.profile):
+		GameState.save_game()
+
+
+## «Reintentar» tras perder una pelea rápida (RestartBattle y GameManager.Reset): los mismos
+## rivales, sin pantalla VS.
+func _restart_battle() -> void:
+	factory.game_lost.hide()
+	if battle_game == null or GameState.profile == null:
+		return
+	battle_game.prepare_battle(GameState.profile, GameState.rng, AlienRegistry.formulas)
+	prepare_battle()
+	start_current_battle()
+
+
+## Vuelve al mapa (GoBackToMap): se acaba la pelea o el torneo y se guarda la partida.
+func _go_back_to_map() -> void:
+	destroy_current_battle_game()
+	GameState.save_game()
+	factory.map.fade_in()
+	for screen_id: StringName in [&"GameLost", &"GameWon", &"Fixture"]:
+		if factory.is_created(screen_id):
+			factory.get_screen(screen_id).hide()
+
+
+## «Volver» en la pantalla VS (BattleLoadCanceled).
+func _battle_load_canceled() -> void:
+	set_process(false)
+	destroy_current_battle_game()
+	play_transition(factory.simple_transition, factory.level_loading_transition.hide, factory.map.fade_in)
+
+
+func _hide_all_for_battle() -> void:
+	for screen_id: StringName in [&"Map", &"TeamSelection", &"Fixture"]:
+		if factory.is_created(screen_id):
+			factory.get_screen(screen_id).hide()
+
+
+func _hide_all_for_fixture() -> void:
+	for screen_id: StringName in [&"Map", &"TeamSelection"]:
+		if factory.is_created(screen_id):
+			factory.get_screen(screen_id).hide()
+
+
+## Termina la pelea rápida o el torneo en curso (DestroyCurrentBattleGame): se quitan la pelea y sus
+## recursos.
+func destroy_current_battle_game() -> void:
+	_destroy_battle()
+	battle_game = null
+	if _battle_batch != null:
+		_battle_batch.cancel()
+	_battle_batch = null
+	_preloader_transition = null
+
+
+## Quita la pelea de la capa de la pelea (DestroyBattle).
+func _destroy_battle() -> void:
+	if battle_screen == null:
+		return
+	toggle_pause(true)
+	if battle_screen.battle_finished.is_connected(_on_battle_finished):
+		battle_screen.battle_finished.disconnect(_on_battle_finished)
+	battle_screen.get_parent().remove_child(battle_screen)
+	battle_screen.queue_free()
+	battle_screen = null
+
+#endregion
+
+
 #region HUD de la pelea (HUDManager)
 
-## Oculta el HUD de la pelea (HUDManager.Hide). El HUD llega en la parte 3 del hito 6.
-func hide_hud(_immediately: bool = false) -> void:
-	pass
+## Oculta el HUD de la pelea (HUDManager.Hide).
+func hide_hud(immediately: bool = false) -> void:
+	if hud_manager != null:
+		hud_manager.hide_hud(immediately)
 
 #endregion
 
@@ -219,7 +569,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 ## Da premios de ejemplo (XP para subir un nivel, oro, la primera carta, un alien y un objeto que
 ## falten) y los entrega en el mapa, como al volver de una pelea. Solo funciona con el mapa abierto y
 ## sin ventanas encima, también justo después de cerrar una ([method MapScreen.is_open]). Sirve
-## para probar el mapa antes de que existan las peleas.
+## para probar el mapa sin tener que pelear.
 func debug_grant_rewards() -> bool:
 	var profile := GameState.profile
 	if profile == null or not factory.is_created(&"Map"):

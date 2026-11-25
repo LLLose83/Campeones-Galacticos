@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-Bold.ttf" id="font_BarlowCondensed-Bold"]
+
+[sub_resource type="Resource" id="timeline_903"]
+script = ExtResource("flash_timeline_data")
+frame_count = 48
+scripts = Dictionary[int, PackedStringArray]({
+0: PackedStringArray("stop"),
+47: PackedStringArray("stop")
+})
+slot_paths = Array[NodePath]([NodePath("container")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 23)
+key_frame = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 43, 44, 45, 46, 47)
+key_instance = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, -46, 0, 0.27008057, 0, 0, 0.27008057, -46, 0, 0.4931183, 0, 0, 0.4931183, -46, -2.4, 0.6755829, 0, 0, 0.6755829, -46, -4.4, 0.81752014, 0, 0, 0.81752014, -46, -6, 0.91889954, 0, 0, 0.91889954, -46, -7.1, 0.97972107, 0, 0, 0.97972107, -46.1, -7.8, 1, 0, 0, 1, -46, -8, 1, 0, 0, 1, -46, -7, 1, 0, 0, 1, -46, -4, 1, 0, 0, 1, -46, 1, 1, 0, 0, 1, -46, 8, 1, 0, 0, 1, -46, 6.7, 1, 0, 0, 1, -46, 5.3, 1, 0, 0, 1, -46, 4, 1, 0, 0, 1, -46, 2.7, 1, 0, 0, 1, -46, 1.3, 1, 0, 0, 1, -46, 0, 1, 0, 0, 1, -46, -9.4, 1, 0, 0, 1, -46, -16.6, 1, 0, 0, 1, -46, -21.8, 1, 0, 0, 1, -46, -25, 1, 0, 0, 1, -46, -26)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0.69921875, 0.69921875, 0.69921875, 1, 0.29803923, 0.29803923, 0.29803923, 0, 0.45703125, 0.45703125, 0.45703125, 1, 0.54509807, 0.54509807, 0.54509807, 0, 0.265625, 0.265625, 0.265625, 1, 0.7372549, 0.7372549, 0.7372549, 0, 0.12890625, 0.12890625, 0.12890625, 1, 0.87058824, 0.87058824, 0.87058824, 0, 0.046875, 0.046875, 0.046875, 1, 0.9529412, 0.9529412, 0.9529412, 0, 0.01953125, 0.01953125, 0.01953125, 1, 0.98039216, 0.98039216, 0.98039216, 0, 0.08203125, 0.08203125, 0.08203125, 1, 0.91764706, 0.91764706, 0.91764706, 0, 0.265625, 0.265625, 0.265625, 1, 0.7372549, 0.7372549, 0.7372549, 0, 0.5703125, 0.5703125, 0.5703125, 1, 0.42745098, 0.42745098, 0.42745098, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0.640625, 0, 0, 0, 0, 1, 1, 1, 0.359375, 0, 0, 0, 0, 1, 1, 1, 0.16015625, 0, 0, 0, 0, 1, 1, 1, 0.0390625, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="filter_902"]
+script = ExtResource("flash_filter_data")
+type = 2
+angle = 1.5707855
+distance = 2.828125
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_902_1"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(4, 4)
+strength = 8.0
+color = Color(0, 0.2, 0, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_902"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_902"), SubResource("filter_902_1")])
+
+[sub_resource type="Resource" id="timeline_902"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("value")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(0.8876343, 0, 0, 0.8876343, 0.4, -16.3)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0)
+key_variant = PackedInt32Array(0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_902")])
+
+[sub_resource type="FontVariation" id="label_901_font"]
+base_font = ExtResource("font_BarlowCondensed-Bold")
+spacing_glyph = 2
+
+[sub_resource type="LabelSettings" id="label_901"]
+line_spacing = -5.0
+font = SubResource("label_901_font")
+font_size = 54
+font_color = Color(0.6, 1, 0, 1)
+
+[node name="gain_258" type="Node2D" unique_id=896408577]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_903")
+
+[node name="container" type="Node2D" parent="." unique_id=1266852420]
+position = Vector2(-46, 0)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_902")
+timeline_child = true
+
+[node name="value" type="Node2D" parent="container" unique_id=773015667]
+position = Vector2(0.4, -16.3)
+scale = Vector2(0.8876343, 0.8876343)
+script = ExtResource("flash_text")
+initial_text = "+20"
+
+[node name="Label" type="Label" parent="container/value" unique_id=420162978]
+auto_translate_mode = 2
+offset_left = -34.7
+offset_top = -12.0
+offset_right = 105.600006
+offset_bottom = 50.6
+text = "+20"
+label_settings = SubResource("label_901")

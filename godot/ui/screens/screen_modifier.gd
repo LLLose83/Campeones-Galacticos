@@ -18,8 +18,16 @@ const BLUR_QUALITY: int = 3
 ## efectos distintos, que se reutilizan.
 const BLUR_STEP: float = 0.25
 
+## Blanco y negro de la pantalla de derrota: TweenMax con colorMatrixFilter {contrast: 1.2,
+## saturation: 0}. El contraste de TweenMax suma 0,01 (1,21) alrededor del gris 128, y la
+## saturación 0 deja la luminancia con los pesos de TweenMax. TweenMax interpola cada número de la
+## matriz, así que a medio camino el color es la mezcla de los dos.
+const BW_CONTRAST: float = 1.21
+const BW_LUMINANCE: Vector3 = Vector3(0.212671, 0.71516, 0.072169)
+
 ## Efecto de desenfoque de cada paso (ver [constant BLUR_STEP]).
 static var _blur_effects: Dictionary[int, FlashEffectData] = {}
+static var _bw_shader_cache: Shader = null
 
 
 ## Imagen fija de lo que se ve, lista para añadirla a un clip de la ventana.
@@ -32,6 +40,8 @@ class Snapshot:
 	var _blur_set: bool = false
 	var _tween: Tween = null
 	var _grouped: bool = false
+	var _bw_amount: float = 0.0
+	var _bw_tween: Tween = null
 
 	func _init(texture: Texture2D, pixel_to_canvas: Transform2D) -> void:
 		name = "BackgroundSnapshot"
@@ -82,6 +92,32 @@ class Snapshot:
 			_tween.kill()
 			_tween = null
 
+	## Cuánto está en blanco y negro (0: nada; 1: del todo).
+	func get_black_and_white() -> float:
+		return _bw_amount
+
+	func set_black_and_white(value: float) -> void:
+		_bw_amount = clampf(value, 0.0, 1.0)
+		if _bw_amount <= 0.0:
+			_sprite.material = null
+			return
+		if _sprite.material == null:
+			var bw_material := ShaderMaterial.new()
+			bw_material.shader = ScreenModifier._bw_shader()
+			_sprite.material = bw_material
+		(_sprite.material as ShaderMaterial).set_shader_parameter(&"amount", _bw_amount)
+
+	## Lleva el blanco y negro hasta [param target] en [param seconds] segundos.
+	func tween_black_and_white(target: float, seconds: float) -> void:
+		if _bw_tween != null:
+			_bw_tween.kill()
+			_bw_tween = null
+		if seconds <= 0.0 or not is_inside_tree():
+			set_black_and_white(target)
+			return
+		_bw_tween = create_tween()
+		_bw_tween.tween_method(set_black_and_white, _bw_amount, target, seconds)
+
 
 ## Efecto con un desenfoque de [param step] pasos, o null si no llega a desenfocar nada.
 static func _blur_effect(step: int) -> FlashEffectData:
@@ -100,12 +136,14 @@ static func _blur_effect(step: int) -> FlashEffectData:
 
 
 ## Copia lo que se ve ahora en la ventana de [param node] (CaptureBackground). Devuelve null si no
-## hay imagen (por ejemplo, sin pantalla, en las pruebas).
+## hay imagen (por ejemplo, sin pantalla, en las pruebas, o en un viewport que no se dibuja).
 static func capture_background(node: Node) -> Snapshot:
 	if node == null or not node.is_inside_tree():
 		return null
 	var viewport := node.get_viewport()
 	if viewport == null or DisplayServer.get_name() == "headless":
+		return null
+	if viewport is SubViewport and (viewport as SubViewport).render_target_update_mode == SubViewport.UPDATE_DISABLED:
 		return null
 	var image := viewport.get_texture().get_image()
 	if image == null or image.is_empty():
@@ -113,6 +151,33 @@ static func capture_background(node: Node) -> Snapshot:
 	var texture := ImageTexture.create_from_image(image)
 	# Un píxel de la imagen es un píxel de la ventana: se deshace el estiramiento del lienzo.
 	return Snapshot.new(texture, viewport.get_stretch_transform().affine_inverse())
+
+
+## Sombreador del blanco y negro (ver [constant BW_CONTRAST]).
+static func _bw_shader() -> Shader:
+	if _bw_shader_cache == null:
+		_bw_shader_cache = Shader.new()
+		_bw_shader_cache.code = """shader_type canvas_item;
+uniform float amount = 0.0;
+void fragment() {
+	float luminance = dot(COLOR.rgb, vec3(%f, %f, %f));
+	vec3 grey = vec3(clamp(%f * luminance + %f, 0.0, 1.0));
+	COLOR.rgb = mix(COLOR.rgb, grey, amount);
+}
+""" % [BW_LUMINANCE.x, BW_LUMINANCE.y, BW_LUMINANCE.z, BW_CONTRAST, 128.0 * (1.0 - BW_CONTRAST) / 255.0]
+	return _bw_shader_cache
+
+
+## Pone la imagen en blanco y negro, con más contraste, en [param seconds] segundos (BWBitmap).
+static func bw_bitmap(snapshot: Snapshot, seconds: float = 1.0) -> void:
+	if snapshot != null:
+		snapshot.tween_black_and_white(1.0, seconds)
+
+
+## Le devuelve el color en [param seconds] segundos (UnBWBitmap).
+static func un_bw_bitmap(snapshot: Snapshot, seconds: float = 0.6) -> void:
+	if snapshot != null:
+		snapshot.tween_black_and_white(0.0, seconds)
 
 
 ## Desenfoca la imagen en [param seconds] segundos (BlurBitmap).

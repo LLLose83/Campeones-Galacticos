@@ -70,5 +70,7 @@ id = &"Tournament3"
 sort_order = 2
 art = Dictionary[StringName, String]({
 &"cards_screen_card": "res://assets/sprites/ui/screens/tournamentcardsscreen/art/card/card_3.tscn",
-&"map_reward_card": "res://assets/sprites/ui/screens/mapreward/art/card/card_3.tscn"
+&"map_reward_card": "res://assets/sprites/ui/screens/mapreward/art/card/card_3.tscn",
+&"tournament_selection_base": "res://assets/sprites/ui/screens/tournamentselection/art/base/tournament_3.tscn",
+&"tournament_selection_boss": "res://assets/sprites/ui/screens/tournamentselection/art/boss/tournament_3.tscn"
 })

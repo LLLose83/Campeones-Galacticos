@@ -159,6 +159,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"Loboan"
 sort_order = 24
 art = Dictionary[StringName, String]({
+&"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/loboan.tscn",
+&"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/loboan.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/loboan.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/loboan_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/loboan_attack_2.tscn",
@@ -173,6 +175,12 @@ art = Dictionary[StringName, String]({
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/loboan.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/loboan.tscn",
 &"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/loboan.tscn",
+&"team_option_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/face/loboan.tscn",
+&"team_picture": "res://assets/sprites/ui/screens/teamselectionscreen/art/picture/loboan.tscn",
+&"team_slot_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/slot_face/loboan.tscn",
+&"tournament_selection_face": "res://assets/sprites/ui/screens/tournamentselection/art/face/loboan.tscn",
 &"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/loboan.tscn",
-&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/loboan.tscn"
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/loboan.tscn",
+&"versus_face": "res://assets/sprites/ui/screens/transitions/art/face/loboan.tscn",
+&"versus_picture": "res://assets/sprites/ui/screens/transitions/art/picture/loboan.tscn"
 })

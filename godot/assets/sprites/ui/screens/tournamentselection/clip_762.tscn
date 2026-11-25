@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/RussoOne-Regular.ttf" id="font_RussoOne-Regular"]
+
+[sub_resource type="Resource" id="filter_762"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 10.0
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_762"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_762")])
+
+[sub_resource type="Resource" id="timeline_762"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("description")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(0.4280243, -0.02168274, 0.02168274, 0.4280243, -259.7, 83.4)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0)
+key_variant = PackedInt32Array(0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_762")])
+
+[sub_resource type="LabelSettings" id="label_761"]
+line_spacing = 26.232422
+font = ExtResource("font_RussoOne-Regular")
+font_size = 66
+
+[node name="Clip762" type="Node2D" unique_id=1035277140]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_762")
+
+[node name="description" type="Node2D" parent="." unique_id=1651267534]
+position = Vector2(-259.7, 83.4)
+rotation = -0.050614465
+scale = Vector2(0.42857316, 0.42857316)
+script = ExtResource("flash_text")
+initial_text = "UPCHUCK"
+
+[node name="Label" type="Label" parent="description" unique_id=703763008]
+auto_translate_mode = 2
+offset_left = 32.0
+offset_top = 18.136719
+offset_right = 869.6
+offset_bottom = 186.73672
+text = "UPCHUCK"
+label_settings = SubResource("label_761")
+horizontal_alignment = 1

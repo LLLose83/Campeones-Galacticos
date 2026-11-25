@@ -513,23 +513,25 @@ Encontrado en tu equipo el 2026-11-15: con tu alien Paralizado, el botón de ata
   - las formas y los textos con una matriz que mezcla canales la aplican en su sombreador, y los grupos de dentro al final del suyo;
   - da el mismo resultado que el grupo, salvo con el clip semitransparente donde sus partes se solapan;
   - un clip con matriz de color y sin grupos posibles dentro sigue dibujándose como grupo, como antes.
-- **Grupo suspendido.** En los demás casos, un clip o texto dentro de un grupo se dibuja sin sus filtros mientras el de fuera lo sea, y los recupera cuando deja de serlo. Pasa en tres sitios:
+- **Grupo suspendido.** En los demás casos, un clip o texto dentro de un grupo se dibuja sin sus filtros mientras el de fuera lo sea, y los recupera cuando deja de serlo. Pasa en estos sitios:
   - la luz del escenario 2: las chispas se ven con el desenfoque y el resplandor de la luz;
   - desde el hito 6, la animación de la pantalla de carga: el contorno negro del alien que se transforma (un resplandor) contiene sombras con fusión «multiplicar», y un brillo con «capa» está dentro de un clip con «multiplicar». Se ven sin esas fusiones; comparado con JPEXS, la diferencia apenas se nota.
   - desde la parte 2 del hito 6, los retratos animados del entrenamiento: el contorno del alien (dos resplandores) contiene sus sombras y brillos, con fusión «multiplicar», «trama» o «capa». Se ven sin esas fusiones; comparado con JPEXS, solo cambia un poco el tono de algunas sombras.
-- **Control.** `test_flash_nested_groups.gd` recorre las escenas convertidas y busca clips que pueden dibujarse como grupo con otro posible grupo dentro. Cada uno tiene que repartir su matriz o estar en la lista de casos conocidos (los de arriba; los retratos del entrenamiento, por su carpeta). Un arte nuevo con otro caso hace fallar la prueba. `FlashGroup.find_nested_groups()` comprueba lo mismo en un árbol en marcha.
+  - desde la parte 3 del hito 6, los mismos retratos en la selección de equipo, la pantalla VS y la victoria, y los jefes de la selección de torneo: su contorno (resplandores) contiene partes con «capa», «multiplicar» o su propio resplandor. Comparados con JPEXS, los ocho jefes se ven casi iguales.
+  - también desde la parte 3, los seis rayos junto al «VS» de la pantalla VS: un resplandor amarillo que contiene un rayo blanco con su propio resplandor. El blanco se ve sin el suyo; son pequeños y duran un instante.
+- **Control.** `test_flash_nested_groups.gd` recorre las escenas convertidas y busca clips que pueden dibujarse como grupo con otro posible grupo dentro. Cada uno tiene que repartir su matriz o estar en la lista de casos conocidos (los de arriba; los retratos y los jefes de los torneos, por su carpeta). Un arte nuevo con otro caso hace fallar la prueba. `FlashGroup.find_nested_groups()` comprueba lo mismo en un árbol en marcha.
 
 **Descartado.** Dibujar el grupo de dentro en otro viewport: funcionaría en todos los casos, pero cada uno costaría una imagen más y obligaría a sacar nodos de las escenas convertidas, que no se editan a mano (D-046).
 
 ### D-051 · Pantallas y flujo
 
-Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, aviso de partida nueva, transición, mapa y ventana de premio. Parte 2 (2026-11-20): tienda, confirmación de compra, aviso «Necesitas más oro», entrenamiento, selección de reloj y cartas. Las partes 3 y 4 añaden sus pantallas con el mismo esquema.
+Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, aviso de partida nueva, transición, mapa y ventana de premio. Parte 2 (2026-11-20): tienda, confirmación de compra, aviso «Necesitas más oro», entrenamiento, selección de reloj y cartas. Parte 3 (2026-11-21): selección de equipo, pantalla VS, HUD de la pelea con su ventana de salir, victoria, derrota, selección de torneo y cuadro. La parte 4 añade el tutorial con el mismo esquema.
 
 **Cómo está hecho.**
 
-- **Vista y clase.** Cada pantalla es la escena convertida de su SWF (`res://assets/sprites/ui/screens/<swf>/`, D-046) y una clase en `res://ui/screens/` que hereda de `ScreenWidget` (port de `UIWidget`) y porta la del original con los mismos métodos: `UIMainMenu` → `MainMenuScreen`, `UINewGameWarning` → `NewGameWarningScreen`, `UISimpleTransition` → `SimpleTransitionScreen`, `UIMap` → `MapScreen`, `UIMapReward` → `MapRewardScreen` y, en la parte 2, `UIShop` → `ShopScreen`, `UIBuyConfirmation` → `BuyConfirmationScreen`, `UINoGoldScreen` → `NoGoldScreen`, `UIAlienTraining` → `AlienTrainingScreen`, `UIWatchSelectionScreen` → `WatchSelectionScreen` y `UICardsScreen` → `CardsScreen`. La clase maneja la vista por los nombres de instancia de sus clips, como el original. La escena no se toca.
+- **Vista y clase.** Cada pantalla es la escena convertida de su SWF (`res://assets/sprites/ui/screens/<swf>/`, D-046) y una clase en `res://ui/screens/` que hereda de `ScreenWidget` (port de `UIWidget`) y porta la del original con los mismos métodos: `UIMainMenu` → `MainMenuScreen`, `UINewGameWarning` → `NewGameWarningScreen`, `UISimpleTransition` → `SimpleTransitionScreen`, `UIMap` → `MapScreen`, `UIMapReward` → `MapRewardScreen` y, en la parte 2, `UIShop` → `ShopScreen`, `UIBuyConfirmation` → `BuyConfirmationScreen`, `UINoGoldScreen` → `NoGoldScreen`, `UIAlienTraining` → `AlienTrainingScreen`, `UIWatchSelectionScreen` → `WatchSelectionScreen` y `UICardsScreen` → `CardsScreen` y, en la parte 3, `UITeamSelection` → `TeamSelectionScreen`, `UILevelLoadingTransition` (con su base `UIPreloaderTransition`) → `LevelLoadingTransitionScreen`, `HUDManager` → `HudManager`, `UIExit` → `ExitScreen`, `UIGameWon` → `GameWonScreen`, `UIGameLost` → `GameLostScreen`, `UITournamentSelection` → `TournamentSelectionScreen` y `UIFixture` → `FixtureScreen`. La clase maneja la vista por los nombres de instancia de sus clips, como el original. La escena no se toca.
 - **Fábrica.** `ScreenFactory` (port de `UIFactory`) crea cada pantalla la primera vez que se pide y la deja en la pila en el orden de capas del original. Conoce las 21 pantallas, también las que faltan, para que el orden no cambie cuando lleguen.
-- **Flujo.** `GameFlow` (port de `MainApp` y de la parte de `GameManager` que crea y continúa la partida) es lo que muestra la escena principal: las capas del juego, la pantalla de carga, los eventos entre pantallas (`on_game_event`, con los nombres del original: «NewGameClicked», «ContinueClicked»…) y las transiciones (`play_transition`). No hay autoload nuevo.
+- **Flujo.** `GameFlow` (port de `MainApp` y de la parte de `GameManager` que crea y continúa la partida y, desde la parte 3, lleva las peleas) es lo que muestra la escena principal: las capas del juego, la pantalla de carga, los eventos entre pantallas (`on_game_event`, con los nombres del original: «NewGameClicked», «ContinueClicked»…) y las transiciones (`play_transition`). No hay autoload nuevo.
 - **Pantalla de carga.** Carga en segundo plano las escenas de las pantallas, con el porcentaje del original (de 1 a 99 mientras carga y 100 al terminar), y después reproduce su salida.
 - **Botones.** La herramienta pone en los clips de las clases `RollOutBtn` y `SoundButton` sus ports, `FlashRolloutButton` y `FlashSoundButton`: estados normal, por encima, pulsado, saliendo y desactivado, sus sonidos y el silencio. Se construyen como en Flash, antes de los scripts del primer fotograma (`FlashClip._flash_init`).
 - **Eventos de los clips.** `FlashClip.add_event_listener`, `remove_event_listener` y `dispatch_event`, como en Flash. Los scripts de fotograma (`parent.dispatchEvent(new Event("updateXP"))`) llegan a quien escucha. Las constantes de evento del original (`new Event(UIWidget.FADE_IN)`) se leen de sus clases al convertir. Los clips de idioma (`MovieClipConFramePorIdioma`) quedan en el fotograma «esp».
@@ -541,6 +543,15 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
   - Retrato del entrenamiento: el original guardaba el reloj del jugador en el retrato (AlienViewScreen) y cada logo del Omnitrix de dentro se ponía en ese reloj al crearse (OmnitrixAsset). Aquí la pantalla pone el reloj en el contenedor del retrato, y la herramienta pone en los clips del logo su port, `FlashOmnitrixLogo`.
   - La ficha de un objeto en la tienda sale junto a su opción, con el desplazamiento de config.xml (ItemInfoOffsetX e ItemInfoOffsetY, ahora `GameConfig.shop_item_info_offset`).
   - Las barras de XP y de stats y las zonas activas de las listas, que el original repetía en varias pantallas, están una vez en `ScreenWidget` (`update_xp_bar`, `update_stat_bar` y `set_area_active`).
+- **Peleas (parte 3).** Lo que decide la partida lo hace la lógica; las pantallas muestran y piden.
+  - La partida de peleas en curso es un `BattleGame` (`res://logic/progression/`): una pelea rápida o un torneo, con su avance (`TournamentRun`) y su cuadro (`TournamentBracket`, D-053). Prepara cada pelea (`BattleSetup`), dice su música (pelea rápida, torneo y final del torneo) y calcula sus recompensas. `GameFlow` lo crea al elegir equipo y lo quita al volver al mapa.
+  - La pantalla VS tapa el juego mientras se cargan en segundo plano los recursos de la pelea (`ResourceBatch`, port de ExternalLoader): el HUD de combate, el escenario y las animaciones de los aliens con el logo de su reloj. Al terminar aparece «Participar»; al pulsarlo, la pantalla se destapa y empieza la pelea (`BattleScreen.prepare` y `begin`). «Volver» cancela la carga y vuelve al mapa.
+  - La cuota del torneo (D-023) se cobra al destaparse la pantalla VS, como en el original (`UILevelLoadingTransition.FadeOut`): solo la primera vez en cada torneo, y no se cobra si se vuelve atrás desde la pantalla VS.
+  - Pausa (`toggle_pause`, port de `TogglePause`): con la ventana de salir, la victoria o la derrota encima, la pantalla de combate no se procesa. Al abrir la ventana de salir, el HUD sale de golpe con el cartel de pausa.
+  - Las recompensas de una pelea ganada las calcula la lógica al ganarla (`BattleGame.get_battle_rewards` y `Rewards.apply_battle_win`): la XP del jugador y el oro quedan pendientes para el mapa, y la XP de aliens se reparte entre el equipo. La victoria solo lo muestra, alien por alien, con sus barras (1 s, como en el original). Los premios de ganar el torneo se suman a los pendientes al mostrarse el cuadro con el campeón.
+  - La derrota pone lo de detrás en blanco y negro con el contraste del original (`ScreenModifier`, contraste 1,21 sobre la luminancia).
+  - Arte por contenido (D-047), con papeles nuevos: caras y retrato animado de la selección de equipo, retrato y caras de la pantalla VS, retrato de la victoria, caras, icono de objeto, fondo y jefe de la selección de torneo, y caras y relojes del cuadro. Enlazado en 66 archivos de datos: 26 aliens, 24 objetos, 8 relojes y 8 torneos.
+  - Los clips que el conversor separa en varios nodos porque cambian de máscara (`base`, `base_2`…) se encuentran todos con `FlashClip.get_children_by_name`: el fondo de la selección de torneo es uno.
 
 **Diferencias con el original, a propósito.**
 
@@ -550,13 +561,24 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 - `BlurBack`, `UnBlurBack` y `RemoveBlur`, que el original repetía en casi todas las pantallas, están una sola vez, en `ScreenWidget`.
 - «Código» se ve desactivado hasta la fase 3.
 - El tutorial llega en la parte 4. Hasta entonces, la partida nueva empieza sin tutorial, con el primer alien por defecto (Insectoide), y queda marcada como sin tutorial pendiente.
-- Los botones de pelea rápida y de torneos del mapa todavía no hacen nada: sus pantallas llegan en la parte 3.
 - Teclado y mando en las ventanas del mapa (parte 2): empiezan en lo principal de cada una. En la tienda, la primera opción que se puede comprar; en la compra, «aceptar» si alcanza el oro (si no, cerrar); en el entrenamiento, el primer «entrenar» activo; en el reloj, el tuyo; en las cartas y en el aviso de oro, «aceptar». Las cartas solo reaccionan al ratón, como en el original.
-- La confirmación de compra no porta SetUpBuyTournamentEntry: nadie la llamaba y su SWF no tiene el clip «tournament» que usa, así que habría fallado. La cuota de los torneos llega en la parte 3 (D-023). El título de la compra de un alien sale del texto buyConfirmationTitleShop («COMPRAR»); el original lo escribía en el código.
+- La confirmación de compra no porta SetUpBuyTournamentEntry: nadie la llamaba y su SWF no tiene el clip «tournament» que usa, así que habría fallado. La cuota de los torneos la cobra la lógica al empezar la primera pelea (D-023, parte 3). El título de la compra de un alien sale del texto buyConfirmationTitleShop («COMPRAR»); el original lo escribía en el código.
 - El aviso «Necesitas más oro» está portado, pero, como en el original, no llega a salir: la confirmación desactiva «aceptar» cuando no alcanza el oro.
 - Al abrir el entrenamiento queda elegido tu primer alien sin marcar su hueco, como en el original.
 - Las insignias «Entrenador» (10 puntos entrenados en un alien) y «Equipo completo» (todos los objetos de la tienda) llegan con los logros, en la parte 4.
 - Tecla R, solo en compilaciones de depuración, como las teclas de prueba de `MainApp`: da premios de ejemplo en el mapa para probarlo antes de que haya peleas. Al principio era F9, pero al ejecutar el juego desde el editor, la barra de juego de Godot (desde la 4.4) usa F9 para pausar el juego y F10 para avanzar un fotograma, aunque el juego tenga el foco (cambiada el 2026-11-20).
+- En las peleas (parte 3):
+  - «Reintentar» una pelea rápida perdida repite los mismos rivales, escenario y reloj rival, como el original, pero con una semilla nueva (aprobado con el plan).
+  - En pausa se queda quieta toda la pelea, también las animaciones de los aliens. En el original se paraba la lógica de la pelea y las animaciones de Flash seguían.
+  - Al ocultarse, el HUD de la pelea (salir y sonido) también deja de responder al ratón. En el original solo se volvía transparente.
+  - En la selección de equipo, los huecos que no caben en la pelea salen apagados y no responden. En el original seguían respondiendo si antes se había abierto la pantalla con más huecos, y se podía armar un equipo mayor que el máximo del torneo.
+  - La cuota no se cobra en la selección de torneo, sino al empezar la pelea y una sola vez (D-023). La selección de torneo solo comprueba que alcance el oro.
+  - Los premios de ganar un torneo se suman una sola vez aunque el cuadro se vuelva a mostrar.
+  - En el cuadro, los líderes de relleno no repiten el tuyo ni el de ningún rival (D-053).
+  - La victoria prepara las fichas con lo que ganó cada alien en la lógica, no con una copia de sus datos de antes y después.
+  - El logo del Omnitrix de los retratos de la selección de equipo, de la pantalla VS, de la victoria y del jefe del torneo se queda en Watch1, como en el original: allí solo el retrato del entrenamiento tenía el reloj del jugador.
+  - Teclado y mando en las pantallas de las peleas, empezando en lo principal: en la selección de equipo, el primer alien que se puede elegir; en la pantalla VS, «Participar» cuando ya se puede pulsar; en la ventana de salir, «No»; en la selección de torneo, «Aceptar» si se puede (si no, una flecha); en el cuadro, «Jugar».
+  - Las insignias de las peleas y el tutorial llegan en la parte 4.
 - El arte de cada pantalla se convierte y se entrega con la parte que la usa. La herramienta ya admite las 22 SWF de pantallas.
 
 **Arreglos del conversor encontrados al probar.** Afectan a las escenas que se vuelvan a convertir:
@@ -564,9 +586,27 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 - Un rectángulo de un solo color que algún clip amplía 6 veces o más se dibuja con su rectángulo exacto. Antes, el borde suavizado de su imagen, ampliado, dejaba una franja medio transparente: el fundido a negro de la transición (una forma de 69 × 3 px ampliada hasta tapar el escenario) dejaba ver el fondo arriba y abajo.
 - `FlashClip.flash_set_alpha()`: la opacidad que pone el código (`clip.alpha = 1`). En el archivo, el contenedor de los efectos de vuelo de los premios es transparente y el original lo hace opaco al construirse.
 
+**Arreglos encontrados al probar la parte 3.**
+
+- Lo que recorta una máscara no seguía el color de los clips de encima: se quedaba con el que tenían al crearse (`FlashGroup.refresh_subtree` no entraba en lo enmascarado). Las caras pequeñas de la pantalla VS se ponen mientras la pantalla aparece desde transparente, y las que llevan máscara no se veían. Arreglado para todo el arte convertido.
+- Logo del Omnitrix sin reloj encima (`FlashOmnitrixLogo`): se queda en su primer fotograma, Watch1, como en el original. Antes saltaba a un reloj por defecto.
+- Una carga cancelada (o soltada a medias) dejaba peticiones vivas en Godot hasta salir del juego, que entonces avisaba de objetos perdidos. `ResourceBatch` las sigue mirando y las recoge al terminar.
+- Al encadenar transiciones, la función guardada de una transición se olvida antes de llamarla: si esa función empieza otra transición, las funciones de la nueva ya no se pierden.
+
 ### D-052 · Guardado automático
 
 - `GameState.new_game(con_tutorial)` crea el perfil (`Progression.new_profile`) y lo guarda. `continue_game()` lo lee de la ranura y `save_game()` guarda el perfil entero (`SaveManager`, una ranura, D-024).
-- Parte 1 del hito 6: se guarda al empezar la partida y cada vez que el mapa entrega un premio, que es cuando el original lo cobraba. Parte 2: también al comprar, al entrenar y al aceptar un reloj. Los demás momentos (pelea, cuota del torneo y tutorial) llegan con sus pantallas en las partes 3 y 4.
+- Parte 1 del hito 6: se guarda al empezar la partida y cada vez que el mapa entrega un premio, que es cuando el original lo cobraba. Parte 2: también al comprar, al entrenar y al aceptar un reloj. Parte 3: al terminar una pelea (lo gastado en ella y, si se gana, sus premios), al cobrar la cuota del torneo, al sumar los premios de un torneo ganado y al volver al mapa, también si se abandona la pelea. El tutorial llega en la parte 4.
 - «Continuar» solo se activa si hay una partida guardada. «Nuevo juego» con una partida guardada muestra antes el aviso del original; «Cancelar» vuelve al menú sin tocar nada.
 - Si la partida guardada no se puede leer, «Continuar» no hace nada y el error queda en el registro (`GameLog`).
+
+### D-053 · Cuadro del torneo en la lógica
+
+Parte 3 del hito 6 (2026-11-21). `TournamentBracket` (`res://logic/progression/`) porta lo que hacía la pantalla del cuadro del original (`UIFixture`: CreateTeams, RandomizeTeamLocations, CreateRandomAliensList, CreateRandomWatchList y CreateProgression) y `FixtureScreen` solo lo dibuja.
+
+- **Equipos.** Hay 2^peleas equipos en la primera ronda. Tú vas en la posición 1, con tu líder (el alien de más nivel de tu equipo, `Progression.team_leader_id`) y tu reloj. El rival de la pelea k va en la posición 2^k, con su líder (su último alien) y el reloj de esa pelea. Los demás son de relleno: un líder sorteado entre los aliens que pueden salir como rivales (cada vez que sale uno, su peso se divide por 2) y un reloj que no es el tuyo.
+- **Posiciones.** Se barajan sin romper el cuadro: para cada tamaño de rama, cada pareja de ramas hermanas se intercambia con probabilidad 1/2. Así siempre te toca el rival de cada pelea en su ronda.
+- **Quién pasa.** Se decide al crear el cuadro: tú y los rivales de las peleas pasan; entre dos de relleno, uno al azar. El cuadro muestra las rondas jugadas con quién siguió (encendido) y quién cayó (apagado).
+- **Azar.** El de la partida (`GameState.rng`): con la misma semilla sale el mismo cuadro, y las pruebas lo comprueban.
+
+**Diferencia con el original, a propósito.** Los líderes de relleno no repiten el tuyo ni el de ningún rival. El original quería excluirlos, pero por un fallo solo excluía al de la última pelea: en CreateRandomAliensList, cada líder sustituía al anterior en la lista de excluidos.

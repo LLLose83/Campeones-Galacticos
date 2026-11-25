@@ -35,6 +35,8 @@ const LABEL_FADED_IN: StringName = &"FadedIn"
 const LABEL_END: StringName = &"End"
 ## Clip de la vista donde va la imagen desenfocada de lo que hay detrás.
 const BLUR_CONTAINER: StringName = &"blurContainer"
+## Duración de las barras animadas (TweenLite de medio segundo en casi todas las pantallas).
+const BAR_SECONDS: float = 0.5
 
 ## La vista lanzó uno de los eventos de arriba (el dispatchEvent de UIWidget).
 signal widget_event(event_name: StringName)
@@ -309,39 +311,48 @@ static func set_area_active(area: FlashButton, active: bool) -> void:
 
 ## Barra de XP (UpdateXPBar, que el original repetía en varias pantallas): textos con la XP dentro
 ## del nivel y barra en el fotograma 1 (vacía) a 101 (llena). Con [param animate], la barra se
-## mueve en medio segundo con su sonido y después llama a [param on_complete].
+## mueve en [param seconds] segundos con su sonido y después llama a [param on_complete]. Sin
+## [param bar], solo los textos.
 func update_xp_bar(min_xp: int, max_xp: int, current_xp: int, value: FlashClip, bar: FlashClip,
-		animate: bool = false, on_complete: Callable = Callable()) -> void:
-	var frame := 101
-	if min_xp < max_xp:
-		frame = mini(ceili(float(current_xp - min_xp) / float(max_xp - min_xp) * 100.0) + 1, 101)
+		animate: bool = false, on_complete: Callable = Callable(), seconds: float = BAR_SECONDS) -> void:
 	if value != null:
 		_set_child_text(value, &"current", str(current_xp - min_xp))
 		_set_child_text(value, &"max", str(max_xp - min_xp))
-	_move_bar(bar, frame, animate, on_complete)
+	_move_bar(bar, xp_bar_frame(min_xp, max_xp, current_xp), animate, on_complete, seconds)
+
+
+## Fotograma de la barra de XP: de 1 (vacía) a 101 (llena).
+static func xp_bar_frame(min_xp: int, max_xp: int, current_xp: int) -> int:
+	if min_xp >= max_xp:
+		return 101
+	return mini(ceili(float(current_xp - min_xp) / float(max_xp - min_xp) * 100.0) + 1, 101)
 
 
 ## Barra de un stat (UpdateStatBar): textos con el valor y el máximo, y barra en el fotograma del
 ## porcentaje más uno. Con [param animate], como [method update_xp_bar].
 func update_stat_bar(max_value: int, current_value: int, value: FlashClip, bar: FlashClip,
-		animate: bool = false, on_complete: Callable = Callable()) -> void:
+		animate: bool = false, on_complete: Callable = Callable(), seconds: float = BAR_SECONDS) -> void:
 	if value != null:
 		_set_child_text(value, &"current", str(current_value))
 		_set_child_text(value, &"max", str(max_value))
-	var frame := 1
-	if max_value > 0:
-		frame = ceili(float(current_value) / float(max_value) * 100.0) + 1
-	_move_bar(bar, frame, animate, on_complete)
+	_move_bar(bar, stat_bar_frame(max_value, current_value), animate, on_complete, seconds)
 
 
-func _move_bar(bar: FlashClip, frame: int, animate: bool, on_complete: Callable) -> void:
+## Fotograma de la barra de un stat: el porcentaje más uno.
+static func stat_bar_frame(max_value: int, current_value: int) -> int:
+	if max_value <= 0:
+		return 1
+	return ceili(float(current_value) / float(max_value) * 100.0) + 1
+
+
+func _move_bar(bar: FlashClip, frame: int, animate: bool, on_complete: Callable, seconds: float = BAR_SECONDS) -> void:
 	if bar == null:
 		return
 	if not animate:
 		bar.goto_and_stop(frame)
 	elif frame != bar.get_current_frame():
 		AudioManager.play_sfx(&"BarUpSnd" if frame > bar.get_current_frame() else &"BarDownSnd", -1.0, false)
-		tween_frame(bar, 0.5, frame, on_complete)
+		tween_frame(bar, seconds, frame, on_complete)
 	elif on_complete.is_valid():
 		on_complete.call()
 

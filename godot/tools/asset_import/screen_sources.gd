@@ -65,7 +65,13 @@ static func all() -> Array[Source]:
 		# Parte 1: entrada y mapa.
 		Source.new("game", ["PreloaderAsset"]),
 		Source.new("splash", ["MainMenuAsset"]),
-		Source.new("transitions", ["SimpleTransitionAsset"]),
+		Source.new("transitions", ["SimpleTransitionAsset", "LevelLoadingTransitionAsset"], {
+			"transitions_fla.aliensMainPictures_18": "picture",
+			"transitions_fla.faceContainer_14": "face",
+		}, [
+			ArtLink.new("picture", "aliens", ArtRoles.VERSUS_PICTURE),
+			ArtLink.new("face", "aliens", ArtRoles.VERSUS_FACE),
+		]),
 		Source.new("newgamewarningscreen", ["NewGameWarningAsset"]),
 		Source.new("map", ["MapAsset"], {
 			"map_fla.watch2_45": "watch",
@@ -115,6 +121,42 @@ static func all() -> Array[Source]:
 			"tournamentcardsscreen_fla.cardbase_35": "card",
 		}, [
 			ArtLink.new("card", "tournaments", ArtRoles.CARDS_SCREEN_CARD, "card_id"),
+		]),
+		# Parte 3: peleas. (La pantalla VS está en transitions, arriba.)
+		Source.new("teamselectionscreen", ["TeamSelectionScreenAsset"], {
+			"teamselectionscreen_fla.faceContainer_271": "face",
+			"teamselectionscreen_fla.aliensSelected_303": "slot_face",
+			"players.aliens.AlienViewScreen": "picture",
+		}, [
+			ArtLink.new("face", "aliens", ArtRoles.TEAM_OPTION_FACE),
+			ArtLink.new("slot_face", "aliens", ArtRoles.TEAM_SLOT_FACE),
+			ArtLink.new("picture", "aliens", ArtRoles.TEAM_PICTURE),
+		]),
+		Source.new("hud", ["HUDAsset"]),
+		Source.new("exit", ["ExitAsset"]),
+		Source.new("battlewonscreen", ["BattleWonScreenAsset"], {
+			"battlewonscreen_fla.aliensMainPictures_36": "picture",
+		}, [
+			ArtLink.new("picture", "aliens", ArtRoles.GAME_WON_PICTURE),
+		]),
+		Source.new("battlelostscreen", ["GameLostScreenAsset"]),
+		Source.new("tournamentselection", ["TournamentSelectionAsset"], {
+			"tournamentselection_fla.tournamentSelectionBase_53": "base",
+			"tournamentselection_fla.bossConatiner_55": "boss",
+			"tournamentselection_fla.faceContainer_215": "face",
+			"tournamentselection_fla.item_icon_219": "item_icon",
+		}, [
+			ArtLink.new("base", "tournaments", ArtRoles.TOURNAMENT_SELECTION_BASE),
+			ArtLink.new("boss", "tournaments", ArtRoles.TOURNAMENT_SELECTION_BOSS),
+			ArtLink.new("face", "aliens", ArtRoles.TOURNAMENT_SELECTION_FACE),
+			ArtLink.new("item_icon", "items", ArtRoles.TOURNAMENT_SELECTION_ICON),
+		]),
+		Source.new("tournamentfixture", ["TournamentFixtureAsset"], {
+			"tournamentfixture_fla.faceContainer_40": "face",
+			"tournamentfixture_fla.watchs_42": "watch",
+		}, [
+			ArtLink.new("face", "aliens", ArtRoles.FIXTURE_FACE),
+			ArtLink.new("watch", "watches", ArtRoles.FIXTURE_WATCH),
 		]),
 	]
 

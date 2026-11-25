@@ -1,0 +1,264 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/screens/tournamentselection/clip_762.tscn" id="clip_clip_762"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/screens/tournamentselection/clip_814.tscn" id="clip_clip_814"]
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/Barlow-Bold.ttf" id="font_Barlow-Bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-ExtraBold.ttf" id="font_BarlowCondensed-ExtraBold"]
+[ext_resource type="FontFile" path="res://assets/fonts/SquadaOne-Regular.ttf" id="font_SquadaOne-Regular"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/tournamentselection/tournamentselection_1.png" id="page_1"]
+
+[sub_resource type="Resource" id="timeline_829"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("alien"), NodePath("lvl"), NodePath("gold")])
+slot_flags = PackedInt32Array(0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3)
+key_frame = PackedInt32Array(0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3)
+key_transform = PackedFloat32Array(1, 0, 0, 1, -0.1, -11.5, 1, 0, 0, 1, 104.9, -125.7, 1, 0, 0, 1, 143.1, -5)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="timeline_822"]
+script = ExtResource("flash_timeline_data")
+frame_count = 2
+labels = Dictionary[StringName, int]({
+&"off": 1,
+&"on": 0
+})
+scripts = Dictionary[int, PackedStringArray]({
+0: PackedStringArray("stop"),
+1: PackedStringArray("stop")
+})
+slot_paths = Array[NodePath]([NodePath("d2_shape735"), NodePath("face"), NodePath("descriptionMc"), NodePath("d8_clip821")])
+slot_flags = PackedInt32Array(0, 0, 0, 0)
+slot_key_start = PackedInt32Array(0, 2, 4, 6, 7)
+key_frame = PackedInt32Array(0, 1, 0, 1, 0, 1, 0)
+key_instance = PackedInt32Array(1, 0, 2, 2, 3, 3, 4)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0.99998474, 0, 0, 0.99998474, -43.1, -29.2, 1.1782074, 0, 0, 1.1782074, -105.1, -42.2, 1, 0, 0, 1, 65.6, -37.7, 1, 0, 0, 1, 65.6, -37.7, 1, 0, 0, 1, 87.6, -41.7)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="filter_821"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 10.0
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_821"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_821")])
+
+[sub_resource type="Resource" id="timeline_821"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_text820")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(0.4285736, 0, 0, 0.4285736, -12, 1.7)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0)
+key_variant = PackedInt32Array(0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_821")])
+
+[sub_resource type="LabelSettings" id="label_820"]
+line_spacing = -39.29297
+font = ExtResource("font_SquadaOne-Regular")
+font_size = 145
+
+[sub_resource type="Resource" id="filter_828"]
+script = ExtResource("flash_filter_data")
+type = 2
+color = Color(0, 0.1882353, 0.37254903, 1)
+angle = 1.5707855
+distance = 3.015625
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_828_1"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(4, 4)
+strength = 8.96875
+color = Color(0, 0.2, 0.4, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_828_2"]
+script = ExtResource("flash_filter_data")
+type = 3
+blur = Vector2(31.773438, 31.773438)
+strength = 0.3984375
+color = Color(0, 0.1882353, 0.37254903, 1)
+highlight_color = Color(1, 1, 1, 0)
+angle = 1.5707855
+distance = 10.0
+inner = true
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_828"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_828"), SubResource("filter_828_1"), SubResource("filter_828_2")])
+
+[sub_resource type="Resource" id="filter_828_3"]
+script = ExtResource("flash_filter_data")
+type = 2
+strength = 0.66796875
+angle = 1.5707855
+distance = 2.0
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="filter_828_4"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(4, 4)
+strength = 3.2578125
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_828_1"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_828_3"), SubResource("filter_828_4")])
+
+[sub_resource type="Resource" id="timeline_828"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape824"), NodePath("level"), NodePath("levelLabel")])
+slot_flags = PackedInt32Array(0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3)
+key_frame = PackedInt32Array(0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 0.6383972, 0, 0, 0.6383972, -223.9, 89.2, 0.6383972, 0, 0, 0.6383972, -350.3, 134)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, 0, 1)
+key_variant = PackedInt32Array(0, 0, 0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_828"), SubResource("effect_828_1")])
+
+[sub_resource type="LabelSettings" id="label_825"]
+line_spacing = -17.0
+font = ExtResource("font_BarlowCondensed-ExtraBold")
+font_size = 109
+
+[sub_resource type="LabelSettings" id="label_827"]
+line_spacing = -6.0
+font = ExtResource("font_Barlow-Bold")
+font_size = 51
+
+[node name="Clip829" type="Node2D" unique_id=1536039260]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_829")
+
+[node name="alien" type="Node2D" parent="." unique_id=2083147991]
+position = Vector2(-0.1, -11.5)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_822")
+timeline_child = true
+
+[node name="d2_shape735" type="Sprite2D" parent="alien" unique_id=830333262]
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-66, -52)
+region_enabled = true
+region_rect = Rect2(2238, 936, 122, 118)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="face" type="Node2D" parent="alien" unique_id=252506296]
+position = Vector2(-43.1, -29.2)
+scale = Vector2(0.99998474, 0.99998474)
+script = ExtResource("flash_clip")
+timeline_child = true
+
+[node name="descriptionMc" parent="alien" unique_id=153042269 instance=ExtResource("clip_clip_762")]
+position = Vector2(65.6, -37.7)
+timeline_child = true
+
+[node name="d8_clip821" type="Node2D" parent="alien" unique_id=494215783]
+position = Vector2(87.6, -41.7)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_821")
+timeline_child = true
+
+[node name="d1_text820" type="Node2D" parent="alien/d8_clip821" unique_id=214214857]
+position = Vector2(-12, 1.7)
+scale = Vector2(0.4285736, 0.4285736)
+script = ExtResource("flash_text")
+initial_text = "- -"
+
+[node name="Label" type="Label" parent="alien/d8_clip821/d1_text820" unique_id=726988408]
+auto_translate_mode = 2
+offset_left = 32.0
+offset_top = -27.117188
+offset_right = 233.9
+offset_bottom = 141.48282
+text = "- -"
+label_settings = SubResource("label_820")
+horizontal_alignment = 1
+
+[node name="lvl" type="Node2D" parent="." unique_id=1161448060]
+position = Vector2(104.9, -125.7)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_828")
+timeline_child = true
+
+[node name="d1_shape824" type="Sprite2D" parent="lvl" unique_id=143986865]
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-180, 60)
+region_enabled = true
+region_rect = Rect2(1176, 936, 138, 122)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="level" type="Node2D" parent="lvl" unique_id=756265510]
+position = Vector2(-223.9, 89.2)
+scale = Vector2(0.6383972, 0.6383972)
+script = ExtResource("flash_text")
+initial_text = "99"
+
+[node name="Label" type="Label" parent="lvl/level" unique_id=1307496853]
+auto_translate_mode = 2
+offset_left = 32.0
+offset_top = -26.5
+offset_right = 331.7
+offset_bottom = 96.399994
+text = "99"
+label_settings = SubResource("label_825")
+horizontal_alignment = 1
+
+[node name="levelLabel" type="Node2D" parent="lvl" unique_id=1701650246]
+position = Vector2(-350.3, 134)
+scale = Vector2(0.6383972, 0.6383972)
+script = ExtResource("flash_text")
+initial_text = "LVL"
+
+[node name="Label" type="Label" parent="lvl/levelLabel" unique_id=1345164981]
+auto_translate_mode = 2
+offset_left = 32.0
+offset_top = -12.0
+offset_right = 331.7
+offset_bottom = 46.1
+text = "LVL"
+label_settings = SubResource("label_827")
+horizontal_alignment = 2
+
+[node name="gold" parent="." unique_id=1820376756 instance=ExtResource("clip_clip_814")]
+position = Vector2(143.1, -5)
+timeline_child = true

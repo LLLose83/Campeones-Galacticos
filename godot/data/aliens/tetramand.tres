@@ -201,6 +201,8 @@ id = &"Tetramand"
 sort_order = 9
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/tetramand.tscn",
+&"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/tetramand.tscn",
+&"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/tetramand.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/tetramand.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/tetramand_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/tetramand_attack_2.tscn",
@@ -216,6 +218,12 @@ art = Dictionary[StringName, String]({
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/tetramand.tscn",
 &"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/tetramand.tscn",
 &"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/tetramand.tscn",
+&"team_option_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/face/tetramand.tscn",
+&"team_picture": "res://assets/sprites/ui/screens/teamselectionscreen/art/picture/tetramand.tscn",
+&"team_slot_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/slot_face/tetramand.tscn",
+&"tournament_selection_face": "res://assets/sprites/ui/screens/tournamentselection/art/face/tetramand.tscn",
 &"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/tetramand.tscn",
-&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/tetramand.tscn"
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/tetramand.tscn",
+&"versus_face": "res://assets/sprites/ui/screens/transitions/art/face/tetramand.tscn",
+&"versus_picture": "res://assets/sprites/ui/screens/transitions/art/picture/tetramand.tscn"
 })

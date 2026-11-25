@@ -33,6 +33,13 @@ const SCREEN_SCRIPTS: Dictionary[StringName, String] = {
 	&"AlienTraining": "res://ui/screens/alien_training_screen.gd",
 	&"WatchSelection": "res://ui/screens/watch_selection_screen.gd",
 	&"CardsScreen": "res://ui/screens/cards_screen.gd",
+	&"TeamSelection": "res://ui/screens/team_selection_screen.gd",
+	&"LevelLoadingTransition": "res://ui/screens/level_loading_transition_screen.gd",
+	&"Exit": "res://ui/screens/exit_screen.gd",
+	&"GameWon": "res://ui/screens/game_won_screen.gd",
+	&"GameLost": "res://ui/screens/game_lost_screen.gd",
+	&"TournamentSelection": "res://ui/screens/tournament_selection_screen.gd",
+	&"Fixture": "res://ui/screens/fixture_screen.gd",
 }
 ## … y su vista: la escena convertida de su SWF.
 const SCREEN_SCENES: Dictionary[StringName, String] = {
@@ -47,6 +54,13 @@ const SCREEN_SCENES: Dictionary[StringName, String] = {
 	&"AlienTraining": ART_DIR + "/trainaliensscreen/train_aliens_screen_asset.tscn",
 	&"WatchSelection": ART_DIR + "/watchselectionscreen/watch_selection_asset.tscn",
 	&"CardsScreen": ART_DIR + "/tournamentcardsscreen/tournament_cards_screen_asset.tscn",
+	&"TeamSelection": ART_DIR + "/teamselectionscreen/team_selection_screen_asset.tscn",
+	&"LevelLoadingTransition": ART_DIR + "/transitions/level_loading_transition_asset.tscn",
+	&"Exit": ART_DIR + "/exit/exit_asset.tscn",
+	&"GameWon": ART_DIR + "/battlewonscreen/battle_won_screen_asset.tscn",
+	&"GameLost": ART_DIR + "/battlelostscreen/game_lost_screen_asset.tscn",
+	&"TournamentSelection": ART_DIR + "/tournamentselection/tournament_selection_asset.tscn",
+	&"Fixture": ART_DIR + "/tournamentfixture/tournament_fixture_asset.tscn",
 }
 ## Acciones de teclado y mando que mueven el foco o pulsan un botón.
 const NAVIGATION_ACTIONS: Array[StringName] = [
@@ -89,6 +103,28 @@ var watch_selection: WatchSelectionScreen:
 var cards_screen: CardsScreen:
 	get:
 		return get_screen(&"CardsScreen") as CardsScreen
+var team_selection: TeamSelectionScreen:
+	get:
+		return get_screen(&"TeamSelection") as TeamSelectionScreen
+## Pantalla VS antes de cada pelea (UIFactory.LevelLoadingTransition).
+var level_loading_transition: LevelLoadingTransitionScreen:
+	get:
+		return get_screen(&"LevelLoadingTransition") as LevelLoadingTransitionScreen
+var exit: ExitScreen:
+	get:
+		return get_screen(&"Exit") as ExitScreen
+var game_won: GameWonScreen:
+	get:
+		return get_screen(&"GameWon") as GameWonScreen
+var game_lost: GameLostScreen:
+	get:
+		return get_screen(&"GameLost") as GameLostScreen
+var tournament_selection: TournamentSelectionScreen:
+	get:
+		return get_screen(&"TournamentSelection") as TournamentSelectionScreen
+var fixture: FixtureScreen:
+	get:
+		return get_screen(&"Fixture") as FixtureScreen
 
 var _flow: GameFlow = null
 var _widgets: Dictionary[StringName, ScreenWidget] = {}

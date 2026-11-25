@@ -14,16 +14,27 @@ const HUD_SCENE := "res://assets/sprites/ui/battlehud/hud_battle_asset.tscn"
 ## - En la animación de la pantalla de carga, el contorno negro del alien (un resplandor) contiene una
 ##   sombra con fusión «multiplicar», y un clip con «multiplicar» contiene otro con «capa». Se ven sin
 ##   esas fusiones; comparado con JPEXS, la diferencia apenas se nota (hito 6).
+## - En la pantalla VS (hito 6, parte 3), los seis rayos junto al «VS» (un resplandor amarillo)
+##   contienen un rayo blanco con su propio resplandor: se ven con el amarillo. Son pequeños y duran
+##   un instante.
 const KNOWN_SUPPRESSING: Dictionary[String, Array] = {
 	"res://assets/sprites/stages/background2/background_asset.tscn": [^"d44_clip55"],
 	"res://assets/sprites/ui/screens/game/preloader_asset.tscn": [^"d5_clip138/d1_clip137", ^"d5_clip138/d91_clip74/d17_clip34/d3_clip28"],
+	"res://assets/sprites/ui/screens/transitions/level_loading_transition_asset.tscn": [^"d12_clip1069", ^"d14_clip1069", ^"d16_clip1069", ^"d18_clip1069", ^"d20_clip1069", ^"d22_clip1069"],
 }
 ## Carpetas en las que todos los casos son conocidos: los retratos animados de los aliens del
-## entrenamiento (hito 6, parte 2). El contorno del alien (dos resplandores) contiene sus sombras y
-## brillos, con fusión «multiplicar», «trama» o «capa», que se ven sin esas fusiones; comparado con
-## JPEXS, la diferencia apenas se nota.
+## entrenamiento (hito 6, parte 2) y los mismos retratos en la selección de equipo, la pantalla VS y
+## la victoria (parte 3). El contorno del alien (dos resplandores) contiene sus sombras y brillos,
+## con fusión «multiplicar», «trama» o «capa», que se ven sin esas fusiones; comparado con JPEXS, la
+## diferencia apenas se nota. También los jefes de la selección de torneo (parte 3): su contorno
+## (resplandores) contiene partes con «capa», «multiplicar» o su propio resplandor, que se ven sin
+## ellos.
 const KNOWN_SUPPRESSING_FOLDERS: PackedStringArray = [
 	"res://assets/sprites/ui/screens/trainaliensscreen/art/picture/",
+	"res://assets/sprites/ui/screens/teamselectionscreen/art/picture/",
+	"res://assets/sprites/ui/screens/transitions/art/picture/",
+	"res://assets/sprites/ui/screens/battlewonscreen/art/picture/",
+	"res://assets/sprites/ui/screens/tournamentselection/art/boss/",
 ]
 
 
@@ -55,8 +66,8 @@ func test_every_nested_group_in_the_converted_art_is_handled() -> void:
 	assert_eq(unhandled, PackedStringArray(), "clips con grupos dentro sin resolver")
 	assert_true("hud_battle_asset.tscn: ActionsButtons/attack_btn/textContainer" in spreading, "el texto del botón de ataque bloqueado reparte el gris (%s)" % [spreading])
 	assert_true("hud_battle_asset.tscn: ActionsButtons/defend_btn/textContainer" in spreading, "el texto del botón de defensa bloqueado reparte el gris")
-	assert_eq(suppressing.size(), 3, "la luz del escenario 2 y la pantalla de carga (%s)" % [suppressing])
-	assert_gt(in_known_folders, 0, "los retratos del entrenamiento")
+	assert_eq(suppressing.size(), 9, "la luz del escenario 2, la pantalla de carga y los rayos de la pantalla VS (%s)" % [suppressing])
+	assert_gt(in_known_folders, 0, "los retratos de los aliens y los jefes de los torneos")
 
 
 static func _in_known_folder(path: String) -> bool:

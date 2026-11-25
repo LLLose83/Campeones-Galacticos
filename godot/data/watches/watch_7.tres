@@ -8,6 +8,7 @@ name_key = &"Watch7Name"
 id = &"Watch7"
 sort_order = 7
 art = Dictionary[StringName, String]({
+&"fixture_watch": "res://assets/sprites/ui/screens/tournamentfixture/art/watch/watch_7.tscn",
 &"hud_marker": "res://assets/sprites/ui/battlehud/art/watch/watch_7.tscn",
 &"map_watch": "res://assets/sprites/ui/screens/map/art/watch/watch_7.tscn",
 &"watch_selection_option": "res://assets/sprites/ui/screens/watchselectionscreen/art/watch/watch_7.tscn",

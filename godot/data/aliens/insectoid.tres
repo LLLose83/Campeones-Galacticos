@@ -123,6 +123,8 @@ view_path = "res://assets/sprites/aliens/insectoid/insectoid_view.tres"
 id = &"Insectoid"
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/insectoid.tscn",
+&"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/insectoid.tscn",
+&"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/insectoid.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/insectoid.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/insectoid_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/insectoid_attack_2.tscn",
@@ -138,6 +140,12 @@ art = Dictionary[StringName, String]({
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/insectoid.tscn",
 &"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/insectoid.tscn",
 &"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/insectoid.tscn",
+&"team_option_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/face/insectoid.tscn",
+&"team_picture": "res://assets/sprites/ui/screens/teamselectionscreen/art/picture/insectoid.tscn",
+&"team_slot_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/slot_face/insectoid.tscn",
+&"tournament_selection_face": "res://assets/sprites/ui/screens/tournamentselection/art/face/insectoid.tscn",
 &"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/insectoid.tscn",
-&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/insectoid.tscn"
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/insectoid.tscn",
+&"versus_face": "res://assets/sprites/ui/screens/transitions/art/face/insectoid.tscn",
+&"versus_picture": "res://assets/sprites/ui/screens/transitions/art/picture/insectoid.tscn"
 })

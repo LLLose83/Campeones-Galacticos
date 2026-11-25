@@ -9,8 +9,8 @@ extends ScreenWidget
 ## - Qué premio toca y cómo cambia la partida lo decide la lógica ([method Rewards.deliver_next]);
 ##   el original lo hacía aquí (CheckNewRewards). Tras cada premio se guarda la partida (D-052).
 ## - El reloj es una pieza de arte de sus datos (D-047).
-## - Hito 6: la tienda, el entrenamiento, el reloj y las cartas están desde la parte 2. La pelea
-##   rápida y los torneos llegan en la parte 3; hasta entonces sus botones no hacen nada.
+## - Hito 6: la tienda, el entrenamiento, el reloj y las cartas están desde la parte 2, y la pelea
+##   rápida y los torneos, desde la parte 3.
 
 const SHOP_BUTTON: String = "shop_btn"
 const QUICK_FIGHT_BUTTON: String = "quick_fight_btn"
@@ -164,27 +164,24 @@ func _on_shop_button_click() -> void:
 
 
 func _on_tournament_click() -> void:
-	if not ScreenFactory.has_screen(&"TournamentSelection"):
-		return # Los torneos llegan en la parte 3 del hito 6.
 	var tutorial := _flow.tutorial
 	if tutorial.is_active():
 		tutorial.step_complete(TutorialManager.STEP_TOURNAMENT_INTRO)
 		_enable_area_buttons()
 		tutorial.hide_all()
 	AudioManager.play_sfx(&"MapOpenTournamentSnd")
-	_factory.get_screen(&"TournamentSelection").fade_in()
+	_factory.tournament_selection.fade_in()
 
 
 func _on_quick_fight_button_click() -> void:
-	if not ScreenFactory.has_screen(&"TeamSelection"):
-		return # La selección de equipo llega en la parte 3 del hito 6.
 	var tutorial := _flow.tutorial
 	if tutorial.is_active():
 		tutorial.step_complete(TutorialManager.STEP_FIGHT_INTRO)
 		_enable_area_buttons()
 		tutorial.show_current_step()
-	# Parte 3: tipo de pelea (pelea rápida) y alien elegido de antemano («none») de TeamSelection.
-	_factory.get_screen(&"TeamSelection").fade_in()
+	var team_selection := _factory.team_selection
+	team_selection.set_up_quick_battle()
+	team_selection.fade_in()
 
 
 func _on_aliens_button_click() -> void:

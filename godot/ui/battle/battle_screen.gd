@@ -9,10 +9,11 @@ extends Node2D
 ## screen.start(setup)
 ## [/codeblock]
 ## Crea la pelea (BattleEngine), la conecta con quien decide en cada bando (BattleRunner) y la
-## muestra con [BattlePresenter]. Por defecto el jugador 1 juega con el HUD (LocalInputProvider) y
+## muestra con [BattlePresenter]. El juego la prepara mientras se ve la pantalla VS
+## ([method prepare]) y la empieza al destaparla ([method begin]). Por defecto el jugador 1 juega con el HUD (LocalInputProvider) y
 ## el 2 es la IA; se pueden pasar otros proveedores (por ejemplo, IA contra IA). Cuando se ha visto
 ## el final de la pelea avisa con [signal battle_finished]; las pantallas de victoria y derrota
-## llegan en el hito 6.
+## las abre [GameFlow] (hito 6, parte 3).
 
 ## Se vio el final de la pelea.
 signal battle_finished(result: BattleResult)
@@ -29,13 +30,21 @@ var presenter: BattlePresenter
 var local_provider: LocalInputProvider
 
 var _game_layer: Node2D
+var _begun: bool = false
 
 
-## Empieza la pelea de [param setup]. [param music_id] vacío elige la del tipo de pelea
-## ([method default_music]). Sin proveedores, el jugador 1 juega con el HUD y el 2 es la IA, con un
-## generador propio que sale de la semilla de la pelea (la misma semilla repite la pelea si se
-## eligen las mismas acciones).
+## Empieza la pelea de [param setup]: [method prepare] y [method begin] seguidos.
 func start(setup: BattleSetup, music_id: StringName = &"", provider_1: InputProvider = null, provider_2: InputProvider = null) -> void:
+	prepare(setup, music_id, provider_1, provider_2)
+	begin()
+
+
+## Prepara la pelea de [param setup] sin empezarla (Battle.PrepareBattle): el fondo, la capa del
+## juego, el HUD y quién decide en cada bando. Hasta [method begin] solo se ve el fondo.
+## [param music_id] vacío elige la del tipo de pelea ([method default_music]). Sin proveedores, el
+## jugador 1 juega con el HUD y el 2 es la IA, con un generador propio que sale de la semilla de la
+## pelea (la misma semilla repite la pelea si se eligen las mismas acciones).
+func prepare(setup: BattleSetup, music_id: StringName = &"", provider_1: InputProvider = null, provider_2: InputProvider = null) -> void:
 	engine = BattleEngine.new(setup)
 	_add_background(setup.stage)
 	_game_layer = Node2D.new()
@@ -66,7 +75,13 @@ func start(setup: BattleSetup, music_id: StringName = &"", provider_1: InputProv
 	add_child(presenter)
 	presenter.setup(hud, runner, _game_layer, local_provider != null)
 	presenter.battle_shown.connect(_on_battle_shown)
-	runner.start()
+
+
+## Empieza la pelea preparada (Battle.BeginBattle): la presentación y el primer turno.
+func begin() -> void:
+	if runner != null and not _begun:
+		_begun = true
+		runner.start()
 
 
 ## Música del tipo de pelea: la de pelea rápida o la de torneo (la final de torneo la elige quien

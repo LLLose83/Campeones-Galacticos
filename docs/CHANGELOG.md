@@ -7,7 +7,56 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). L
 Se entrega en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15). La versión sube a 0.6.0 con la cuarta.
 
 1. Entrada y mapa. Entregada el 2026-11-20 y comprobada en tu equipo el mismo día: pasan las 425 pruebas, y «Continuar» y el aviso de partida nueva funcionan. La tecla de premios de prueba pasó de F9 a R (abajo), comprobado en tu equipo el mismo día.
-2. Ventanas del mapa. Entregada el 2026-11-20 y probada en tu equipo el mismo día: pasan las 451 pruebas, y comprar y entrenar funcionan. La tecla de premios de prueba dejaba de responder después de abrir una ventana del mapa; arreglada el mismo día (abajo), pendiente de comprobar en tu equipo.
+2. Ventanas del mapa. Entregada el 2026-11-20 y probada en tu equipo el mismo día: pasan las 451 pruebas, y comprar y entrenar funcionan. La tecla de premios de prueba dejaba de responder después de abrir una ventana del mapa; arreglada el mismo día (abajo) y comprobada en tu equipo antes de empezar la parte 3.
+3. Peleas. Entregada el 2026-11-21, pendiente de probar en tu equipo.
+
+### Tercera entrega · Peleas
+
+#### Añadido
+- Selección de equipo (D-051): tus aliens en los 26 huecos del original y, abajo, los huecos del equipo con la ficha del alien que miras, animado y con el logo de su reloj. Al pulsar un alien entra en el hueco marcado; la cruz lo quita y los de detrás se adelantan. «Participar» se activa con el mínimo de aliens.
+- Pelea rápida desde el mapa: de 1 a 4 aliens contra un equipo del mismo tamaño, con la pelea del hito 5.
+- Pantalla VS: tu primer alien frente al rival (en un torneo, su líder), los demás en pequeño, el nombre del torneo o «PELEA RÁPIDA» y el número de pelea. Mientras se ve, se cargan en segundo plano el escenario, el HUD y las animaciones de los aliens con su barra de carga; al terminar aparece «Participar». «Volver» cancela y vuelve al mapa.
+- HUD de la pelea: los botones de salir y de sonido encima de la pelea. «Salir» la pausa (se queda quieta) y abre la ventana «¿Estás seguro de que quieres dejar la pelea?»: «No» sigue la pelea; «Sí» vuelve al mapa sin premios.
+- Victoria: «GANASTE LA PELEA» con la ficha de cada alien del equipo, la XP que ganó y, si sube de nivel, sus barras llenándose y el aviso de mejora. «Continuar» lleva al mapa o, en un torneo, al cuadro.
+- Derrota: «HAS PERDIDO» con la pelea detrás en blanco y negro. En pelea rápida, «Reintentar» (los mismos rivales, escenario y reloj, con otra semilla) o «Ir al mapa»; en un torneo, solo volver al mapa.
+- Selección de torneo: los 8 torneos con sus flechas, su nombre, su fondo, su jefe, si ya lo ganaste, sus requisitos (nivel, alien y cuota) y sus premios (oro, objeto y alien). «Aceptar» se activa con el nivel y el alien; si falta oro para la cuota, sale «Necesitas más oro». Al aceptar se elige el equipo para ese torneo, con su mínimo, su máximo y el alien que pide fijo en el primer hueco.
+- Cuadro del torneo de 2, 3 o 4 rondas (D-053): las rondas jugadas con quién siguió y quién cayó, la ronda actual con tu equipo marcado y, al ganar la final, el campeón. «Jugar» lleva a la pelea siguiente; «Mapa» abandona el torneo.
+- Peleas seguidas del torneo, con la música de torneo y la de la final. La cuota se cobra una sola vez, al empezar la primera pelea (D-023). Al ganar el torneo, su oro, su XP, su carta, su objeto y su alien quedan pendientes y el mapa los entrega uno a uno.
+- Guardado automático (D-052) al terminar una pelea, al cobrar la cuota, al sumar los premios del torneo y al volver al mapa, también si se abandona.
+- Teclado y mando en las pantallas nuevas, empezando en lo principal de cada una (D-051).
+- Lógica: `BattleGame` (la pelea rápida o el torneo en curso, su música y sus recompensas), `TournamentBracket` (el cuadro, D-053) y `Progression.team_leader_id`.
+- `ResourceBatch`: carga en segundo plano un grupo de recursos y dice cuánto lleva.
+- `BattleScreen.prepare` y `begin`: la pelea se prepara tapada por la pantalla VS y empieza al destaparla.
+- `ScreenModifier`: blanco y negro con el contraste del original, para la derrota. `ScreenWidget`: barras con duración propia.
+- `FlashClip.get_children_by_name` (los clips que el conversor separa porque cambian de máscara) y `FlashClip.skip_missed_ticks` (al reanudar la pelea, sus animaciones no recuperan de golpe lo que pasó en pausa).
+- Herramienta de importación: 7 SWF más en `ScreenSources` (teamselectionscreen, hud, exit, battlewonscreen, battlelostscreen, tournamentselection y tournamentfixture), la pantalla VS en transitions, y 12 papeles nuevos de arte por contenido (`ArtRoles`).
+- Arte convertido de esas pantallas en `res://assets/sprites/ui/screens/` (391 archivos), y sus piezas enlazadas en 66 archivos de datos: 26 aliens, 24 objetos, 8 relojes y 8 torneos.
+- Pruebas nuevas (30):
+  - `test_fights.gd` (12): selección de equipo (huecos, cruz, cambio, límites y alien fijo del torneo), pantalla VS y su carga, victoria con premios y guardado, derrota con reintentar, salir (pausa, «No» y «Sí»), «Volver» en la pantalla VS, requisitos y oro de la selección de torneo, un torneo entero hasta el campeón con la cuota una vez, el cuadro tras cada ronda, perder en un torneo y una pelea entera jugada por la IA;
+  - `test_tournament_bracket.gd` (10): rondas, rivales de cada pelea, quién pasa, líderes y relojes de relleno, misma semilla, reintentar, música, cuota y premios una vez, recompensas y líder del equipo;
+  - `test_resource_batch.gd` (5): carga, rutas que faltan y peticiones canceladas o soltadas que se recogen;
+  - `test_screen_sources.gd` (2): SWF de la parte 3 y arte enlazado en los datos;
+  - `test_flash_clip.gd` (1): lo enmascarado sigue el color de sus clips.
+
+#### Cambiado
+- Mapa: «Pelea rápida» y «Torneos» abren sus pantallas.
+- Transiciones: convertidas otra vez con la pantalla VS (la escena de la cortina y su hoja cambian, sin diferencia a la vista).
+- `FlashOmnitrixLogo`: sin reloj encima, el logo se queda en Watch1, como en el original.
+- `test_screens.gd`: el orden de capas incluye las pantallas nuevas. `test_flash_nested_groups.gd`: los retratos de las peleas, los jefes de los torneos y los rayos de la pantalla VS son casos conocidos de grupo suspendido (D-050).
+
+#### Corregido
+- Lo que recorta una máscara no seguía el color de los clips de encima: se quedaba con el que tenían al crearse. Las caras pequeñas de la pantalla VS que llevan máscara no se veían. Afectaba a todo el arte convertido (D-051).
+- Una carga cancelada dejaba peticiones vivas en Godot hasta salir del juego, que entonces avisaba de objetos perdidos.
+
+#### Comprobado antes de entregar
+- Recorrido completo con capturas: elegir equipo, pantalla VS, pelea, salir con «No», victoria y premios en el mapa; derrota y reintentar; salir con «Sí»; los torneos 1, 2, 3 y 8 en la selección; el Torneo 2 entero (cuadro, dos peleas, campeón y premios en el mapa).
+- Recorridos con la IA jugando por ti: una pelea rápida ganada (XP repartida y premios en el mapa) y el Torneo 2 ganado con peleas de verdad: la cuota de 50 se cobró una vez, la final sonó con su música y llegaron al mapa el oro, la XP, la carta 2 y el objeto.
+- Comparado con JPEXS: las 8 pantallas nuevas en su fotograma «FadedIn», los 8 jefes de los torneos y los rayos de la pantalla VS.
+- Pasan las 482 pruebas con el renderizador (452 + 30 nuevas). En modo headless pasan 475 y se saltan los 2 archivos que necesitan el renderizador.
+- Los 239 scripts del proyecto cargan sin errores ni avisos.
+
+#### Decisiones
+- Ampliadas D-051 (pantallas de las peleas y sus diferencias), D-052 (guardado en las peleas y los torneos) y D-050 (casos nuevos de grupo suspendido). D-053 tiene ahora su detalle.
 
 ### Arreglo de la segunda entrega
 

@@ -21,5 +21,6 @@ art = Dictionary[StringName, String]({
 &"buy_icon": "res://assets/sprites/ui/screens/buyscreen/art/item_icon/courage_1.tscn",
 &"hud_icon": "res://assets/sprites/ui/battlehud/art/item_icon/courage_1.tscn",
 &"map_reward_item": "res://assets/sprites/ui/screens/mapreward/art/item_icon/courage_1.tscn",
-&"shop_icon": "res://assets/sprites/ui/screens/shopscreen/art/item_icon/courage_1.tscn"
+&"shop_icon": "res://assets/sprites/ui/screens/shopscreen/art/item_icon/courage_1.tscn",
+&"tournament_selection_icon": "res://assets/sprites/ui/screens/tournamentselection/art/item_icon/courage_1.tscn"
 })

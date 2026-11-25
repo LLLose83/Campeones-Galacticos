@@ -119,6 +119,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"ThepKhufan"
 sort_order = 21
 art = Dictionary[StringName, String]({
+&"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/thep_khufan.tscn",
+&"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/thep_khufan.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/thep_khufan.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/thep_khufan_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/thep_khufan_attack_2.tscn",
@@ -133,6 +135,12 @@ art = Dictionary[StringName, String]({
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/thep_khufan.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/thep_khufan.tscn",
 &"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/thep_khufan.tscn",
+&"team_option_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/face/thep_khufan.tscn",
+&"team_picture": "res://assets/sprites/ui/screens/teamselectionscreen/art/picture/thep_khufan.tscn",
+&"team_slot_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/slot_face/thep_khufan.tscn",
+&"tournament_selection_face": "res://assets/sprites/ui/screens/tournamentselection/art/face/thep_khufan.tscn",
 &"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/thep_khufan.tscn",
-&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/thep_khufan.tscn"
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/thep_khufan.tscn",
+&"versus_face": "res://assets/sprites/ui/screens/transitions/art/face/thep_khufan.tscn",
+&"versus_picture": "res://assets/sprites/ui/screens/transitions/art/picture/thep_khufan.tscn"
 })

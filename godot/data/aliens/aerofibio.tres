@@ -126,6 +126,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"Aerofibio"
 sort_order = 23
 art = Dictionary[StringName, String]({
+&"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/aerofibio.tscn",
+&"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/aerofibio.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/aerofibio.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/aerofibio_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/aerofibio_attack_2.tscn",
@@ -140,6 +142,12 @@ art = Dictionary[StringName, String]({
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/aerofibio.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/aerofibio.tscn",
 &"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/aerofibio.tscn",
+&"team_option_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/face/aerofibio.tscn",
+&"team_picture": "res://assets/sprites/ui/screens/teamselectionscreen/art/picture/aerofibio.tscn",
+&"team_slot_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/slot_face/aerofibio.tscn",
+&"tournament_selection_face": "res://assets/sprites/ui/screens/tournamentselection/art/face/aerofibio.tscn",
 &"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/aerofibio.tscn",
-&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/aerofibio.tscn"
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/aerofibio.tscn",
+&"versus_face": "res://assets/sprites/ui/screens/transitions/art/face/aerofibio.tscn",
+&"versus_picture": "res://assets/sprites/ui/screens/transitions/art/picture/aerofibio.tscn"
 })

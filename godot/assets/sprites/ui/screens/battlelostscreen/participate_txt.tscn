@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-ExtraBold.ttf" id="font_BarlowCondensed-ExtraBold"]
+
+[sub_resource type="Resource" id="filter_45"]
+script = ExtResource("flash_filter_data")
+type = 4
+blur = Vector2(36.570313, 36.570313)
+strength = 1.1796875
+angle = 1.5707855
+distance = 11.046875
+inner = true
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+gradient_ratios = PackedFloat32Array(0.14117648, 0.5019608, 0.8235294)
+
+[sub_resource type="Resource" id="filter_45_1"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 6.0
+color = Color(0.65882355, 0.8156863, 0.13333334, 1)
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_45"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_45"), SubResource("filter_45_1")])
+
+[sub_resource type="Resource" id="timeline_45"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("retry")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 73, 28)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0)
+key_variant = PackedInt32Array(0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_45")])
+
+[sub_resource type="LabelSettings" id="label_44"]
+line_spacing = -9.0
+font = ExtResource("font_BarlowCondensed-ExtraBold")
+font_size = 42
+font_color = Color(0.101960786, 0.35686275, 0, 1)
+
+[node name="ParticipateTxt" type="Node2D" unique_id=1322723730]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_45")
+
+[node name="retry" type="Node2D" parent="." unique_id=1202802991]
+position = Vector2(73, 28)
+script = ExtResource("flash_text")
+initial_text = "NUEVO JUEGO"
+text_key = &"retry"
+
+[node name="Label" type="Label" parent="retry" unique_id=101835361]
+auto_translate_mode = 2
+offset_top = -10.5
+offset_right = 245.9
+offset_bottom = 83.3
+text = "NUEVO JUEGO"
+label_settings = SubResource("label_44")
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/screens/tournamentselection/clip_762.tscn" id="clip_clip_762"]
+[ext_resource type="PackedScene" path="res://assets/sprites/ui/screens/tournamentselection/clip_814.tscn" id="clip_clip_814"]
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/RussoOne-Regular.ttf" id="font_RussoOne-Regular"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/tournamentselection/tournamentselection_1.png" id="page_1"]
+
+[sub_resource type="Resource" id="timeline_815"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("alien"), NodePath("item"), NodePath("gold")])
+slot_flags = PackedInt32Array(0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3)
+key_frame = PackedInt32Array(0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3)
+key_transform = PackedFloat32Array(1, 0, 0, 1, -119.4, -5.9, 1, 0, 0, 1, -130, 0.1, 1, 0, 0, 1, -4, 0)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="timeline_763"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d2_shape735"), NodePath("face"), NodePath("descriptionMc")])
+slot_flags = PackedInt32Array(0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3)
+key_frame = PackedInt32Array(0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 0.99998474, 0, 0, 0.99998474, -43.1, -29.2, 1, 0, 0, 1, 65.6, -37.7)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0)
+
+[sub_resource type="Resource" id="timeline_807"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("icon"), NodePath("descriptionMc")])
+slot_flags = PackedInt32Array(0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2)
+key_frame = PackedInt32Array(0, 0)
+key_instance = PackedInt32Array(1, 2)
+key_transform = PackedFloat32Array(1, 0, 0, 1, -59, -51.2, 1, 0, 0, 1, 550.3, 0.7)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1)
+key_variant = PackedInt32Array(0, 0)
+
+[sub_resource type="Resource" id="filter_806"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 10.0
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_806"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_806")])
+
+[sub_resource type="Resource" id="timeline_806"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("description")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(0.4280243, -0.02168274, 0.02168274, 0.4280243, -696.3, 41.2)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0)
+key_variant = PackedInt32Array(0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_806")])
+
+[sub_resource type="LabelSettings" id="label_805"]
+line_spacing = 26.232422
+font = ExtResource("font_RussoOne-Regular")
+font_size = 66
+
+[node name="Clip815" type="Node2D" unique_id=1262863602]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_815")
+
+[node name="alien" type="Node2D" parent="." unique_id=1809972370]
+position = Vector2(-119.4, -5.9)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_763")
+timeline_child = true
+
+[node name="d2_shape735" type="Sprite2D" parent="alien" unique_id=1237299913]
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-66, -52)
+region_enabled = true
+region_rect = Rect2(2238, 936, 122, 118)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="face" type="Node2D" parent="alien" unique_id=1435453075]
+position = Vector2(-43.1, -29.2)
+scale = Vector2(0.99998474, 0.99998474)
+script = ExtResource("flash_clip")
+timeline_child = true
+
+[node name="descriptionMc" parent="alien" unique_id=958093720 instance=ExtResource("clip_clip_762")]
+position = Vector2(65.6, -37.7)
+timeline_child = true
+
+[node name="item" type="Node2D" parent="." unique_id=1942326328]
+position = Vector2(-130, 0.1)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_807")
+timeline_child = true
+
+[node name="icon" type="Node2D" parent="item" unique_id=619082963]
+position = Vector2(-59, -51.2)
+script = ExtResource("flash_clip")
+timeline_child = true
+
+[node name="descriptionMc" type="Node2D" parent="item" unique_id=1850679134]
+position = Vector2(550.3, 0.7)
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_806")
+timeline_child = true
+
+[node name="description" type="Node2D" parent="item/descriptionMc" unique_id=651182289]
+position = Vector2(-696.3, 41.2)
+rotation = -0.050614465
+scale = Vector2(0.42857316, 0.42857316)
+script = ExtResource("flash_text")
+initial_text = "UPCHUCK"
+
+[node name="Label" type="Label" parent="item/descriptionMc/description" unique_id=1568961664]
+auto_translate_mode = 2
+offset_left = 32.0
+offset_top = 18.136719
+offset_right = 616.3
+offset_bottom = 186.73672
+text = "UPCHUCK"
+label_settings = SubResource("label_805")
+horizontal_alignment = 1
+
+[node name="gold" parent="." unique_id=1942249231 instance=ExtResource("clip_clip_814")]
+position = Vector2(-4, 0)
+timeline_child = true

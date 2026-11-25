@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/tournamentselection/tournamentselection_1.png" id="page_1"]
+
+[sub_resource type="Resource" id="timeline_804"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("d1_shape765"), NodePath("d2_shape797")])
+slot_flags = PackedInt32Array(0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2)
+key_frame = PackedInt32Array(0, 0)
+key_instance = PackedInt32Array(1, 17)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1)
+key_variant = PackedInt32Array(0, 0)
+
+[node name="Purify" type="Node2D" unique_id=1419824293]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_804")
+
+[node name="d1_shape765" type="Sprite2D" parent="." unique_id=2034440074]
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-12, -8)
+region_enabled = true
+region_rect = Rect2(1036, 936, 138, 122)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
+
+[node name="d2_shape797" type="Sprite2D" parent="." unique_id=2102241552]
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(26.1, 7)
+region_enabled = true
+region_rect = Rect2(1780, 1178, 62, 90)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

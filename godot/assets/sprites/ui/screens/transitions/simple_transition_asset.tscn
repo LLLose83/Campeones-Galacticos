@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
 [ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
 [ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/transitions/transitions_0.png" id="page_0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/transitions/transitions_1.png" id="page_1"]
 
 [sub_resource type="Resource" id="timeline_1075"]
 script = ExtResource("flash_timeline_data")
@@ -39,11 +39,11 @@ timeline = SubResource("timeline_1075")
 visible = false
 position = Vector2(849.3, 550)
 scale = Vector2(7.3434086, 110.01001)
-texture = ExtResource("page_0")
+texture = ExtResource("page_1")
 centered = false
 offset = Vector2(-115.666664, -5)
 region_enabled = true
-region_rect = Rect2(25.250008, 3, 231.49998, 10)
+region_rect = Rect2(3109.25, 734, 231.49998, 10)
 script = ExtResource("flash_shape")
 texture_scale = 0.6
 variant_offsets = PackedVector2Array()

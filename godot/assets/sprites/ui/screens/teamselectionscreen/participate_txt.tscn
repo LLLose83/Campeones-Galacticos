@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/SquadaOne-Regular.ttf" id="font_SquadaOne-Regular"]
+
+[sub_resource type="Resource" id="timeline_1082"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("participate")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 1)
+key_frame = PackedInt32Array(0)
+key_instance = PackedInt32Array(1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, -8, 4)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1)
+key_variant = PackedInt32Array(0)
+
+[sub_resource type="FontVariation" id="label_1081_font"]
+base_font = ExtResource("font_SquadaOne-Regular")
+spacing_glyph = -4
+
+[sub_resource type="LabelSettings" id="label_1081"]
+line_spacing = -21.125
+font = SubResource("label_1081_font")
+font_size = 69
+font_color = Color(0, 0, 0, 1)
+
+[node name="ParticipateTxt" type="Node2D" unique_id=1322723730]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_1082")
+
+[node name="participate" type="Node2D" parent="." unique_id=1261985455]
+position = Vector2(-8, 4)
+script = ExtResource("flash_text")
+initial_text = "participar"
+text_key = &"participate"
+
+[node name="Label" type="Label" parent="participate" unique_id=202049057]
+auto_translate_mode = 2
+offset_top = -13.25
+offset_right = 395.8
+offset_bottom = 68.75
+text = "participar"
+label_settings = SubResource("label_1081")
+horizontal_alignment = 1
+autowrap_mode = 3

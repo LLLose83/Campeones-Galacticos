@@ -27,6 +27,23 @@ const TRAINING_FACE: StringName = &"training_face"
 ## Retrato animado del alien elegido en el entrenamiento (AlienViewScreen), con el logo del
 ## Omnitrix del reloj del jugador ([FlashOmnitrixLogo]).
 const TRAINING_PICTURE: StringName = &"training_picture"
+## Cara en la lista de aliens de la selección de equipo.
+const TEAM_OPTION_FACE: StringName = &"team_option_face"
+## Cara en los huecos del equipo elegido.
+const TEAM_SLOT_FACE: StringName = &"team_slot_face"
+## Retrato animado del alien elegido en la selección de equipo (AlienViewScreen), con el logo del
+## Omnitrix del reloj del jugador.
+const TEAM_PICTURE: StringName = &"team_picture"
+## Retrato grande del primer alien de cada equipo en la pantalla VS (carga de la pelea).
+const VERSUS_PICTURE: StringName = &"versus_picture"
+## Cara de los demás aliens de cada equipo en la pantalla VS.
+const VERSUS_FACE: StringName = &"versus_face"
+## Retrato de cada alien del equipo en la pantalla de victoria.
+const GAME_WON_PICTURE: StringName = &"game_won_picture"
+## Cara del alien que pide o da un torneo, en la selección de torneo.
+const TOURNAMENT_SELECTION_FACE: StringName = &"tournament_selection_face"
+## Cara del líder de cada equipo en el cuadro del torneo.
+const FIXTURE_FACE: StringName = &"fixture_face"
 
 
 ## Icono de la habilidad de ataque número [param slot] (desde 1) del alien en el menú de ataque.
@@ -52,6 +69,8 @@ const HUD_FX: StringName = &"hud_fx"
 const SHOP_ICON: StringName = &"shop_icon"
 ## Icono del objeto en la ventana de confirmación de compra.
 const BUY_ICON: StringName = &"buy_icon"
+## Icono del objeto que da un torneo, en la selección de torneo.
+const TOURNAMENT_SELECTION_ICON: StringName = &"tournament_selection_icon"
 
 #endregion
 
@@ -65,6 +84,8 @@ const MAP_WATCH: StringName = &"map_watch"
 const WATCH_SELECTION_OPTION: StringName = &"watch_selection_option"
 ## Reloj en la muñeca de la pantalla de selección de reloj.
 const WATCH_SELECTION_WRIST: StringName = &"watch_selection_wrist"
+## Reloj de cada equipo en el cuadro del torneo.
+const FIXTURE_WATCH: StringName = &"fixture_watch"
 
 #endregion
 
@@ -74,5 +95,9 @@ const WATCH_SELECTION_WRIST: StringName = &"watch_selection_wrist"
 const MAP_REWARD_CARD: StringName = &"map_reward_card"
 ## Carta de héroe del torneo en la pantalla de cartas.
 const CARDS_SCREEN_CARD: StringName = &"cards_screen_card"
+## Fondo del torneo en la selección de torneo.
+const TOURNAMENT_SELECTION_BASE: StringName = &"tournament_selection_base"
+## Jefe del torneo (el rival de la última pelea) en la selección de torneo.
+const TOURNAMENT_SELECTION_BOSS: StringName = &"tournament_selection_boss"
 
 #endregion

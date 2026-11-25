@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_filter_data.gd" id="flash_filter_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_text.gd" id="flash_text"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="font_BarlowCondensed-SemiBold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/battlewonscreen/battlewonscreen_0.png" id="page_0"]
+
+[sub_resource type="Resource" id="filter_937"]
+script = ExtResource("flash_filter_data")
+type = 1
+blur = Vector2(6, 6)
+strength = 10.0
+matrix = PackedFloat32Array()
+gradient_colors = PackedColorArray()
+gradient_ratios = PackedFloat32Array()
+
+[sub_resource type="Resource" id="effect_937"]
+script = ExtResource("flash_effect_data")
+filters = Array[ExtResource("flash_filter_data")]([SubResource("filter_937")])
+
+[sub_resource type="Resource" id="timeline_937"]
+script = ExtResource("flash_timeline_data")
+slot_paths = Array[NodePath]([NodePath("current"), NodePath("max"), NodePath("d3_label936")])
+slot_flags = PackedInt32Array(0, 0, 0)
+slot_key_start = PackedInt32Array(0, 1, 2, 3)
+key_frame = PackedInt32Array(0, 0, 0)
+key_instance = PackedInt32Array(1, 2, 3)
+key_transform = PackedFloat32Array(0.43792725, 0, 0, 0.43792725, -66.8, 55.2, 0.35925293, 0, 0, 0.35925293, 24.2, 57.8, 0.35925293, 0, 0, 0.35925293, -22.3, 57.1)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(0, 0, 0)
+key_variant = PackedInt32Array(0, 0, 0)
+effects = Array[ExtResource("flash_effect_data")]([SubResource("effect_937")])
+
+[sub_resource type="LabelSettings" id="label_934"]
+line_spacing = -7.0
+font = ExtResource("font_BarlowCondensed-SemiBold")
+font_size = 67
+
+[sub_resource type="LabelSettings" id="label_935"]
+line_spacing = -8.0
+font = ExtResource("font_BarlowCondensed-SemiBold")
+font_size = 73
+
+[node name="Clip937" type="Node2D" unique_id=344604188]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_937")
+
+[node name="current" type="Node2D" parent="." unique_id=1210345457]
+position = Vector2(-66.8, 55.2)
+scale = Vector2(0.43792725, 0.43792725)
+script = ExtResource("flash_text")
+initial_text = "100"
+
+[node name="Label" type="Label" parent="current" unique_id=2051993123]
+auto_translate_mode = 2
+offset_left = 32.0
+offset_top = -14.5
+offset_right = 201.1
+offset_bottom = 73.6
+text = "100"
+label_settings = SubResource("label_934")
+horizontal_alignment = 2
+
+[node name="max" type="Node2D" parent="." unique_id=1844630644]
+position = Vector2(24.2, 57.8)
+scale = Vector2(0.35925293, 0.35925293)
+script = ExtResource("flash_text")
+initial_text = "200"
+
+[node name="Label" type="Label" parent="max" unique_id=1109698406]
+auto_translate_mode = 2
+offset_left = 32.1
+offset_top = -16.0
+offset_right = 205.9
+offset_bottom = 72.1
+text = "200"
+label_settings = SubResource("label_935")
+
+[node name="d3_label936" type="Sprite2D" parent="." unique_id=237685478]
+position = Vector2(-22.3, 57.1)
+scale = Vector2(0.35925293, 0.35925293)
+texture = ExtResource("page_0")
+centered = false
+offset = Vector2(134, 5)
+region_enabled = true
+region_rect = Rect2(574, 3495, 20, 54)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()

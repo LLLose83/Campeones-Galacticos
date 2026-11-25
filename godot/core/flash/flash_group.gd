@@ -91,11 +91,17 @@ static func chain_diagonal(node: Node, mult: Color, add: Color) -> PackedColorAr
 
 
 ## Actualiza el color de lo que hay bajo [param node]: las hojas y los grupos, sin entrar en
-## los grupos (su contenido no depende de lo que hay fuera de ellos).
+## los grupos (su contenido no depende de lo que hay fuera de ellos). También lo que recorta una
+## máscara, que cuelga de la forma (en su «MaskContent»): hasta el 2026-11-21 no se entraba, y lo
+## enmascarado se quedaba con el color que tenían los clips de encima al crearse (las caras
+## pequeñas de la pantalla VS, puestas mientras la pantalla aparecía desde transparente, no se
+## veían).
 static func refresh_subtree(node: Node) -> void:
 	for child: Node in node.get_children():
 		if child is FlashShape:
 			(child as FlashShape).refresh_color()
+			if child.get_child_count() > 0:
+				refresh_subtree(child)
 		elif child is FlashText:
 			(child as FlashText).refresh_color()
 		elif child is FlashClip:

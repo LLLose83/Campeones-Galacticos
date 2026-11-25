@@ -124,6 +124,8 @@ id = &"Splixson"
 sort_order = 2
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/splixson.tscn",
+&"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/splixson.tscn",
+&"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/splixson.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/splixson.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/splixson_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/splixson_attack_2.tscn",
@@ -139,6 +141,12 @@ art = Dictionary[StringName, String]({
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/splixson.tscn",
 &"map_reward_face": "res://assets/sprites/ui/screens/mapreward/art/face/splixson.tscn",
 &"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/splixson.tscn",
+&"team_option_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/face/splixson.tscn",
+&"team_picture": "res://assets/sprites/ui/screens/teamselectionscreen/art/picture/splixson.tscn",
+&"team_slot_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/slot_face/splixson.tscn",
+&"tournament_selection_face": "res://assets/sprites/ui/screens/tournamentselection/art/face/splixson.tscn",
 &"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/splixson.tscn",
-&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/splixson.tscn"
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/splixson.tscn",
+&"versus_face": "res://assets/sprites/ui/screens/transitions/art/face/splixson.tscn",
+&"versus_picture": "res://assets/sprites/ui/screens/transitions/art/picture/splixson.tscn"
 })

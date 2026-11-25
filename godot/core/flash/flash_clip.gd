@@ -105,6 +105,15 @@ func flash_catch_up() -> void:
 		_last_tick = FlashClock.tick
 
 
+## Después de una pausa (nodos sin procesar), los clips de [param root] siguen desde el fotograma
+## en que se pararon, en lugar de recuperar de golpe los fotogramas del reloj común que pasaron.
+static func skip_missed_ticks(root: Node) -> void:
+	if root is FlashClip:
+		(root as FlashClip)._last_tick = FlashClock.tick
+	for child: Node in root.get_children():
+		skip_missed_ticks(child)
+
+
 ## Avanza el reloj común [param ticks] fotogramas y, con él, los clips que cuelgan de
 ## [param root], en el mismo orden que el juego (cada padre antes que sus hijos). Para herramientas
 ## y pruebas, con el reloj en modo manual.
@@ -218,6 +227,22 @@ func get_child_by_name(instance_name: StringName) -> Node2D:
 	if _slot_names.has(instance_name):
 		return _slot_names[instance_name]
 	return get_node_or_null(NodePath(instance_name)) as Node2D
+
+
+## Todos los nodos de la instancia [param instance_name]: la conversión divide en varios nodos
+## («base», «base_2»…) una instancia que a lo largo de la línea de tiempo cambia de máscara (D-046).
+## El código del original la manejaba como una sola: lo que se le haga hay que hacérselo a todos.
+func get_children_by_name(instance_name: StringName) -> Array[Node2D]:
+	_ensure_slots()
+	var result: Array[Node2D] = []
+	var prefix := String(instance_name) + "_"
+	for node: Node2D in _slots:
+		if node == null or result.has(node):
+			continue
+		var node_name := String(node.name)
+		if node_name == String(instance_name) or (node_name.begins_with(prefix) and node_name.substr(prefix.length()).is_valid_int()):
+			result.append(node)
+	return result
 
 
 ## Hijos de la línea de tiempo en orden de dibujo (getChildAt de 0 a numChildren − 1), estén o

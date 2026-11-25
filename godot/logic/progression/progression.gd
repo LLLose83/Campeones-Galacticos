@@ -55,6 +55,22 @@ static func max_alien_level(profile: PlayerProfile, formulas: GameFormulas) -> i
 	return best
 
 
+## Líder de un equipo: el alien de más nivel; a igual nivel, el primero (Player.GetTeamLeaderID).
+## Es el que representa al jugador en el cuadro de un torneo.
+static func team_leader_id(profile: PlayerProfile, team: Array[StringName], formulas: GameFormulas) -> StringName:
+	var leader: StringName = &""
+	var best := -1
+	for alien_id: StringName in team:
+		var owned := profile.get_alien(alien_id)
+		if owned == null:
+			continue
+		var level := alien_level(owned, formulas)
+		if level > best:
+			best = level
+			leader = alien_id
+	return leader
+
+
 ## Da un alien al jugador con la XP y el entrenamiento con que llega (playeraliensoffset;
 ## Player.AddNewAlien). Devuelve false si ya lo tenía: el original no lo comprueba, pero nunca da
 ## dos veces el mismo alien (D-038).

@@ -116,6 +116,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"Talpaedan"
 sort_order = 7
 art = Dictionary[StringName, String]({
+&"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/talpaedan.tscn",
+&"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/talpaedan.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/talpaedan.tscn",
 &"hud_attack_icon_1": "res://assets/sprites/ui/battlehud/art/skill_icon/talpaedan_attack_1.tscn",
 &"hud_attack_icon_2": "res://assets/sprites/ui/battlehud/art/skill_icon/talpaedan_attack_2.tscn",
@@ -130,6 +132,12 @@ art = Dictionary[StringName, String]({
 &"hud_menu_face": "res://assets/sprites/ui/battlehud/art/menu_face/talpaedan.tscn",
 &"hud_swap_face": "res://assets/sprites/ui/battlehud/art/swap_face/talpaedan.tscn",
 &"shop_face": "res://assets/sprites/ui/screens/shopscreen/art/face/talpaedan.tscn",
+&"team_option_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/face/talpaedan.tscn",
+&"team_picture": "res://assets/sprites/ui/screens/teamselectionscreen/art/picture/talpaedan.tscn",
+&"team_slot_face": "res://assets/sprites/ui/screens/teamselectionscreen/art/slot_face/talpaedan.tscn",
+&"tournament_selection_face": "res://assets/sprites/ui/screens/tournamentselection/art/face/talpaedan.tscn",
 &"training_face": "res://assets/sprites/ui/screens/trainaliensscreen/art/face/talpaedan.tscn",
-&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/talpaedan.tscn"
+&"training_picture": "res://assets/sprites/ui/screens/trainaliensscreen/art/picture/talpaedan.tscn",
+&"versus_face": "res://assets/sprites/ui/screens/transitions/art/face/talpaedan.tscn",
+&"versus_picture": "res://assets/sprites/ui/screens/transitions/art/picture/talpaedan.tscn"
 })

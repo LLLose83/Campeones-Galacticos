@@ -92,7 +92,15 @@ func test_screens_keep_the_original_layer_order() -> void:
 	var training := factory.alien_training
 	var confirmation := factory.buy_confirmation
 	var no_gold := factory.no_gold_warning
-	var bottom_to_top: Array[ScreenWidget] = [map, shop, watches, cards, menu, reward, warning, training, confirmation, no_gold, transition]
+	# Las de las peleas (parte 3).
+	var exit := factory.exit
+	var level_loading := factory.level_loading_transition
+	var team := factory.team_selection
+	var won := factory.game_won
+	var lost := factory.game_lost
+	var fixture := factory.fixture
+	var tournaments := factory.tournament_selection
+	var bottom_to_top: Array[ScreenWidget] = [exit, map, shop, watches, tournaments, cards, fixture, lost, menu, reward, warning, won, training, confirmation, no_gold, team, level_loading, transition]
 	for index: int in bottom_to_top.size() - 1:
 		var below := bottom_to_top[index]
 		var above := bottom_to_top[index + 1]
@@ -100,7 +108,8 @@ func test_screens_keep_the_original_layer_order() -> void:
 	for widget: ScreenWidget in bottom_to_top:
 		assert_false(widget.view.visible, "%s empieza oculta" % widget.name)
 	assert_null(factory.get_top_screen())
-	assert_false(ScreenFactory.has_screen(&"TeamSelection"), "la selección de equipo llega en la parte 3")
+	assert_true(ScreenFactory.has_screen(&"TeamSelection"), "la selección de equipo, desde la parte 3")
+	assert_false(ScreenFactory.has_screen(&"FirstAlienSelection"), "la elección del primer alien llega con el tutorial, en la parte 4")
 
 
 func test_continue_is_enabled_only_with_a_saved_game() -> void:

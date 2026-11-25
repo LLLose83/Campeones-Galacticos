@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/flash/flash_clip.gd" id="flash_clip"]
+[ext_resource type="Script" path="res://core/flash/flash_effect_data.gd" id="flash_effect_data"]
+[ext_resource type="Script" path="res://core/flash/flash_shape.gd" id="flash_shape"]
+[ext_resource type="Script" path="res://core/flash/flash_timeline_data.gd" id="flash_timeline_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/screens/tournamentfixture/tournamentfixture_1.png" id="page_1"]
+
+[sub_resource type="Resource" id="timeline_101"]
+script = ExtResource("flash_timeline_data")
+frame_count = 19
+slot_paths = Array[NodePath]([NodePath("d1_shape100")])
+slot_flags = PackedInt32Array(0)
+slot_key_start = PackedInt32Array(0, 19)
+key_frame = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18)
+key_instance = PackedInt32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+key_transform = PackedFloat32Array(1, 0, 0, 1, 19, 18, 0.94288635, -0.33003235, 0.33003235, 0.94288635, 19, 18, 0.7801056, -0.62309265, 0.62309265, 0.7801056, 19, 18, 0.5299225, -0.8463135, 0.8463135, 0.5299225, 19, 18, 0.21714783, -0.9754181, 0.9754181, 0.21714783, 19, 18, -0.11392212, -0.993103, 0.993103, -0.11392212, 19, 18, -0.43836975, -0.8973541, 0.8973541, -0.43836975, 19, 18, -0.71043396, -0.7014313, 0.7014313, -0.71043396, 19, 18, -0.90289307, -0.42689514, 0.42689514, -0.90289307, 19, 18, -0.99450684, -0.104522705, 0.104522705, -0.99450684, 19, 18, -0.97354126, 0.22532654, -0.22532654, -0.97354126, 19, 18, -0.8459015, 0.5305481, -0.5305481, -0.8459015, 19, 18, -0.62335205, 0.7799072, -0.7799072, -0.62335205, 18.9, 18, -0.33444214, 0.9413147, -0.9413147, -0.33444214, 19, 18, -0.009033203, 0.9999237, -0.9999237, -0.009033203, 19, 18.1, 0.3173828, 0.94725037, -0.94725037, 0.3173828, 19, 17.9, 0.6091156, 0.7910919, -0.7910919, 0.6091156, 19, 18.1, 0.8343353, 0.54852295, -0.54852295, 0.8343353, 19, 18, 0.9693451, 0.24571228, -0.24571228, 0.9693451, 19, 18)
+key_color = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+key_effect = PackedInt32Array(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1)
+key_variant = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="Clip101" type="Node2D" unique_id=1703496090]
+script = ExtResource("flash_clip")
+timeline = SubResource("timeline_101")
+
+[node name="d1_shape100" type="Sprite2D" parent="." unique_id=1135850771]
+position = Vector2(19, 18)
+texture = ExtResource("page_1")
+centered = false
+offset = Vector2(-19, -18)
+region_enabled = true
+region_rect = Rect2(1333, 2, 38, 36)
+script = ExtResource("flash_shape")
+variant_offsets = PackedVector2Array()
