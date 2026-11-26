@@ -197,6 +197,8 @@ view_path = "res://assets/sprites/aliens/gourmand/gourmand_view.tres"
 id = &"Gourmand"
 sort_order = 8
 art = Dictionary[StringName, String]({
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/gourmand.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/gourmand.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/gourmand.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/gourmand.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/gourmand.tscn",

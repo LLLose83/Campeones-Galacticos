@@ -366,9 +366,14 @@ func _enable_area_buttons() -> void:
 		get_button(button_name).enable()
 
 
+## Tutorial: solo responde el botón de [param enabled_button]. En el original, la capa oscura del
+## tutorial, con un hueco sobre ese botón, tapaba también las cartas y el reloj del mapa: aquí se
+## desactivan.
 func _enable_only(enabled_button: String) -> void:
 	for button_name: String in AREA_BUTTONS:
 		if button_name == enabled_button:
 			get_button(button_name).enable()
 		else:
 			get_button(button_name).disable()
+	set_area_active(_medals_area, false)
+	set_area_active(_watch_area, false)

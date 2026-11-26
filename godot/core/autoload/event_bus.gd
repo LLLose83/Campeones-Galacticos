@@ -29,4 +29,8 @@ signal game_saved(slot: int)
 ## No se pudo guardar la partida en la ranura [param slot].
 signal save_failed(slot: int, error_message: String)
 
+## Se consiguió el logro [param badge_id] (una insignia del original, D-054). Lo emite [Badges] y lo
+## muestra el aviso de logros.
+signal badge_earned(badge_id: StringName)
+
 @warning_ignore_restore("unused_signal")

@@ -13,8 +13,15 @@ extends Node2D
 ##
 ## Hito 6: el arranque, el menú, la partida nueva, continuar y el mapa (parte 1); las ventanas del
 ## mapa, que se abren entre ellas, sin eventos (parte 2); las peleas rápidas y los torneos, con la
-## pantalla VS, la pausa para salir, la victoria y la derrota (parte 3). El tutorial llega en la
-## parte 4.
+## pantalla VS, la pausa para salir, la victoria y la derrota (parte 3); el tutorial y los avisos de
+## los logros (parte 4).
+##
+## Tutorial ([TutorialManager]): una partida nueva empieza con él si los datos lo activan. Este nodo
+## le dice cuándo se ganó la pelea rápida o la última pelea del torneo (GameManager.CheckTutorial) y
+## cuándo se perdió una pelea del torneo, que también lo deja seguir (Battle.BattleIsOver).
+##
+## Logros (D-054): la lógica los da ([Badges]) y avisa por [signal EventBus.badge_earned]; el aviso
+## ([BadgeNotice]) va en su propia capa, encima del tutorial.
 ##
 ## Peleas (GameManager): la pelea en curso es un [BattleGame] (lógica) y se muestra en una
 ## [BattleScreen] en la capa de la pelea. Mientras la pantalla VS tapa el juego se cargan sus
@@ -36,6 +43,10 @@ signal game_event(event_name: StringName)
 const DEBUG_REWARDS_KEY: Key = KEY_R
 ## Oro de los premios de ejemplo.
 const DEBUG_REWARD_GOLD: int = 250
+## Teclas de prueba de los logros, como las del original con test_badges (MainApp.OnKeyDown): la
+## del 1 al 6 muestra el aviso de cada logro, en el orden de los datos, sin darlo ni guardarlo. Solo
+## en compilaciones de depuración.
+const DEBUG_BADGE_KEYS: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6]
 
 ## Con false no arranca solo al entrar en el árbol (para las pruebas): hay que llamar a
 ## [method start_preloader] o a [method initialize].
@@ -56,10 +67,13 @@ var aliens_chosen: Array[StringName] = []
 ## Para pruebas y demostraciones: crea quien decide por el jugador 1 en cada pelea (sin argumentos,
 ## devuelve un [InputProvider]). Vacío: el jugador juega con el HUD.
 var player_1_provider_factory: Callable = Callable()
+## Aviso de los logros conseguidos.
+var badge_notice: BadgeNotice = null
 
 var _battle_layer: Node2D = null
 var _hud_layer: Node2D = null
 var _tutorial_layer: Node2D = null
+var _badge_layer: Node2D = null
 var _preloader_layer: Node2D = null
 var _preloader: PreloaderScreen = null
 ## Escenas que cargó la pantalla de carga: se conservan para que abrir una pantalla no espere.
@@ -85,6 +99,12 @@ func _init() -> void:
 	factory = ScreenFactory.new()
 	add_child(factory)
 	_tutorial_layer = _add_layer("TutorialLayer")
+	tutorial.setup(self, _tutorial_layer)
+	factory.overlay = tutorial
+	# Capa nueva del remake: los avisos de los logros, encima del tutorial (D-054).
+	_badge_layer = _add_layer("BadgeLayer")
+	badge_notice = BadgeNotice.new()
+	_badge_layer.add_child(badge_notice)
 	_preloader_layer = _add_layer("PreloaderLayer")
 	set_process(false)
 
@@ -112,6 +132,7 @@ func start_preloader() -> void:
 	_preloader.load_complete.connect(_on_cache_complete, CONNECT_ONE_SHOT)
 	var paths := ScreenFactory.get_scene_paths()
 	paths.append(HudManager.SCENE)
+	paths.append(TutorialManager.VIEW_SCENE)
 	_preloader.start(_preloader_layer, paths)
 
 
@@ -201,6 +222,7 @@ func on_game_event(event_name: StringName) -> void:
 		&"BattleWon":
 			toggle_pause(true)
 			_apply_battle_win()
+			check_tutorial()
 			factory.game_won.fade_in()
 		&"TournamentFinished":
 			play_transition(factory.simple_transition, factory.game_won.hide, factory.fixture.show_faded_in)
@@ -417,16 +439,32 @@ func is_paused() -> bool:
 
 
 ## Se vio el final de la pelea (Battle.BattleIsOver): se ocultan los botones del HUD, se guarda lo
-## gastado y se avisa de la victoria o la derrota.
+## gastado y se avisa de la victoria o la derrota. Ganar con un alien contra tres o más da el logro
+## «Maestro»; perder una pelea del torneo del tutorial también termina ese paso.
 func _on_battle_finished(result: BattleResult) -> void:
 	_last_result = result
 	hud_manager.hide_hud(true)
+	var won := result != null and result.player_1_won()
+	if won and GameState.profile != null:
+		Badges.check_battle_won(GameState.profile, result)
 	GameState.save_game()
-	# Las insignias (D-054) y el tutorial llegan en la parte 4 del hito 6.
-	if result != null and result.player_1_won():
+	if won:
 		on_game_event(&"BattleWon")
 	else:
+		if tutorial.must_show(TutorialManager.STEP_TOURNAMENT):
+			tutorial.step_complete(TutorialManager.STEP_TOURNAMENT)
 		on_game_event(&"BattleLost")
+
+
+## El tutorial sigue tras ganar su pelea rápida o la última pelea de su torneo
+## (GameManager.CheckTutorial).
+func check_tutorial() -> void:
+	if not tutorial.is_active() or battle_game == null:
+		return
+	if not battle_game.is_tournament():
+		tutorial.step_complete(TutorialManager.STEP_FIGHT)
+	elif battle_game.run.is_last_fight():
+		tutorial.step_complete(TutorialManager.STEP_TOURNAMENT)
 
 
 ## Recompensas de la pelea ganada (UIGameWon.UpdateRewards): la XP del jugador y el oro quedan
@@ -561,9 +599,24 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not OS.is_debug_build():
 		return
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode == DEBUG_REWARDS_KEY:
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.keycode == DEBUG_REWARDS_KEY:
 		if debug_grant_rewards():
 			get_viewport().set_input_as_handled()
+	elif DEBUG_BADGE_KEYS.has(key.keycode):
+		if debug_show_badge(DEBUG_BADGE_KEYS.find(key.keycode)):
+			get_viewport().set_input_as_handled()
+
+
+## Muestra el aviso del logro número [param index] (desde 0, en el orden de los datos) sin darlo ni
+## guardarlo, para ver cómo queda. Devuelve false si no hay ese logro.
+func debug_show_badge(index: int) -> bool:
+	var badges := AlienRegistry.get_badges()
+	if index < 0 or index >= badges.size() or badge_notice == null:
+		return false
+	badge_notice.show_badge(badges[index].id)
+	return true
 
 
 ## Da premios de ejemplo (XP para subir un nivel, oro, la primera carta, un alien y un objeto que

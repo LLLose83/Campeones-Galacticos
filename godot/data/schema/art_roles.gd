@@ -44,6 +44,12 @@ const GAME_WON_PICTURE: StringName = &"game_won_picture"
 const TOURNAMENT_SELECTION_FACE: StringName = &"tournament_selection_face"
 ## Cara del líder de cada equipo en el cuadro del torneo.
 const FIXTURE_FACE: StringName = &"fixture_face"
+## Retrato animado de cada alien que se puede elegir en la elección del primer alien del tutorial
+## (AlienViewScreen), con el logo del Omnitrix del reloj del jugador.
+const FIRST_ALIEN_PICTURE: StringName = &"first_alien_picture"
+## Retrato animado del alien elegido en la confirmación del primer alien, con el logo del Omnitrix
+## del reloj del jugador.
+const FIRST_ALIEN_CONFIRMATION_PICTURE: StringName = &"first_alien_confirmation_picture"
 
 
 ## Icono de la habilidad de ataque número [param slot] (desde 1) del alien en el menú de ataque.

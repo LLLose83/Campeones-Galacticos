@@ -151,6 +151,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"Ectonurite"
 sort_order = 5
 art = Dictionary[StringName, String]({
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/ectonurite.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/ectonurite.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/ectonurite.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/ectonurite.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/ectonurite.tscn",

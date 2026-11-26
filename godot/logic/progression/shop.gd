@@ -91,4 +91,5 @@ static func buy(profile: PlayerProfile, shop: ShopData, entry: ShopEntryData, am
 		Progression.add_alien(profile, entry.alien)
 	else:
 		profile.inventory.add(entry.item.id, amount)
+		Badges.check_items(profile)
 	return Result.OK

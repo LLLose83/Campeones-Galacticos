@@ -14,7 +14,7 @@ extends ScreenWidget
 ## - Las caras y el retrato animado son piezas de arte de sus datos (D-047). El logo del Omnitrix
 ##   del retrato toma el reloj del jugador al crearse ([FlashOmnitrixLogo]).
 ## - Al abrir la pantalla queda elegido tu primer alien sin marcar su hueco, como en el original.
-## - La insignia «Entrenador» llega con los logros, en la parte 4 del hito 6.
+## - La insignia «Entrenador» la da la lógica del entrenamiento ([method Training.train], [Badges]).
 
 ## Huecos de aliens de la pantalla (TOTAL_ALIENS).
 const TOTAL_ALIENS: int = 26

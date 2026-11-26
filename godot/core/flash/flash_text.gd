@@ -47,6 +47,27 @@ func _ready() -> void:
 	refresh_color()
 
 
+## Si el texto no tiene saltos de línea pero ocupa más de una con la fuente sustituta (D-045), baja
+## su tamaño, como mucho hasta [param min_scale] del original, hasta que quepa en una. El tamaño de
+## cada sustituta se ajustó con la media de sus mayúsculas, así que algún texto largo sale un poco
+## más ancho que en el original y, en un campo con ajuste de línea, partía la última palabra
+## («TU SELECCION ES»). Devuelve true si cabe en una línea.
+func fit_on_one_line(min_scale: float = 0.75) -> bool:
+	var target := label
+	if target == null or target.text.contains("\n") or target.get_line_count() <= 1:
+		return target != null and target.get_line_count() <= 1
+	if target.label_settings == null:
+		return false
+	# Los ajustes de la etiqueta se comparten entre las copias de la escena: se cambia una copia.
+	var settings := target.label_settings.duplicate() as LabelSettings
+	target.label_settings = settings
+	var original_size := settings.font_size
+	var smallest := maxi(roundi(original_size * min_scale), 1)
+	while target.get_line_count() > 1 and settings.font_size > smallest:
+		settings.font_size -= 1
+	return target.get_line_count() <= 1
+
+
 func flash_reset() -> void:
 	text = get_initial_text()
 

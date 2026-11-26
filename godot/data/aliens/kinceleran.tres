@@ -143,6 +143,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"Kinceleran"
 sort_order = 13
 art = Dictionary[StringName, String]({
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/kinceleran.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/kinceleran.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/kinceleran.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/kinceleran.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/kinceleran.tscn",

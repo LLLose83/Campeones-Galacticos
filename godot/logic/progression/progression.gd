@@ -73,7 +73,7 @@ static func team_leader_id(profile: PlayerProfile, team: Array[StringName], form
 
 ## Da un alien al jugador con la XP y el entrenamiento con que llega (playeraliensoffset;
 ## Player.AddNewAlien). Devuelve false si ya lo tenía: el original no lo comprueba, pero nunca da
-## dos veces el mismo alien (D-038).
+## dos veces el mismo alien (D-038). Con el último que faltaba llega el logro «Coleccionista».
 static func add_alien(profile: PlayerProfile, alien: AlienData) -> bool:
 	if alien == null or profile.has_alien(alien.id):
 		return false
@@ -84,6 +84,7 @@ static func add_alien(profile: PlayerProfile, alien: AlienData) -> bool:
 		alien.starting_trained_defense,
 		alien.starting_trained_agility
 	))
+	Badges.check_aliens(profile)
 	return true
 
 
@@ -102,22 +103,6 @@ static func has_all_available_aliens(profile: PlayerProfile) -> bool:
 		if not profile.has_alien(alien.id):
 			return false
 	return true
-
-
-## Líder del equipo en el cuadro del torneo: el alien de más nivel; con empate, el primero
-## (Player.GetTeamLeaderID).
-static func team_leader(profile: PlayerProfile, team: Array[StringName], formulas: GameFormulas) -> StringName:
-	var best_level := -1
-	var leader: StringName = &""
-	for alien_id: StringName in team:
-		var owned := profile.get_alien(alien_id)
-		if owned == null:
-			continue
-		var level := alien_level(owned, formulas)
-		if level > best_level:
-			best_level = level
-			leader = alien_id
-	return leader
 
 
 ## Los aliens del equipo listos para una pelea, en el orden elegido. Omite los ids que el jugador

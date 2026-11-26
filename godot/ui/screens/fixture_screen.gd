@@ -12,7 +12,8 @@ extends ScreenWidget
 ## Diferencias con el original, a propósito:
 ## - Las caras y los relojes son piezas de arte de sus datos (D-047).
 ## - Los premios del torneo se suman una sola vez aunque el cuadro se vuelva a mostrar.
-## - Las insignias de ganar el primer torneo y todos llegan con los logros, en la parte 4.
+## - Las insignias de ganar el primer torneo y todos las da la lógica al sumar los premios del torneo
+##   ([method Rewards.add_tournament_completion], [Badges]).
 
 const CONTAINER: String = "container_mc"
 ## Cuadros de la vista (fightsfixture2 a fightsfixture4), por número de peleas.

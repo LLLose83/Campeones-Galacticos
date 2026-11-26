@@ -90,13 +90,15 @@ static func apply_battle_win(profile: PlayerProfile, team: Array[StringName], re
 
 
 ## Añade a los pendientes los premios de ganar un torneo (Tournament.getTournamentRewards): oro, XP
-## de jugador y objeto cada vez; la carta y el alien solo si no los tiene ya.
+## de jugador y objeto cada vez; la carta y el alien solo si no los tiene ya. Una carta nueva puede
+## dar los logros de los torneos (UIFixture.CheckAchievement).
 static func add_tournament_completion(profile: PlayerProfile, tournament: TournamentData) -> void:
 	var pending := profile.pending_rewards
 	pending.xp += tournament.reward_xp
 	pending.gold += tournament.reward_gold
 	if not tournament.card_id.is_empty() and not profile.has_medal(tournament.card_id) and not pending.medals.has(tournament.card_id):
 		pending.medals.append(tournament.card_id)
+		Badges.check_new_medal(profile)
 	var alien := tournament.reward_alien
 	if alien != null and not profile.has_alien(alien.id) and not pending.aliens.has(alien.id):
 		pending.aliens.append(alien.id)
@@ -136,6 +138,7 @@ static func deliver_next(profile: PlayerProfile) -> Delivery:
 		delivery.kind = Kind.ITEM
 		delivery.id = pending.items.pop_front()
 		profile.inventory.add(delivery.id, 1)
+		Badges.check_items(profile)
 	else:
 		return null
 	return delivery

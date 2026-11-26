@@ -119,6 +119,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"ThepKhufan"
 sort_order = 21
 art = Dictionary[StringName, String]({
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/thep_khufan.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/thep_khufan.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/thep_khufan.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/thep_khufan.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/thep_khufan.tscn",

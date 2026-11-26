@@ -33,9 +33,18 @@ func test_new_game_without_tutorial_gives_the_first_alien_and_saves() -> void:
 	var profile := GameState.new_game(false)
 	assert_not_null(profile)
 	assert_eq(GameState.profile, profile)
-	assert_true(profile.tutorial_finished, "sin tutorial pendiente (el tutorial llega en la parte 4)")
+	assert_true(profile.tutorial_finished, "sin tutorial pendiente: al continuarla no empieza el tutorial")
 	assert_eq(profile.get_alien_ids().size(), 1, "un alien para empezar")
 	assert_true(profile.has_alien(&"Insectoid"), "el primer alien por defecto")
+	assert_true(GameState.has_saved_game(), "se guarda al empezar")
+
+
+func test_new_game_with_tutorial_starts_without_aliens_at_the_first_section() -> void:
+	var profile := GameState.new_game(true)
+	assert_false(profile.tutorial_finished, "tutorial pendiente")
+	assert_eq(profile.tutorial_section, 0, "primera sección")
+	assert_eq(profile.get_alien_ids().size(), 0, "el primer alien se elige en el tutorial")
+	assert_eq(profile.watch_id, AlienRegistry.new_game.starting_watch)
 	assert_true(GameState.has_saved_game(), "se guarda al empezar")
 
 

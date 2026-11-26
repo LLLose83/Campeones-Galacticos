@@ -123,6 +123,8 @@ view_path = "res://assets/sprites/aliens/insectoid/insectoid_view.tres"
 id = &"Insectoid"
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/insectoid.tscn",
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/insectoid.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/insectoid.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/insectoid.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/insectoid.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/insectoid.tscn",

@@ -124,6 +124,8 @@ id = &"Splixson"
 sort_order = 2
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/splixson.tscn",
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/splixson.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/splixson.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/splixson.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/splixson.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/splixson.tscn",

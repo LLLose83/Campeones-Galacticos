@@ -235,14 +235,22 @@ func get_child_by_name(instance_name: StringName) -> Node2D:
 func get_children_by_name(instance_name: StringName) -> Array[Node2D]:
 	_ensure_slots()
 	var result: Array[Node2D] = []
-	var prefix := String(instance_name) + "_"
 	for node: Node2D in _slots:
-		if node == null or result.has(node):
-			continue
-		var node_name := String(node.name)
-		if node_name == String(instance_name) or (node_name.begins_with(prefix) and node_name.substr(prefix.length()).is_valid_int()):
+		if node != null and not result.has(node) and has_instance_name(node, instance_name):
 			result.append(node)
 	return result
+
+
+## true si [param node] es un hijo convertido con el nombre de instancia [param instance_name] del
+## original. Cuando varios nodos de un clip tienen el mismo nombre de instancia (la misma instancia
+## partida por máscaras, o varias instancias con el mismo nombre), la conversión los distingue con
+## «_2», «_3»…: el tutorial tiene cinco pasos «empty».
+static func has_instance_name(node: Node, instance_name: StringName) -> bool:
+	if node == null:
+		return false
+	var node_name := String(node.name)
+	var prefix := String(instance_name) + "_"
+	return node_name == String(instance_name) or (node_name.begins_with(prefix) and node_name.substr(prefix.length()).is_valid_int())
 
 
 ## Hijos de la línea de tiempo en orden de dibujo (getChildAt de 0 a numChildren − 1), estén o

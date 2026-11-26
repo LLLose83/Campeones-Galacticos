@@ -215,6 +215,8 @@ id = &"Vaxasauriano"
 sort_order = 18
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/vaxasauriano.tscn",
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/vaxasauriano.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/vaxasauriano.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/vaxasauriano.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/vaxasauriano.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/vaxasauriano.tscn",

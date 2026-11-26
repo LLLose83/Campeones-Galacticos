@@ -100,7 +100,10 @@ func test_screens_keep_the_original_layer_order() -> void:
 	var lost := factory.game_lost
 	var fixture := factory.fixture
 	var tournaments := factory.tournament_selection
-	var bottom_to_top: Array[ScreenWidget] = [exit, map, shop, watches, tournaments, cards, fixture, lost, menu, reward, warning, won, training, confirmation, no_gold, team, level_loading, transition]
+	# Las del tutorial (parte 4).
+	var first_alien := factory.first_alien_selection
+	var first_alien_confirmation := factory.first_alien_confirmation
+	var bottom_to_top: Array[ScreenWidget] = [exit, map, shop, watches, first_alien, first_alien_confirmation, tournaments, cards, fixture, lost, menu, reward, warning, won, training, confirmation, no_gold, team, level_loading, transition]
 	for index: int in bottom_to_top.size() - 1:
 		var below := bottom_to_top[index]
 		var above := bottom_to_top[index + 1]
@@ -109,7 +112,8 @@ func test_screens_keep_the_original_layer_order() -> void:
 		assert_false(widget.view.visible, "%s empieza oculta" % widget.name)
 	assert_null(factory.get_top_screen())
 	assert_true(ScreenFactory.has_screen(&"TeamSelection"), "la selección de equipo, desde la parte 3")
-	assert_false(ScreenFactory.has_screen(&"FirstAlienSelection"), "la elección del primer alien llega con el tutorial, en la parte 4")
+	assert_true(ScreenFactory.has_screen(&"FirstAlienSelection"), "la elección del primer alien, desde la parte 4")
+	assert_false(ScreenFactory.has_screen(&"Code"), "el canje de códigos llega en la Fase 3")
 
 
 func test_continue_is_enabled_only_with_a_saved_game() -> void:
@@ -124,26 +128,55 @@ func test_continue_is_enabled_only_with_a_saved_game() -> void:
 	assert_true(menu.get_button("continue_btn").is_enabled(), "con partida guardada")
 
 
-func test_new_game_saves_and_goes_to_the_map() -> void:
+## Con el tutorial activo en los datos (como en el original), la partida nueva empieza con Ben en el
+## mapa; el reloj y el nivel no se ven hasta elegir reloj.
+func test_new_game_saves_and_starts_the_tutorial_on_the_map() -> void:
 	var factory := _flow.factory
 	factory.main_menu.show_faded_in()
 	watch_signals(_flow)
 	_press(factory.main_menu, "play_btn")
 	assert_signal_emitted_with_parameters(_flow, "game_event", [&"NewGameClicked"])
-	assert_not_null(GameState.profile, "partida nueva")
+	var profile := GameState.profile
+	assert_not_null(profile, "partida nueva")
 	assert_true(SaveManager.has_save(), "se guarda al empezar")
+	assert_false(profile.tutorial_finished, "con tutorial")
+	assert_eq(profile.get_alien_ids().size(), 0, "el primer alien se elige en el tutorial")
 	assert_true(factory.simple_transition.view.visible, "transición")
 	var map := _open_map()
 	_advance_until(func() -> bool: return not factory.simple_transition.view.visible, "fin de la transición")
 	assert_false(factory.main_menu.view.visible, "el menú se oculta detrás de la transición")
 	assert_eq(factory.get_top_screen(), map)
-	var profile := GameState.profile
-	assert_eq(_map_text("player_lvl_info/level/level_number"), "1")
 	assert_eq(_map_text("player_gold_info/gold_number"), str(profile.gold))
 	assert_eq(_map_text("player_medals_info/medals/current"), "0")
 	assert_eq(_map_text("player_medals_info/medals/max"), str(AlienRegistry.get_tournaments().size()))
+	assert_false(map.view.get_child_by_name(&"watch").visible, "el reloj no se ve hasta elegirlo")
+	assert_false(map.get_clip("player_lvl_info").visible, "ni el nivel")
+	var tutorial := _flow.tutorial
+	assert_true(tutorial.is_active())
+	assert_eq(tutorial.get_step(), TutorialManager.STEP_INTRODUCTION)
+	assert_not_null(tutorial.get_step_view(), "Ben da la bienvenida")
+	assert_true(tutorial.get_step_view().visible)
+
+
+## Con el tutorial apagado en los datos, la partida nueva empieza con el primer alien por defecto y
+## todo el mapa disponible.
+func test_new_game_without_tutorial_opens_the_whole_map() -> void:
+	var config := AlienRegistry.config
+	var enabled := config.tutorial_enabled
+	config.tutorial_enabled = false
+	var factory := _flow.factory
+	factory.main_menu.show_faded_in()
+	_press(factory.main_menu, "play_btn")
+	config.tutorial_enabled = enabled
+	var profile := GameState.profile
+	assert_true(profile.tutorial_finished, "sin tutorial pendiente")
+	assert_true(profile.has_alien(AlienRegistry.new_game.default_first_alien.id), "con el primer alien por defecto")
+	var map := _open_map()
+	assert_false(_flow.tutorial.is_active())
+	assert_eq(_map_text("player_lvl_info/level/level_number"), "1")
 	for button_name: String in ["shop_btn", "quick_fight_btn", "tournament_btn", "aliens_btn"]:
 		assert_true(map.get_button(button_name).is_enabled(), button_name)
+		assert_true(map.get_button(button_name).hit_area.pressed.get_connections().size() > 0, "%s responde" % button_name)
 
 
 func test_new_game_with_a_saved_game_asks_before_erasing_it() -> void:

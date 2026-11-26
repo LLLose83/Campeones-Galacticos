@@ -160,6 +160,8 @@ id = &"Aracnochimpance"
 sort_order = 6
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/aracnochimpance.tscn",
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/aracnochimpance.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/aracnochimpance.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/aracnochimpance.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/aracnochimpance.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/aracnochimpance.tscn",

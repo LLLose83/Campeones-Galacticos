@@ -79,7 +79,7 @@ func test_max_alien_level_and_team_leader() -> void:
 	_set_level(profile.get_alien(&"Nosedeenian"), 4)
 	assert_eq(Progression.max_alien_level(profile, _formulas), 4)
 	var team: Array[StringName] = [&"Insectoid", &"Nosedeenian", &"Splixson"]
-	assert_eq(Progression.team_leader(profile, team, _formulas), &"Nosedeenian", "con empate, el primero")
+	assert_eq(Progression.team_leader_id(profile, team, _formulas), &"Nosedeenian", "con empate, el primero")
 
 
 func test_team_specs_follow_the_team_order() -> void:

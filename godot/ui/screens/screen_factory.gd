@@ -40,6 +40,8 @@ const SCREEN_SCRIPTS: Dictionary[StringName, String] = {
 	&"GameLost": "res://ui/screens/game_lost_screen.gd",
 	&"TournamentSelection": "res://ui/screens/tournament_selection_screen.gd",
 	&"Fixture": "res://ui/screens/fixture_screen.gd",
+	&"FirstAlienSelection": "res://ui/screens/first_alien_selection_screen.gd",
+	&"FirstAlienConfirmation": "res://ui/screens/first_alien_confirmation_screen.gd",
 }
 ## … y su vista: la escena convertida de su SWF.
 const SCREEN_SCENES: Dictionary[StringName, String] = {
@@ -61,6 +63,8 @@ const SCREEN_SCENES: Dictionary[StringName, String] = {
 	&"GameLost": ART_DIR + "/battlelostscreen/game_lost_screen_asset.tscn",
 	&"TournamentSelection": ART_DIR + "/tournamentselection/tournament_selection_asset.tscn",
 	&"Fixture": ART_DIR + "/tournamentfixture/tournament_fixture_asset.tscn",
+	&"FirstAlienSelection": ART_DIR + "/firstalienscreen/first_alien_screen_asset.tscn",
+	&"FirstAlienConfirmation": ART_DIR + "/firstalienconfirmation/first_alien_confirmation_asset.tscn",
 }
 ## Acciones de teclado y mando que mueven el foco o pulsan un botón.
 const NAVIGATION_ACTIONS: Array[StringName] = [
@@ -125,6 +129,17 @@ var tournament_selection: TournamentSelectionScreen:
 var fixture: FixtureScreen:
 	get:
 		return get_screen(&"Fixture") as FixtureScreen
+## Elección del primer alien en el tutorial (UIFactory.FirstAlienSelection).
+var first_alien_selection: FirstAlienSelectionScreen:
+	get:
+		return get_screen(&"FirstAlienSelection") as FirstAlienSelectionScreen
+var first_alien_confirmation: FirstAlienConfirmationScreen:
+	get:
+		return get_screen(&"FirstAlienConfirmation") as FirstAlienConfirmationScreen
+
+## Tutorial, en su capa encima de las pantallas: mientras espera a que se pulse su botón, se queda
+## con el teclado y el mando ([method TutorialManager.is_blocking]).
+var overlay: TutorialManager = null
 
 var _flow: GameFlow = null
 var _widgets: Dictionary[StringName, ScreenWidget] = {}
@@ -208,8 +223,8 @@ func _create_screen(screen_id: StringName) -> ScreenWidget:
 	# Como UIFactory.Initialize: oculta y parada en su primer fotograma.
 	widget.hide()
 	view.goto_and_stop(1)
-	widget.view_visibility_changed.connect(_update_focus_scopes)
-	_update_focus_scopes()
+	widget.view_visibility_changed.connect(update_focus_scopes)
+	update_focus_scopes()
 	return widget
 
 
@@ -229,12 +244,19 @@ func _add_view(screen_id: StringName, view: FlashClip) -> void:
 
 #region Ratón, teclado y mando
 
-## Solo la pantalla visible de más arriba deja enfocar sus botones.
-func _update_focus_scopes() -> void:
+## Solo la pantalla visible de más arriba deja enfocar sus botones; ninguna mientras el tutorial
+## espera a que se pulse su botón. Se llama sola al mostrar u ocultar una pantalla; el tutorial la
+## llama cuando cambia.
+func update_focus_scopes() -> void:
 	var top := get_top_screen()
+	var covered := _is_overlay_blocking()
 	for widget: ScreenWidget in _widgets.values():
 		if widget.view.visible:
-			widget.set_focus_blocked(widget != top)
+			widget.set_focus_blocked(covered or widget != top)
+
+
+func _is_overlay_blocking() -> bool:
+	return overlay != null and overlay.is_blocking()
 
 
 func _input(event: InputEvent) -> void:
@@ -250,14 +272,21 @@ func _input(event: InputEvent) -> void:
 	if not _is_navigation(event):
 		return
 	_keyboard_mode = true
-	# Sin nada enfocado en la pantalla de arriba, la tecla solo enfoca su primer botón.
-	var top := get_top_screen()
-	if top == null:
-		return
+	# Sin nada enfocado en la pantalla de arriba (o en el tutorial, si espera a que se pulse su
+	# botón), la tecla solo enfoca su primer botón.
 	var owner_control := get_viewport().gui_get_focus_owner()
-	if owner_control != null and top.view.is_ancestor_of(owner_control):
-		return
-	var target := top.get_default_focus()
+	var target: Control = null
+	if _is_overlay_blocking():
+		if overlay.contains(owner_control):
+			return
+		target = overlay.get_default_focus()
+	else:
+		var top := get_top_screen()
+		if top == null:
+			return
+		if owner_control != null and top.view.is_ancestor_of(owner_control):
+			return
+		target = top.get_default_focus()
 	if target != null:
 		target.grab_focus()
 		get_viewport().set_input_as_handled()

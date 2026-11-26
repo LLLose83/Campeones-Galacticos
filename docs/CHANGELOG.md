@@ -2,13 +2,65 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
-## [Sin publicar] · Fase 1, hito 6: pantallas y progreso
+## [0.6.0] - 2026-11-25 · Fase 1, hito 6: pantallas y progreso
 
-Se entrega en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15). La versión sube a 0.6.0 con la cuarta.
+Se entregó en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15); la cuarta sube la versión a 0.6.0.
 
 1. Entrada y mapa. Entregada el 2026-11-20 y comprobada en tu equipo el mismo día: pasan las 425 pruebas, y «Continuar» y el aviso de partida nueva funcionan. La tecla de premios de prueba pasó de F9 a R (abajo), comprobado en tu equipo el mismo día.
 2. Ventanas del mapa. Entregada el 2026-11-20 y probada en tu equipo el mismo día: pasan las 451 pruebas, y comprar y entrenar funcionan. La tecla de premios de prueba dejaba de responder después de abrir una ventana del mapa; arreglada el mismo día (abajo) y comprobada en tu equipo antes de empezar la parte 3.
-3. Peleas. Entregada el 2026-11-21, pendiente de probar en tu equipo.
+3. Peleas. Entregada el 2026-11-21 y comprobada en tu equipo el 2026-11-24: todo correcto.
+4. Tutorial, logros y cierre. Entregada el 2026-11-25, pendiente de probar en tu equipo.
+
+### Cuarta entrega · Tutorial, logros y cierre
+
+#### Añadido
+- Tutorial (DISEÑO §3.1, D-051): una partida nueva empieza con Ben en el mapa, como en el original, y sus 6 secciones.
+  - Bienvenida y reloj: Ben saluda y pide elegir el Omnitrix; el reloj y el nivel del mapa aparecen al elegirlo.
+  - Primer alien: Ben lo presenta y se elige entre Insectoid, Nosedeenian y Splixson (abajo).
+  - Pelea rápida: la flecha señala la pelea rápida; se juega con un solo alien, sin cerrar, volver ni salir, y perder obliga a reintentar.
+  - Entrenamiento: las flechas señalan los botones de entrenar; tras entrenar, la pantalla se cierra sola.
+  - Torneo: solo el Torneo 1, sin abandonar el cuadro. Perderlo también termina la sección, como en el original.
+  - Felicitaciones: dos mensajes de Ben; el mapa entrega los premios pendientes y queda entero.
+  - Ben con sus sonidos (entra, sale, cambia el texto, aparece una flecha) y su voz en cada introducción, la de los datos (Tutorial*BenVoice).
+  - Solo responde lo que pide cada paso. Mientras Ben espera a que aceptes, nada de debajo responde al ratón y el teclado y el mando van a su botón.
+  - Se guarda al empezar cada sección; al continuar la partida, vuelve al principio de la sección guardada.
+- Elección del primer alien: los tres aliens con su retrato animado y el logo de tu reloj, su nombre y sus stats a nivel 1. La confirmación «TU SELECCION ES» te lo da y se guarda la partida. Como en el original, no se puede volver atrás.
+- Logros locales (D-054): las 6 insignias del original con sus condiciones, guardadas en la partida. Al conseguir uno, un aviso con arte provisional baja por arriba con su nombre y su descripción, sin parar el juego. Teclas de prueba del 1 al 6 (solo en compilaciones de depuración): muestran el aviso de cada logro sin darlo.
+- Teclado y mando en el tutorial y en las pantallas del primer alien.
+- Lógica: `TutorialProgress` (las secciones y los pasos del tutorial) y `Badges` (los logros). `EventBus.badge_earned`.
+- `FlashClip.has_instance_name` (los pasos «empty» del tutorial se llaman «empty», «empty_2»…), `FlashText.fit_on_one_line` y `ScreenFactory.overlay` (el tutorial se queda con el teclado mientras Ben espera).
+- Herramienta de importación: 3 SWF más en `ScreenSources` (tutorial, firstalienscreen y firstalienconfirmation) y 2 papeles nuevos de arte por contenido (`ArtRoles`).
+- Arte convertido de esas pantallas en `res://assets/sprites/ui/screens/` (102 archivos: tutorial, firstalienscreen y firstalienconfirmation), con sus piezas enlazadas en los 26 aliens.
+- Texto nuevo del remake: `BadgeNoticeTitle` («¡LOGRO CONSEGUIDO!»).
+- Pruebas nuevas (38):
+  - `test_tutorial.gd` (10): cada sección con sus pantallas, sus botones y su guardado, perder en el tutorial, el teclado con Ben, las voces, continuar a mitad y un tutorial terminado que no vuelve;
+  - `test_walkthrough.gd` (1): el recorrido del vídeo de pruebas, desde una partida nueva hasta ganar el Torneo 2, con sus números (abajo);
+  - `test_badges.gd` (11): las condiciones de los 6 logros, una sola vez, guardados y anunciados;
+  - `test_tutorial_progress.gd` (7): secciones, pasos y lo que se apunta en el perfil;
+  - `test_badge_notice.gd` (4): el aviso, uno detrás de otro, que todos los logros caben en él, su capa y las teclas de prueba;
+  - `test_game_state.gd` (1), `test_screens.gd` (1) y `test_screen_sources.gd` (2): partida nueva con y sin tutorial, y SWF y arte de la parte 4;
+  - `test_battle_alien_actor.gd` (1): una espera que ya no existe no se llama al acabar la animación.
+
+#### Cambiado
+- Versión 0.6.0.
+- Partida nueva: con el tutorial, como en el original (tutorial_active activo en los datos). Una partida empezada sin él no lo recibe al continuarla.
+- Mapa: mientras una flecha del tutorial señala un botón, las cartas y el reloj no responden; en el original los tapaba la capa transparente del paso, con un hueco solo sobre ese botón.
+- Las ayudas de las pruebas de las pantallas están en una base común (`tests/unit/ui/flow_test_case.gd`) que usan las pruebas de las peleas, del tutorial y del recorrido.
+- Quitada `Progression.team_leader`: era igual que `team_leader_id` (parte 3).
+- `test_screens.gd`: el orden de capas incluye las pantallas del primer alien, y la partida nueva empieza con el tutorial. `test_flash_nested_groups.gd`: los retratos del primer alien son casos conocidos de grupo suspendido (D-050).
+- `test_fights.gd`: la pelea de verdad (a velocidad x20) espera en tiempo real. Las animaciones de Flash avanzan como mucho 4 fotogramas por fotograma del motor, así que con el equipo cargado la pelea dura más tiempo de juego, y aquí falló una vez con todas las pruebas seguidas.
+
+#### Corregido
+- «TU SELECCION ES», el título de la confirmación del primer alien, partía el «ES» en otra línea: con la fuente sustituta sale algo más ancho que en el original. Ahora baja su tamaño hasta caber en una línea, como se ve en el original.
+- Pelea: si el vigilante daba por terminada una espera (una animación que tarda más de 15 s, por ejemplo con el equipo muy cargado), al acabar la animación salía un error en el depurador y los demás que esperaban ese final no se enteraban. Ahora no se llama a una espera que ya no existe (D-049). Encontrado al capturar el tutorial con el dibujo por software, que es muy lento.
+
+#### Comprobado antes de entregar
+- El recorrido automático da los números del vídeo de pruebas: pelea rápida del tutorial, 6 de XP y 8 de oro; Torneo 1, 58 de XP y 136 de oro, y nivel 3 con 64 de XP («LVL 3 · 1/90»); Torneo 2 sin más peleas rápidas, 223 de XP y 345 de oro, con la cuota cobrada una vez. Con 5 semillas distintas sale lo mismo: los rivales al azar de esas peleas dan los mismos premios.
+- Recorrido del tutorial entero con capturas, comparado con JPEXS: Ben y sus textos en cada paso, las flechas, la elección y la confirmación del primer alien y el aviso de logro.
+- Pasan las 520 pruebas con el renderizador (482 + 38 nuevas) y las 513 sin él (más 2 archivos que solo se ejecutan con el renderizador). Los 251 scripts cargan sin errores ni avisos.
+
+#### Decisiones
+- D-054 tiene ahora su detalle. Ampliadas D-051 (tutorial y primer alien, y sus diferencias), D-052 (guardado del tutorial), D-050 (retratos del primer alien) y D-049 (el vigilante de la pelea).
 
 ### Tercera entrega · Peleas
 

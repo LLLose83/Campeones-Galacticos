@@ -43,6 +43,14 @@ func test_part_3_screens_are_converted() -> void:
 	assert_true(ResourceLoader.exists(HudManager.SCENE), HudManager.SCENE)
 
 
+func test_part_4_screens_are_converted() -> void:
+	for swf: String in ["tutorial", "firstalienscreen", "firstalienconfirmation"]:
+		assert_not_null(ScreenSources.find(swf), "%s en la parte 4" % swf)
+	assert_true(ResourceLoader.exists(TutorialManager.VIEW_SCENE), TutorialManager.VIEW_SCENE)
+	assert_eq(ScreenSources.all().size(), 22, "game.swf (pantalla de carga) y las 21 SWF de pantallas: todas menos la de códigos (Fase 3)")
+	assert_null(ScreenSources.find("codescreen"))
+
+
 func test_every_ported_screen_has_its_class_and_its_scene() -> void:
 	for screen_id: StringName in ScreenFactory.SCREEN_SCRIPTS:
 		var widget_script := load(ScreenFactory.SCREEN_SCRIPTS[screen_id]) as GDScript
@@ -101,17 +109,25 @@ func test_part_3_art_is_linked_in_the_data() -> void:
 	_assert_art(reward_items, ArtRoles.TOURNAMENT_SELECTION_ICON)
 
 
-## Cada retrato del entrenamiento lleva el logo del Omnitrix con un fotograma por reloj.
+func test_part_4_art_is_linked_in_the_data() -> void:
+	# Los aliens para elegir salen de los datos: todos llevan su retrato.
+	_assert_art(AlienRegistry.get_aliens(), ArtRoles.FIRST_ALIEN_PICTURE)
+	_assert_art(AlienRegistry.get_aliens(), ArtRoles.FIRST_ALIEN_CONFIRMATION_PICTURE)
+
+
+## Cada retrato con el reloj del jugador (entrenamiento y primer alien) lleva el logo del Omnitrix
+## con un fotograma por reloj.
 func test_training_pictures_carry_the_omnitrix_logo() -> void:
-	for alien: AlienData in AlienRegistry.get_available_aliens():
-		var piece := (load(alien.get_art(ArtRoles.TRAINING_PICTURE)) as PackedScene).instantiate()
-		var logos: Array[FlashOmnitrixLogo] = []
-		_find_logos(piece, logos)
-		assert_gt(logos.size(), 0, String(alien.id))
-		for logo: FlashOmnitrixLogo in logos:
-			for watch: WatchData in AlienRegistry.get_watches():
-				assert_true(logo.has_label(watch.id), "%s: %s" % [alien.id, watch.id])
-		piece.free()
+	for role: StringName in [ArtRoles.TRAINING_PICTURE, ArtRoles.FIRST_ALIEN_PICTURE, ArtRoles.FIRST_ALIEN_CONFIRMATION_PICTURE]:
+		for alien: AlienData in AlienRegistry.get_available_aliens():
+			var piece := (load(alien.get_art(role)) as PackedScene).instantiate()
+			var logos: Array[FlashOmnitrixLogo] = []
+			_find_logos(piece, logos)
+			assert_gt(logos.size(), 0, "%s: %s" % [role, alien.id])
+			for logo: FlashOmnitrixLogo in logos:
+				for watch: WatchData in AlienRegistry.get_watches():
+					assert_true(logo.has_label(watch.id), "%s: %s: %s" % [role, alien.id, watch.id])
+			piece.free()
 
 
 static func _find_logos(node: Node, found: Array[FlashOmnitrixLogo]) -> void:

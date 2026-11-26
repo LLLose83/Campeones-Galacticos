@@ -152,6 +152,8 @@ id = &"GeocheloneAerio"
 sort_order = 4
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/geochelone_aerio.tscn",
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/geochelone_aerio.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/geochelone_aerio.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/geochelone_aerio.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/geochelone_aerio.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/geochelone_aerio.tscn",

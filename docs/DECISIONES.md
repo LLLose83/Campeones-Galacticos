@@ -481,7 +481,7 @@ Aprobada por el director con el plan del hito 5 (2026-11-02).
 
 **Lo que hacían los efectos en la vista.** En el original, Atrapado cambiaba los botones de cambio de alien al actuar y al irse, y Revivir los actualizaba. Aquí lo hace el presentador.
 
-**Vigilante.** Cada espera tiene un límite de 15 s de tiempo real. Si algo no avisa de su final (una animación sin su evento), la pelea sigue y queda un aviso en el registro con el estado de los aliens.
+**Vigilante.** Cada espera tiene un límite de 15 s de tiempo real. Si algo no avisa de su final (una animación sin su evento), la pelea sigue y queda un aviso en el registro con el estado de los aliens. Si después la animación termina, ya no avisa a la espera que el vigilante dio por terminada (2026-11-25: antes salía un error y los demás que esperaban ese final no se enteraban).
 
 **Diferencias con el original, a propósito:**
 
@@ -519,19 +519,20 @@ Encontrado en tu equipo el 2026-11-15: con tu alien Paralizado, el botón de ata
   - desde la parte 2 del hito 6, los retratos animados del entrenamiento: el contorno del alien (dos resplandores) contiene sus sombras y brillos, con fusión «multiplicar», «trama» o «capa». Se ven sin esas fusiones; comparado con JPEXS, solo cambia un poco el tono de algunas sombras.
   - desde la parte 3 del hito 6, los mismos retratos en la selección de equipo, la pantalla VS y la victoria, y los jefes de la selección de torneo: su contorno (resplandores) contiene partes con «capa», «multiplicar» o su propio resplandor. Comparados con JPEXS, los ocho jefes se ven casi iguales.
   - también desde la parte 3, los seis rayos junto al «VS» de la pantalla VS: un resplandor amarillo que contiene un rayo blanco con su propio resplandor. El blanco se ve sin el suyo; son pequeños y duran un instante.
+  - desde la parte 4, los mismos retratos animados en la elección y en la confirmación del primer alien del tutorial.
 - **Control.** `test_flash_nested_groups.gd` recorre las escenas convertidas y busca clips que pueden dibujarse como grupo con otro posible grupo dentro. Cada uno tiene que repartir su matriz o estar en la lista de casos conocidos (los de arriba; los retratos y los jefes de los torneos, por su carpeta). Un arte nuevo con otro caso hace fallar la prueba. `FlashGroup.find_nested_groups()` comprueba lo mismo en un árbol en marcha.
 
 **Descartado.** Dibujar el grupo de dentro en otro viewport: funcionaría en todos los casos, pero cada uno costaría una imagen más y obligaría a sacar nodos de las escenas convertidas, que no se editan a mano (D-046).
 
 ### D-051 · Pantallas y flujo
 
-Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, aviso de partida nueva, transición, mapa y ventana de premio. Parte 2 (2026-11-20): tienda, confirmación de compra, aviso «Necesitas más oro», entrenamiento, selección de reloj y cartas. Parte 3 (2026-11-21): selección de equipo, pantalla VS, HUD de la pelea con su ventana de salir, victoria, derrota, selección de torneo y cuadro. La parte 4 añade el tutorial con el mismo esquema.
+Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, aviso de partida nueva, transición, mapa y ventana de premio. Parte 2 (2026-11-20): tienda, confirmación de compra, aviso «Necesitas más oro», entrenamiento, selección de reloj y cartas. Parte 3 (2026-11-21): selección de equipo, pantalla VS, HUD de la pelea con su ventana de salir, victoria, derrota, selección de torneo y cuadro. Parte 4 (2026-11-25): el tutorial, con la elección y la confirmación del primer alien.
 
 **Cómo está hecho.**
 
-- **Vista y clase.** Cada pantalla es la escena convertida de su SWF (`res://assets/sprites/ui/screens/<swf>/`, D-046) y una clase en `res://ui/screens/` que hereda de `ScreenWidget` (port de `UIWidget`) y porta la del original con los mismos métodos: `UIMainMenu` → `MainMenuScreen`, `UINewGameWarning` → `NewGameWarningScreen`, `UISimpleTransition` → `SimpleTransitionScreen`, `UIMap` → `MapScreen`, `UIMapReward` → `MapRewardScreen` y, en la parte 2, `UIShop` → `ShopScreen`, `UIBuyConfirmation` → `BuyConfirmationScreen`, `UINoGoldScreen` → `NoGoldScreen`, `UIAlienTraining` → `AlienTrainingScreen`, `UIWatchSelectionScreen` → `WatchSelectionScreen` y `UICardsScreen` → `CardsScreen` y, en la parte 3, `UITeamSelection` → `TeamSelectionScreen`, `UILevelLoadingTransition` (con su base `UIPreloaderTransition`) → `LevelLoadingTransitionScreen`, `HUDManager` → `HudManager`, `UIExit` → `ExitScreen`, `UIGameWon` → `GameWonScreen`, `UIGameLost` → `GameLostScreen`, `UITournamentSelection` → `TournamentSelectionScreen` y `UIFixture` → `FixtureScreen`. La clase maneja la vista por los nombres de instancia de sus clips, como el original. La escena no se toca.
+- **Vista y clase.** Cada pantalla es la escena convertida de su SWF (`res://assets/sprites/ui/screens/<swf>/`, D-046) y una clase en `res://ui/screens/` que hereda de `ScreenWidget` (port de `UIWidget`) y porta la del original con los mismos métodos: `UIMainMenu` → `MainMenuScreen`, `UINewGameWarning` → `NewGameWarningScreen`, `UISimpleTransition` → `SimpleTransitionScreen`, `UIMap` → `MapScreen`, `UIMapReward` → `MapRewardScreen` y, en la parte 2, `UIShop` → `ShopScreen`, `UIBuyConfirmation` → `BuyConfirmationScreen`, `UINoGoldScreen` → `NoGoldScreen`, `UIAlienTraining` → `AlienTrainingScreen`, `UIWatchSelectionScreen` → `WatchSelectionScreen` y `UICardsScreen` → `CardsScreen` y, en la parte 3, `UITeamSelection` → `TeamSelectionScreen`, `UILevelLoadingTransition` (con su base `UIPreloaderTransition`) → `LevelLoadingTransitionScreen`, `HUDManager` → `HudManager`, `UIExit` → `ExitScreen`, `UIGameWon` → `GameWonScreen`, `UIGameLost` → `GameLostScreen`, `UITournamentSelection` → `TournamentSelectionScreen` y `UIFixture` → `FixtureScreen` y, en la parte 4, `UIFirstAlienSelection` → `FirstAlienSelectionScreen` y `UIFirstAlienConfirmation` → `FirstAlienConfirmationScreen`. El tutorial no es una pantalla: `TutorialManager` y `TutorialStep` (`res://ui/tutorial/`) portan las clases del mismo nombre. La clase maneja la vista por los nombres de instancia de sus clips, como el original. La escena no se toca.
 - **Fábrica.** `ScreenFactory` (port de `UIFactory`) crea cada pantalla la primera vez que se pide y la deja en la pila en el orden de capas del original. Conoce las 21 pantallas, también las que faltan, para que el orden no cambie cuando lleguen.
-- **Flujo.** `GameFlow` (port de `MainApp` y de la parte de `GameManager` que crea y continúa la partida y, desde la parte 3, lleva las peleas) es lo que muestra la escena principal: las capas del juego, la pantalla de carga, los eventos entre pantallas (`on_game_event`, con los nombres del original: «NewGameClicked», «ContinueClicked»…) y las transiciones (`play_transition`). No hay autoload nuevo.
+- **Flujo.** `GameFlow` (port de `MainApp` y de la parte de `GameManager` que crea y continúa la partida y, desde la parte 3, lleva las peleas) es lo que muestra la escena principal: las capas del juego, la pantalla de carga, los eventos entre pantallas (`on_game_event`, con los nombres del original: «NewGameClicked», «ContinueClicked»…) y las transiciones (`play_transition`). No hay autoload nuevo. Capas, de abajo arriba, como el original (LayerFactory): la pelea, su HUD, las pantallas, el tutorial y, nuevas del remake, la de los avisos de logros (D-054) y la de la pantalla de carga.
 - **Pantalla de carga.** Carga en segundo plano las escenas de las pantallas, con el porcentaje del original (de 1 a 99 mientras carga y 100 al terminar), y después reproduce su salida.
 - **Botones.** La herramienta pone en los clips de las clases `RollOutBtn` y `SoundButton` sus ports, `FlashRolloutButton` y `FlashSoundButton`: estados normal, por encima, pulsado, saliendo y desactivado, sus sonidos y el silencio. Se construyen como en Flash, antes de los scripts del primer fotograma (`FlashClip._flash_init`).
 - **Eventos de los clips.** `FlashClip.add_event_listener`, `remove_event_listener` y `dispatch_event`, como en Flash. Los scripts de fotograma (`parent.dispatchEvent(new Event("updateXP"))`) llegan a quien escucha. Las constantes de evento del original (`new Event(UIWidget.FADE_IN)`) se leen de sus clases al convertir. Los clips de idioma (`MovieClipConFramePorIdioma`) quedan en el fotograma «esp».
@@ -552,6 +553,15 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
   - La derrota pone lo de detrás en blanco y negro con el contraste del original (`ScreenModifier`, contraste 1,21 sobre la luminancia).
   - Arte por contenido (D-047), con papeles nuevos: caras y retrato animado de la selección de equipo, retrato y caras de la pantalla VS, retrato de la victoria, caras, icono de objeto, fondo y jefe de la selección de torneo, y caras y relojes del cuadro. Enlazado en 66 archivos de datos: 26 aliens, 24 objetos, 8 relojes y 8 torneos.
   - Los clips que el conversor separa en varios nodos porque cambian de máscara (`base`, `base_2`…) se encuentran todos con `FlashClip.get_children_by_name`: el fondo de la selección de torneo es uno.
+- **Tutorial (parte 4).** Se activa en las partidas nuevas si los datos lo dicen (`GameConfig.tutorial_enabled`, tutorial_active de config.xml, que está activo).
+  - En qué paso está lo decide la lógica: `TutorialProgress` (`res://logic/progression/`) porta las 6 secciones y los 14 pasos de TutorialManager (CreateSections y StepComplete), que siguen en el código como en el original, porque cada paso abre una pantalla o activa un botón concretos. Apunta en el perfil la sección en curso y si terminó.
+  - Lo que se ve: la escena convertida de tutorial.swf (TutorialAsset) tiene un hijo por paso, en el orden de los pasos (getChildAt); los cinco «empty» no tienen vista. `TutorialManager` (`res://ui/tutorial/`) la pone en la capa del tutorial y muestra el paso que toca; `TutorialStep` reproduce su «fadeIn», espera a que pulses aceptar, reproduce «fadeOut» y, si la vista avisa de que terminó (fadeOutOver), da el paso por hecho. Los pasos con flecha (pelea rápida, entrenamiento y torneo) no avisan: se quedan señalando hasta que pulsas lo que señalan.
+  - Sonidos de los eventos de cada vista: Ben entra y sale, cambia el texto, aparece una flecha, y la voz de Ben de cada introducción, que sale de los datos (`GameConfig.tutorial_voices`, Tutorial*BenVoice).
+  - Cada paso abre o activa lo suyo (ShowTutorial): la selección de reloj, la elección del primer alien o solo el botón del mapa que toca. Las pantallas preguntan al tutorial en los mismos sitios que el original: ocultan su botón de cerrar o de volver, la selección de equipo deja un solo alien, la derrota no deja volver al mapa, la selección de torneo solo muestra el primero que no has ganado, el cuadro no deja abandonar y el entrenamiento se cierra solo tras entrenar.
+  - `GameFlow` le dice cuándo se ganó la pelea rápida o la última pelea del torneo (GameManager.CheckTutorial) y cuándo se perdió una pelea del torneo, que también lo termina (Battle.BattleIsOver).
+  - Al continuar una partida, el tutorial vuelve al primer paso de la sección guardada. Al terminar, se guarda como terminado, Ben se va y el mapa entrega los premios pendientes.
+  - Primer alien: los de `NewGameData.first_alien_choices` (firstAliensForSelection: Insectoid, Nosedeenian y Splixson), con su retrato animado y el logo de tu reloj, su nombre y sus stats a nivel 1. La confirmación te lo da (`Progression.add_alien`) y no se puede volver atrás, como en el original.
+  - Arte por contenido (D-047), con dos papeles nuevos: los retratos de la elección y de la confirmación del primer alien, enlazados en los 26 aliens.
 
 **Diferencias con el original, a propósito.**
 
@@ -560,12 +570,12 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 - `ScreenWidget` es un nodo sin dibujo y su vista cuelga de la capa de pantallas. Así `hide()`, `show()`, `play()` y `stop()` conservan los nombres del original.
 - `BlurBack`, `UnBlurBack` y `RemoveBlur`, que el original repetía en casi todas las pantallas, están una sola vez, en `ScreenWidget`.
 - «Código» se ve desactivado hasta la fase 3.
-- El tutorial llega en la parte 4. Hasta entonces, la partida nueva empieza sin tutorial, con el primer alien por defecto (Insectoide), y queda marcada como sin tutorial pendiente.
+- Partes 1 a 3: sin el tutorial portado, la partida nueva empezaba sin él, con el primer alien por defecto (Insectoid), y quedaba marcada como sin tutorial pendiente. Desde la parte 4 empieza con el tutorial, como en el original. Una partida empezada sin tutorial no lo recibe al continuarla.
 - Teclado y mando en las ventanas del mapa (parte 2): empiezan en lo principal de cada una. En la tienda, la primera opción que se puede comprar; en la compra, «aceptar» si alcanza el oro (si no, cerrar); en el entrenamiento, el primer «entrenar» activo; en el reloj, el tuyo; en las cartas y en el aviso de oro, «aceptar». Las cartas solo reaccionan al ratón, como en el original.
 - La confirmación de compra no porta SetUpBuyTournamentEntry: nadie la llamaba y su SWF no tiene el clip «tournament» que usa, así que habría fallado. La cuota de los torneos la cobra la lógica al empezar la primera pelea (D-023, parte 3). El título de la compra de un alien sale del texto buyConfirmationTitleShop («COMPRAR»); el original lo escribía en el código.
 - El aviso «Necesitas más oro» está portado, pero, como en el original, no llega a salir: la confirmación desactiva «aceptar» cuando no alcanza el oro.
 - Al abrir el entrenamiento queda elegido tu primer alien sin marcar su hueco, como en el original.
-- Las insignias «Entrenador» (10 puntos entrenados en un alien) y «Equipo completo» (todos los objetos de la tienda) llegan con los logros, en la parte 4.
+- Las insignias «Entrenador» (10 puntos entrenados en un alien) y «Equipo completo» (todos los objetos de la tienda) las da la lógica del entrenamiento y de la compra (D-054).
 - Tecla R, solo en compilaciones de depuración, como las teclas de prueba de `MainApp`: da premios de ejemplo en el mapa para probarlo antes de que haya peleas. Al principio era F9, pero al ejecutar el juego desde el editor, la barra de juego de Godot (desde la 4.4) usa F9 para pausar el juego y F10 para avanzar un fotograma, aunque el juego tenga el foco (cambiada el 2026-11-20).
 - En las peleas (parte 3):
   - «Reintentar» una pelea rápida perdida repite los mismos rivales, escenario y reloj rival, como el original, pero con una semilla nueva (aprobado con el plan).
@@ -578,7 +588,13 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
   - La victoria prepara las fichas con lo que ganó cada alien en la lógica, no con una copia de sus datos de antes y después.
   - El logo del Omnitrix de los retratos de la selección de equipo, de la pantalla VS, de la victoria y del jefe del torneo se queda en Watch1, como en el original: allí solo el retrato del entrenamiento tenía el reloj del jugador.
   - Teclado y mando en las pantallas de las peleas, empezando en lo principal: en la selección de equipo, el primer alien que se puede elegir; en la pantalla VS, «Participar» cuando ya se puede pulsar; en la ventana de salir, «No»; en la selección de torneo, «Aceptar» si se puede (si no, una flecha); en el cuadro, «Jugar».
-  - Las insignias de las peleas y el tutorial llegan en la parte 4.
+  - Las insignias de las peleas las da la lógica (D-054).
+- En el tutorial (parte 4):
+  - Mientras Ben espera a que pulses aceptar, nada de debajo responde al ratón y el teclado y el mando solo llegan a su botón. En el original lo tapaba la capa transparente del paso, y el teclado no existía.
+  - Mientras una flecha señala un botón del mapa, las cartas y el reloj del mapa no responden: en el original los tapaba la capa transparente del paso, que solo tenía un hueco sobre ese botón.
+  - La vista del tutorial está en su capa desde que empieza la partida, con todos los pasos ocultos; el original la añadía al mostrar el primero.
+  - En la elección del primer alien, si los datos tienen menos aliens que huecos, los que sobran no se ven. Con los datos del original no pasa.
+  - Teclado y mando: en la elección del primer alien empiezan en el primero; en la confirmación, en su botón.
 - El arte de cada pantalla se convierte y se entrega con la parte que la usa. La herramienta ya admite las 22 SWF de pantallas.
 
 **Arreglos del conversor encontrados al probar.** Afectan a las escenas que se vuelvan a convertir:
@@ -593,10 +609,14 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 - Una carga cancelada (o soltada a medias) dejaba peticiones vivas en Godot hasta salir del juego, que entonces avisaba de objetos perdidos. `ResourceBatch` las sigue mirando y las recoge al terminar.
 - Al encadenar transiciones, la función guardada de una transición se olvida antes de llamarla: si esa función empieza otra transición, las funciones de la nueva ya no se pierden.
 
+**Arreglos encontrados al probar la parte 4.**
+
+- «TU SELECCION ES», el título de la confirmación del primer alien, partía el «ES» en otra línea: con la fuente sustituta (D-045) sale un poco más ancho que en el original. La pantalla baja su tamaño hasta que cabe en una línea (`FlashText.fit_on_one_line`), como se ve en el original.
+
 ### D-052 · Guardado automático
 
 - `GameState.new_game(con_tutorial)` crea el perfil (`Progression.new_profile`) y lo guarda. `continue_game()` lo lee de la ranura y `save_game()` guarda el perfil entero (`SaveManager`, una ranura, D-024).
-- Parte 1 del hito 6: se guarda al empezar la partida y cada vez que el mapa entrega un premio, que es cuando el original lo cobraba. Parte 2: también al comprar, al entrenar y al aceptar un reloj. Parte 3: al terminar una pelea (lo gastado en ella y, si se gana, sus premios), al cobrar la cuota del torneo, al sumar los premios de un torneo ganado y al volver al mapa, también si se abandona la pelea. El tutorial llega en la parte 4.
+- Parte 1 del hito 6: se guarda al empezar la partida y cada vez que el mapa entrega un premio, que es cuando el original lo cobraba. Parte 2: también al comprar, al entrenar y al aceptar un reloj. Parte 3: al terminar una pelea (lo gastado en ella y, si se gana, sus premios), al cobrar la cuota del torneo, al sumar los premios de un torneo ganado y al volver al mapa, también si se abandona la pelea. Parte 4: al elegir el primer alien, al empezar cada sección del tutorial y al terminarlo. Los logros (D-054) se guardan con el cambio que los da.
 - «Continuar» solo se activa si hay una partida guardada. «Nuevo juego» con una partida guardada muestra antes el aviso del original; «Cancelar» vuelve al menú sin tocar nada.
 - Si la partida guardada no se puede leer, «Continuar» no hace nada y el error queda en el registro (`GameLog`).
 
@@ -610,3 +630,28 @@ Parte 3 del hito 6 (2026-11-21). `TournamentBracket` (`res://logic/progression/`
 - **Azar.** El de la partida (`GameState.rng`): con la misma semilla sale el mismo cuadro, y las pruebas lo comprueban.
 
 **Diferencia con el original, a propósito.** Los líderes de relleno no repiten el tuyo ni el de ningún rival. El original quería excluirlos, pero por un fallo solo excluía al de la última pelea: en CreateRandomAliensList, cada líder sustituía al anterior en la lista de excluidos.
+
+### D-054 · Logros locales
+
+Parte 4 del hito 6 (2026-11-25). Las 6 insignias del original se enviaban a la web de Cartoon Network (`MainApp.EarnBadge`), y en este build ni eso: `use_badges` está apagado en config.xml. En el remake son logros locales (D-020).
+
+**Condiciones.** Las del original, en el mismo momento. `Badges` (`res://logic/progression/`) las comprueba y la regla que cambia la partida la llama:
+
+| Logro | Condición | En el original | En el remake |
+|---|---|---|---|
+| Primer paso | Ganar el primer torneo | `UIFixture.CheckAchievement`, al sumar los premios del torneo | `Rewards.add_tournament_completion`, con una carta nueva |
+| Entrenador | 10 puntos entrenados entre los tres stats de un alien | `UIAlienTraining.TrainingConfirmed` | `Training.train` |
+| Equipo completo | Tener todos los objetos de la tienda, también los gastados | `Inventory.CheckAchievement`, al comprar o recibir un objeto | `Shop.buy` y `Rewards.deliver_next` |
+| Maestro | Ganar con un alien contra tres o más | `Battle.BattleIsOver` | `GameFlow`, al terminar la pelea |
+| Coleccionista | Tener todos los aliens que se pueden conseguir | `Player.AddNewAlien` | `Progression.add_alien` |
+| Campeón supremo | Ganar los 8 torneos | `UIFixture.CheckAchievement` | `Rewards.add_tournament_completion` |
+
+- **Guardado.** Cada logro se consigue una vez y se apunta en el perfil (`PlayerProfile.badges`, que ya estaba en el formato de guardado: no cambia `save_version`). Se guarda con el cambio que lo da (D-052).
+- **Aviso.** La lógica avisa por `EventBus.badge_earned` y lo muestra `BadgeNotice` (`res://ui/badges/`), en una capa propia encima del tutorial. Arte provisional, porque el original no tenía aviso: un panel azul oscuro con borde verde que baja por arriba del escenario con una estrella, «¡LOGRO CONSEGUIDO!» (texto `BadgeNoticeTitle` de texts_remake.csv), el nombre y la descripción del logro (si alguno no cabe en su línea, baja de tamaño), y vuelve a subir a los 4 segundos. Si llegan varios, salen de uno en uno. No tapa el ratón ni recibe el foco. Suena `Rewardfadein`, el sonido de las ventanas de premio.
+- **Teclas de prueba**, solo en compilaciones de depuración, como las del original con test_badges: del 1 al 6 muestran el aviso de cada logro, en el orden de los datos, sin darlo ni guardarlo.
+- **Dónde verlos.** Por ahora solo en el aviso y en la partida guardada; el original no tenía lista. Una pantalla para verlos encaja con el menú de opciones (Fase 2).
+
+**Diferencias con el original, a propósito.**
+
+- «Equipo completo» mira que tengas todos los objetos de la tienda. El original comparaba cuántos objetos distintos tenías con cuántos vende la tienda; con los datos del original da lo mismo, porque todos los objetos que se consiguen se venden en la tienda.
+- «Primer paso» y «Campeón supremo» cuentan también las cartas que todavía esperan en el mapa. El original solo contaba las ya entregadas, que en una partida normal son las mismas.

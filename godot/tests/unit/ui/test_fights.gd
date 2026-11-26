@@ -1,201 +1,13 @@
-extends GutTest
+extends FlowTestCase
 ## Peleas (hito 6, parte 3; D-051, D-052, D-023 y D-053): selección de equipo, pantalla VS con su
 ## carga, pausa y salida, victoria con sus premios, derrota con reintentar, selección de torneo con
 ## requisitos y cuota, cuadro, peleas seguidas y campeón, con el guardado automático. Usa las
 ## pantallas convertidas, el reloj de Flash en modo manual y una carpeta de partidas propia. Salvo
 ## en la última prueba, la pelea no se juega: su final se simula con el resultado que daría.
 
-const TEST_DIR := "user://test_saves_fights"
-## Fotogramas de Flash como mucho para llegar a un estado (30 por segundo).
-const MAX_FRAMES := 900
-## Segundos de tiempo real como mucho para cargar una pelea.
-const MAX_LOAD_SECONDS := 60.0
 
-var _flow: GameFlow
-var _original_dir: String
-var _was_muted: bool = false
-
-
-func before_each() -> void:
-	FlashClock.reset(true)
-	_was_muted = AudioManager.is_muted()
-	AudioManager.set_muted(true)
-	_original_dir = SaveManager.save_dir
-	SaveManager.save_dir = TEST_DIR
-	_clear_test_dir()
-	GameState.profile = null
-	# Las pantallas van en un viewport que no se dibuja: todo se procesa igual, pero las pruebas no
-	# dependen de lo rápido que dibuje el equipo (con el renderizador por software, la pelea de
-	# verdad no terminaba en dos minutos).
-	var viewport := SubViewport.new()
-	viewport.size = Vector2i(StageFrame.STAGE_SIZE)
-	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	add_child_autofree(viewport)
-	_flow = GameFlow.new()
-	_flow.auto_start = false
-	viewport.add_child(_flow)
-	_flow.initialize()
-
-
-func after_each() -> void:
-	Engine.time_scale = 1.0
-	AudioManager.stop_all_sfx()
-	AudioManager.stop_music()
-	AudioManager.set_muted(_was_muted)
-	if _flow != null and is_instance_valid(_flow):
-		_flow.destroy_current_battle_game()
-	# Las piezas de arte y la pelea se liberan al final del fotograma (queue_free).
-	await get_tree().process_frame
-	await get_tree().process_frame
-	FlashClock.reset(false)
-	GameState.profile = null
-	_clear_test_dir()
-	SaveManager.save_dir = _original_dir
-
-
-func _clear_test_dir() -> void:
-	if not DirAccess.dir_exists_absolute(TEST_DIR):
-		return
-	for file_name: String in DirAccess.get_files_at(TEST_DIR):
-		DirAccess.remove_absolute(TEST_DIR.path_join(file_name))
-	DirAccess.remove_absolute(TEST_DIR)
-
-
-#region Ayudas
-
-func _advance_until(condition: Callable, what: String) -> void:
-	for frame: int in MAX_FRAMES:
-		if condition.call():
-			return
-		FlashClip.advance_tree(_flow, 1)
-	assert_true(condition.call(), "no se llegó a: " + what)
-
-
-func _advance(frames: int) -> void:
-	FlashClip.advance_tree(_flow, frames)
-
-
-## Partida nueva sin tutorial con Pyronite y Tetramand de nivel alto, [param gold] de oro y nivel de
-## jugador [param level], y el mapa abierto.
-func _start(gold: int = 500, level: int = 5) -> PlayerProfile:
-	var profile := GameState.new_game(false)
-	profile.gold = gold
-	profile.xp = AlienRegistry.formulas.player_level_xp(level - 1)
-	for alien_id: StringName in [&"Pyronite", &"Tetramand"]:
-		Progression.add_alien(profile, AlienRegistry.get_alien(alien_id))
-		profile.get_alien(alien_id).xp = AlienRegistry.formulas.alien_level_xp(12)
-	_flow.factory.map.show_faded_in()
-	return profile
-
-
-## Pulsa un botón (RollOutBtn) de la pantalla, como un clic.
-func _press(widget: ScreenWidget, button_path: String) -> void:
-	var button := widget.get_button(button_path)
-	assert_not_null(button, button_path)
-	if button == null:
-		return
-	assert_true(button.is_enabled(), "%s activo" % button_path)
-	button.hit_area.pressed.emit()
-
-
-## Zona activa del alien [param alien_id] en la lista de la selección de equipo.
-func _option_area(team: TeamSelectionScreen, alien_id: StringName) -> FlashButton:
-	for area: FlashButton in team._option_areas:
-		if team._alien_of(team._option_areas[area]) == alien_id:
-			return area
-	return null
-
-
-func _choose(team: TeamSelectionScreen, aliens: Array[StringName]) -> void:
-	for alien_id: StringName in aliens:
-		var area := _option_area(team, alien_id)
-		assert_not_null(area, String(alien_id))
-		if area != null:
-			area.pressed.emit()
-
-
-## Abre la selección de equipo para una pelea rápida desde el mapa.
-func _open_quick_battle() -> TeamSelectionScreen:
-	var team := _flow.factory.team_selection
-	_press(_flow.factory.map, "quick_fight_btn")
-	_advance_until(func() -> bool: return team.view.visible and team.is_completely_faded_in(), "selección de equipo")
-	return team
-
-
-## Espera a que la pantalla VS termine de cargar y pulsa «Participar»: empieza la pelea.
-func _continue_from_vs() -> void:
-	var vs := _flow.factory.level_loading_transition
-	_advance_until(func() -> bool: return vs.view.visible and vs.is_completely_faded_in(), "pantalla VS")
-	await wait_until(func() -> bool:
-		_flow._process(0.0)
-		return vs.get_button("continue_btn").is_enabled(), MAX_LOAD_SECONDS, "carga de la pelea")
-	_press(vs, "continue_btn")
-	_advance_until(func() -> bool: return _flow.battle_screen != null and not _flow.is_paused(), "empieza la pelea")
-
-
-## Pelea rápida con [param aliens] desde el mapa hasta que empieza.
-func _start_quick_battle(aliens: Array[StringName]) -> void:
-	var team := _open_quick_battle()
-	_choose(team, aliens)
-	_press(team, "play_btn")
-	await _continue_from_vs()
-
-
-## Simula el final de la pelea en curso: ganada o perdida.
-func _finish_battle(won: bool) -> void:
-	var result := BattleResult.new()
-	result.winner = 1 if won else 2
-	var setup := _flow.battle_game.current_setup
-	result.team_size_1 = setup.player_1.team.size()
-	result.team_size_2 = setup.player_2.team.size()
-	_flow._on_battle_finished(result)
-
-
-## Abre la selección de torneo y pasa al torneo número [param number].
-func _open_tournament(number: int) -> TournamentSelectionScreen:
-	var selection := _flow.factory.tournament_selection
-	_press(_flow.factory.map, "tournament_btn")
-	_advance_until(func() -> bool: return selection.view.visible and selection.is_completely_faded_in(), "selección de torneo")
-	while AlienRegistry.get_tournaments().find(selection.get_tournament()) + 1 < number:
-		_press(selection, "scrollRight")
-	return selection
-
-
-## Del torneo que se ve hasta el cuadro, con [param aliens].
-func _enter_tournament(selection: TournamentSelectionScreen, aliens: Array[StringName]) -> FixtureScreen:
-	var team := _flow.factory.team_selection
-	_press(selection, "playContainer/accept_btn")
-	_advance_until(func() -> bool: return not selection.view.visible and team.view.visible and team.is_completely_faded_in(), "equipo del torneo")
-	_choose(team, aliens)
-	_press(team, "play_btn")
-	var fixture := _flow.factory.fixture
-	_advance_until(func() -> bool: return fixture.view.visible and fixture.is_completely_faded_in() and not _flow.factory.simple_transition.view.visible, "cuadro")
-	return fixture
-
-
-func _press_fixture_play(fixture: FixtureScreen) -> void:
-	var play := fixture.get_current_fixture().get_node_by_names("play_btn") as FlashRolloutButton
-	assert_not_null(play)
-	play.hit_area.pressed.emit()
-
-
-## «Continuar» de la victoria, cuando ya se ve.
-func _continue_after_win() -> void:
-	var won := _flow.factory.game_won
-	_advance_until(func() -> bool: return won.is_completely_faded_in(), "victoria")
-	_press(won, "continueBtn")
-
-
-## La partida guardada, leída del archivo; null si no hay o no se puede leer.
-func _saved_profile() -> PlayerProfile:
-	var result := SaveManager.load_game()
-	return PlayerProfile.from_dict(result.data) if result.is_ok() else null
-
-
-func _back_on_map() -> bool:
-	return _flow.factory.map.view.visible and _flow.battle_game == null and not _flow.factory.simple_transition.view.visible
-
-#endregion
+func _save_dir() -> String:
+	return "user://test_saves_fights"
 
 
 #region Selección de equipo
@@ -460,22 +272,26 @@ func test_losing_a_tournament_fight_ends_it() -> void:
 #region Pelea de verdad
 
 ## Una pelea rápida entera, jugada por la IA en los dos bandos, abre la victoria o la derrota.
+## Va a velocidad x20, pero las animaciones de Flash avanzan como mucho 4 fotogramas por fotograma
+## del motor (FlashClock): con el equipo cargado, la pelea dura más tiempo de juego. Por eso las
+## esperas se miden en tiempo real (GUT las mide en tiempo de juego, que va 20 veces más rápido).
 func test_a_real_fight_ends_in_victory_or_defeat() -> void:
 	FlashClock.reset(false)
 	Engine.time_scale = 20.0
+	var real_seconds := Engine.time_scale
 	_flow.player_1_provider_factory = func() -> InputProvider: return AIInputProvider.new(null, SeededRng.with_seed(4))
 	_start()
 	var team := _flow.factory.team_selection
 	_press(_flow.factory.map, "quick_fight_btn")
-	await wait_until(func() -> bool: return team.view.visible and team.is_completely_faded_in(), 10.0, "selección de equipo")
+	await wait_until(func() -> bool: return team.view.visible and team.is_completely_faded_in(), 10.0 * real_seconds, "selección de equipo")
 	_choose(team, [&"Pyronite"])
 	_press(team, "play_btn")
 	var vs := _flow.factory.level_loading_transition
-	await wait_until(func() -> bool: return vs.get_button("continue_btn").is_enabled() and vs.is_completely_faded_in(), MAX_LOAD_SECONDS, "carga")
+	await wait_until(func() -> bool: return vs.get_button("continue_btn").is_enabled() and vs.is_completely_faded_in(), MAX_LOAD_SECONDS * real_seconds, "carga")
 	_press(vs, "continue_btn")
 	var won := _flow.factory.game_won
 	var lost := _flow.factory.game_lost
-	await wait_until(func() -> bool: return won.view.visible or lost.view.visible, 120.0, "final de la pelea")
+	await wait_until(func() -> bool: return won.view.visible or lost.view.visible, 120.0 * real_seconds, "final de la pelea")
 	assert_true(won.view.visible or lost.view.visible, "se abre la victoria o la derrota")
 	assert_true(_flow.is_paused())
 	assert_false(_flow.hud_manager.view.visible, "los botones del HUD se ocultan")

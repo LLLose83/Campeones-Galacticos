@@ -126,3 +126,25 @@ func test_attack_hits_once_and_returns_to_idle() -> void:
 	assert_true(await _wait_end(actor, &"attackEnd"))
 	assert_eq(impacts[0], 1, "un solo impacto, en el fotograma de su animación")
 	assert_eq(actor.get_state(), BattleAlienActor.State.IDLE)
+
+
+## Quien espera puede irse antes de que acabe la animación: si el vigilante de la escena da una
+## espera por terminada (una animación muy lenta), la espera se libera. El fin de la animación ya no
+## la llama (antes daba un error por llamar a un objeto liberado).
+func test_a_waiter_that_is_gone_is_not_called() -> void:
+	var actor := _make_actor(1)
+	actor.set_state(BattleAlienActor.State.ENTER)
+	var gone := _Waiter.new()
+	actor.on_end(&"enterEnd", gone.done)
+	gone = null
+	var ended := [false]
+	actor.on_end(&"enterEnd", func() -> void: ended[0] = true)
+	await wait_until(func() -> bool: return ended[0], 3.0, "fin de la entrada")
+	assert_true(ended[0], "los que siguen esperando se enteran")
+
+
+class _Waiter:
+	extends RefCounted
+
+	func done() -> void:
+		pass

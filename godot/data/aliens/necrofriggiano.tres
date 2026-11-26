@@ -217,6 +217,8 @@ view_path = "res://assets/sprites/aliens/necrofriggiano/necrofriggiano_view.tres
 id = &"Necrofriggiano"
 sort_order = 22
 art = Dictionary[StringName, String]({
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/necrofriggiano.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/necrofriggiano.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/necrofriggiano.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/necrofriggiano.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/necrofriggiano.tscn",

@@ -42,4 +42,5 @@ static func train(profile: PlayerProfile, alien_id: StringName, stat: AlienStats
 		return Result.NOT_ENOUGH_GOLD
 	profile.gold -= price
 	owned.set_trained(stat, owned.get_trained(stat) + points)
+	Badges.check_alien_trained(profile, owned)
 	return Result.OK

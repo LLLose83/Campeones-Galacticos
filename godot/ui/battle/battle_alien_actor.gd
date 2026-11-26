@@ -167,7 +167,10 @@ func _on_view_impact(label: StringName, _frame: int) -> void:
 	var waiters := _impact_waiters
 	_impact_waiters = []
 	for callback: Callable in waiters:
-		callback.call()
+		# Quien esperaba puede haberse ido: si el vigilante de la escena dio la espera por terminada
+		# (una animación muy lenta), la espera ya no existe.
+		if callback.is_valid():
+			callback.call()
 
 
 func _on_view_finished(_label: StringName, end_event: StringName) -> void:
@@ -213,4 +216,7 @@ func _notify_end(end_event: StringName) -> void:
 			remaining.append(waiter)
 	_end_waiters = remaining
 	for waiter: Array in waiting:
-		(waiter[1] as Callable).call()
+		# Como arriba: la espera puede no existir ya si el vigilante la dio por terminada.
+		var callback := waiter[1] as Callable
+		if callback.is_valid():
+			callback.call()

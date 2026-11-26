@@ -123,6 +123,8 @@ id = &"Nosedeenian"
 sort_order = 1
 art = Dictionary[StringName, String]({
 &"buy_face": "res://assets/sprites/ui/screens/buyscreen/art/face/nosedeenian.tscn",
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/nosedeenian.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/nosedeenian.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/nosedeenian.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/nosedeenian.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/nosedeenian.tscn",

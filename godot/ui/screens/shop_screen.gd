@@ -11,7 +11,7 @@ extends ScreenWidget
 ## - Qué se puede comprar, a qué precio y cuántas unidades lo dice la lógica ([method Shop.get_offer]);
 ##   el original lo calculaba aquí.
 ## - Los iconos de los objetos y las caras de los aliens son piezas de arte de sus datos (D-047).
-## - La insignia «Equipo completo» llega con los logros, en la parte 4 del hito 6.
+## - La insignia «Equipo completo» la da la lógica de la compra ([method Shop.buy], [Badges]).
 
 ## Opciones de la lista de compra que se ven a la vez.
 const VISIBLE_OPTIONS: int = 6

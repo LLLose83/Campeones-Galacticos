@@ -489,7 +489,10 @@ func _on_marker_event(event_name: StringName, player: int) -> void:
 			remaining.append(waiter)
 	_marker_waiters = remaining
 	for waiter: Array in waiting:
-		(waiter[2] as Callable).call()
+		# La espera puede no existir ya si el vigilante la dio por terminada.
+		var callback := waiter[2] as Callable
+		if callback.is_valid():
+			callback.call()
 
 
 func _wait_marker(player: int, event_name: StringName, callback: Callable) -> void:

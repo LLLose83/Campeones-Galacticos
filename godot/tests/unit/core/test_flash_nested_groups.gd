@@ -24,7 +24,8 @@ const KNOWN_SUPPRESSING: Dictionary[String, Array] = {
 }
 ## Carpetas en las que todos los casos son conocidos: los retratos animados de los aliens del
 ## entrenamiento (hito 6, parte 2) y los mismos retratos en la selección de equipo, la pantalla VS y
-## la victoria (parte 3). El contorno del alien (dos resplandores) contiene sus sombras y brillos,
+## la victoria (parte 3) y en la elección y la confirmación del primer alien (parte 4). El contorno
+## del alien (dos resplandores) contiene sus sombras y brillos,
 ## con fusión «multiplicar», «trama» o «capa», que se ven sin esas fusiones; comparado con JPEXS, la
 ## diferencia apenas se nota. También los jefes de la selección de torneo (parte 3): su contorno
 ## (resplandores) contiene partes con «capa», «multiplicar» o su propio resplandor, que se ven sin
@@ -35,6 +36,8 @@ const KNOWN_SUPPRESSING_FOLDERS: PackedStringArray = [
 	"res://assets/sprites/ui/screens/transitions/art/picture/",
 	"res://assets/sprites/ui/screens/battlewonscreen/art/picture/",
 	"res://assets/sprites/ui/screens/tournamentselection/art/boss/",
+	"res://assets/sprites/ui/screens/firstalienscreen/art/picture/",
+	"res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/",
 ]
 
 

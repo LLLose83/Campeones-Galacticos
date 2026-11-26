@@ -158,6 +158,18 @@ static func all() -> Array[Source]:
 			ArtLink.new("face", "aliens", ArtRoles.FIXTURE_FACE),
 			ArtLink.new("watch", "watches", ArtRoles.FIXTURE_WATCH),
 		]),
+		# Parte 4: tutorial y elección del primer alien.
+		Source.new("tutorial", ["TutorialAsset"]),
+		Source.new("firstalienscreen", ["FirstAlienScreenAsset"], {
+			"players.aliens.AlienViewScreen": "picture",
+		}, [
+			ArtLink.new("picture", "aliens", ArtRoles.FIRST_ALIEN_PICTURE),
+		]),
+		Source.new("firstalienconfirmation", ["FirstAlienConfirmationAsset"], {
+			"players.aliens.AlienViewScreen": "picture",
+		}, [
+			ArtLink.new("picture", "aliens", ArtRoles.FIRST_ALIEN_CONFIRMATION_PICTURE),
+		]),
 	]
 
 

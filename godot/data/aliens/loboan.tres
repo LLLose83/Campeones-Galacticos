@@ -159,6 +159,8 @@ skills = Array[ExtResource("schema_skill_data")]([SubResource("skill_Attack1"), 
 id = &"Loboan"
 sort_order = 24
 art = Dictionary[StringName, String]({
+&"first_alien_confirmation_picture": "res://assets/sprites/ui/screens/firstalienconfirmation/art/picture/loboan.tscn",
+&"first_alien_picture": "res://assets/sprites/ui/screens/firstalienscreen/art/picture/loboan.tscn",
 &"fixture_face": "res://assets/sprites/ui/screens/tournamentfixture/art/face/loboan.tscn",
 &"game_won_picture": "res://assets/sprites/ui/screens/battlewonscreen/art/picture/loboan.tscn",
 &"hud_attack_face": "res://assets/sprites/ui/battlehud/art/attack_face/loboan.tscn",
