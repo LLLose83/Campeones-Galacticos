@@ -96,6 +96,65 @@ func test_hover_plays_over_and_leaving_plays_out() -> void:
 	assert_true(leaving, "sale con su animación o vuelve al estado normal")
 
 
+func test_the_first_hover_plays_the_over_animation() -> void:
+	# En el original, el primer paso por encima reproduce la animación del clip «over» desde el
+	# principio. Hasta el hito 7 se quedaba parada en su primer fotograma (visto en tu equipo).
+	var view := _open(MAP_SCENE)
+	var button := view.get_node_by_names("quick_fight_btn") as FlashRolloutButton
+	var over := _state(button, FlashRolloutButton.OVER_NAME)
+	assert_gt(over.get_total_frames(), 1, "«over» es una animación")
+	button.hit_area.hovered.emit()
+	assert_true(over.is_playing(), "se reproduce")
+	assert_eq(over.get_current_frame(), 1, "desde el principio")
+	FlashClip.advance_tree(view, 3)
+	assert_gt(over.get_current_frame(), 1, "y avanza")
+
+
+func test_hovering_again_after_a_click_plays_the_over_animation() -> void:
+	# Pulsar deja el clip «over» en su primer fotograma, como al habilitar el botón.
+	var view := _open(MENU_SCENE)
+	var button := view.get_node_by_names("play_btn") as FlashRolloutButton
+	var over := _state(button, FlashRolloutButton.OVER_NAME)
+	button.hit_area.hovered.emit()
+	button.hit_area.button_down.emit()
+	button.hit_area.button_up.emit()
+	button.hit_area.unhovered.emit()
+	FlashClip.advance_tree(view, 60)
+	button.hit_area.hovered.emit()
+	assert_true(over.visible and over.is_playing(), "vuelve a animarse")
+	assert_eq(over.get_current_frame(), 1, "desde el principio")
+
+
+func test_every_screen_button_animates_on_the_first_hover() -> void:
+	var checked: int = 0
+	for path: String in ScreenFactory.get_scene_paths():
+		var view := (load(path) as PackedScene).instantiate() as FlashClip
+		add_child_autofree(view)
+		if view.has_label(ScreenWidget.LABEL_FADED_IN):
+			view.goto_and_stop(ScreenWidget.LABEL_FADED_IN)
+		for button: FlashRolloutButton in _rollout_buttons(view):
+			var over := _state(button, FlashRolloutButton.OVER_NAME)
+			if not button.is_enabled() or over == null or over.get_total_frames() < 2:
+				continue
+			button.hit_area.hovered.emit()
+			assert_true(over.is_playing() and over.get_current_frame() == 1,
+					"%s: %s se anima" % [path.get_file(), button.name])
+			button.hit_area.unhovered.emit()
+			checked += 1
+	gut.p("Botones comprobados: %d" % checked)
+	assert_gt(checked, 20, "Botones comprobados: %d." % checked)
+
+
+## Los botones RollOutBtn de [param node] y sus descendientes.
+func _rollout_buttons(node: Node) -> Array[FlashRolloutButton]:
+	var found: Array[FlashRolloutButton] = []
+	if node is FlashRolloutButton:
+		found.append(node as FlashRolloutButton)
+	for child: Node in node.get_children():
+		found.append_array(_rollout_buttons(child))
+	return found
+
+
 func test_pressing_shows_the_down_state() -> void:
 	var button := _open(MENU_SCENE).get_node_by_names("play_btn") as FlashRolloutButton
 	button.hit_area.hovered.emit()

@@ -90,6 +90,19 @@ func is_sfx_playing(sound_id: StringName) -> bool:
 
 ## Para todos los efectos de sonido (la música sigue). Sirve al salir de una pantalla y en las
 ## pruebas: un sonido que sigue sonando al cerrar Godot se queda sin liberar y Godot lo avisa.
+## Al cerrar el juego, para y suelta todos los sonidos. Si la música seguía sonando, Godot avisaba
+## al salir de instancias y recursos sin liberar (visto al probar la exportación, H7).
+func _exit_tree() -> void:
+	_cancel_music_fade()
+	var players: Array[AudioStreamPlayer] = _sfx_players.duplicate()
+	players.append(_music_player)
+	for player: AudioStreamPlayer in players:
+		if player != null:
+			player.stop()
+			player.stream = null
+	_streams.clear()
+
+
 func stop_all_sfx() -> void:
 	for player: AudioStreamPlayer in _sfx_players:
 		player.stop()

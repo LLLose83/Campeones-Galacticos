@@ -155,3 +155,16 @@ static func _last_sfx_player() -> AudioStreamPlayer:
 	return AudioManager.get_node("SfxPlayer%d" % index) as AudioStreamPlayer
 
 #endregion
+
+
+func test_closing_the_game_releases_the_sounds() -> void:
+	# Al cerrar con música sonando, Godot avisaba de instancias y recursos sin liberar (H7).
+	var manager: Node = load("res://core/autoload/audio_manager.gd").new()
+	add_child(manager)
+	assert_true(manager.call("play_music", &"MusicSplash"), "La música suena.")
+	var music_player: AudioStreamPlayer = manager.get("_music_player")
+	assert_not_null(music_player.stream)
+	remove_child(manager)  # lo que pasa con los autoloads al cerrar el juego
+	assert_null(music_player.stream, "La música se suelta.")
+	assert_false(music_player.playing)
+	manager.free()

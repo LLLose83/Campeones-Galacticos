@@ -2,6 +2,66 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
+## [0.6.2] - 2026-11-26 · Fase 1, hito 7: arreglo de los botones
+
+Lo que viste en tu equipo, comparando con el original en Flash Player: al pasar el ratón por un botón, el original hace una animación (el botón destella en blanco y su cartel aparece creciendo) y el remake mostraba el cartel de golpe. Pasaba en todos los botones.
+
+### Corregido
+- La animación de los botones al pasar el ratón por encima (`FlashRolloutButton`, port de RollOutBtn):
+  - el original pide el fotograma 0 del clip «over» cuando el clip «out» está en su último fotograma. Como el «over» está parado en el 1, vuelve a empezar y reproduce su animación;
+  - el port ajustaba el 0 a 1 antes de compararlo con el fotograma actual, así que el «over» se quedaba parado en su primer fotograma;
+  - pasaba la primera vez que se pasaba por encima de cada botón y después de pulsarlo. Ahora compara como el original.
+
+### Añadido
+- Pruebas nuevas (3) en `test_flash_rollout_button.gd`: el primer paso por encima reproduce la animación desde el principio; también después de pulsar el botón; y cada uno de los 78 botones de las pantallas convertidas se anima al pasar por encima. Las tres fallan sin el arreglo.
+
+### Cambiado
+- Versión 0.6.2.
+
+### Comprobado antes de entregar
+- Capturas de «Pelea rápida» en el mapa: el recinto destella en blanco, el cartel aparece creciendo y el recinto se queda con el naranja más vivo, como el original en tu vídeo.
+- Pasan las 531 pruebas con el renderizador (528 + 3 nuevas) y las 524 sin él. Los 254 scripts cargan sin errores ni avisos.
+
+### Por qué no lo vieron las pruebas
+- La prueba de los botones miraba qué estado se ve (normal, por encima, pulsado…), no que su animación se reproduzca. Las comparaciones con JPEXS eran de pantallas quietas, en su fotograma «FadedIn». La lista de paridad de la parte 2 incluye las animaciones al pasar el ratón.
+
+## [0.6.1] - 2026-11-25 · Fase 1, hito 7, parte 1: el .exe
+
+El hito 7 se entrega en tres partes (PLAN-FASE-1, plan aprobado el 2026-11-25): el .exe, la lista de paridad, y las correcciones con la versión 1.0.0. Cada entrega intermedia sube el parche de la versión (D-055).
+
+1. El .exe. Entregada el 2026-11-25 y comprobada en tu equipo el 2026-11-26: el .exe funciona y muestra su icono, su nombre y su versión en Propiedades. En la misma prueba viste que los botones no se animaban al pasar el ratón: arreglado en la 0.6.2.
+
+### Añadido
+- Exportación a Windows (D-055): preset «Windows Desktop» en `export_presets.cfg`. Da «Campeones Galácticos.exe», de 64 bits, en versión final (sin las teclas de prueba R y 1–6) y con los datos dentro. Deja fuera `tools/`, `tests/` y GUT. Lleva nombre, versión y descripción en sus propiedades.
+- `exportar_exe.bat` en `C:\GC_Remake`: busca Godot 4.7.2 y sus plantillas de exportación, exporta a `builds\` y añade el LEEME y las licencias. Carpeta nueva `exportar\` con el LEEME del juego y la licencia de Godot.
+- Icono (D-056): el logo del Omnitrix del reloj inicial, del arte original, en el .exe, la ventana y la barra de tareas (`res://assets/icon/`).
+- Pantalla completa con Alt+Enter o F11 (D-057): `WindowMode` (`res://core/util/`) y la acción `toggle_fullscreen` del InputMap.
+- Pruebas nuevas (8):
+  - `test_window_mode.gd` (4): la acción y sus teclas, solo las teclas exactas, el modo siguiente y que recibe las teclas antes que los demás nodos;
+  - `test_export.gd` (3): el preset, los iconos y que el juego no use nada de `tools/`, `tests/` ni GUT;
+  - `test_audio_manager.gd` (1): al cerrar el juego se sueltan los sonidos.
+
+### Cambiado
+- Versión 0.6.1.
+- Icono del proyecto: el del Omnitrix en lugar del de Godot.
+- `test_resource_batch.gd`: las pruebas que necesitan peticiones pendientes esperan a que los escenarios salgan de la caché de recursos. Falló una vez con todas las pruebas seguidas: otra prueba los había dejado un momento en memoria y la carga terminaba al instante.
+
+### Corregido
+- Al cerrar el juego con música sonando, el depurador avisaba de 2 instancias y 1 recurso sin liberar. Ahora `AudioManager` para y suelta los sonidos al cerrar. Visto al probar el juego exportado; desde el editor pasaba lo mismo.
+
+### Comprobado antes de entregar
+- Paquete de datos exportado con el preset (aquí no hay plantillas de Windows, así que solo los datos) y ejecutado como juego exportado:
+  - no lleva `tools/`, `tests/` ni GUT;
+  - el catálogo carga sin errores: 26 aliens, 24 objetos, 24 efectos, 8 torneos, 3 escenarios, 6 logros y 8 relojes;
+  - los textos se traducen;
+  - cargan todas las pantallas, el tutorial, la pelea, los fondos, las vistas de los aliens, los 95 efectos de sonido, las 10 músicas y las 12 fuentes, y existen los 4 059 recursos del paquete;
+  - el juego corre 2 400 fotogramas sin errores ni avisos.
+- Los datos ocupan 1,4 GB (las animaciones de los aliens, 1,1 GB), así que el .exe pesará eso. Godot admite los datos dentro del .exe hasta unos 3,9 GB.
+- Pasan las 528 pruebas con el renderizador (520 + 8 nuevas) y las 521 sin él (más 2 archivos que solo se ejecutan con el renderizador). Los 254 scripts cargan sin errores ni avisos.
+
+### Decisiones
+- D-055 (exportación a Windows), D-056 (icono) y D-057 (pantalla completa), nuevas, aprobadas con el plan del hito 7.
+
 ## [0.6.0] - 2026-11-25 · Fase 1, hito 6: pantallas y progreso
 
 Se entregó en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15); la cuarta sube la versión a 0.6.0.
@@ -9,7 +69,7 @@ Se entregó en cuatro partes (PLAN-FASE-1, plan aprobado el 2026-11-15); la cuar
 1. Entrada y mapa. Entregada el 2026-11-20 y comprobada en tu equipo el mismo día: pasan las 425 pruebas, y «Continuar» y el aviso de partida nueva funcionan. La tecla de premios de prueba pasó de F9 a R (abajo), comprobado en tu equipo el mismo día.
 2. Ventanas del mapa. Entregada el 2026-11-20 y probada en tu equipo el mismo día: pasan las 451 pruebas, y comprar y entrenar funcionan. La tecla de premios de prueba dejaba de responder después de abrir una ventana del mapa; arreglada el mismo día (abajo) y comprobada en tu equipo antes de empezar la parte 3.
 3. Peleas. Entregada el 2026-11-21 y comprobada en tu equipo el 2026-11-24: todo correcto.
-4. Tutorial, logros y cierre. Entregada el 2026-11-25, pendiente de probar en tu equipo.
+4. Tutorial, logros y cierre. Entregada el 2026-11-25 y comprobada en tu equipo el mismo día: pasan las pruebas y el juego va bien.
 
 ### Cuarta entrega · Tutorial, logros y cierre
 

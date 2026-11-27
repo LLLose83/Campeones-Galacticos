@@ -25,6 +25,20 @@ func _wait_for(condition: Callable) -> void:
 		await get_tree().process_frame
 
 
+## Las rutas de los escenarios cuando ya no están en la caché de recursos. Otra prueba (la de los
+## fondos) puede dejarlas un momento en memoria; entonces la carga termina al instante y no quedan
+## peticiones pendientes que comprobar. Falló así una vez con todas las pruebas seguidas (H7).
+func _uncached_stage_paths() -> PackedStringArray:
+	var paths := _stage_paths()
+	var uncached := func() -> bool:
+		for path: String in paths:
+			if ResourceLoader.has_cached(path):
+				return false
+		return true
+	await _wait_for(uncached)
+	return paths
+
+
 func test_loads_every_path_once_and_reports_progress() -> void:
 	var paths := _stage_paths()
 	assert_gt(paths.size(), 1, "hay escenarios")
@@ -54,7 +68,7 @@ func test_a_missing_path_does_not_block_the_batch() -> void:
 
 
 func test_canceled_requests_are_collected_by_themselves() -> void:
-	var paths := _stage_paths()
+	var paths := await _uncached_stage_paths()
 	var batch := ResourceBatch.new()
 	batch.start(paths)
 	batch.cancel()
@@ -68,7 +82,7 @@ func test_canceled_requests_are_collected_by_themselves() -> void:
 
 
 func test_a_new_batch_takes_over_an_abandoned_request() -> void:
-	var paths := _stage_paths()
+	var paths := await _uncached_stage_paths()
 	var first := ResourceBatch.new()
 	first.start(paths)
 	first.cancel()
@@ -83,7 +97,7 @@ func test_a_new_batch_takes_over_an_abandoned_request() -> void:
 
 
 func test_dropping_a_batch_halfway_also_collects_its_requests() -> void:
-	var paths := _stage_paths()
+	var paths := await _uncached_stage_paths()
 	_start_and_drop(paths)
 	assert_eq(ResourceBatch.get_abandoned_count(), paths.size(), "al soltarse, sus peticiones quedan abandonadas")
 	await _wait_for(func() -> bool: return ResourceBatch.get_abandoned_count() == 0)

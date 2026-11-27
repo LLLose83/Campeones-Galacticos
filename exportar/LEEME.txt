@@ -1,0 +1,22 @@
+CAMPEONES GALÁCTICOS
+Remake en Godot del juego de Ben 10
+
+CÓMO JUGAR
+- Abre «Campeones Galácticos.exe». No hace falta instalar nada.
+- Ratón: como en el original.
+- Teclado: las flechas mueven entre los botones, Enter acepta y Esc cancela o cierra el menú abierto.
+- Mando: la cruceta o el stick mueven, A acepta y B cancela.
+- Alt+Enter o F11: pantalla completa o ventana.
+
+PARTIDA
+- Se guarda sola, en los mismos momentos que el original, en %APPDATA%\CampeonesGalacticos\saves\
+- «Nuevo juego» empieza otra partida (pide confirmación si ya hay una).
+
+AVISO
+Remake no oficial, solo para uso personal. Usa el arte, los sonidos y los textos del juego
+original de Cartoon Network: no se debe publicar ni repartir.
+
+LICENCIAS (carpeta licencias)
+- Hecho con Godot Engine, licencia MIT: licencias\Godot.txt
+- Fuentes con licencia SIL Open Font License 1.1 (Archivo Black, Barlow, Barlow Condensed,
+  Liberation Sans, Russo One y Squada One): licencias\fuentes\

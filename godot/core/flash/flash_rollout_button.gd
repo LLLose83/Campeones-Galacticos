@@ -165,10 +165,13 @@ func _show_state(state: FlashClip, frame: int = 1) -> void:
 	for other: FlashClip in [_up_mc, _over_mc, _down_mc, _out_mc, _disabled_mc]:
 		if other != null:
 			other.visible = false
-	# En Flash, gotoAndPlay(0) va al primer fotograma.
-	var target := clampi(frame, 1, state.get_total_frames())
-	if state.get_current_frame() != target:
-		state.goto_and_play(target)
+	# Como el original, compara el fotograma actual con el pedido antes de ajustarlo. La primera vez
+	# que se pasa por encima se pide el 0 (el clip «out» está en su último fotograma) y el clip
+	# «over» está parado en el 1: como 1 ≠ 0, vuelve a empezar y reproduce su animación (en Flash,
+	# gotoAndPlay(0) va al primer fotograma). Hasta el hito 7 se ajustaba antes de comparar, y el
+	# clip se quedaba parado en el 1, sin animación (visto en tu equipo, 2026-11-26).
+	if state.get_current_frame() != frame:
+		state.goto_and_play(clampi(frame, 1, state.get_total_frames()))
 	state.visible = true
 
 

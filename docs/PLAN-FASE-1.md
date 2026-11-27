@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Estado | Aprobado por el director el 2026-10-24. Hito 5 comprobado en tu equipo el 2026-11-15. Hito 6: plan aprobado por el director el 2026-11-15 (D-051 a D-054); parte 1 comprobada en tu equipo el 2026-11-20; parte 2 entregada y probada el 2026-11-20, y su arreglo de la tecla R comprobado; parte 3 entregada el 2026-11-21 y comprobada en tu equipo el 2026-11-24; parte 4 entregada el 2026-11-25 (versión 0.6.0), pendiente de probar |
+| Estado | Aprobado por el director el 2026-10-24. Hito 5 comprobado en tu equipo el 2026-11-15. Hito 6: plan aprobado por el director el 2026-11-15 (D-051 a D-054); parte 1 comprobada en tu equipo el 2026-11-20; parte 2 entregada y probada el 2026-11-20, y su arreglo de la tecla R comprobado; parte 3 entregada el 2026-11-21 y comprobada en tu equipo el 2026-11-24; parte 4 entregada el 2026-11-25 (versión 0.6.0) y comprobada en tu equipo el mismo día. Hito 7: plan aprobado por el director el 2026-11-25 (D-055 a D-057); parte 1 entregada el 2026-11-25 (versión 0.6.1) y comprobada en tu equipo el 2026-11-26; arreglo de la animación de los botones entregado el 2026-11-26 (versión 0.6.2), pendiente de probar |
 | Objetivo | El juego original completo en Godot, con el mismo contenido, números y sensación, exportado a `.exe` de Windows |
-| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-054) |
+| Referencias | `DISEÑO.md` v0.3 · `DECISIONES.md` (D-001 a D-057) |
 
 ## Alcance
 
@@ -68,6 +68,20 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | 3 · Peleas | Selección de equipo, pelea rápida, pantalla VS, la pelea del hito 5, victoria y derrota con reintentar, HUD de la pelea con su ventana de salir y la pausa. Selección de torneo con requisitos y cuota, cuadro, peleas seguidas, final y premios | Peleas rápidas y un torneo completo, comparando los números con el vídeo |
 | 4 · Tutorial y cierre | Las 6 secciones del tutorial con Ben y sus voces, elección del primer alien, logros, versión 0.6.0 y una prueba automática que recorre el juego | Partida nueva y el recorrido del vídeo de pruebas hasta el Torneo 2 |
 
+## Hito 7 · plan aprobado (2026-11-25)
+
+**Qué añade:** cierra la Fase 1 con la versión 1.0.0: el juego completo, comparado punto por punto con el original, en un .exe que funciona sin Godot.
+
+**Decisiones aprobadas con el plan:** D-055 (exportación a Windows), D-056 (icono, el logo del Omnitrix) y D-057 (pantalla completa con Alt+Enter o F11).
+
+**Aclaraciones del director:** el .exe se llama «Campeones Galácticos». No se hace nada con las partidas guardadas desde el editor: eran solo de prueba.
+
+| Parte | Qué incluye | Cómo lo pruebas |
+|---|---|---|
+| 1 · El .exe | Exportación a Windows (64 bits, versión final sin teclas de prueba, datos dentro del .exe, sin `tools/`, `tests/` ni GUT), icono, nombre, versión y descripción, `exportar_exe.bat`, LEEME y licencias, y pantalla completa. La exportación va primero porque un juego exportado no ve los archivos igual que el editor | Instalas las plantillas de exportación, ejecutas el `.bat` y juegas el .exe: partida nueva, una pelea, cerrar y continuar. Miras el icono y la versión en Propiedades |
+| 2 · Lista de paridad | `docs/PARIDAD.md`: cada pantalla (también sus animaciones al pasar el ratón), número, tiempo y sonido del original con su estado (igual, diferencia aprobada o pendiente). Comprobaciones automáticas: sonidos que el original reproduce y el remake no, textos sin usar, los 8 torneos jugados por la IA contra las tablas de DISEÑO y los tiempos de DISEÑO §6.4 | Comparas con el original en Flashpoint lo que solo se ve a ojo, con la lista delante |
+| 3 · Correcciones y 1.0.0 | Arreglos de lo que salga de la lista y de tus pruebas, versión 1.0.0 en el juego y en el .exe, y documentación al día | El .exe 1.0.0 en tu equipo. Con eso se cierra la Fase 1 |
+
 ## Estado de los hitos
 
 | Hito | Versión | Estado |
@@ -77,5 +91,5 @@ GUT 9.7.1 va incluido en el proyecto (`res://addons/gut/`, D-026). La versión d
 | H3 · Reglas sin gráficos | 0.3.0 | Comprobado el 2026-10-30 en tu equipo: versión 0.3.0, sin errores en el depurador y el simulador da el mismo resultado que en el entorno de desarrollo |
 | H4 · Assets | 0.4.0 | Comprobado el 2026-11-02 en tu equipo: versión 0.4.0, pasan las 319 pruebas, el visor de animaciones y el tablero de sonidos funcionan, y fuentes elegidas (D-045). Las animaciones de los 11 aliens se comprobaron antes píxel a píxel contra los renders de JPEXS |
 | H5 · Combate jugable | 0.5.0 | Comprobado el 2026-11-15 en tu equipo: peleas completas en el lanzador y el botón de ataque bloqueado se ve bien. Plan aprobado el 2026-11-02 (D-046, D-047). Se entregó en tres partes. 1) Conversor, visor y fondos: comprobada en tu equipo el 2026-11-02 (pasan las 341 pruebas y los 3 fondos van a 60 fps). 2) HUD (D-048): comprobada en tu equipo el 2026-11-03, tras arreglar los botones de acción y las fichas de los aliens en reserva. 3) Escena de combate y lanzador (D-049): entregada el 2026-11-03; el 2026-11-15 se arregló el botón de ataque bloqueado, que salía blanco (D-050), y se comprobó en tu equipo |
-| H6 · Pantallas y progreso | 0.6.0 | Entregado; falta comprobar la parte 4 en tu equipo. Plan aprobado el 2026-11-15 (D-051 a D-054), en cuatro partes (arriba). 1) Entrada y mapa: comprobada en tu equipo el 2026-11-20 (pasan las 425 pruebas; «Continuar» y el aviso de partida nueva funcionan). La tecla de premios de prueba pasó de F9 a R, porque F9 pausa el juego desde el editor (comprobado en tu equipo). 2) Ventanas del mapa: entregada el 2026-11-20 y probada en tu equipo el mismo día (pasan las 451 pruebas; comprar y entrenar funcionan). La tecla R no daba premios después de cerrar una ventana del mapa: arreglada el mismo día (452 pruebas con el renderizador) y comprobada en tu equipo. 3) Peleas: entregada el 2026-11-21 (482 pruebas con el renderizador) y comprobada en tu equipo el 2026-11-24: todo correcto. 4) Tutorial y cierre: entregada el 2026-11-25 con la versión 0.6.0 (520 pruebas con el renderizador, entre ellas el recorrido del vídeo de pruebas hasta el Torneo 2), pendiente de probar en tu equipo |
-| H7 · Paridad y .exe | 1.0.0 | Pendiente |
+| H6 · Pantallas y progreso | 0.6.0 | Comprobado el 2026-11-25 en tu equipo: pasan las pruebas y el juego va bien. Plan aprobado el 2026-11-15 (D-051 a D-054), en cuatro partes (arriba). 1) Entrada y mapa: comprobada en tu equipo el 2026-11-20 (pasan las 425 pruebas; «Continuar» y el aviso de partida nueva funcionan). La tecla de premios de prueba pasó de F9 a R, porque F9 pausa el juego desde el editor (comprobado en tu equipo). 2) Ventanas del mapa: entregada el 2026-11-20 y probada en tu equipo el mismo día (pasan las 451 pruebas; comprar y entrenar funcionan). La tecla R no daba premios después de cerrar una ventana del mapa: arreglada el mismo día (452 pruebas con el renderizador) y comprobada en tu equipo. 3) Peleas: entregada el 2026-11-21 (482 pruebas con el renderizador) y comprobada en tu equipo el 2026-11-24: todo correcto. 4) Tutorial y cierre: entregada el 2026-11-25 con la versión 0.6.0 (520 pruebas con el renderizador, entre ellas el recorrido del vídeo de pruebas hasta el Torneo 2) y comprobada en tu equipo el mismo día |
+| H7 · Paridad y .exe | 1.0.0 | En curso. Plan aprobado el 2026-11-25 (D-055 a D-057), en tres partes (arriba). 1) El .exe: entregada el 2026-11-25 con la versión 0.6.1 (528 pruebas con el renderizador) y comprobada en tu equipo el 2026-11-26. En esa prueba viste que los botones no se animaban al pasar el ratón: arreglado el mismo día en la 0.6.2 (531 pruebas), pendiente de probar |

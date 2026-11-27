@@ -60,6 +60,9 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-052 | 2026-11-15 | **Guardado automático:** se guarda la partida entera después de cada cambio que guardaba el original: partida nueva, reloj, compra, entrenamiento, pelea terminada o abandonada, cuota del torneo, premios cobrados en el mapa y avance del tutorial. Una sola ranura (D-024). «Continuar» solo se activa si hay una partida guardada. Detalle abajo | El original guardaba cada valor en el momento (`Persistence.setValue`); guardar el perfil completo en esos mismos momentos da el mismo resultado con un archivo siempre coherente. Aprobada por el director el 2026-11-15 con el plan del hito 6 |
 | D-053 | 2026-11-15 | **Cuadro del torneo en la lógica:** los equipos de relleno del cuadro, y quién gana entre ellos, se sortean en `res://logic/` con el azar del juego (`GameState.rng`), no en la pantalla como en el original (`UIFixture`) | Principio 2: el cuadro se puede comprobar en las pruebas y repetir con la misma semilla. Aprobada por el director el 2026-11-15 con el plan del hito 6 |
 | D-054 | 2026-11-15 | **Logros locales (D-020):** las 6 insignias usan las condiciones del original (`EarnBadge`) y se guardan en el perfil. El aviso en pantalla lleva arte provisional, porque el original nunca lo tuvo: las insignias se veían en la web de Cartoon Network | Aplica D-020 sin depender de la API de Cartoon Network. Aprobada por el director el 2026-11-15 con el plan del hito 6 |
+| D-055 | 2026-11-25 | **Exportación a Windows:** preset «Windows Desktop» (`export_presets.cfg`): «Campeones Galácticos.exe» de 64 bits, en versión final y con los datos dentro, sin `tools/`, `tests/` ni GUT. Se repite con `exportar_exe.bat`, que deja el juego en `C:\GC_Remake\builds\` (fuera de Git) con un LEEME y las licencias. Las entregas intermedias de H7 suben el parche (0.6.1, 0.6.2…) y el cierre será la 1.0.0 (amplía D-032). No se hace nada con las partidas. Solo para uso personal. Detalle abajo | Un solo archivo que funciona sin Godot y una exportación repetible. El .exe lleva el arte, los sonidos y los textos del original, así que no se publica (D-031). Aprobada por el director el 2026-11-25 con el plan del hito 7 |
+| D-056 | 2026-11-25 | **Icono:** el logo del Omnitrix del reloj inicial (Watch1), del arte original, en el .exe, la ventana y la barra de tareas, y como icono del proyecto. Detalle abajo | Lo eligió el director entre el logo del Omnitrix y el del juego: se reconoce bien en tamaño pequeño. Aprobada el 2026-11-25 con el plan del hito 7 |
+| D-057 | 2026-11-25 | **Pantalla completa:** Alt+Enter o F11 cambian entre ventana y pantalla completa, con una acción del InputMap (`toggle_fullscreen`). No se guarda hasta el menú de opciones de la Fase 2. Detalle abajo | Lo pidió el director para el .exe. El original no la tenía dentro del juego. Aprobada el 2026-11-25 con el plan del hito 7 |
 
 ## Pendientes
 
@@ -613,6 +616,8 @@ Parte 1 del hito 6 (2026-11-20): arranque, pantalla de carga, menú principal, a
 
 - «TU SELECCION ES», el título de la confirmación del primer alien, partía el «ES» en otra línea: con la fuente sustituta (D-045) sale un poco más ancho que en el original. La pantalla baja su tamaño hasta que cabe en una línea (`FlashText.fit_on_one_line`), como se ve en el original.
 
+**Arreglo encontrado en el hito 7** (2026-11-26, en tu equipo, comparando con el original). Los botones (`FlashRolloutButton`) no reproducían su animación al pasar el ratón la primera vez, ni después de pulsarlos. El port ajustaba el fotograma pedido (0) a 1 antes de compararlo con el actual, y el clip «over», parado en el 1, no volvía a empezar. Ahora compara como `RollOutBtn.ShowState`. Una prueba recorre los 78 botones de las pantallas convertidas.
+
 ### D-052 · Guardado automático
 
 - `GameState.new_game(con_tutorial)` crea el perfil (`Progression.new_profile`) y lo guarda. `continue_game()` lo lee de la ranura y `save_game()` guarda el perfil entero (`SaveManager`, una ranura, D-024).
@@ -655,3 +660,40 @@ Parte 4 del hito 6 (2026-11-25). Las 6 insignias del original se enviaban a la w
 
 - «Equipo completo» mira que tengas todos los objetos de la tienda. El original comparaba cuántos objetos distintos tenías con cuántos vende la tienda; con los datos del original da lo mismo, porque todos los objetos que se consiguen se venden en la tienda.
 - «Primer paso» y «Campeón supremo» cuentan también las cartas que todavía esperan en el mapa. El original solo contaba las ya entregadas, que en una partida normal son las mismas.
+
+### D-055 · Exportación a Windows
+
+Parte 1 del hito 7 (2026-11-25).
+
+- **Preset** «Windows Desktop» en `res://export_presets.cfg`, que se versiona:
+  - 64 bits (x86_64) y texturas para escritorio (S3TC/BPTC);
+  - versión final: las teclas de prueba (R y 1–6) solo funcionan en compilaciones de depuración, así que en el .exe no;
+  - los datos van dentro del .exe (PCK embebido). Ocupan 1,4 GB, sobre todo las animaciones de los aliens; Godot lo admite hasta unos 3,9 GB entre programa y datos;
+  - deja fuera `tools/`, `tests/` y `addons/gut/` (D-021). Una prueba comprueba que el código del juego no carga nada de ahí;
+  - añade el `.ico` (no es un recurso de Godot, así que va en el filtro de archivos que no son recursos).
+- **Nombre y datos del archivo:** «Campeones Galácticos.exe». En Propiedades → Detalles salen el nombre del producto y la descripción («Campeones Galácticos»), la versión del juego (0.6.1.0) y «Remake no oficial para uso personal». Godot 4.7 los escribe en el .exe sin herramientas externas.
+- **`exportar_exe.bat`** (en `C:\GC_Remake\`):
+  - busca Godot 4.7.2: la variable `GODOT`, las carpetas habituales (Descargas, Escritorio, Documentos, `C:\Godot` y Archivos de programa) o la ruta que le pegues o arrastres;
+  - comprueba las plantillas de exportación y explica cómo instalarlas si faltan;
+  - exporta a `builds\`, que Git ya ignoraba desde H1;
+  - copia `exportar\LEEME.txt` y las licencias: la de Godot (MIT, de `Engine.get_license_text()`) y las de las 6 familias de fuentes (OFL).
+  - El .bat solo tiene caracteres ASCII, porque cmd lee mal los acentos de un .bat en UTF-8. Godot exporta con un nombre sin tilde y PowerShell le pone la tilde.
+- **Partidas:** no se hace nada con ellas. El .exe usa la misma carpeta de datos que el editor (`%APPDATA%\CampeonesGalacticos\`, D-029). El director aclaró que las partidas guardadas desde el editor eran solo de prueba.
+- **Versiones** (amplía D-032): cada entrega intermedia del hito 7 sube el parche (0.6.1, 0.6.2…). La versión del juego (`application/config/version`) y la del .exe van iguales, y una prueba lo comprueba. El cierre de la Fase 1 será la 1.0.0.
+
+### D-056 · Icono
+
+- **Origen:** el clip del logo del Omnitrix de los retratos (`OmnitrixLogo2`, en `trainaliensscreen.swf`), en el fotograma del reloj inicial (Watch1, `NewGameData.starting_watch`). Es el escudo negro con la uve roja y el borde gris azulado.
+- **Archivos** en `res://assets/icon/`:
+  - `campeones_galacticos.ico`: el clip renderizado con JPEXS a escala 32, recortado, centrado en un cuadrado y reducido a 16, 20, 24, 32, 40, 48, 64, 96, 128 y 256 px;
+  - `campeones_galacticos.png`: el mismo icono a 256 px.
+- **Usos:** el icono del .exe (preset), el de la ventana y la barra de tareas en Windows (`application/config/windows_native_icon`) y el del proyecto en Godot (`application/config/icon`, en lugar del de Godot).
+- Los otros 7 relojes tienen su logo en el mismo clip: cambiar de icono es generarlo con otro fotograma.
+
+### D-057 · Pantalla completa
+
+- **Teclas:** la acción `toggle_fullscreen` del InputMap (project.godot) tiene Alt+Enter y F11, como teclas físicas y para todos los dispositivos. Cuentan las combinaciones exactas: Enter solo sigue siendo aceptar, y Ctrl+F11 no hace nada.
+- **Quién la lee:** `WindowMode` (`res://core/util/window_mode.gd`), que la escena principal añade como su último hijo. En Godot, `_input` llega primero al último nodo del árbol, así que funciona en cualquier pantalla, también con Ben esperando o con una ventana abierta. Lee una acción y no teclas sueltas (principio 3), así que el menú de opciones podrá cambiarla.
+- **Modo:** la pantalla completa de Godot, sin bordes, que deja cambiar de programa con Alt+Tab sin parpadeos. Al volver, la ventana queda como estaba, maximizada o no.
+- **No se guarda:** el juego empieza siempre en ventana hasta que el menú de opciones de la Fase 2 la recuerde.
+- **Diferencia con el original:** no la tenía dentro del juego; en Flash dependía del navegador.
