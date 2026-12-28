@@ -25,6 +25,13 @@ extends RefCounted
 ## - En los demás casos, un clip o texto que está dentro de un grupo no se dibuja como grupo: se
 ##   dibuja sin sus filtros mientras el de fuera lo sea, y vuelve a tenerlos cuando el de fuera deja
 ##   de serlo. Pasa en la luz del escenario 2, un instante cada 6,5 s.
+##
+## Grupos girados (D-058): Godot ajusta el rectángulo de un grupo (fit_empty) a lo que ocupa en la
+## pantalla, pero lo dibuja girado con el nodo, así que sus esquinas se salen de la zona que prepara
+## para el grupo. Ahí los desenfoques y resplandores leían mipmaps viejos de otros dibujos (las cuñas
+## naranjas junto a la cara de Pyronite en su cartel de ataque). Un clip o texto girado o sesgado
+## dibuja su propio rectángulo, el de su contenido más el margen del efecto, y Godot prepara la zona
+## que ocupa ese rectángulo. Los grupos rectos siguen como antes.
 
 ## Margen extra del grupo, en píxeles de pantalla.
 const EXTRA_MARGIN: float = 4.0
@@ -38,6 +45,34 @@ const IDENTITY: PackedFloat32Array = [
 	0.0, 0.0, 1.0, 0.0, 0.0,
 	0.0, 0.0, 0.0, 1.0, 0.0,
 ]
+
+## Grupos activos (por id de instancia del nodo), para revisar antes de cada fotograma si están
+## girados ([method update_group_geometry]).
+static var _active: Dictionary[int, GroupGeometry] = {}
+## Conexión con RenderingServer.frame_pre_draw (se crea con el primer grupo).
+static var _hook: FrameHook = null
+
+
+## Cómo dibuja su grupo un nodo: con el rectángulo que ajusta Godot o con el suyo (D-058).
+class GroupGeometry:
+	extends RefCounted
+
+	var node_ref: WeakRef = null
+	var effect: FlashEffectData = null
+	## Margen del grupo con el que se configuró, en píxeles de pantalla.
+	var margin: float = -1.0
+	## El grupo dibuja su propio rectángulo ([member rect], en las coordenadas del nodo).
+	var own_rect: bool = false
+	var rect: Rect2 = Rect2()
+
+
+## Llama a [method FlashGroup.update_group_geometry] antes de dibujar cada fotograma, cuando ya han
+## avanzado todos los clips.
+class FrameHook:
+	extends RefCounted
+
+	func on_frame_pre_draw() -> void:
+		FlashGroup.update_group_geometry()
 
 
 ## Transformación de color combinada de [param node] (con la suya, [param mult] y [param add]) y de
@@ -116,20 +151,34 @@ static func refresh_subtree(node: Node) -> void:
 ## Activa o desactiva el dibujo como grupo de [param node] con el efecto [param effect].
 static func set_grouped(node: CanvasItem, effect: FlashEffectData, grouped: bool) -> void:
 	var canvas_item := node.get_canvas_item()
+	var id := node.get_instance_id()
 	if grouped:
-		var margin := effect.get_extent() * FlashShaders.px_per_unit * 1.25 + EXTRA_MARGIN
-		# fit_empty: un Node2D no dibuja nada propio; sin esto Godot no hace el grupo.
-		RenderingServer.canvas_item_set_canvas_group_mode(canvas_item, RenderingServer.CANVAS_GROUP_MODE_TRANSPARENT, margin, true, margin, effect.needs_mipmaps())
+		var geometry: GroupGeometry = _active.get(id)
+		if geometry == null:
+			geometry = GroupGeometry.new()
+			geometry.node_ref = weakref(node)
+			_active[id] = geometry
+		geometry.effect = effect
 		node.material = FlashShaders.get_group_material(effect)
+		_apply_geometry(node, geometry, true)
 		# clip_children no funciona con grupos por encima o por debajo (ver FlashShape.is_mask).
 		demote_masks_above(node)
 		demote_masks_below(node)
+		_ensure_hook()
 	else:
+		_active.erase(id)
 		RenderingServer.canvas_item_set_canvas_group_mode(canvas_item, RenderingServer.CANVAS_GROUP_MODE_DISABLED)
 		# Godot 4.7.2 deja dibujado el rectángulo que añade fit_empty (se ve un rectángulo blanco).
-		# Los nodos de Flash no dibujan nada propio, así que se borran sus órdenes de dibujo.
+		# Los nodos de Flash no dibujan nada propio, así que se borran sus órdenes de dibujo (también
+		# el rectángulo propio de un grupo girado, D-058).
 		RenderingServer.canvas_item_clear(canvas_item)
 		node.material = null
+
+
+## Margen del grupo de un efecto, en píxeles de pantalla: lo que llegan sus filtros fuera del
+## contenido, con holgura.
+static func group_margin(effect: FlashEffectData) -> float:
+	return effect.get_extent() * FlashShaders.px_per_unit * 1.25 + EXTRA_MARGIN
 
 
 ## Pasa al material del grupo de [param node] su transformación de color combinada (la de
@@ -185,6 +234,151 @@ static func demote_masks_below(node: Node) -> void:
 		if child is FlashShape and (child as FlashShape).uses_clip_children():
 			(child as FlashShape).demote_mask()
 		demote_masks_below(child)
+
+#region Grupos girados (D-058)
+
+## Revisa los grupos activos antes de dibujar el fotograma, cuando ya han avanzado todos los clips:
+## un grupo que empieza o deja de estar girado cambia de rectángulo, y uno girado ajusta el suyo a
+## lo que dibuja ahora su contenido. Lo llama [FrameHook]; las pruebas pueden llamarlo directamente.
+static func update_group_geometry() -> void:
+	var gone: Array[int] = []
+	for id: int in _active:
+		var geometry := _active[id]
+		var node := geometry.node_ref.get_ref() as CanvasItem
+		if node == null:
+			gone.append(id)
+			continue
+		if not node.is_inside_tree() or not node.is_visible_in_tree():
+			continue
+		_apply_geometry(node, geometry, false)
+	for id: int in gone:
+		_active.erase(id)
+
+
+## true si el grupo de [param node] dibuja su propio rectángulo (está girado o sesgado).
+static func uses_own_rect(node: CanvasItem) -> bool:
+	var geometry: GroupGeometry = _active.get(node.get_instance_id())
+	return geometry != null and geometry.own_rect
+
+
+## Rectángulo propio del grupo de [param node], en sus coordenadas (vacío si no tiene).
+static func get_own_rect(node: CanvasItem) -> Rect2:
+	var geometry: GroupGeometry = _active.get(node.get_instance_id())
+	return geometry.rect if geometry != null and geometry.own_rect else Rect2()
+
+
+## Dibuja el rectángulo propio del grupo de [param node], si lo tiene. Godot borra las órdenes de
+## dibujo de un nodo cada vez que lo vuelve a dibujar (por ejemplo, al mostrarlo otra vez); los
+## _draw de [FlashClip] y [FlashText] lo reponen con esto.
+static func draw_own_rect(node: CanvasItem) -> void:
+	var geometry: GroupGeometry = _active.get(node.get_instance_id())
+	if geometry != null and geometry.own_rect and geometry.rect.has_area():
+		node.draw_rect(geometry.rect, Color.WHITE)
+
+
+## true si [param transform] no gira ni sesga: solo escala, voltea y traslada.
+static func is_axis_aligned(transform: Transform2D) -> bool:
+	var tolerance := 0.0001 * maxf(transform.x.length(), transform.y.length())
+	return absf(transform.x.y) <= tolerance and absf(transform.y.x) <= tolerance
+
+
+## Transformación de [param node] a píxeles de la ventana: la de su lienzo por el estiramiento de
+## la ventana (canvas_items).
+static func screen_transform(node: CanvasItem) -> Transform2D:
+	var result := node.get_global_transform_with_canvas()
+	var viewport := node.get_viewport()
+	if viewport != null:
+		result = viewport.get_stretch_transform() * result
+	return result
+
+
+## [param margin] píxeles de pantalla en las unidades de un nodo con la transformación
+## [param screen]. Si la escala no es igual en todas las direcciones, cuenta la más pequeña (o algo
+## menos), para que el margen no se quede corto.
+static func local_margin(screen: Transform2D, margin: float) -> float:
+	var area := absf(screen.determinant())
+	var size := sqrt(screen.x.length_squared() + screen.y.length_squared())
+	if area < 0.000001 or size < 0.000001:
+		return margin
+	# area / size no pasa de la escala más pequeña de la transformación.
+	return margin * size / area
+
+
+## Rectángulo, en las coordenadas de [param root], de lo que dibujan los nodos visibles que tiene
+## debajo: formas e imágenes (Sprite2D) y textos (Control). Vacío si no dibujan nada.
+static func content_rect(root: CanvasItem) -> Rect2:
+	var to_root := root.get_global_transform().affine_inverse()
+	var result := Rect2()
+	var found := false
+	var pending: Array[Node] = [root]
+	while not pending.is_empty():
+		var node: Node = pending.pop_back()
+		for child: Node in node.get_children():
+			var item := child as CanvasItem
+			if item == null or not item.visible:
+				continue
+			var own := _drawn_rect(item)
+			if own.has_area():
+				var in_root := (to_root * item.get_global_transform()) * own
+				result = result.merge(in_root) if found else in_root
+				found = true
+			pending.append(item)
+	return result
+
+
+## Rectángulo que dibuja [param item] en sus coordenadas, sin sus hijos (vacío si no dibuja nada).
+static func _drawn_rect(item: CanvasItem) -> Rect2:
+	if item is Sprite2D:
+		return (item as Sprite2D).get_rect()
+	if item is Control:
+		return Rect2(Vector2.ZERO, (item as Control).size)
+	return Rect2()
+
+
+## Elige el rectángulo del grupo de [param node] y lo configura en Godot. [param force]: vuelve a
+## configurarlo aunque no haya cambiado (al activar el grupo o cambiar su efecto).
+static func _apply_geometry(node: CanvasItem, geometry: GroupGeometry, force: bool) -> void:
+	var canvas_item := node.get_canvas_item()
+	var margin := group_margin(geometry.effect)
+	var margin_changed := absf(margin - geometry.margin) > 0.5
+	var own := false
+	var screen := Transform2D.IDENTITY
+	# Solo los clips y textos de Flash reponen su rectángulo al volver a dibujarse (su _draw).
+	if node.is_inside_tree() and (node is FlashClip or node is FlashText):
+		screen = screen_transform(node)
+		own = not is_axis_aligned(screen)
+	if own:
+		var content := content_rect(node)
+		var rect := content.grow(local_margin(screen, margin)) if content.has_area() else Rect2()
+		if force or margin_changed or not geometry.own_rect:
+			# Sin fit_empty, Godot usa lo que dibuja el nodo (el rectángulo de abajo) y prepara para el
+			# grupo la zona que ocupa en la pantalla, más clear_margin.
+			RenderingServer.canvas_item_set_canvas_group_mode(canvas_item, RenderingServer.CANVAS_GROUP_MODE_TRANSPARENT, margin, false, margin, geometry.effect.needs_mipmaps())
+		if force or not geometry.own_rect or not rect.is_equal_approx(geometry.rect):
+			RenderingServer.canvas_item_clear(canvas_item)
+			if rect.has_area():
+				RenderingServer.canvas_item_add_rect(canvas_item, rect, Color.WHITE)
+		geometry.own_rect = true
+		geometry.rect = rect
+		geometry.margin = margin
+	elif force or margin_changed or geometry.own_rect:
+		if geometry.own_rect:
+			# Se quita el rectángulo propio; Godot vuelve a poner el suyo.
+			RenderingServer.canvas_item_clear(canvas_item)
+		# fit_empty: un Node2D no dibuja nada propio; sin esto Godot no hace el grupo.
+		RenderingServer.canvas_item_set_canvas_group_mode(canvas_item, RenderingServer.CANVAS_GROUP_MODE_TRANSPARENT, margin, true, margin, geometry.effect.needs_mipmaps())
+		geometry.own_rect = false
+		geometry.rect = Rect2()
+		geometry.margin = margin
+
+
+static func _ensure_hook() -> void:
+	if _hook != null:
+		return
+	_hook = FrameHook.new()
+	RenderingServer.frame_pre_draw.connect(_hook.on_frame_pre_draw)
+
+#endregion
 
 #region Grupos anidados (D-050)
 

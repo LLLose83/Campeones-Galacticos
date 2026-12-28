@@ -60,9 +60,10 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-052 | 2026-11-15 | **Guardado automático:** se guarda la partida entera después de cada cambio que guardaba el original: partida nueva, reloj, compra, entrenamiento, pelea terminada o abandonada, cuota del torneo, premios cobrados en el mapa y avance del tutorial. Una sola ranura (D-024). «Continuar» solo se activa si hay una partida guardada. Detalle abajo | El original guardaba cada valor en el momento (`Persistence.setValue`); guardar el perfil completo en esos mismos momentos da el mismo resultado con un archivo siempre coherente. Aprobada por el director el 2026-11-15 con el plan del hito 6 |
 | D-053 | 2026-11-15 | **Cuadro del torneo en la lógica:** los equipos de relleno del cuadro, y quién gana entre ellos, se sortean en `res://logic/` con el azar del juego (`GameState.rng`), no en la pantalla como en el original (`UIFixture`) | Principio 2: el cuadro se puede comprobar en las pruebas y repetir con la misma semilla. Aprobada por el director el 2026-11-15 con el plan del hito 6 |
 | D-054 | 2026-11-15 | **Logros locales (D-020):** las 6 insignias usan las condiciones del original (`EarnBadge`) y se guardan en el perfil. El aviso en pantalla lleva arte provisional, porque el original nunca lo tuvo: las insignias se veían en la web de Cartoon Network | Aplica D-020 sin depender de la API de Cartoon Network. Aprobada por el director el 2026-11-15 con el plan del hito 6 |
-| D-055 | 2026-11-25 | **Exportación a Windows:** preset «Windows Desktop» (`export_presets.cfg`): «Campeones Galácticos.exe» de 64 bits, en versión final y con los datos dentro, sin `tools/`, `tests/` ni GUT. Se repite con `exportar_exe.bat`, que deja el juego en `C:\GC_Remake\builds\` (fuera de Git) con un LEEME y las licencias. Las entregas intermedias de H7 suben el parche (0.6.1, 0.6.2…) y el cierre será la 1.0.0 (amplía D-032). No se hace nada con las partidas. Solo para uso personal. Detalle abajo | Un solo archivo que funciona sin Godot y una exportación repetible. El .exe lleva el arte, los sonidos y los textos del original, así que no se publica (D-031). Aprobada por el director el 2026-11-25 con el plan del hito 7 |
+| D-055 | 2026-11-25 | **Exportación a Windows:** preset «Windows Desktop» (`export_presets.cfg`): «Campeones Galácticos.exe» de 64 bits, en versión final y con los datos dentro, sin `tools/`, `tests/` ni GUT. Se repite con `exportar_exe.bat`, que deja el juego en `C:\GC_Remake\builds\` (fuera de Git) con un LEEME y las licencias. Las entregas intermedias de H7 suben el parche (0.6.1, 0.6.2…) y el cierre será la 1.0.0 (amplía D-032). No se hace nada con las partidas. Solo para uso personal. Sin firma digital (lo decidió el director el 2026-12-27). Detalle abajo | Un solo archivo que funciona sin Godot y una exportación repetible. El .exe lleva el arte, los sonidos y los textos del original, así que no se publica (D-031). Aprobada por el director el 2026-11-25 con el plan del hito 7 |
 | D-056 | 2026-11-25 | **Icono:** el logo del Omnitrix del reloj inicial (Watch1), del arte original, en el .exe, la ventana y la barra de tareas, y como icono del proyecto. Detalle abajo | Lo eligió el director entre el logo del Omnitrix y el del juego: se reconoce bien en tamaño pequeño. Aprobada el 2026-11-25 con el plan del hito 7 |
 | D-057 | 2026-11-25 | **Pantalla completa:** Alt+Enter o F11 cambian entre ventana y pantalla completa, con una acción del InputMap (`toggle_fullscreen`). No se guarda hasta el menú de opciones de la Fase 2. Detalle abajo | Lo pidió el director para el .exe. El original no la tenía dentro del juego. Aprobada el 2026-11-25 con el plan del hito 7 |
+| D-058 | 2026-12-27 | **Grupos de dibujo girados:** un clip o texto con filtros que está girado o sesgado en la pantalla dibuja su propio rectángulo de grupo, el de su contenido más el margen del efecto, en lugar del que ajusta Godot (`fit_empty`). Antes de cada fotograma se revisa si cada grupo está girado y se ajusta su rectángulo. Los grupos rectos siguen como antes. Detalle abajo | Encontrado en tu equipo el 2026-12-27: cuñas naranjas junto a la cara de Pyronite en su cartel de ataque, también fuera del escenario. Godot dibuja el rectángulo ajustado girado con el nodo y sus esquinas se salen de la zona que prepara para el grupo; allí los resplandores leían mipmaps viejos. Con el rectángulo propio, la zona preparada siempre cubre lo que se dibuja. Comprobada en tu equipo el 2026-12-28, en el lanzador de peleas y en el juego |
 
 ## Pendientes
 
@@ -679,7 +680,10 @@ Parte 1 del hito 7 (2026-11-25).
   - copia `exportar\LEEME.txt` y las licencias: la de Godot (MIT, de `Engine.get_license_text()`) y las de las 6 familias de fuentes (OFL).
   - El .bat solo tiene caracteres ASCII, porque cmd lee mal los acentos de un .bat en UTF-8. Godot exporta con un nombre sin tilde y PowerShell le pone la tilde.
 - **Partidas:** no se hace nada con ellas. El .exe usa la misma carpeta de datos que el editor (`%APPDATA%\CampeonesGalacticos\`, D-029). El director aclaró que las partidas guardadas desde el editor eran solo de prueba.
-- **Versiones** (amplía D-032): cada entrega intermedia del hito 7 sube el parche (0.6.1, 0.6.2…). La versión del juego (`application/config/version`) y la del .exe van iguales, y una prueba lo comprueba. El cierre de la Fase 1 será la 1.0.0.
+- **Sin firma digital** (lo decidió el director el 2026-12-27): el .exe no se firma (`codesign/enable=false`).
+  - En Windows 11, el Control inteligente de aplicaciones bloquea los programas sin firma que Microsoft no conoce, y no admite excepciones por programa. Solo deja pasar los firmados con un certificado de pago de una autoridad reconocida; el servicio barato de Microsoft no lo ofrece a personas de Ecuador. Las plantillas oficiales de Godot 4.7.2 tampoco vienen firmadas.
+  - Un certificado propio no evita el bloqueo: solo cambiaría lo que se ve en Propiedades en tu PC. Si Windows bloquea el .exe, la salida es apagar el Control inteligente.
+- **Versiones** (amplía D-032): cada entrega intermedia del hito 7 sube el parche (0.6.1, 0.6.2…). La versión del juego (`application/config/version`) y la del .exe van iguales, y una prueba lo comprueba. El cierre de la Fase 1 será la 1.0.0. Una entrega que no cambia el juego (solo documentos o pruebas, como la lista de paridad) no sube la versión.
 
 ### D-056 · Icono
 
@@ -697,3 +701,26 @@ Parte 1 del hito 7 (2026-11-25).
 - **Modo:** la pantalla completa de Godot, sin bordes, que deja cambiar de programa con Alt+Tab sin parpadeos. Al volver, la ventana queda como estaba, maximizada o no.
 - **No se guarda:** el juego empieza siempre en ventana hasta que el menú de opciones de la Fase 2 la recuerde.
 - **Diferencia con el original:** no la tenía dentro del juego; en Flash dependía del navegador.
+
+### D-058 · Grupos de dibujo girados
+
+Encontrado en tu equipo el 2026-12-27: al pelear contra Pyronite, su cartel de ataque dejaba cuñas naranjas a los lados de su cara, una de ellas fuera del escenario.
+
+**El problema.**
+
+- El fuego de la cara de Pyronite (dos clips con un resplandor naranja) está girado 34° y 11°. Un clip con filtros se dibuja como grupo (D-046): Godot dibuja primero su contenido en una imagen aparte y el sombreador del efecto la lee.
+- Con `fit_empty`, Godot calcula el rectángulo del grupo en la pantalla (lo que ocupa su contenido más `fit_margin`), lo pasa a las coordenadas del nodo y lo dibuja con la transformación del nodo. Si el nodo está girado, ese rectángulo sale girado y más grande, y sus esquinas se salen de la zona que Godot limpia y de la que genera los mipmaps (el rectángulo de la pantalla más `clear_margin`).
+- Los desenfoques y resplandores leen los mipmaps. En esas esquinas quedaban los de dibujos anteriores, opacos, y el resplandor pintaba su color. Por eso las cuñas tenían un borde recto inclinado (la esquina del rectángulo girado) y otro borroso, vertical u horizontal (el borde de la zona preparada).
+- Pasa en cualquier grupo girado o sesgado. En el arte convertido hay unos 100 casos: las caras de los carteles de Pyronite, Conductoid y Transylian, retratos, jefes de torneo, la pantalla de carga y textos del HUD y de las pantallas girados unos pocos grados. Que se vea depende de lo que haya en los mipmaps en ese momento.
+
+**La solución** (`FlashGroup`, `FlashClip`, `FlashText`).
+
+- Un clip o texto de Flash que está girado o sesgado en la pantalla dibuja su propio rectángulo, en sus coordenadas: lo que dibuja ahora su contenido (formas y textos visibles) más el margen del efecto, pasado a sus unidades. Sin `fit_empty`, Godot usa ese rectángulo y prepara la zona que ocupa en la pantalla, más `clear_margin`, así que todo lo que se dibuja lee datos del propio grupo.
+- Antes de cada fotograma (`RenderingServer.frame_pre_draw`, cuando ya han avanzado todos los clips), `FlashGroup.update_group_geometry()` revisa los grupos activos: si uno empieza o deja de estar girado cambia de modo, y los girados ajustan su rectángulo a su contenido. Godot borra lo que dibuja un nodo cuando lo vuelve a dibujar (al mostrarlo otra vez): el `_draw` de `FlashClip` y `FlashText` repone el rectángulo.
+- Los grupos rectos, que son la mayoría, siguen con el rectángulo de Godot, como antes. Otros grupos (la imagen desenfocada de detrás de las ventanas) también.
+
+**Comprobado** en tu equipo el 2026-12-28, en el lanzador de peleas y en el juego.
+
+**Control.** `test_flash_rotated_groups.gd` comprueba los cálculos, el cambio de modo y que los dos clips del fuego de la cara de Pyronite dibujan su rectángulo. `test_flash_group_render.gd` dibuja un resplandor girado delante de un fondo desenfocado y mira que no queden cuñas en las esquinas del rectángulo de antes.
+
+**Descartado.** Leer solo la imagen sin mipmaps en los grupos girados: evita las cuñas de los mipmaps, pero las esquinas seguirían leyendo una zona que Godot no prepara para el grupo.

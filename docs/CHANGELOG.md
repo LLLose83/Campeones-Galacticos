@@ -2,7 +2,47 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
+## [0.6.3] - 2026-12-27 · Fase 1, hito 7: arreglo de los resplandores girados
+
+Comprobado en tu equipo el 2026-12-28, en el lanzador de peleas y en el juego: ya no salen las cuñas.
+
+Lo que viste en tu equipo: al pelear contra Pyronite, su cartel de ataque dejaba cuñas naranjas a los lados de su cara, una de ellas fuera del escenario. El fuego animado de su cabeza sí se veía bien.
+
+### Corregido
+- Resplandores y desenfoques de los clips girados (D-058, `FlashGroup`):
+  - el fuego de la cara de Pyronite son dos clips con un resplandor naranja, girados 34° y 11°. Un clip con filtros se dibuja como grupo, y Godot dibujaba el rectángulo de ese grupo girado con el clip, así que sus esquinas se salían de la zona que prepara para el grupo;
+  - en esas esquinas, el resplandor leía restos opacos de otros dibujos y pintaba su color. Por eso las cuñas tenían un borde recto inclinado y otro borroso;
+  - ahora un clip o texto girado o sesgado dibuja su propio rectángulo, el de su contenido más el margen del efecto, y lo ajusta antes de cada fotograma. Los clips rectos siguen igual;
+  - podía pasar en cualquier clip girado con resplandor o desenfoque. Por ejemplo, en los carteles de Conductoid y Transylian, en retratos, en los jefes de los torneos, en la pantalla de carga y en textos girados unos pocos grados.
+
+### Añadido
+- Prueba nueva `test_flash_rotated_groups.gd` (9): los cálculos del rectángulo y del margen, el cambio de modo cuando un clip se gira o se endereza (también si lo gira un clip padre), un texto girado con resplandor, y los dos clips del fuego de la cara de Pyronite.
+- Prueba nueva en `test_flash_group_render.gd` (1, solo con el renderizador): dibuja un resplandor girado 34° delante de un fondo desenfocado y mira que no queden cuñas en las esquinas del rectángulo de antes.
+
+### Cambiado
+- Versión 0.6.3.
+
+### Comprobado antes de entregar
+- Sin Godot: el entorno de trabajo de esta sesión no tenía Godot, así que no pude pasar las pruebas ni dibujar el cartel. La causa sale de la forma de las cuñas en tu captura, de los giros del fuego en la escena convertida y de cómo arma Godot el rectángulo del grupo (su código fuente). Si todo va bien deberían pasar 542 pruebas con el renderizador (532 + 10 nuevas) y 534 sin él, y cargar 256 scripts.
+
+## [Sin publicar] · Fase 1, hito 7, parte 2: lista de paridad
+
+Entregada el 2026-11-26. No cambia el juego, así que sigue la versión 0.6.2 y no hace falta exportar otro .exe. Falta tu revisión a ojo con el original.
+
+### Añadido
+- `docs/PARIDAD.md`: todo lo que tiene el original (pantallas, números, tiempos y sonidos) con su estado: igual, diferencia aprobada (con su decisión), a revisar a ojo o pendiente. Tiene las casillas de tu revisión pantalla por pantalla.
+- Comprobaciones automáticas, sin pendientes:
+  - **sonidos:** el remake usa 104 de los 105, cada uno en el port de la clase que lo usa en el original. El que falta (`MusicSilence`) tampoco suena nunca en el original;
+  - **textos:** el remake usa 247 de los 251. Los otros 4 no se ven en el original (un texto de biblioteca que ninguna pantalla coloca y dos de la ventana de salir) o son de la pantalla de códigos (Fase 3);
+  - **tiempos de la pelea:** las esperas de DISEÑO §6.4 coinciden, y el resto son los clips convertidos con sus fotogramas.
+- Prueba nueva `test_all_tournaments.gd` (1): la IA juega los 8 torneos de principio a fin. Comprueba sus peleas (2, 2, 2, 3, 3, 3, 4 y 4), la cuota cobrada una sola vez, la carta, el objeto y el alien de cada uno, y los logros Primer paso y Campeón supremo. Coincide con DISEÑO §10.
+
+### Comprobado antes de entregar
+- Pasan las 532 pruebas con el renderizador (531 + 1 nueva) y las 525 sin él. Los 255 scripts cargan sin errores ni avisos.
+
 ## [0.6.2] - 2026-11-26 · Fase 1, hito 7: arreglo de los botones
+
+Comprobado en tu equipo el mismo día: los botones se animan como en el original.
 
 Lo que viste en tu equipo, comparando con el original en Flash Player: al pasar el ratón por un botón, el original hace una animación (el botón destella en blanco y su cartel aparece creciendo) y el remake mostraba el cartel de golpe. Pasaba en todos los botones.
 

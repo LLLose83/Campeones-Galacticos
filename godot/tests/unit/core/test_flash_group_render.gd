@@ -1,7 +1,8 @@
 extends GutTest
-## Grupos de dibujo de los clips de Flash, dibujados de verdad en un SubViewport (D-046, D-050):
-## un grupo dentro de otro ya no deja un rectángulo blanco, el gris de un clip llega al grupo que
-## tiene dentro y las formas con suma de color no se oscurecen. Incluye los botones de ataque y
+## Grupos de dibujo de los clips de Flash, dibujados de verdad en un SubViewport (D-046, D-050,
+## D-058): un grupo dentro de otro ya no deja un rectángulo blanco, el gris de un clip llega al grupo
+## que tiene dentro, las formas con suma de color no se oscurecen y un resplandor girado no deja
+## cuñas de su color alrededor. Incluye los botones de ataque y
 ## defensa bloqueados del HUD (Paralizado e Indefenso), donde se veía el rectángulo blanco. En
 ## headless no se dibuja nada y el script se salta: estas pruebas se pasan con run_all_tests desde
 ## el editor o en el panel de GUT, que sí dibujan.
@@ -216,3 +217,47 @@ func test_blocked_attack_and_defense_buttons_are_grey() -> void:
 	var item_shape := hud.view.get_node_by_names("ActionsButtons/item_btn/hitArea_mc").get_child(0) as FlashShape
 	var item_rect := item_shape.get_global_transform() * Rect2(item_shape.offset, item_shape.region_rect.size)
 	assert_gt(_mean_saturation(image, item_rect), 0.2, "el botón de objetos sigue en color")
+
+
+## Un clip con resplandor girado 34°, como el fuego de la cara de Pyronite en su cartel de ataque,
+## delante de un fondo con desenfoque. Antes de D-058, Godot dibujaba el grupo con un rectángulo
+## girado cuyas esquinas se salían de la zona preparada para él: allí el resplandor leía los mipmaps
+## que dejó el fondo y pintaba cuñas de su color. Los cuatro puntos están en esas esquinas, lejos
+## del resplandor de verdad.
+func test_rotated_glow_leaves_no_wedges_around_it() -> void:
+	_make_viewport(Vector2i(256, 256))
+	# Las cuentas de los puntos usan el margen con 1 px por unidad, el de este viewport.
+	FlashShaders.set_px_per_unit(1.0)
+	var turned := Transform2D(deg_to_rad(34.0), Vector2.ONE, 0.0, Vector2(128, 128))
+	var timeline := FlashTimelineData.new()
+	timeline.slot_paths = [^"back", ^"front"] as Array[NodePath]
+	timeline.slot_flags = PackedInt32Array([0, 0])
+	timeline.slot_key_start = PackedInt32Array([0, 1, 2])
+	timeline.key_frame = PackedInt32Array([0, 0])
+	timeline.key_instance = PackedInt32Array([1, 2])
+	timeline.key_transform = PackedFloat32Array([1.0, 0.0, 0.0, 1.0, 0.0, 0.0, turned.x.x, turned.x.y, turned.y.x, turned.y.y, turned.origin.x, turned.origin.y])
+	timeline.key_color = PackedColorArray([Color.WHITE, Color(0, 0, 0, 0), Color.WHITE, Color(0, 0, 0, 0)])
+	timeline.key_effect = PackedInt32Array([0, 1])
+	timeline.key_variant = PackedInt32Array([0, 0])
+	timeline.effects = [_effect(FlashFilterData.Type.BLUR, 12.0), _effect(FlashFilterData.Type.GLOW, 12.0)] as Array[FlashEffectData]
+	var root := _clip("Root", timeline, false)
+	var back := _clip("back", _timeline("bg"), true)
+	back.add_child(_shape("bg", Color.BLUE, Rect2(0, 0, 256, 256)))
+	var front := _clip("front", _timeline("a"), true)
+	front.add_child(_shape("a", Color.RED, Rect2(-12, -12, 24, 24)))
+	root.add_child(back)
+	root.add_child(front)
+	_viewport.add_child(root)
+	await _draw_frames(4)
+	assert_true(front.is_grouped() and back.is_grouped(), "los dos son grupos")
+	assert_true(FlashGroup.uses_own_rect(front), "el clip girado dibuja su propio rectángulo")
+	assert_false(FlashGroup.uses_own_rect(back), "el fondo, recto, usa el de Godot")
+	var image := _viewport.get_texture().get_image()
+	var center := image.get_pixel(128, 128)
+	assert_gt(center.r, 0.8, "el cuadrado rojo se ve: %s" % center)
+	var glow := image.get_pixelv(Vector2i((turned * Vector2(14, 0)).round()))
+	assert_gt(glow.g, 0.25, "su resplandor verde se ve junto al borde: %s" % glow)
+	for point: Vector2i in [Vector2i(52, 144), Vector2i(204, 112), Vector2i(112, 52), Vector2i(144, 204)]:
+		var pixel := image.get_pixelv(point)
+		assert_lt(pixel.g, 0.15, "en %s no hay cuña verde: %s" % [point, pixel])
+		assert_gt(pixel.b, 0.8, "en %s se ve el fondo azul: %s" % [point, pixel])

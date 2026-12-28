@@ -77,6 +77,11 @@ func _ready() -> void:
 		flash_restart()
 
 
+func _draw() -> void:
+	# Un grupo girado dibuja su propio rectángulo (D-058); Godot lo borra al volver a dibujar el nodo.
+	FlashGroup.draw_own_rect(self)
+
+
 func _process(delta: float) -> void:
 	FlashClock.sync(delta)
 	if not timeline_child:

@@ -47,6 +47,12 @@ func _ready() -> void:
 	refresh_color()
 
 
+func _draw() -> void:
+	# Un texto girado con filtros dibuja su propio rectángulo de grupo (D-058); Godot lo borra al
+	# volver a dibujar el nodo.
+	FlashGroup.draw_own_rect(self)
+
+
 ## Si el texto no tiene saltos de línea pero ocupa más de una con la fuente sustituta (D-045), baja
 ## su tamaño, como mucho hasta [param min_scale] del original, hasta que quepa en una. El tamaño de
 ## cada sustituta se ajustó con la media de sus mayúsculas, así que algún texto largo sale un poco
