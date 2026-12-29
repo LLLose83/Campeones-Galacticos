@@ -47,6 +47,8 @@ var _playing: bool = true
 var _started: bool = false
 var _last_tick: int = 0
 var _goto_depth: int = 0
+## Lo que espera a que terminen los scripts del fotograma en marcha ([method call_after_scripts]).
+var _after_scripts: Array[Callable] = []
 var _slots: Array[Node2D] = []
 var _slot_names: Dictionary[StringName, Node2D] = {}
 var _applied_key: PackedInt32Array = []
@@ -223,6 +225,18 @@ func dispatch_event(event_name: StringName) -> void:
 	for listener: Callable in _listeners[event_name].duplicate():
 		if listener.is_valid():
 			listener.call()
+
+
+## Llama a [param callable] cuando terminen los scripts del fotograma que este clip está ejecutando,
+## o enseguida si no ejecuta ninguno. Sirve para saltar a otro fotograma desde un evento que lanza un
+## script (dispatchEvent) sin que el resto de ese script deshaga el salto: con «dispatchEvent; stop»,
+## como el fotograma FadedIn de las pantallas, el «stop» pararía la animación a la que se acaba de
+## saltar. En Flash pasaría lo mismo (D-059).
+func call_after_scripts(callable: Callable) -> void:
+	if _goto_depth == 0:
+		callable.call()
+	else:
+		_after_scripts.append(callable)
 
 
 ## Hijo de la línea de tiempo por su nombre de instancia (getChildByName), aunque esté dentro de
@@ -580,6 +594,12 @@ func _run_scripts(frame: int) -> void:
 			FlashTimelineData.Command.SET_VISIBLE:
 				target.visible = command[2]
 	_goto_depth -= 1
+	if _goto_depth == 0 and not _after_scripts.is_empty():
+		var pending := _after_scripts
+		_after_scripts = []
+		for callable: Callable in pending:
+			if callable.is_valid():
+				callable.call()
 
 
 ## Fotograma actual del reloj para este clip: el que procesa el clip que está avanzando, si lo hay.

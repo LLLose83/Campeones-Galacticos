@@ -16,6 +16,10 @@ extends SimpleTransitionScreen
 ## - Los retratos y las caras son piezas de arte de sus datos (D-047). El logo del Omnitrix de los
 ##   retratos se queda en Watch1, como en el original ([FlashOmnitrixLogo]).
 ## - En lugar de las SWF, se cargan los recursos de Godot de la pelea, en segundo plano.
+## - Si «Participar» se pulsa antes de que la pantalla termine de entrar (aquí la carga puede acabar
+##   antes que la animación), la salida empieza cuando termina el script del fotograma FadedIn. En
+##   el original empezaba dentro de ese script y su «stop» la paraba, así que la pantalla se quedaba
+##   trabada; allí casi no se notaba, porque la carga solía tardar más que la animación (D-059).
 
 const CONTINUE_BUTTON: String = "continue_btn"
 const BACK_BUTTON: String = "back_btn"
@@ -81,7 +85,9 @@ func on_fade_in_over() -> void:
 	super()
 	_flow.on_game_event(&"LevelLoadingTransitionFadeInOver")
 	if _load_complete and _continue_clicked:
-		fade_out()
+		# El aviso llega desde el script del fotograma FadedIn, que después hace «stop»: si la salida
+		# empezara ya, ese «stop» la pararía (D-059).
+		view.call_after_scripts(fade_out)
 
 
 func fade_in() -> void:

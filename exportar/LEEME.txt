@@ -12,6 +12,11 @@ PARTIDA
 - Se guarda sola, en los mismos momentos que el original, en %APPDATA%\CampeonesGalacticos\saves\
 - «Nuevo juego» empieza otra partida (pide confirmación si ya hay una).
 
+SI ALGO FALLA
+- El juego anota lo que pasa en %APPDATA%\CampeonesGalacticos\logs\godot.log, también cada
+  cambio entre ventana y pantalla completa. Al abrir el juego, el de la vez anterior pasa a otro
+  archivo de la misma carpeta, con la fecha en el nombre.
+
 AVISO
 Remake no oficial, solo para uso personal. Usa el arte, los sonidos y los textos del juego
 original de Cartoon Network: no se debe publicar ni repartir.

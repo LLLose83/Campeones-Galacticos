@@ -164,6 +164,26 @@ func test_back_on_the_vs_screen_returns_to_the_map() -> void:
 	_advance_until(func() -> bool: return _back_on_map() and not vs.view.visible, "vuelta al mapa")
 	assert_null(_flow.battle_screen)
 
+
+## «Participar» pulsado mientras la pantalla VS todavía está entrando: la carga terminó antes que la
+## animación, como al darle rápido. La pelea empieza cuando la pantalla termina de entrar. Antes se
+## quedaba trabada: el «stop» de su fotograma FadedIn paraba la salida y ningún botón respondía
+## (D-059).
+func test_continue_while_the_vs_screen_is_still_entering_starts_the_fight() -> void:
+	_start()
+	var team := _open_quick_battle()
+	_choose(team, [&"Pyronite"])
+	_press(team, "play_btn")
+	var vs := _flow.factory.level_loading_transition
+	# La carga termina sin que avance el reloj de Flash, así que la pantalla sigue entrando.
+	await wait_until(func() -> bool:
+		_flow._process(0.0)
+		return vs.get_button("continue_btn").is_enabled(), MAX_LOAD_SECONDS, "carga de la pelea")
+	assert_false(vs.is_completely_faded_in(), "la pantalla VS todavía está entrando")
+	_press(vs, "continue_btn")
+	_advance_until(func() -> bool: return _flow.battle_screen != null and not _flow.is_paused() and not vs.view.visible, "empieza la pelea")
+	assert_true(_flow.hud_manager.view.visible, "el HUD de la pelea aparece")
+
 #endregion
 
 

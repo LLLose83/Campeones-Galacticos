@@ -143,6 +143,29 @@ func test_stop_play_and_goto() -> void:
 	assert_eq(root.get_current_label(), &"")
 
 
+## Un salto pedido con call_after_scripts desde un evento de un script de fotograma se hace cuando
+## el script termina, así que el «stop» que viene detrás no lo deshace (la pantalla VS, D-059).
+## Saltando enseguida, ese «stop» lo para, como en Flash.
+func test_jump_after_the_scripts_is_not_undone_by_their_stop() -> void:
+	var waiting := _clip("Waiting", _timeline(6, [], {"end": 3}, {1: ["dispatch:faded_in", "stop"]}), false)
+	waiting.add_event_listener(&"faded_in", func() -> void: waiting.call_after_scripts(waiting.goto_and_play.bind(&"end")))
+	_start(waiting)
+	FlashClip.advance_tree(waiting)
+	assert_eq(waiting.get_current_frame(), 4, "saltó a «end» al terminar el script")
+	assert_true(waiting.is_playing(), "y sigue reproduciendo")
+	FlashClip.advance_tree(waiting)
+	assert_eq(waiting.get_current_frame(), 5)
+	var direct := _clip("Direct", _timeline(6, [], {"end": 3}, {1: ["dispatch:faded_in", "stop"]}), false)
+	direct.add_event_listener(&"faded_in", func() -> void: direct.goto_and_play(&"end"))
+	_start(direct)
+	FlashClip.advance_tree(direct)
+	assert_eq(direct.get_current_frame(), 4, "también salta a «end»…")
+	assert_false(direct.is_playing(), "…pero el «stop» del script lo para")
+	var calls: Array[int] = []
+	waiting.call_after_scripts(func() -> void: calls.append(1))
+	assert_eq(calls, [1] as Array[int], "sin scripts en marcha, se hace enseguida")
+
+
 func test_child_restarts_when_placed_again_but_not_across_a_loop() -> void:
 	# El hijo «kept» está en los 4 fotogramas (la misma instancia); «placed» desaparece en el 3 y
 	# vuelve en el 4 como instancia nueva.

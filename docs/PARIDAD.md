@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | Hito 7, parte 2 (2026-11-26), con los arreglos hasta la versión 0.6.3 (2026-12-27). Comprobaciones automáticas hechas; falta tu revisión a ojo (sección 2) |
+| Estado | Hito 7, parte 2 (2026-11-26), con los arreglos hasta la versión 0.6.4 (2026-12-29). Comprobaciones automáticas hechas. En tu prueba del juego entero juega igual que el original; falta marcar tu revisión a ojo (secciones 2 y 5) |
 | Para qué sirve | Repasar todo lo que tiene el original antes de la versión 1.0.0. Lo que quede pendiente se arregla en la parte 3 |
 | Referencias | `DISEÑO.md` · `DECISIONES.md` · `PLAN-FASE-1.md` |
 
@@ -29,6 +29,7 @@
 | Tiempos de la pelea (DISEÑO §6.4) | ✔ | Sección 4 |
 | Animación de los botones al pasar el ratón | ✔ | Desde la 0.6.2, una prueba recorre los 78 botones de las pantallas. Lo encontraste tú comparando con el original |
 | Resplandores de los clips girados (cartel de ataque de Pyronite) | ✔ | Arreglado en la 0.6.3 (D-058) y comprobado en tu equipo el 2026-12-28, en el lanzador de peleas y en el juego. Una prueba dibuja un resplandor girado delante de un fondo desenfocado y mira que no deje cuñas, y otra comprueba el fuego de la cara de Pyronite. Lo encontraste tú en una pelea |
+| Pulsar «Participar» mientras entra la pantalla VS | ☐ | Arreglado en la 0.6.4 (D-059); falta comprobarlo en tu equipo. Una prueba pulsa «Participar» mientras la pantalla todavía entra y mira que empiece la pelea. Lo encontraste tú al darle rápido |
 
 ## 2. Pantallas: revisión a ojo
 
@@ -67,7 +68,7 @@ Las diferencias aprobadas se ven en la columna de la derecha; no hace falta apun
 | Pantalla | A revisar | Diferencias aprobadas |
 |---|---|---|
 | Selección de equipo | ☐ Huecos, cruz, ficha del alien | Los huecos que no caben en la pelea salen apagados (D-051) |
-| Pantalla VS | ☐ Caras, rayos, barra de carga, música, «Participar» | Rayos pequeños sin su brillo propio (D-050) |
+| Pantalla VS | ☐ Caras, rayos, barra de carga, música, «Participar» | Rayos pequeños sin su brillo propio (D-050). Pulsar «Participar» mientras entra ya no la traba (D-059) |
 | Pelea | ☐ Fondos 1, 2 y 3, entrada de los aliens, marcador de turno, menús, carteles, números emergentes, barras, iconos de estado, efectos y sonidos | Teclado y mando (D-048); el objeto de emergencia de la IA se ve como un objeto (D-049) |
 | Salir de la pelea | ☐ Pausa y ventana «¿Estás seguro…?» | En pausa se para toda la pelea, también las animaciones (D-051) |
 | Victoria | ☐ Fichas, XP y subida de nivel | |
@@ -147,7 +148,8 @@ Todo ✔. El oro y la XP del torneo llegan al mapa junto con los de sus peleas.
 | D-052 | Guardado automático de la partida entera |
 | D-053 | Cuadro del torneo sorteado en la lógica; los líderes de relleno no repiten |
 | D-054 | Logros guardados en la partida, con un aviso nuevo |
-| D-055, D-056, D-057 | Juego en un .exe con el icono del Omnitrix; pantalla completa con Alt+Enter o F11 |
+| D-055, D-056, D-057, D-060 | Juego en un .exe con el icono del Omnitrix; pantalla completa con Alt+Enter o F11 |
+| D-059 | Pulsar «Participar» mientras entra la pantalla VS ya no la traba. El original sí, aunque casi nunca se veía |
 
 ## 7. Pendientes
 
@@ -156,3 +158,6 @@ Ninguno de las comprobaciones automáticas. Aquí irá lo que encuentres al revi
 **Ya arreglado en este hito:**
 - Animación de los botones al pasar el ratón (0.6.2).
 - Cuñas naranjas junto a la cara de Pyronite en su cartel de ataque, también fuera del escenario (0.6.3, D-058). Podían salir en cualquier clip girado con resplandor o desenfoque: también en los carteles de Conductoid y Transylian.
+- La pantalla VS trabada al pulsar «Participar» muy rápido (0.6.4, D-059). Lo viste en una pelea rápida; en los torneos podía pasar igual.
+
+**Por vigilar:** la pantalla completa que volvía sola tras horas de juego (0.6.4, D-060). No se sabe la causa: el juego ya se defiende de las dos más probables y deja cada cambio de modo en el registro. Si vuelve a pasar, mándame `%APPDATA%\CampeonesGalacticos\logs\godot.log` antes de abrir otra vez el juego. Si ya lo abriste, el de esa partida es el más reciente de los que llevan la fecha en el nombre, en la misma carpeta.

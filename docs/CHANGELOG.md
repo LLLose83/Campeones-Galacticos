@@ -2,9 +2,40 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
+## [0.6.4] - 2026-12-29 · Fase 1, hito 7, parte 3: la pantalla VS y la pantalla completa
+
+Lo que viste en tu equipo al probar el juego entero, que en lo demás juega igual que el original:
+- en una pelea rápida, si pulsabas «Participar» muy rápido, la pantalla VS se quedaba quieta: ni «Participar» ni «Volver» respondían (el botón del sonido sí) y había que cerrar el juego;
+- tras horas de juego, la pantalla completa no se dejaba quitar: la ventana volvía casi enseguida a pantalla completa, hasta que cerraste el juego.
+
+### Corregido
+- La pantalla VS ya no se traba si pulsas «Participar» mientras entra (D-059, `LevelLoadingTransitionScreen`):
+  - aquí la pelea puede terminar de cargarse antes que la animación de entrada (unos 0,9 s). Si pulsabas «Participar» en ese rato, la salida empezaba al final de la entrada, dentro del script de su fotograma FadedIn, que avisa y después se para. Ese «stop» paraba la salida recién empezada, y los botones ya habían dejado de atender los clics;
+  - el original tiene el mismo fallo, pero allí la carga solía tardar más que la animación, así que casi nunca se veía;
+  - ahora la salida empieza justo cuando termina ese script (`FlashClip.call_after_scripts`). Si pulsas con la pantalla ya entrada, todo sigue igual.
+
+### Añadido
+- Defensas para la pantalla completa (D-060, `WindowMode`). No se sabe la causa, porque tu prueba no lo repitió, así que el juego se protege de las dos más probables y deja rastro:
+  - un cambio que llega menos de medio segundo después del anterior no se hace, por si eran dos cambios seguidos;
+  - si la ventana pasa sola a pantalla completa (Godot o Windows a veces lo hacen al salir de una ventana maximizada), el siguiente F11 o Alt+Enter sale a una ventana normal en lugar de maximizada;
+  - cada cambio de modo queda en el registro del juego con la hora, también los que no pide el juego. Los cambios repetidos y los que pasan solos quedan como avisos.
+- Notas en el registro del juego (`GameLog.info`, amplía D-036): van a `%APPDATA%\CampeonesGalacticos\logs\godot.log` sin contar como avisos.
+- Pruebas nuevas (7):
+  - `test_fights.gd` (1): pulsar «Participar» mientras la pantalla VS todavía entra y que empiece la pelea. Sin el arreglo, la pantalla se queda trabada y la prueba falla;
+  - `test_flash_clip.gd` (1): un salto pedido con `call_after_scripts` desde el aviso de un script sigue adelante, y uno hecho en el momento lo para el «stop», como en Flash;
+  - `test_window_mode.gd` (4): el cambio repetido enseguida, los cálculos nuevos, la ventana que pasa sola a pantalla completa (queda en el registro y el siguiente cambio sale a una ventana normal) y que minimizar y volver no cuente;
+  - `test_game_log.gd` (1): las notas se capturan aparte de los avisos.
+- LEEME: dónde está el registro del juego.
+
+### Cambiado
+- Versión 0.6.4.
+
+### Comprobado antes de entregar
+- Sin Godot: el entorno de trabajo de esta sesión tampoco tenía Godot, así que no pude pasar las pruebas ni jugar. La causa de la pantalla VS sale de tu vídeo y del código: el script de su fotograma FadedIn (el mismo en el original) y el orden en que se ejecuta. Si todo va bien deberían pasar 549 pruebas con el renderizador (542 + 7 nuevas) y 541 sin él, y cargar 256 scripts.
+
 ## [0.6.3] - 2026-12-27 · Fase 1, hito 7: arreglo de los resplandores girados
 
-Comprobado en tu equipo el 2026-12-28, en el lanzador de peleas y en el juego: ya no salen las cuñas.
+Comprobado en tu equipo el 2026-12-28, en el lanzador de peleas y en el juego: ya no salen las cuñas, y pasaron todas las pruebas.
 
 Lo que viste en tu equipo: al pelear contra Pyronite, su cartel de ataque dejaba cuñas naranjas a los lados de su cara, una de ellas fuera del escenario. El fuego animado de su cabeza sí se veía bien.
 
