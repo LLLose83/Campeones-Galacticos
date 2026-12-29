@@ -1,8 +1,7 @@
 # Repositorio del remake (C:\GC_Remake). Lo que NO se versiona (D-031):
 
 # Juego original y salida de JPEXS: material con derechos de autor de terceros y muy pesado.
-/original/
-/extraccion/
+
 
 # Caché de Godot: se regenera al abrir el proyecto.
 /godot/.godot/
