@@ -2,7 +2,29 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
+## [1.0.0] - 2026-12-29 · Fase 1 cerrada: paridad con el original
+
+Cierre de la Fase 1, aprobado por el director el 2026-12-29. Es el juego original completo en Godot, en un .exe de Windows que funciona sin navegador ni Flash Player. Con la 0.6.4 comprobada y tu revisión a ojo hecha, no queda nada pendiente de la lista de paridad (`PARIDAD.md`).
+
+Lo que tiene la 1.0.0:
+- el contenido del original: los 11 aliens jugables, los 24 objetos, los 8 torneos, los 3 escenarios, los 8 relojes, y sus sonidos y su música;
+- todas sus pantallas: carga, menú, mapa y sus ventanas (tienda, entrenamiento, reloj y cartas), pelea rápida, torneos con su cuadro, pantalla VS, pelea, victoria, derrota, tutorial y logros;
+- las reglas, las fórmulas y los tiempos del original, comprobados contra su código y contra el vídeo de pruebas (`PARIDAD.md` §1, §3 y §4);
+- guardado automático, teclado y mando, pantalla completa con Alt+Enter o F11, y el icono del Omnitrix;
+- las diferencias con el original, todas aprobadas, en `PARIDAD.md` §6. Por ejemplo, «Código» llega en la Fase 3.
+
+### Cambiado
+- Versión 1.0.0 en el juego y en el .exe (D-055).
+- `PARIDAD.md`: tu revisión de las pantallas (sección 2) y de los sonidos (sección 5), sin diferencias, y la pantalla VS de la 0.6.4, comprobada. Sigue por vigilar la pantalla completa (D-060).
+- `PLAN-FASE-1.md`: hito 7 y Fase 1 cerrados.
+- `DECISIONES.md`: D-059 y D-060, comprobadas en tu equipo.
+
+### Comprobado antes de entregar
+- Respecto a la 0.6.4, que comprobaste en tu equipo el 2026-12-29, solo cambia la versión. Las pruebas son las mismas: deberían pasar 549 con el renderizador y 541 sin él, y cargar 256 scripts.
+
 ## [0.6.4] - 2026-12-29 · Fase 1, hito 7, parte 3: la pantalla VS y la pantalla completa
+
+Comprobado en tu equipo el 2026-12-29: los dos arreglos funcionan.
 
 Lo que viste en tu equipo al probar el juego entero, que en lo demás juega igual que el original:
 - en una pelea rápida, si pulsabas «Participar» muy rápido, la pantalla VS se quedaba quieta: ni «Participar» ni «Volver» respondían (el botón del sonido sí) y había que cerrar el juego;
@@ -58,7 +80,7 @@ Lo que viste en tu equipo: al pelear contra Pyronite, su cartel de ataque dejaba
 
 ## [Sin publicar] · Fase 1, hito 7, parte 2: lista de paridad
 
-Entregada el 2026-11-26. No cambia el juego, así que sigue la versión 0.6.2 y no hace falta exportar otro .exe. Falta tu revisión a ojo con el original.
+Entregada el 2026-11-26. No cambia el juego, así que sigue la versión 0.6.2 y no hace falta exportar otro .exe. Tu revisión a ojo terminó el 2026-12-29, sin diferencias (ver la 1.0.0).
 
 ### Añadido
 - `docs/PARIDAD.md`: todo lo que tiene el original (pantallas, números, tiempos y sonidos) con su estado: igual, diferencia aprobada (con su decisión), a revisar a ojo o pendiente. Tiene las casillas de tu revisión pantalla por pantalla.

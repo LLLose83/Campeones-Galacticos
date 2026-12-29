@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | Hito 7, parte 2 (2026-11-26), con los arreglos hasta la versión 0.6.4 (2026-12-29). Comprobaciones automáticas hechas. En tu prueba del juego entero juega igual que el original; falta marcar tu revisión a ojo (secciones 2 y 5) |
+| Estado | Cerrada el 2026-12-29 con la versión 1.0.0. Hechas las comprobaciones automáticas y tu revisión a ojo de las pantallas y los sonidos, sin diferencias. Lista del hito 7, parte 2 (2026-11-26), con los arreglos hasta la 0.6.4 |
 | Para qué sirve | Repasar todo lo que tiene el original antes de la versión 1.0.0. Lo que quede pendiente se arregla en la parte 3 |
 | Referencias | `DISEÑO.md` · `DECISIONES.md` · `PLAN-FASE-1.md` |
 
@@ -29,7 +29,7 @@
 | Tiempos de la pelea (DISEÑO §6.4) | ✔ | Sección 4 |
 | Animación de los botones al pasar el ratón | ✔ | Desde la 0.6.2, una prueba recorre los 78 botones de las pantallas. Lo encontraste tú comparando con el original |
 | Resplandores de los clips girados (cartel de ataque de Pyronite) | ✔ | Arreglado en la 0.6.3 (D-058) y comprobado en tu equipo el 2026-12-28, en el lanzador de peleas y en el juego. Una prueba dibuja un resplandor girado delante de un fondo desenfocado y mira que no deje cuñas, y otra comprueba el fuego de la cara de Pyronite. Lo encontraste tú en una pelea |
-| Pulsar «Participar» mientras entra la pantalla VS | ☐ | Arreglado en la 0.6.4 (D-059); falta comprobarlo en tu equipo. Una prueba pulsa «Participar» mientras la pantalla todavía entra y mira que empiece la pelea. Lo encontraste tú al darle rápido |
+| Pulsar «Participar» mientras entra la pantalla VS | ✔ | Arreglado en la 0.6.4 (D-059) y comprobado en tu equipo el 2026-12-29. Una prueba pulsa «Participar» mientras la pantalla todavía entra y mira que empiece la pelea. Lo encontraste tú al darle rápido |
 
 ## 2. Pantallas: revisión a ojo
 
@@ -41,47 +41,49 @@ En cada pantalla, compara:
 
 Las diferencias aprobadas se ven en la columna de la derecha; no hace falta apuntarlas.
 
+**Revisada** por ti el 2026-12-29: juega igual que el original y todo funciona correctamente.
+
 ### Arranque
 
 | Pantalla | A revisar | Diferencias aprobadas |
 |---|---|---|
-| Carga | ☐ Animación del alien que se transforma y porcentaje | Contorno del alien sin dos fusiones: apenas se nota (D-050) |
-| Menú principal | ☐ Entrada, música, «Nuevo juego» y «Continuar» | «Código» desactivado hasta la Fase 3 |
-| Aviso de partida nueva | ☐ Fondo desenfocado, «Cancelar» y «Aceptar» | |
-| Transiciones | ☐ Fundido entre pantallas | |
+| Carga | ✔ Animación del alien que se transforma y porcentaje | Contorno del alien sin dos fusiones: apenas se nota (D-050) |
+| Menú principal | ✔ Entrada, música, «Nuevo juego» y «Continuar» | «Código» desactivado hasta la Fase 3 |
+| Aviso de partida nueva | ✔ Fondo desenfocado, «Cancelar» y «Aceptar» | |
+| Transiciones | ✔ Fundido entre pantallas | |
 
 ### Mapa y sus ventanas
 
 | Pantalla | A revisar | Diferencias aprobadas |
 |---|---|---|
-| Mapa | ☐ Entrada con su música, nivel, XP, oro, cartas, reloj; zonas al pasar el ratón (tienda, pelea rápida, torneos, aliens, cartas y reloj) | |
-| Premios del mapa | ☐ Ventana de cada premio, vuelo hasta su sitio y sonidos | |
-| Tienda | ☐ Lista de seis en seis, flechas, «MIS ITEMS», ficha del objeto | |
-| Compra | ☐ Coste, + y −, destello del objeto comprado | |
-| Entrenamiento | ☐ Huecos de los aliens, retrato animado con el logo de tu reloj, barras y «Entrenar» | Algunas sombras del retrato con otro tono (D-050) |
-| Reloj | ☐ Los 8 relojes, el de la muñeca al pasar el ratón | |
-| Cartas | ☐ Cartas ganadas y bloqueadas | |
+| Mapa | ✔ Entrada con su música, nivel, XP, oro, cartas, reloj; zonas al pasar el ratón (tienda, pelea rápida, torneos, aliens, cartas y reloj) | |
+| Premios del mapa | ✔ Ventana de cada premio, vuelo hasta su sitio y sonidos | |
+| Tienda | ✔ Lista de seis en seis, flechas, «MIS ITEMS», ficha del objeto | |
+| Compra | ✔ Coste, + y −, destello del objeto comprado | |
+| Entrenamiento | ✔ Huecos de los aliens, retrato animado con el logo de tu reloj, barras y «Entrenar» | Algunas sombras del retrato con otro tono (D-050) |
+| Reloj | ✔ Los 8 relojes, el de la muñeca al pasar el ratón | |
+| Cartas | ✔ Cartas ganadas y bloqueadas | |
 | «Necesitas más oro» | ≈ | No llega a salir, como en el original: «aceptar» se desactiva si no alcanza el oro |
 
 ### Peleas
 
 | Pantalla | A revisar | Diferencias aprobadas |
 |---|---|---|
-| Selección de equipo | ☐ Huecos, cruz, ficha del alien | Los huecos que no caben en la pelea salen apagados (D-051) |
-| Pantalla VS | ☐ Caras, rayos, barra de carga, música, «Participar» | Rayos pequeños sin su brillo propio (D-050). Pulsar «Participar» mientras entra ya no la traba (D-059) |
-| Pelea | ☐ Fondos 1, 2 y 3, entrada de los aliens, marcador de turno, menús, carteles, números emergentes, barras, iconos de estado, efectos y sonidos | Teclado y mando (D-048); el objeto de emergencia de la IA se ve como un objeto (D-049) |
-| Salir de la pelea | ☐ Pausa y ventana «¿Estás seguro…?» | En pausa se para toda la pelea, también las animaciones (D-051) |
-| Victoria | ☐ Fichas, XP y subida de nivel | |
-| Derrota | ☐ Blanco y negro, «Reintentar» e «Ir al mapa» | «Reintentar» usa otra semilla (D-051) |
-| Selección de torneo | ☐ Los 8 torneos con jefe, requisitos y premios | La cuota no se cobra aquí, sino al empezar la primera pelea (D-023) |
-| Cuadro | ☐ Rondas, quién sigue, campeón | Los líderes de relleno no repiten ninguno (D-053) |
+| Selección de equipo | ✔ Huecos, cruz, ficha del alien | Los huecos que no caben en la pelea salen apagados (D-051) |
+| Pantalla VS | ✔ Caras, rayos, barra de carga, música, «Participar» | Rayos pequeños sin su brillo propio (D-050). Pulsar «Participar» mientras entra ya no la traba (D-059) |
+| Pelea | ✔ Fondos 1, 2 y 3, entrada de los aliens, marcador de turno, menús, carteles, números emergentes, barras, iconos de estado, efectos y sonidos | Teclado y mando (D-048); el objeto de emergencia de la IA se ve como un objeto (D-049) |
+| Salir de la pelea | ✔ Pausa y ventana «¿Estás seguro…?» | En pausa se para toda la pelea, también las animaciones (D-051) |
+| Victoria | ✔ Fichas, XP y subida de nivel | |
+| Derrota | ✔ Blanco y negro, «Reintentar» e «Ir al mapa» | «Reintentar» usa otra semilla (D-051) |
+| Selección de torneo | ✔ Los 8 torneos con jefe, requisitos y premios | La cuota no se cobra aquí, sino al empezar la primera pelea (D-023) |
+| Cuadro | ✔ Rondas, quién sigue, campeón | Los líderes de relleno no repiten ninguno (D-053) |
 
 ### Tutorial y logros
 
 | Pantalla | A revisar | Diferencias aprobadas |
 |---|---|---|
-| Tutorial | ☐ Ben, sus voces, flechas y textos de las 6 secciones | Mientras Ben espera, nada de debajo responde; durante las flechas, las cartas y el reloj tampoco (D-051) |
-| Primer alien | ☐ Selección y confirmación «TU SELECCION ES» | |
+| Tutorial | ✔ Ben, sus voces, flechas y textos de las 6 secciones | Mientras Ben espera, nada de debajo responde; durante las flechas, las cartas y el reloj tampoco (D-051) |
+| Primer alien | ✔ Selección y confirmación «TU SELECCION ES» | |
 | Logros | ≈ | El aviso es nuevo, con arte provisional: el original los mandaba a la web de Cartoon Network (D-054) |
 
 ## 3. Números
@@ -125,11 +127,13 @@ Todo ✔. El oro y la XP del torneo llegan al mapa junto con los de sus peleas.
 ## 5. Sonidos y música
 
 ✔ Cada sonido suena desde el mismo sitio que en el original (sección 1). Revisa a oído:
-- [ ] Música de cada pantalla: menú, mapa, pelea rápida, torneo, final del torneo, cuadro y pantallas tras la pelea.
-- [ ] Sonidos de los botones y de las zonas del mapa.
-- [ ] Sonidos de la pelea: entradas, golpes, esquivas, caídas, barras y carteles.
-- [ ] Voces de Ben en el tutorial.
-- [ ] Botón de silencio en el menú, el mapa y la pelea.
+- [x] Música de cada pantalla: menú, mapa, pelea rápida, torneo, final del torneo, cuadro y pantallas tras la pelea.
+- [x] Sonidos de los botones y de las zonas del mapa.
+- [x] Sonidos de la pelea: entradas, golpes, esquivas, caídas, barras y carteles.
+- [x] Voces de Ben en el tutorial.
+- [x] Botón de silencio en el menú, el mapa y la pelea.
+
+**Revisado** a oído por ti el 2026-12-29: todo correcto.
 
 ## 6. Diferencias aprobadas
 
@@ -153,11 +157,11 @@ Todo ✔. El oro y la XP del torneo llegan al mapa junto con los de sus peleas.
 
 ## 7. Pendientes
 
-Ninguno de las comprobaciones automáticas. Aquí irá lo que encuentres al revisar a ojo.
+Ninguno: ni de las comprobaciones automáticas ni de tu revisión a ojo (2026-12-29).
 
 **Ya arreglado en este hito:**
 - Animación de los botones al pasar el ratón (0.6.2).
 - Cuñas naranjas junto a la cara de Pyronite en su cartel de ataque, también fuera del escenario (0.6.3, D-058). Podían salir en cualquier clip girado con resplandor o desenfoque: también en los carteles de Conductoid y Transylian.
 - La pantalla VS trabada al pulsar «Participar» muy rápido (0.6.4, D-059). Lo viste en una pelea rápida; en los torneos podía pasar igual.
 
-**Por vigilar:** la pantalla completa que volvía sola tras horas de juego (0.6.4, D-060). No se sabe la causa: el juego ya se defiende de las dos más probables y deja cada cambio de modo en el registro. Si vuelve a pasar, mándame `%APPDATA%\CampeonesGalacticos\logs\godot.log` antes de abrir otra vez el juego. Si ya lo abriste, el de esa partida es el más reciente de los que llevan la fecha en el nombre, en la misma carpeta.
+**Por vigilar:** la pantalla completa que volvía sola tras horas de juego (0.6.4, D-060). No ha vuelto a pasar en tus pruebas de la 0.6.4, pero no se sabe la causa: el juego ya se defiende de las dos más probables y deja cada cambio de modo en el registro. Si vuelve a pasar, mándame `%APPDATA%\CampeonesGalacticos\logs\godot.log` antes de abrir otra vez el juego. Si ya lo abriste, el de esa partida es el más reciente de los que llevan la fecha en el nombre, en la misma carpeta.
