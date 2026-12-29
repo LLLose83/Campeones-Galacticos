@@ -11,8 +11,15 @@ Entregado el 2026-12-29. No cambia el juego, así que sigue la versión 1.0.0.
 - `releases/1.0.0/`: el .exe de la 1.0.0, con Git LFS, y su LEEME y sus licencias (D-061).
 - `.gitattributes`: los .exe de `releases/` van con Git LFS.
 
+### Cambiado
+- `original/` y `extraccion/` se versionan en el repositorio privado, como copia del material de base (D-062). Los subiste tú con el commit «Version 1.0 material de base.»; el comentario del `.gitignore` ahora lo explica.
+
+### Seguridad
+- Repositorio de GitHub: privado, sin colaboradores, claves de despliegue, webhooks ni apps. Desde el 2026-12-29, GitHub Actions están desactivadas y se revocó la autorización de «Copilot SWE Agent», que no se usaba.
+
 ### Decisiones
 - D-061 (versiones del .exe en el repositorio), nueva. Amplía D-055.
+- D-062 (material de base en el repositorio), nueva. Sustituye en parte a D-031.
 
 ## [1.0.0] - 2026-12-29 · Fase 1 cerrada: paridad con el original
 

@@ -1,7 +1,8 @@
 # Repositorio del remake (C:\GC_Remake). Lo que NO se versiona (D-031):
 
-# Juego original y salida de JPEXS: material con derechos de autor de terceros y muy pesado.
-
+# El juego original (original/) y la salida de JPEXS (extraccion/) sí se versionan desde el
+# 2026-12-29, como copia del material de base (D-062). Tienen derechos de autor de terceros y
+# fuentes comerciales: el repositorio tiene que seguir privado.
 
 # Caché de Godot: se regenera al abrir el proyecto.
 /godot/.godot/

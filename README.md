@@ -48,6 +48,7 @@ El `.exe` de la 1.0.0 está en [`releases/1.0.0/`](releases/1.0.0/), guardado co
 - **Pruebas:** `res://tests/run_all_tests.tscn` con F6. GUT 9.7.1 va incluido.
 - **Exportar el `.exe`:** `exportar_exe.bat` lo deja en `builds\`, fuera de Git, con el LEEME y las licencias. Para guardar una versión en el repositorio, se copia a `releases/<versión>/`.
 - **Documentación** (`docs/`): el diseño del original (`DISEÑO.md`), las decisiones (`DECISIONES.md`), el historial de cambios (`CHANGELOG.md`), el plan de la Fase 1 (`PLAN-FASE-1.md`) y la lista de paridad (`PARIDAD.md`).
+- **Material del original:** `original/` (el juego original) y `extraccion/` (lo que se saca de él con JPEXS, con el código descompilado y las fuentes del original) se guardan aquí como copia del material de base. Las fuentes del original son comerciales y no entran en el proyecto de Godot. Por todo esto, el repositorio tiene que seguir privado.
 
 ## Licencias
 
