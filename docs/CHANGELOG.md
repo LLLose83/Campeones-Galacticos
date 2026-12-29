@@ -10,6 +10,7 @@ Entregado el 2026-12-29. No cambia el juego, así que sigue la versión 1.0.0.
 - `README.md`: qué es el juego y qué tiene, sus controles (los del original y los que añade el remake: teclado, mando y pantalla completa), cómo jugar y cómo trabajar en el proyecto.
 - `releases/1.0.0/`: el .exe de la 1.0.0, con Git LFS, y su LEEME y sus licencias (D-061).
 - `.gitattributes`: los .exe de `releases/` van con Git LFS.
+- Enlace de MediaFire en el `README.md` con el .exe de la 1.0.0, para que el director se lo pase a sus amigos (D-063).
 
 ### Cambiado
 - `original/` y `extraccion/` se versionan en el repositorio privado, como copia del material de base (D-062). Los subiste tú con el commit «Version 1.0 material de base.»; el comentario del `.gitignore` ahora lo explica.
@@ -20,6 +21,7 @@ Entregado el 2026-12-29. No cambia el juego, así que sigue la versión 1.0.0.
 ### Decisiones
 - D-061 (versiones del .exe en el repositorio), nueva. Amplía D-055.
 - D-062 (material de base en el repositorio), nueva. Sustituye en parte a D-031.
+- D-063 (el .exe, también para los amigos del director), nueva. Cambia en parte a D-055.
 
 ## [1.0.0] - 2026-12-29 · Fase 1 cerrada: paridad con el original
 
