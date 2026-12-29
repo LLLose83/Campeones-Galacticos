@@ -3,3 +3,6 @@
 
 # Los .bat necesitan CRLF para que cmd.exe los ejecute bien.
 *.bat text eol=crlf
+
+# Los .exe de las versiones guardadas van con Git LFS (D-061): pesan más de los 100 MB que admite GitHub.
+releases/**/*.exe filter=lfs diff=lfs merge=lfs -text

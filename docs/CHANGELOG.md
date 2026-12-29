@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
+## [Sin publicar] · README y la 1.0.0 en el repositorio
+
+Entregado el 2026-12-29. No cambia el juego, así que sigue la versión 1.0.0.
+
+### Añadido
+- `README.md`: qué es el juego y qué tiene, sus controles (los del original y los que añade el remake: teclado, mando y pantalla completa), cómo jugar y cómo trabajar en el proyecto.
+- `releases/1.0.0/`: el .exe de la 1.0.0, con Git LFS, y su LEEME y sus licencias (D-061).
+- `.gitattributes`: los .exe de `releases/` van con Git LFS.
+
+### Decisiones
+- D-061 (versiones del .exe en el repositorio), nueva. Amplía D-055.
+
 ## [1.0.0] - 2026-12-29 · Fase 1 cerrada: paridad con el original
 
 Cierre de la Fase 1, aprobado por el director el 2026-12-29. Es el juego original completo en Godot, en un .exe de Windows que funciona sin navegador ni Flash Player. Con la 0.6.4 comprobada y tu revisión a ojo hecha, no queda nada pendiente de la lista de paridad (`PARIDAD.md`).
