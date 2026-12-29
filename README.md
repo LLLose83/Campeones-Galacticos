@@ -2,7 +2,6 @@
 
 Port nativo no oficial del juego Flash de Ben 10 **Campeones Galácticos** (Purple Tree Studio para Cartoon Network Latinoamérica, 2014), rehecho en Godot 4 para jugarlo como un `.exe` de Windows, sin navegador ni Flash Player.
 
-> **Solo para uso personal.** El juego usa el arte, los sonidos y los textos del original, que tienen derechos de autor de terceros. Este repositorio es privado y no se debe publicar ni repartir.
 
 **Versión actual: 1.0.0.** Con ella se cerró la Fase 1: el juego original completo, comparado punto por punto con el original ([`docs/PARIDAD.md`](docs/PARIDAD.md)).
 
@@ -38,6 +37,8 @@ El original solo se jugaba con el ratón. El remake deja el ratón igual y añad
 ## Jugar
 
 El `.exe` de la 1.0.0 está en [`releases/1.0.0/`](releases/1.0.0/), guardado con Git LFS (ocupa 1,5 GB), junto con su `LEEME.txt` y las licencias. No hace falta instalar nada: se abre y se juega.
+
+O por mediafire con el siguiente enlace: https://www.mediafire.com/file/cgvlcw1uqwg0p4i/Campeones+Galácticos.exe/file
 
 - El `.exe` no está firmado, así que el Control inteligente de aplicaciones de Windows 11 puede bloquearlo.
 - Si algo falla, el registro del juego está en `%APPDATA%\CampeonesGalacticos\logs\godot.log`.
