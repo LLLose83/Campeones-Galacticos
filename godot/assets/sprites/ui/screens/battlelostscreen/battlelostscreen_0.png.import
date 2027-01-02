@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7l3s44akal4w"
 path.bptc="res://.godot/imported/battlelostscreen_0.png-50e3e787cc4a389f6f48713ee863cffe.bptc.ctex"
+path.astc="res://.godot/imported/battlelostscreen_0.png-50e3e787cc4a389f6f48713ee863cffe.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/battlelostscreen/battlelostscreen_0.png"
-dest_files=["res://.godot/imported/battlelostscreen_0.png-50e3e787cc4a389f6f48713ee863cffe.bptc.ctex"]
+dest_files=["res://.godot/imported/battlelostscreen_0.png-50e3e787cc4a389f6f48713ee863cffe.bptc.ctex", "res://.godot/imported/battlelostscreen_0.png-50e3e787cc4a389f6f48713ee863cffe.astc.ctex"]
 
 [params]
 

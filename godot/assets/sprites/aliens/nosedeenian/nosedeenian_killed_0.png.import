@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2gfrh6sd4d0n"
 path.bptc="res://.godot/imported/nosedeenian_killed_0.png-75ed4a79e60bbb7ebd93963112ef24e9.bptc.ctex"
+path.astc="res://.godot/imported/nosedeenian_killed_0.png-75ed4a79e60bbb7ebd93963112ef24e9.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/nosedeenian/nosedeenian_killed_0.png"
-dest_files=["res://.godot/imported/nosedeenian_killed_0.png-75ed4a79e60bbb7ebd93963112ef24e9.bptc.ctex"]
+dest_files=["res://.godot/imported/nosedeenian_killed_0.png-75ed4a79e60bbb7ebd93963112ef24e9.bptc.ctex", "res://.godot/imported/nosedeenian_killed_0.png-75ed4a79e60bbb7ebd93963112ef24e9.astc.ctex"]
 
 [params]
 

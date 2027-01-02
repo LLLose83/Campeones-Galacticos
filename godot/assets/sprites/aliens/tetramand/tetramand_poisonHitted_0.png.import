@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://8ss4wgsnkhtm"
 path.bptc="res://.godot/imported/tetramand_poisonHitted_0.png-85809bbdb25639fb948c137cf7fae585.bptc.ctex"
+path.astc="res://.godot/imported/tetramand_poisonHitted_0.png-85809bbdb25639fb948c137cf7fae585.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/tetramand/tetramand_poisonHitted_0.png"
-dest_files=["res://.godot/imported/tetramand_poisonHitted_0.png-85809bbdb25639fb948c137cf7fae585.bptc.ctex"]
+dest_files=["res://.godot/imported/tetramand_poisonHitted_0.png-85809bbdb25639fb948c137cf7fae585.bptc.ctex", "res://.godot/imported/tetramand_poisonHitted_0.png-85809bbdb25639fb948c137cf7fae585.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://8hg37e7xtaai"
 path.bptc="res://.godot/imported/pyronite_defend_0.png-95de004d7d770e7a931aef85736bc9ab.bptc.ctex"
+path.astc="res://.godot/imported/pyronite_defend_0.png-95de004d7d770e7a931aef85736bc9ab.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/pyronite/pyronite_defend_0.png"
-dest_files=["res://.godot/imported/pyronite_defend_0.png-95de004d7d770e7a931aef85736bc9ab.bptc.ctex"]
+dest_files=["res://.godot/imported/pyronite_defend_0.png-95de004d7d770e7a931aef85736bc9ab.bptc.ctex", "res://.godot/imported/pyronite_defend_0.png-95de004d7d770e7a931aef85736bc9ab.astc.ctex"]
 
 [params]
 

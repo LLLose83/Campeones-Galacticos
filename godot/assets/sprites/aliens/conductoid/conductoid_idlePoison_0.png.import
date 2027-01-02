@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1rb141shq863"
 path.bptc="res://.godot/imported/conductoid_idlePoison_0.png-f993c6a6ebc5ed1cd737c5000a26d30b.bptc.ctex"
+path.astc="res://.godot/imported/conductoid_idlePoison_0.png-f993c6a6ebc5ed1cd737c5000a26d30b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/conductoid/conductoid_idlePoison_0.png"
-dest_files=["res://.godot/imported/conductoid_idlePoison_0.png-f993c6a6ebc5ed1cd737c5000a26d30b.bptc.ctex"]
+dest_files=["res://.godot/imported/conductoid_idlePoison_0.png-f993c6a6ebc5ed1cd737c5000a26d30b.bptc.ctex", "res://.godot/imported/conductoid_idlePoison_0.png-f993c6a6ebc5ed1cd737c5000a26d30b.astc.ctex"]
 
 [params]
 

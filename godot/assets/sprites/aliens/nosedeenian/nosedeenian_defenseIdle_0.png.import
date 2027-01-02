@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://clfrau6b50lh"
 path.bptc="res://.godot/imported/nosedeenian_defenseIdle_0.png-33a1c025890214034ddcc8c9851e2e1d.bptc.ctex"
+path.astc="res://.godot/imported/nosedeenian_defenseIdle_0.png-33a1c025890214034ddcc8c9851e2e1d.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/nosedeenian/nosedeenian_defenseIdle_0.png"
-dest_files=["res://.godot/imported/nosedeenian_defenseIdle_0.png-33a1c025890214034ddcc8c9851e2e1d.bptc.ctex"]
+dest_files=["res://.godot/imported/nosedeenian_defenseIdle_0.png-33a1c025890214034ddcc8c9851e2e1d.bptc.ctex", "res://.godot/imported/nosedeenian_defenseIdle_0.png-33a1c025890214034ddcc8c9851e2e1d.astc.ctex"]
 
 [params]
 

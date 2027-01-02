@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0xlroblta8u5"
 path.bptc="res://.godot/imported/map_0.png-ce1e918a5dd8658168072a7a6a72f1ef.bptc.ctex"
+path.astc="res://.godot/imported/map_0.png-ce1e918a5dd8658168072a7a6a72f1ef.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/map/map_0.png"
-dest_files=["res://.godot/imported/map_0.png-ce1e918a5dd8658168072a7a6a72f1ef.bptc.ctex"]
+dest_files=["res://.godot/imported/map_0.png-ce1e918a5dd8658168072a7a6a72f1ef.bptc.ctex", "res://.godot/imported/map_0.png-ce1e918a5dd8658168072a7a6a72f1ef.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b58hsmjs1xj0d"
 path.bptc="res://.godot/imported/nogoldscreen_0.png-5211c7d20ba7b6226988ffbe9c20e6cf.bptc.ctex"
+path.astc="res://.godot/imported/nogoldscreen_0.png-5211c7d20ba7b6226988ffbe9c20e6cf.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/nogoldscreen/nogoldscreen_0.png"
-dest_files=["res://.godot/imported/nogoldscreen_0.png-5211c7d20ba7b6226988ffbe9c20e6cf.bptc.ctex"]
+dest_files=["res://.godot/imported/nogoldscreen_0.png-5211c7d20ba7b6226988ffbe9c20e6cf.bptc.ctex", "res://.godot/imported/nogoldscreen_0.png-5211c7d20ba7b6226988ffbe9c20e6cf.astc.ctex"]
 
 [params]
 

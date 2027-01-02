@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbk8fyqsvfysh"
 path.bptc="res://.godot/imported/vaxasauriano_enter_0.png-9b72bc42f46d7e12c4b84a5fe8ec8379.bptc.ctex"
+path.astc="res://.godot/imported/vaxasauriano_enter_0.png-9b72bc42f46d7e12c4b84a5fe8ec8379.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/vaxasauriano/vaxasauriano_enter_0.png"
-dest_files=["res://.godot/imported/vaxasauriano_enter_0.png-9b72bc42f46d7e12c4b84a5fe8ec8379.bptc.ctex"]
+dest_files=["res://.godot/imported/vaxasauriano_enter_0.png-9b72bc42f46d7e12c4b84a5fe8ec8379.bptc.ctex", "res://.godot/imported/vaxasauriano_enter_0.png-9b72bc42f46d7e12c4b84a5fe8ec8379.astc.ctex"]
 
 [params]
 

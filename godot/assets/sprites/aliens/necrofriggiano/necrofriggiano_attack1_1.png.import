@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb2n8n7bci863"
 path.bptc="res://.godot/imported/necrofriggiano_attack1_1.png-e5a1f3c927c293b55152cccb88a48a3b.bptc.ctex"
+path.astc="res://.godot/imported/necrofriggiano_attack1_1.png-e5a1f3c927c293b55152cccb88a48a3b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/necrofriggiano/necrofriggiano_attack1_1.png"
-dest_files=["res://.godot/imported/necrofriggiano_attack1_1.png-e5a1f3c927c293b55152cccb88a48a3b.bptc.ctex"]
+dest_files=["res://.godot/imported/necrofriggiano_attack1_1.png-e5a1f3c927c293b55152cccb88a48a3b.bptc.ctex", "res://.godot/imported/necrofriggiano_attack1_1.png-e5a1f3c927c293b55152cccb88a48a3b.astc.ctex"]
 
 [params]
 

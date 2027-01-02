@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://coevwhfr0ug6"
 path.bptc="res://.godot/imported/hud_0.png-e14d413c87bae3d215c019cce200815a.bptc.ctex"
+path.astc="res://.godot/imported/hud_0.png-e14d413c87bae3d215c019cce200815a.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/hud/hud_0.png"
-dest_files=["res://.godot/imported/hud_0.png-e14d413c87bae3d215c019cce200815a.bptc.ctex"]
+dest_files=["res://.godot/imported/hud_0.png-e14d413c87bae3d215c019cce200815a.bptc.ctex", "res://.godot/imported/hud_0.png-e14d413c87bae3d215c019cce200815a.astc.ctex"]
 
 [params]
 

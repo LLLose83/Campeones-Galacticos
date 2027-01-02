@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhalgncbsith4"
 path.bptc="res://.godot/imported/gourmand_idlePoison_0.png-1046ad4531e82fc09c88923d835fcdad.bptc.ctex"
+path.astc="res://.godot/imported/gourmand_idlePoison_0.png-1046ad4531e82fc09c88923d835fcdad.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/gourmand/gourmand_idlePoison_0.png"
-dest_files=["res://.godot/imported/gourmand_idlePoison_0.png-1046ad4531e82fc09c88923d835fcdad.bptc.ctex"]
+dest_files=["res://.godot/imported/gourmand_idlePoison_0.png-1046ad4531e82fc09c88923d835fcdad.bptc.ctex", "res://.godot/imported/gourmand_idlePoison_0.png-1046ad4531e82fc09c88923d835fcdad.astc.ctex"]
 
 [params]
 

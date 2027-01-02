@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqdax0l0fj5lh"
 path.bptc="res://.godot/imported/conductoid_attack3_0.png-cd4d52134a55f7d8ab5e361fb951e493.bptc.ctex"
+path.astc="res://.godot/imported/conductoid_attack3_0.png-cd4d52134a55f7d8ab5e361fb951e493.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/conductoid/conductoid_attack3_0.png"
-dest_files=["res://.godot/imported/conductoid_attack3_0.png-cd4d52134a55f7d8ab5e361fb951e493.bptc.ctex"]
+dest_files=["res://.godot/imported/conductoid_attack3_0.png-cd4d52134a55f7d8ab5e361fb951e493.bptc.ctex", "res://.godot/imported/conductoid_attack3_0.png-cd4d52134a55f7d8ab5e361fb951e493.astc.ctex"]
 
 [params]
 

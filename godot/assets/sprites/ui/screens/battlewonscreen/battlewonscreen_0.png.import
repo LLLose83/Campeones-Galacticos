@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b630nwahc4b83"
 path.bptc="res://.godot/imported/battlewonscreen_0.png-4c0ea997df55c7890ade0fd252c3875d.bptc.ctex"
+path.astc="res://.godot/imported/battlewonscreen_0.png-4c0ea997df55c7890ade0fd252c3875d.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/battlewonscreen/battlewonscreen_0.png"
-dest_files=["res://.godot/imported/battlewonscreen_0.png-4c0ea997df55c7890ade0fd252c3875d.bptc.ctex"]
+dest_files=["res://.godot/imported/battlewonscreen_0.png-4c0ea997df55c7890ade0fd252c3875d.bptc.ctex", "res://.godot/imported/battlewonscreen_0.png-4c0ea997df55c7890ade0fd252c3875d.astc.ctex"]
 
 [params]
 

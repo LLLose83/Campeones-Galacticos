@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cy856ogd84f1r"
 path.bptc="res://.godot/imported/necrofriggiano_idlePoison_0.png-02700e9ac312638b3832a2214046e4ab.bptc.ctex"
+path.astc="res://.godot/imported/necrofriggiano_idlePoison_0.png-02700e9ac312638b3832a2214046e4ab.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/necrofriggiano/necrofriggiano_idlePoison_0.png"
-dest_files=["res://.godot/imported/necrofriggiano_idlePoison_0.png-02700e9ac312638b3832a2214046e4ab.bptc.ctex"]
+dest_files=["res://.godot/imported/necrofriggiano_idlePoison_0.png-02700e9ac312638b3832a2214046e4ab.bptc.ctex", "res://.godot/imported/necrofriggiano_idlePoison_0.png-02700e9ac312638b3832a2214046e4ab.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds7jlv3oiugat"
 path.bptc="res://.godot/imported/conductoid_enter_0.png-af86d50255c7db6ab1029358fb501c42.bptc.ctex"
+path.astc="res://.godot/imported/conductoid_enter_0.png-af86d50255c7db6ab1029358fb501c42.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/conductoid/conductoid_enter_0.png"
-dest_files=["res://.godot/imported/conductoid_enter_0.png-af86d50255c7db6ab1029358fb501c42.bptc.ctex"]
+dest_files=["res://.godot/imported/conductoid_enter_0.png-af86d50255c7db6ab1029358fb501c42.bptc.ctex", "res://.godot/imported/conductoid_enter_0.png-af86d50255c7db6ab1029358fb501c42.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc7p6r4wky0hg"
 path.bptc="res://.godot/imported/transitions_1.png-435c0834edb981d2cb259d49f42b0611.bptc.ctex"
+path.astc="res://.godot/imported/transitions_1.png-435c0834edb981d2cb259d49f42b0611.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/transitions/transitions_1.png"
-dest_files=["res://.godot/imported/transitions_1.png-435c0834edb981d2cb259d49f42b0611.bptc.ctex"]
+dest_files=["res://.godot/imported/transitions_1.png-435c0834edb981d2cb259d49f42b0611.bptc.ctex", "res://.godot/imported/transitions_1.png-435c0834edb981d2cb259d49f42b0611.astc.ctex"]
 
 [params]
 

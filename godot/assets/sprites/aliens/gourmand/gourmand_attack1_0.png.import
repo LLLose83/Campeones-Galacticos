@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyksichisib0t"
 path.bptc="res://.godot/imported/gourmand_attack1_0.png-94d4fcfda0069a0ac5fa3c6b700ebc45.bptc.ctex"
+path.astc="res://.godot/imported/gourmand_attack1_0.png-94d4fcfda0069a0ac5fa3c6b700ebc45.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/gourmand/gourmand_attack1_0.png"
-dest_files=["res://.godot/imported/gourmand_attack1_0.png-94d4fcfda0069a0ac5fa3c6b700ebc45.bptc.ctex"]
+dest_files=["res://.godot/imported/gourmand_attack1_0.png-94d4fcfda0069a0ac5fa3c6b700ebc45.bptc.ctex", "res://.godot/imported/gourmand_attack1_0.png-94d4fcfda0069a0ac5fa3c6b700ebc45.astc.ctex"]
 
 [params]
 

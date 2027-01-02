@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cyuknh6npryom"
 path.bptc="res://.godot/imported/splixson_killed_0.png-44886cbd1157340409dd89acc9c0d167.bptc.ctex"
+path.astc="res://.godot/imported/splixson_killed_0.png-44886cbd1157340409dd89acc9c0d167.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/splixson/splixson_killed_0.png"
-dest_files=["res://.godot/imported/splixson_killed_0.png-44886cbd1157340409dd89acc9c0d167.bptc.ctex"]
+dest_files=["res://.godot/imported/splixson_killed_0.png-44886cbd1157340409dd89acc9c0d167.bptc.ctex", "res://.godot/imported/splixson_killed_0.png-44886cbd1157340409dd89acc9c0d167.astc.ctex"]
 
 [params]
 

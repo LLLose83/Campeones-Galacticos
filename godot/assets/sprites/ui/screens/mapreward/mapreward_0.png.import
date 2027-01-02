@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6o58xevp8uvo"
 path.bptc="res://.godot/imported/mapreward_0.png-2e006d0b29535c5c3bf60cb8b6e72436.bptc.ctex"
+path.astc="res://.godot/imported/mapreward_0.png-2e006d0b29535c5c3bf60cb8b6e72436.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/mapreward/mapreward_0.png"
-dest_files=["res://.godot/imported/mapreward_0.png-2e006d0b29535c5c3bf60cb8b6e72436.bptc.ctex"]
+dest_files=["res://.godot/imported/mapreward_0.png-2e006d0b29535c5c3bf60cb8b6e72436.bptc.ctex", "res://.godot/imported/mapreward_0.png-2e006d0b29535c5c3bf60cb8b6e72436.astc.ctex"]
 
 [params]
 

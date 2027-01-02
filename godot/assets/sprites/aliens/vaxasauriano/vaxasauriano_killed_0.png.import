@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8w6agi2fs304"
 path.bptc="res://.godot/imported/vaxasauriano_killed_0.png-1611353ba262f6362bf5ae88894f5bfa.bptc.ctex"
+path.astc="res://.godot/imported/vaxasauriano_killed_0.png-1611353ba262f6362bf5ae88894f5bfa.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/vaxasauriano/vaxasauriano_killed_0.png"
-dest_files=["res://.godot/imported/vaxasauriano_killed_0.png-1611353ba262f6362bf5ae88894f5bfa.bptc.ctex"]
+dest_files=["res://.godot/imported/vaxasauriano_killed_0.png-1611353ba262f6362bf5ae88894f5bfa.bptc.ctex", "res://.godot/imported/vaxasauriano_killed_0.png-1611353ba262f6362bf5ae88894f5bfa.astc.ctex"]
 
 [params]
 

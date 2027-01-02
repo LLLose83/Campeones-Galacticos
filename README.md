@@ -25,7 +25,7 @@ El original solo se jugaba con el ratón. El remake deja el ratón igual y añad
 | Moverse entre botones | Apuntar | Flechas, o Tab y Shift+Tab | Cruceta o stick |
 | Aceptar | Clic | Enter o Espacio | A |
 | Cancelar o cerrar el menú abierto | Clic en cerrar o fuera del menú | Esc | B |
-| Pantalla completa o ventana | — | Alt+Enter o F11 | — |
+| Pantalla completa o ventana | — | Alt+Enter o F11 (en Mac, Control+Comando+F) | — |
 
 - La primera tecla de dirección o de aceptar enfoca el botón principal de la pantalla (en el aviso de partida nueva, «Cancelar»). Con el ratón no se enfoca nada, así que todo se ve como en el original.
 - Solo responde la pantalla de arriba: con una ventana abierta, lo de debajo no recibe ni el ratón ni el foco.
@@ -43,11 +43,14 @@ O por mediafire con el siguiente enlace: https://www.mediafire.com/file/cgvlcw1u
 - El `.exe` no está firmado, así que el Control inteligente de aplicaciones de Windows 11 puede bloquearlo.
 - Si algo falla, el registro del juego está en `%APPDATA%\CampeonesGalacticos\logs\godot.log`.
 
+**Linux y Mac:** desde la 1.1.0 hay también port para Linux de 64 bits y para Mac (este, sin comprobar en una Mac de verdad). Se exportan con `exportar_linux_mac.bat` y cada uno lleva su LEEME.
+
 ## Desarrollo
 
 - **Motor:** Godot 4.7.2, edición estándar. Abre `godot/project.godot` y pulsa F5.
 - **Pruebas:** `res://tests/run_all_tests.tscn` con F6. GUT 9.7.1 va incluido.
 - **Exportar el `.exe`:** `exportar_exe.bat` lo deja en `builds\`, fuera de Git, con el LEEME y las licencias. Para guardar una versión en el repositorio, se copia a `releases/<versión>/`.
+- **Exportar para Linux y Mac:** `exportar_linux_mac.bat` los deja en `builds\`. La primera vez Godot prepara las texturas otra vez y puede tardar.
 - **Documentación** (`docs/`): el diseño del original (`DISEÑO.md`), las decisiones (`DECISIONES.md`), el historial de cambios (`CHANGELOG.md`), el plan de la Fase 1 (`PLAN-FASE-1.md`) y la lista de paridad (`PARIDAD.md`).
 - **Material del original:** `original/` (el juego original) y `extraccion/` (lo que se saca de él con JPEXS, con el código descompilado y las fuentes del original) se guardan aquí como copia del material de base. Las fuentes del original son comerciales y no entran en el proyecto de Godot. Por todo esto, el repositorio tiene que seguir privado.
 

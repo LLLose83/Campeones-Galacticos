@@ -1,0 +1,4 @@
+#mtree
+# El juego de Linux con permiso de ejecucion, para exportar_linux_mac.bat (Windows no lo guarda).
+# Este archivo debe tener finales de linea LF.
+./CampeonesGalacticos/CampeonesGalacticos.x86_64 type=file mode=0755 uid=0 gid=0 contents=./CampeonesGalacticos/CampeonesGalacticos.x86_64

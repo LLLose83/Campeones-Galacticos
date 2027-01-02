@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://l4f0vb0n47rb"
 path.bptc="res://.godot/imported/nosedeenian_miss_0.png-ad13075e3e837b5481dede8031304278.bptc.ctex"
+path.astc="res://.godot/imported/nosedeenian_miss_0.png-ad13075e3e837b5481dede8031304278.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/nosedeenian/nosedeenian_miss_0.png"
-dest_files=["res://.godot/imported/nosedeenian_miss_0.png-ad13075e3e837b5481dede8031304278.bptc.ctex"]
+dest_files=["res://.godot/imported/nosedeenian_miss_0.png-ad13075e3e837b5481dede8031304278.bptc.ctex", "res://.godot/imported/nosedeenian_miss_0.png-ad13075e3e837b5481dede8031304278.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://gs0qul787b2p"
 path.bptc="res://.godot/imported/tetramand_out_0.png-7409d0e601d33830c5ecbc2775f403e5.bptc.ctex"
+path.astc="res://.godot/imported/tetramand_out_0.png-7409d0e601d33830c5ecbc2775f403e5.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/tetramand/tetramand_out_0.png"
-dest_files=["res://.godot/imported/tetramand_out_0.png-7409d0e601d33830c5ecbc2775f403e5.bptc.ctex"]
+dest_files=["res://.godot/imported/tetramand_out_0.png-7409d0e601d33830c5ecbc2775f403e5.bptc.ctex", "res://.godot/imported/tetramand_out_0.png-7409d0e601d33830c5ecbc2775f403e5.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cshfrb37pyrhi"
 path.bptc="res://.godot/imported/nosedeenian_attack4_0.png-a3ae85833a8722fa39be4ee6155a4a0e.bptc.ctex"
+path.astc="res://.godot/imported/nosedeenian_attack4_0.png-a3ae85833a8722fa39be4ee6155a4a0e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/nosedeenian/nosedeenian_attack4_0.png"
-dest_files=["res://.godot/imported/nosedeenian_attack4_0.png-a3ae85833a8722fa39be4ee6155a4a0e.bptc.ctex"]
+dest_files=["res://.godot/imported/nosedeenian_attack4_0.png-a3ae85833a8722fa39be4ee6155a4a0e.bptc.ctex", "res://.godot/imported/nosedeenian_attack4_0.png-a3ae85833a8722fa39be4ee6155a4a0e.astc.ctex"]
 
 [params]
 

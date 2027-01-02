@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://df2jcm21x4671"
 path.bptc="res://.godot/imported/background1_0.png-1c27ce253802bf526829bf3f4f7a125f.bptc.ctex"
+path.astc="res://.godot/imported/background1_0.png-1c27ce253802bf526829bf3f4f7a125f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/stages/background1/background1_0.png"
-dest_files=["res://.godot/imported/background1_0.png-1c27ce253802bf526829bf3f4f7a125f.bptc.ctex"]
+dest_files=["res://.godot/imported/background1_0.png-1c27ce253802bf526829bf3f4f7a125f.bptc.ctex", "res://.godot/imported/background1_0.png-1c27ce253802bf526829bf3f4f7a125f.astc.ctex"]
 
 [params]
 

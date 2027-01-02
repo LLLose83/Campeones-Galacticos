@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://nbiudffrngem"
 path.bptc="res://.godot/imported/tournamentcardsscreen_1.png-51f5d6489b2e75f92fab754c00f76a06.bptc.ctex"
+path.astc="res://.godot/imported/tournamentcardsscreen_1.png-51f5d6489b2e75f92fab754c00f76a06.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/tournamentcardsscreen/tournamentcardsscreen_1.png"
-dest_files=["res://.godot/imported/tournamentcardsscreen_1.png-51f5d6489b2e75f92fab754c00f76a06.bptc.ctex"]
+dest_files=["res://.godot/imported/tournamentcardsscreen_1.png-51f5d6489b2e75f92fab754c00f76a06.bptc.ctex", "res://.godot/imported/tournamentcardsscreen_1.png-51f5d6489b2e75f92fab754c00f76a06.astc.ctex"]
 
 [params]
 

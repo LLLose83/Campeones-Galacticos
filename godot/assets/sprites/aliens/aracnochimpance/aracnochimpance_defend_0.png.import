@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cowbrqv1ijakr"
 path.bptc="res://.godot/imported/aracnochimpance_defend_0.png-bb64ec2c3678385c541c251b6cc2fd16.bptc.ctex"
+path.astc="res://.godot/imported/aracnochimpance_defend_0.png-bb64ec2c3678385c541c251b6cc2fd16.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/aracnochimpance/aracnochimpance_defend_0.png"
-dest_files=["res://.godot/imported/aracnochimpance_defend_0.png-bb64ec2c3678385c541c251b6cc2fd16.bptc.ctex"]
+dest_files=["res://.godot/imported/aracnochimpance_defend_0.png-bb64ec2c3678385c541c251b6cc2fd16.bptc.ctex", "res://.godot/imported/aracnochimpance_defend_0.png-bb64ec2c3678385c541c251b6cc2fd16.astc.ctex"]
 
 [params]
 

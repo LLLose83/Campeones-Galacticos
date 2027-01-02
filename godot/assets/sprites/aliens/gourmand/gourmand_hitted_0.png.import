@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp1uognph2ns7"
 path.bptc="res://.godot/imported/gourmand_hitted_0.png-5c02da11f12ab64771cde74b1aaed837.bptc.ctex"
+path.astc="res://.godot/imported/gourmand_hitted_0.png-5c02da11f12ab64771cde74b1aaed837.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/gourmand/gourmand_hitted_0.png"
-dest_files=["res://.godot/imported/gourmand_hitted_0.png-5c02da11f12ab64771cde74b1aaed837.bptc.ctex"]
+dest_files=["res://.godot/imported/gourmand_hitted_0.png-5c02da11f12ab64771cde74b1aaed837.bptc.ctex", "res://.godot/imported/gourmand_hitted_0.png-5c02da11f12ab64771cde74b1aaed837.astc.ctex"]
 
 [params]
 

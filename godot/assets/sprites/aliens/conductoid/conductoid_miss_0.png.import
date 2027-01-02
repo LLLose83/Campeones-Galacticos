@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdh2p6yrwfymq"
 path.bptc="res://.godot/imported/conductoid_miss_0.png-e9126ae882b6c3fffe181ad847ef71f8.bptc.ctex"
+path.astc="res://.godot/imported/conductoid_miss_0.png-e9126ae882b6c3fffe181ad847ef71f8.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/conductoid/conductoid_miss_0.png"
-dest_files=["res://.godot/imported/conductoid_miss_0.png-e9126ae882b6c3fffe181ad847ef71f8.bptc.ctex"]
+dest_files=["res://.godot/imported/conductoid_miss_0.png-e9126ae882b6c3fffe181ad847ef71f8.bptc.ctex", "res://.godot/imported/conductoid_miss_0.png-e9126ae882b6c3fffe181ad847ef71f8.astc.ctex"]
 
 [params]
 

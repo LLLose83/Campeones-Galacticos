@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://citvuju0kcdtg"
 path.bptc="res://.godot/imported/game_0.png-61636dd45d543811840a3be5a6311c3f.bptc.ctex"
+path.astc="res://.godot/imported/game_0.png-61636dd45d543811840a3be5a6311c3f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/game/game_0.png"
-dest_files=["res://.godot/imported/game_0.png-61636dd45d543811840a3be5a6311c3f.bptc.ctex"]
+dest_files=["res://.godot/imported/game_0.png-61636dd45d543811840a3be5a6311c3f.bptc.ctex", "res://.godot/imported/game_0.png-61636dd45d543811840a3be5a6311c3f.astc.ctex"]
 
 [params]
 

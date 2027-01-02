@@ -69,6 +69,8 @@ Registro de lo que se decidió en el proyecto y por qué. Las decisiones se nume
 | D-061 | 2026-12-29 | **Versiones del .exe en el repositorio:** cada versión que se quiera guardar en Git va a `releases/<versión>/`: el .exe con Git LFS, y el LEEME y las licencias como archivos normales. `builds\` sigue fuera de Git, porque `exportar_exe.bat` lo cambia en cada exportación. La regla de LFS está en `.gitattributes` (`releases/**/*.exe`). Amplía D-055. Detalle abajo | Lo pidió el director el 2026-12-29, con la 1.0.0, para tener el juego en su repositorio privado de GitHub, que no admite archivos de más de 100 MB sin LFS. Con una carpeta por versión, exportar no cambia un archivo de 1,5 GB del repositorio cada vez |
 | D-062 | 2026-12-29 | **Material de base en el repositorio:** `original/` (el juego original) y `extraccion/` (la salida de JPEXS, con el código descompilado y las fuentes del original) se versionan en el repositorio privado de GitHub, como copia del material de base. Sustituye en eso a D-031; la caché de Godot y `builds\` siguen fuera. El repositorio tiene que seguir privado. Detalle abajo | Lo decidió el director el 2026-12-29, con el commit «Version 1.0 material de base.»: quiere todo el material del proyecto en su repositorio, que es privado y solo él puede ver y modificar |
 | D-063 | 2026-12-29 | **El .exe, también para los amigos del director:** el .exe de la 1.0.0 está en MediaFire y el README lleva el enlace, para que el director se lo pase a sus amigos. Sigue siendo para uso personal: no se publica ni se comparte el enlace en sitios abiertos. Cambia en eso a D-055. Detalle abajo | Lo autorizó el director el 2026-12-29: es la forma fácil de pasarles el juego, y no es para darlo a todo el mundo |
+| D-064 | 2027-01-01 | **Port nativo y remake, por separado:** lo que hay hoy (carpeta, repositorio y versiones 1.x) es el port nativo del juego original, y solo recibe plataformas nuevas y arreglos. El remake (actualizaciones automáticas, ranuras de guardado, opciones y contenido nuevo) se creará después como copia, con carpeta, repositorio y partidas propias, desde la 2.0.0. El port a Android se adelanta a las fases 2, 3 y 4. Detalle abajo | Lo decidió el director el 2027-01-01: quiere el juego original en todas las plataformas antes de empezar a cambiarlo |
+| D-065 | 2027-01-01 | **Port a Linux y Mac (1.1.0):** dos presets más, «Linux» (x86_64, un solo archivo) y «macOS» (un solo .zip para Intel y Apple Silicon), que se exportan desde Windows con `exportar_linux_mac.bat`. La versión de Mac lleva firma local, sin la certificación de pago de Apple, y se entrega como «sin comprobar» hasta que alguien la pruebe en una Mac. El juego anota al arrancar los datos del equipo. Detalle abajo | Aprobada por el director el 2027-01-01. El juego no dependía de Windows: cambian la exportación, un atajo y lo que se anota en el registro, no cómo se juega |
 
 ## Pendientes
 
@@ -801,3 +803,36 @@ Lo autorizó el director el 2026-12-29, después de añadir al README un enlace 
 - **Qué cambia:** D-055 decía que el .exe era solo para uso personal y no se publicaba. Sigue sin publicarse, pero el director puede pasárselo a sus amigos con ese enlace.
 - **Qué no cambia:** el repositorio sigue privado (D-062) y sus amigos no necesitan acceso a él: basta con pasarles el enlace. El .exe lleva el arte, los sonidos y los textos del original, que son de terceros.
 - **Límite del enlace:** que el repositorio sea privado no protege el archivo de MediaFire. Quien reciba el enlace puede descargarlo y reenviarlo, así que no se pone en redes, foros ni páginas públicas. Si se difunde más de la cuenta, se borra el archivo en MediaFire y se quita el enlace del README.
+
+### D-064 · Port nativo y remake, por separado
+
+Lo decidió el director el 2027-01-01.
+
+| Línea | Qué es | Versiones |
+|---|---|---|
+| Port nativo | El juego original en Godot, sin contenido nuevo. Es la carpeta `C:\GC_Remake` y su repositorio | 1.0.0 Windows · 1.1.0 Linux y Mac · 1.2.0 Android |
+| Remake | Copia del port con novedades. Lo primero, el sistema de actualizaciones | Desde la 2.0.0 |
+
+- **Orden de las fases:** el port a Android (Fase 5 del plan original) se hace ahora, antes que las fases 2, 3 y 4, que pasan al remake. Los controles táctiles que se hagan para el port sirven después para el remake.
+- **Partidas:** el remake usará otra carpeta de datos, para que los dos puedan estar en el mismo equipo sin pisarse la partida.
+- **Arreglos:** un fallo del juego original que aparezca después de la copia hay que arreglarlo en los dos.
+
+### D-065 · Port a Linux y Mac
+
+**Presets** (`export_presets.cfg`), con los mismos filtros que el de Windows:
+- **Linux:** x86_64, con los datos dentro del ejecutable. Ocupa 1,4 GiB y, comprimido en `.tar.gz`, 355 MB.
+- **macOS:** una app universal (Intel y Apple Silicon) en un `.zip` de 387 MB. Pide macOS 13 en Apple Silicon y macOS 11 en Intel, los mínimos de las plantillas de Godot 4.7.2.
+
+**Mac sin Mac:**
+- **Firma:** la firma local de Godot (*ad hoc*), que Apple Silicon exige para abrir un programa. Sin la certificación de Apple (*notarization*), que es de pago, macOS avisa la primera vez y hay que autorizarlo en Ajustes del Sistema > Privacidad y seguridad. Lo explica `LEEME-Mac.txt`.
+- **Gráficos:** ANGLE, que dibuja con Metal (`gl_compatibility/driver.macos="opengl3_angle"`), en lugar del OpenGL del sistema. El OpenGL de Mac no admite las texturas BPTC, y sin ellas las hojas de los aliens ocuparían cuatro veces más memoria. Si ANGLE no funciona, Godot pasa solo al OpenGL del sistema.
+- **Texturas ETC2/ASTC** (`import_etc2_astc`): Godot exige importarlas para exportar a Mac, aunque el paquete solo lleva las BPTC. Cambian los 186 `.import` de las hojas y Godot tiene que prepararlas otra vez, una sola vez; `.godot` pasa de 1,4 a 2,5 GB. Harán falta para Android.
+- **Pantalla completa:** Control+Comando+F, el atajo habitual de Mac, se suma a Alt+Enter y F11. Vale en todas las plataformas.
+
+**`exportar_linux_mac.bat`:** aparte de `exportar_exe.bat`, que no cambia. Windows no guarda el permiso de ejecución que necesita Linux, así que el `.tar.gz` lo toma de `exportar\linux.mtree`, que debe tener finales de línea LF.
+
+**Datos del equipo** (`SystemReport`): una línea en el registro al arrancar con la versión, el sistema, los gráficos y las texturas que admite. Desde ahora el registro se escribe al momento (`flush_stdout_on_print`): antes, si el juego se cerraba de golpe, se perdían las últimas notas.
+
+**Carpeta de datos:** `~/.local/share/CampeonesGalacticos/` en Linux y `~/Library/Application Support/CampeonesGalacticos/` en Mac. Las partidas tienen el mismo formato que en Windows.
+
+**Comprobado:** la versión de Linux, descomprimida del `.tar.gz` y jugada en un Linux sin tarjeta gráfica ni sonido. Falta probar el sonido y la pantalla completa. De la de Mac solo se comprobó el paquete: los dos procesadores, la firma, los datos y las texturas.

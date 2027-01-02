@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx6l5bqh3muu4"
 path.bptc="res://.godot/imported/shopscreen_0.png-382b436cb6fd60d72d79e3db9825657b.bptc.ctex"
+path.astc="res://.godot/imported/shopscreen_0.png-382b436cb6fd60d72d79e3db9825657b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/shopscreen/shopscreen_0.png"
-dest_files=["res://.godot/imported/shopscreen_0.png-382b436cb6fd60d72d79e3db9825657b.bptc.ctex"]
+dest_files=["res://.godot/imported/shopscreen_0.png-382b436cb6fd60d72d79e3db9825657b.bptc.ctex", "res://.godot/imported/shopscreen_0.png-382b436cb6fd60d72d79e3db9825657b.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmh1vqk841drx"
 path.bptc="res://.godot/imported/nosedeenian_out_0.png-47d347c4cab31e6fd4b3b637268ef69b.bptc.ctex"
+path.astc="res://.godot/imported/nosedeenian_out_0.png-47d347c4cab31e6fd4b3b637268ef69b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/nosedeenian/nosedeenian_out_0.png"
-dest_files=["res://.godot/imported/nosedeenian_out_0.png-47d347c4cab31e6fd4b3b637268ef69b.bptc.ctex"]
+dest_files=["res://.godot/imported/nosedeenian_out_0.png-47d347c4cab31e6fd4b3b637268ef69b.bptc.ctex", "res://.godot/imported/nosedeenian_out_0.png-47d347c4cab31e6fd4b3b637268ef69b.astc.ctex"]
 
 [params]
 

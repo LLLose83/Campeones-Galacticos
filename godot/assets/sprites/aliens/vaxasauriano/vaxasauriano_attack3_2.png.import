@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsmhvqwqaqp"
 path.bptc="res://.godot/imported/vaxasauriano_attack3_2.png-6b22365aab876c54f341229bae854646.bptc.ctex"
+path.astc="res://.godot/imported/vaxasauriano_attack3_2.png-6b22365aab876c54f341229bae854646.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/vaxasauriano/vaxasauriano_attack3_2.png"
-dest_files=["res://.godot/imported/vaxasauriano_attack3_2.png-6b22365aab876c54f341229bae854646.bptc.ctex"]
+dest_files=["res://.godot/imported/vaxasauriano_attack3_2.png-6b22365aab876c54f341229bae854646.bptc.ctex", "res://.godot/imported/vaxasauriano_attack3_2.png-6b22365aab876c54f341229bae854646.astc.ctex"]
 
 [params]
 

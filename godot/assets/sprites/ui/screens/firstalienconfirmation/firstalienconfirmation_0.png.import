@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b523vcupt0v01"
 path.bptc="res://.godot/imported/firstalienconfirmation_0.png-9f88174023afe838a819d4c092cac9aa.bptc.ctex"
+path.astc="res://.godot/imported/firstalienconfirmation_0.png-9f88174023afe838a819d4c092cac9aa.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/firstalienconfirmation/firstalienconfirmation_0.png"
-dest_files=["res://.godot/imported/firstalienconfirmation_0.png-9f88174023afe838a819d4c092cac9aa.bptc.ctex"]
+dest_files=["res://.godot/imported/firstalienconfirmation_0.png-9f88174023afe838a819d4c092cac9aa.bptc.ctex", "res://.godot/imported/firstalienconfirmation_0.png-9f88174023afe838a819d4c092cac9aa.astc.ctex"]
 
 [params]
 

@@ -2,6 +2,30 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Las fechas son AAAA-MM-DD. Cada hito de la Fase 1 sube la versión menor del juego (D-032).
 
+## [1.1.0] - 2027-01-01 · Port nativo para Linux y Mac
+
+El mismo juego de la 1.0.0 en dos sistemas más. Desde esta versión, las 1.x son el port nativo y el remake irá aparte (D-064). Plan en `PLAN-PORTS.md`.
+
+**Estado:** Linux, pendiente de que lo pruebes en tu máquina virtual. Mac, **sin comprobar**: todavía no se ha abierto en una Mac de verdad.
+
+### Añadido
+- Port a Linux de 64 bits y port a Mac, un solo archivo para Intel y Apple Silicon (D-065).
+- `exportar_linux_mac.bat`: los exporta desde Windows y los deja en `builds\`, con `LEEME-Linux.txt`, `LEEME-Mac.txt` y las licencias.
+- Control+Comando+F para la pantalla completa, el atajo habitual de Mac.
+- El juego anota al arrancar una línea «Equipo» en el registro: versión, sistema, gráficos y texturas que admite (`SystemReport`).
+- Pruebas nuevas (5): los presets de Linux y de Mac (2) y la línea del equipo (3). La del atajo amplía las que ya había.
+
+### Cambiado
+- Versión 1.1.0, también en el preset de Windows. En Windows el juego es el mismo.
+- El registro del juego se escribe al momento, así no se pierde nada si el juego se cierra de golpe.
+- El proyecto importa también las texturas ETC2/ASTC, que Godot exige para exportar a Mac. La primera vez que abras o exportes el proyecto, Godot prepara otra vez las hojas de dibujos: puede tardar 20 minutos o más.
+
+### Comprobado antes de entregar
+- Pasan las 554 pruebas con el renderizador (549 + 5 nuevas), en Linux.
+- El juego de Linux exportado, sacado del `.tar.gz`: conserva el permiso de ejecución, arranca, partida nueva, tutorial hasta la primera pelea, menús de la pelea, cerrar y «Continuar». Sin errores del juego en el registro. Allí no había tarjeta de sonido, así que el sonido queda por probar.
+- El paquete de Mac: lleva los dos procesadores, la firma local, los datos completos y nada de `tools/` ni `tests/`.
+- La exportación de Windows sigue funcionando. `exportar_linux_mac.bat` no se pudo ejecutar aquí, porque hace falta Windows.
+
 ## [Sin publicar] · README y la 1.0.0 en el repositorio
 
 Entregado el 2026-12-29. No cambia el juego, así que sigue la versión 1.0.0.

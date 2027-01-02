@@ -1,0 +1,40 @@
+CAMPEONES GALÁCTICOS
+Port para Mac del remake en Godot del juego de Ben 10
+
+SIN COMPROBAR: esta versión todavía no se ha probado en una Mac de verdad.
+
+QUÉ HACE FALTA
+- Mac con chip Apple (M1 en adelante) y macOS 13 o posterior, o Mac con procesador Intel y macOS 11
+  o posterior. El mismo archivo sirve para las dos.
+- Unos 2 GB libres.
+
+LA PRIMERA VEZ
+1. Abre el .zip y pasa «Campeones Galácticos» a la carpeta Aplicaciones.
+2. Ábrelo. El juego no tiene la certificación de pago de Apple, así que macOS avisará de que no
+   puede comprobarlo. Cierra el aviso.
+3. Ve a Ajustes del Sistema > Privacidad y seguridad, baja hasta «Seguridad» y pulsa «Abrir
+   igualmente». Solo hace falta una vez.
+Haz esto solo si el archivo te lo pasó directamente quien te dio el juego.
+
+CONTROLES
+- Ratón o trackpad: como en el original.
+- Teclado: las flechas mueven entre los botones, Enter acepta y Esc cancela o cierra el menú abierto.
+- Mando: la cruceta o el stick mueven, A acepta y B cancela.
+- Control+Comando+F, o el botón verde de la ventana: pantalla completa o ventana.
+
+PARTIDA
+- Se guarda sola, en ~/Library/Application Support/CampeonesGalacticos/saves/
+- «Nuevo juego» empieza otra partida (pide confirmación si ya hay una).
+
+SI ALGO FALLA
+- Manda el archivo ~/Library/Application Support/CampeonesGalacticos/logs/godot.log. Para llegar:
+  en el Finder, menú Ir > Ir a la carpeta, y pega esa ruta sin el nombre del archivo.
+
+AVISO
+Remake no oficial, solo para uso personal. Usa el arte, los sonidos y los textos del juego
+original de Cartoon Network: no se debe publicar ni repartir.
+
+LICENCIAS
+- Hecho con Godot Engine (licencia MIT, godotengine.org/license).
+- Fuentes con licencia SIL Open Font License 1.1: Archivo Black, Barlow, Barlow Condensed,
+  Liberation Sans, Russo One y Squada One (openfontlicense.org).

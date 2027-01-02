@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://boeamntvvj843"
 path.bptc="res://.godot/imported/teamselectionscreen_0.png-8181f21e3b8da73f48be36b87b24f228.bptc.ctex"
+path.astc="res://.godot/imported/teamselectionscreen_0.png-8181f21e3b8da73f48be36b87b24f228.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/teamselectionscreen/teamselectionscreen_0.png"
-dest_files=["res://.godot/imported/teamselectionscreen_0.png-8181f21e3b8da73f48be36b87b24f228.bptc.ctex"]
+dest_files=["res://.godot/imported/teamselectionscreen_0.png-8181f21e3b8da73f48be36b87b24f228.bptc.ctex", "res://.godot/imported/teamselectionscreen_0.png-8181f21e3b8da73f48be36b87b24f228.astc.ctex"]
 
 [params]
 

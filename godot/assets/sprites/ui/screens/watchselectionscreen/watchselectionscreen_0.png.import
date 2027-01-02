@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcta2nij36y1d"
 path.bptc="res://.godot/imported/watchselectionscreen_0.png-f38d5cf97a64f9306c3af52cec14fbad.bptc.ctex"
+path.astc="res://.godot/imported/watchselectionscreen_0.png-f38d5cf97a64f9306c3af52cec14fbad.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/watchselectionscreen/watchselectionscreen_0.png"
-dest_files=["res://.godot/imported/watchselectionscreen_0.png-f38d5cf97a64f9306c3af52cec14fbad.bptc.ctex"]
+dest_files=["res://.godot/imported/watchselectionscreen_0.png-f38d5cf97a64f9306c3af52cec14fbad.bptc.ctex", "res://.godot/imported/watchselectionscreen_0.png-f38d5cf97a64f9306c3af52cec14fbad.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://qko6odv5auvt"
 path.bptc="res://.godot/imported/insectoid_attack1_0.png-c36b9b9df0aa5be43943f143c903fa9a.bptc.ctex"
+path.astc="res://.godot/imported/insectoid_attack1_0.png-c36b9b9df0aa5be43943f143c903fa9a.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/insectoid/insectoid_attack1_0.png"
-dest_files=["res://.godot/imported/insectoid_attack1_0.png-c36b9b9df0aa5be43943f143c903fa9a.bptc.ctex"]
+dest_files=["res://.godot/imported/insectoid_attack1_0.png-c36b9b9df0aa5be43943f143c903fa9a.bptc.ctex", "res://.godot/imported/insectoid_attack1_0.png-c36b9b9df0aa5be43943f143c903fa9a.astc.ctex"]
 
 [params]
 

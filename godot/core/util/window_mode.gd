@@ -1,6 +1,6 @@
 class_name WindowMode
 extends Node
-## Pantalla completa con Alt+Enter o F11 (D-057, D-060).
+## Pantalla completa con Alt+Enter o F11, y Control+Comando+F en Mac (D-057, D-060, D-065).
 ##
 ## La escena principal (main.gd) lo pone como su último hijo. En Godot, [method Node._input] llega
 ## primero al último nodo del árbol, así que las teclas funcionan en cualquier pantalla (también con
@@ -19,7 +19,8 @@ extends Node
 ## - Si la ventana pasa sola a pantalla completa, queda un aviso en el registro y el siguiente
 ##   cambio sale a una ventana normal, no maximizada.
 
-## Acción del InputMap que cambia entre ventana y pantalla completa (Alt+Enter y F11).
+## Acción del InputMap que cambia entre ventana y pantalla completa: Alt+Enter, F11 y, para Mac,
+## Control+Comando+F (allí el sistema suele quedarse con F11).
 const TOGGLE_ACTION: StringName = &"toggle_fullscreen"
 ## Tiempo mínimo entre dos cambios pedidos con las teclas, en milisegundos.
 const TOGGLE_COOLDOWN_MSEC: int = 500
@@ -111,7 +112,8 @@ func _log_warning(message: String) -> void:
 	GameLog.warning("WindowMode: [%s] %s" % [Time.get_time_string_from_system(), message])
 
 
-## true si [param event] pulsa la acción con sus teclas exactas: Alt+Enter o F11. Enter solo
+## true si [param event] pulsa la acción con sus teclas exactas: Alt+Enter, F11 o, en Mac,
+## Control+Comando+F. Enter solo
 ## sigue siendo aceptar, y mantener la tecla no repite el cambio.
 static func is_toggle_event(event: InputEvent) -> bool:
 	return event.is_action_pressed(TOGGLE_ACTION, false, true)

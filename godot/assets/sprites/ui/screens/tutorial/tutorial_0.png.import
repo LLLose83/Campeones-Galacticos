@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rnfuurv7cll0"
 path.bptc="res://.godot/imported/tutorial_0.png-da60a29a4fb19c3973b7b5ca930a92a7.bptc.ctex"
+path.astc="res://.godot/imported/tutorial_0.png-da60a29a4fb19c3973b7b5ca930a92a7.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/tutorial/tutorial_0.png"
-dest_files=["res://.godot/imported/tutorial_0.png-da60a29a4fb19c3973b7b5ca930a92a7.bptc.ctex"]
+dest_files=["res://.godot/imported/tutorial_0.png-da60a29a4fb19c3973b7b5ca930a92a7.bptc.ctex", "res://.godot/imported/tutorial_0.png-da60a29a4fb19c3973b7b5ca930a92a7.astc.ctex"]
 
 [params]
 

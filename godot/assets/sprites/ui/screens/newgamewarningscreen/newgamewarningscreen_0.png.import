@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brvngqtud12k6"
 path.bptc="res://.godot/imported/newgamewarningscreen_0.png-64b434679023b8ed02cb7bc05f9d3ee9.bptc.ctex"
+path.astc="res://.godot/imported/newgamewarningscreen_0.png-64b434679023b8ed02cb7bc05f9d3ee9.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/newgamewarningscreen/newgamewarningscreen_0.png"
-dest_files=["res://.godot/imported/newgamewarningscreen_0.png-64b434679023b8ed02cb7bc05f9d3ee9.bptc.ctex"]
+dest_files=["res://.godot/imported/newgamewarningscreen_0.png-64b434679023b8ed02cb7bc05f9d3ee9.bptc.ctex", "res://.godot/imported/newgamewarningscreen_0.png-64b434679023b8ed02cb7bc05f9d3ee9.astc.ctex"]
 
 [params]
 

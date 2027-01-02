@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7hy7lntnblj0"
 path.bptc="res://.godot/imported/transylian_enter_0.png-661fe7ba60b4849dcfb440a52f6ad644.bptc.ctex"
+path.astc="res://.godot/imported/transylian_enter_0.png-661fe7ba60b4849dcfb440a52f6ad644.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/transylian/transylian_enter_0.png"
-dest_files=["res://.godot/imported/transylian_enter_0.png-661fe7ba60b4849dcfb440a52f6ad644.bptc.ctex"]
+dest_files=["res://.godot/imported/transylian_enter_0.png-661fe7ba60b4849dcfb440a52f6ad644.bptc.ctex", "res://.godot/imported/transylian_enter_0.png-661fe7ba60b4849dcfb440a52f6ad644.astc.ctex"]
 
 [params]
 

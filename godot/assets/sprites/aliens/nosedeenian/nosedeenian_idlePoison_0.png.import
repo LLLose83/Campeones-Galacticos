@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://x0m51waomaes"
 path.bptc="res://.godot/imported/nosedeenian_idlePoison_0.png-5fed8d04271f4975af2ffaf3d2b28bc6.bptc.ctex"
+path.astc="res://.godot/imported/nosedeenian_idlePoison_0.png-5fed8d04271f4975af2ffaf3d2b28bc6.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/nosedeenian/nosedeenian_idlePoison_0.png"
-dest_files=["res://.godot/imported/nosedeenian_idlePoison_0.png-5fed8d04271f4975af2ffaf3d2b28bc6.bptc.ctex"]
+dest_files=["res://.godot/imported/nosedeenian_idlePoison_0.png-5fed8d04271f4975af2ffaf3d2b28bc6.bptc.ctex", "res://.godot/imported/nosedeenian_idlePoison_0.png-5fed8d04271f4975af2ffaf3d2b28bc6.astc.ctex"]
 
 [params]
 

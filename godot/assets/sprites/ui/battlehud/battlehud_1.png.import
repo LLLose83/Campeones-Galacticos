@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://batgkibj015tt"
 path.bptc="res://.godot/imported/battlehud_1.png-1cc93ff2bb2da30e729e8da3181d793e.bptc.ctex"
+path.astc="res://.godot/imported/battlehud_1.png-1cc93ff2bb2da30e729e8da3181d793e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/battlehud/battlehud_1.png"
-dest_files=["res://.godot/imported/battlehud_1.png-1cc93ff2bb2da30e729e8da3181d793e.bptc.ctex"]
+dest_files=["res://.godot/imported/battlehud_1.png-1cc93ff2bb2da30e729e8da3181d793e.bptc.ctex", "res://.godot/imported/battlehud_1.png-1cc93ff2bb2da30e729e8da3181d793e.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vgflh06ms88x"
 path.bptc="res://.godot/imported/vaxasauriano_idle_1.png-d7c5d8d57472d0511cdcdc0d42e940ec.bptc.ctex"
+path.astc="res://.godot/imported/vaxasauriano_idle_1.png-d7c5d8d57472d0511cdcdc0d42e940ec.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/vaxasauriano/vaxasauriano_idle_1.png"
-dest_files=["res://.godot/imported/vaxasauriano_idle_1.png-d7c5d8d57472d0511cdcdc0d42e940ec.bptc.ctex"]
+dest_files=["res://.godot/imported/vaxasauriano_idle_1.png-d7c5d8d57472d0511cdcdc0d42e940ec.bptc.ctex", "res://.godot/imported/vaxasauriano_idle_1.png-d7c5d8d57472d0511cdcdc0d42e940ec.astc.ctex"]
 
 [params]
 

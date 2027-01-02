@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf0nafggojuqh"
 path.bptc="res://.godot/imported/tetramand_idle_0.png-10fb9a6cf7c4c88ac38307877cdad0e9.bptc.ctex"
+path.astc="res://.godot/imported/tetramand_idle_0.png-10fb9a6cf7c4c88ac38307877cdad0e9.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/tetramand/tetramand_idle_0.png"
-dest_files=["res://.godot/imported/tetramand_idle_0.png-10fb9a6cf7c4c88ac38307877cdad0e9.bptc.ctex"]
+dest_files=["res://.godot/imported/tetramand_idle_0.png-10fb9a6cf7c4c88ac38307877cdad0e9.bptc.ctex", "res://.godot/imported/tetramand_idle_0.png-10fb9a6cf7c4c88ac38307877cdad0e9.astc.ctex"]
 
 [params]
 

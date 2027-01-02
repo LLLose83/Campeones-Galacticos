@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbig8bhrlmebw"
 path.bptc="res://.godot/imported/tournamentfixture_0.png-4a2bcba61623ecbf05fb5ffb7d5bc38e.bptc.ctex"
+path.astc="res://.godot/imported/tournamentfixture_0.png-4a2bcba61623ecbf05fb5ffb7d5bc38e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/tournamentfixture/tournamentfixture_0.png"
-dest_files=["res://.godot/imported/tournamentfixture_0.png-4a2bcba61623ecbf05fb5ffb7d5bc38e.bptc.ctex"]
+dest_files=["res://.godot/imported/tournamentfixture_0.png-4a2bcba61623ecbf05fb5ffb7d5bc38e.bptc.ctex", "res://.godot/imported/tournamentfixture_0.png-4a2bcba61623ecbf05fb5ffb7d5bc38e.astc.ctex"]
 
 [params]
 

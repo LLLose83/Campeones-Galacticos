@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bk4mqd3pvwts4"
 path.bptc="res://.godot/imported/insectoid_idle_0.png-304b7d12b03562af1878dbbe74478a4f.bptc.ctex"
+path.astc="res://.godot/imported/insectoid_idle_0.png-304b7d12b03562af1878dbbe74478a4f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/insectoid/insectoid_idle_0.png"
-dest_files=["res://.godot/imported/insectoid_idle_0.png-304b7d12b03562af1878dbbe74478a4f.bptc.ctex"]
+dest_files=["res://.godot/imported/insectoid_idle_0.png-304b7d12b03562af1878dbbe74478a4f.bptc.ctex", "res://.godot/imported/insectoid_idle_0.png-304b7d12b03562af1878dbbe74478a4f.astc.ctex"]
 
 [params]
 

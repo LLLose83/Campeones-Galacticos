@@ -39,29 +39,35 @@ func after_each() -> void:
 		GameLog.stop_capture()
 
 
-func _key(keycode: Key, alt: bool = false, ctrl: bool = false, pressed: bool = true) -> InputEventKey:
+func _key(keycode: Key, alt: bool = false, ctrl: bool = false, pressed: bool = true,
+		meta: bool = false) -> InputEventKey:
 	var event := InputEventKey.new()
 	event.physical_keycode = keycode
 	event.alt_pressed = alt
 	event.ctrl_pressed = ctrl
+	event.meta_pressed = meta
 	event.pressed = pressed
 	return event
 
 
-func test_the_action_has_alt_enter_and_f11() -> void:
+func test_the_action_has_alt_enter_f11_and_the_mac_shortcut() -> void:
 	assert_true(InputMap.has_action(WindowMode.TOGGLE_ACTION), "La acción está en project.godot.")
 	var keys: Array[String] = []
 	for event: InputEvent in InputMap.action_get_events(WindowMode.TOGGLE_ACTION):
 		var key := event as InputEventKey
 		if key != null:
-			keys.append(("Alt+" if key.alt_pressed else "") + OS.get_keycode_string(key.physical_keycode))
+			keys.append(("Ctrl+" if key.ctrl_pressed else "") + ("Cmd+" if key.meta_pressed else "")
+					+ ("Alt+" if key.alt_pressed else "") + OS.get_keycode_string(key.physical_keycode))
 	keys.sort()
-	assert_eq(keys, ["Alt+Enter", "F11"] as Array[String])
+	assert_eq(keys, ["Alt+Enter", "Ctrl+Cmd+F", "F11"] as Array[String])
 
 
 func test_only_the_exact_keys_toggle() -> void:
 	assert_true(WindowMode.is_toggle_event(_key(KEY_ENTER, true)), "Alt+Enter.")
 	assert_true(WindowMode.is_toggle_event(_key(KEY_F11)), "F11.")
+	assert_true(WindowMode.is_toggle_event(_key(KEY_F, false, true, true, true)), "Control+Comando+F, en Mac.")
+	assert_false(WindowMode.is_toggle_event(_key(KEY_F)), "F sola no.")
+	assert_false(WindowMode.is_toggle_event(_key(KEY_F, false, true)), "Ctrl+F no.")
 	assert_false(WindowMode.is_toggle_event(_key(KEY_ENTER)), "Enter solo sigue siendo aceptar.")
 	assert_false(WindowMode.is_toggle_event(_key(KEY_F11, false, true)), "Ctrl+F11 no.")
 	assert_false(WindowMode.is_toggle_event(_key(KEY_F11, false, false, false)), "Al soltar, no.")

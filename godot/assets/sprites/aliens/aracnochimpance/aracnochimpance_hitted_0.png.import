@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://mwabherdb47o"
 path.bptc="res://.godot/imported/aracnochimpance_hitted_0.png-d12c85b4674141ff9530f3a26d828b7f.bptc.ctex"
+path.astc="res://.godot/imported/aracnochimpance_hitted_0.png-d12c85b4674141ff9530f3a26d828b7f.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/aracnochimpance/aracnochimpance_hitted_0.png"
-dest_files=["res://.godot/imported/aracnochimpance_hitted_0.png-d12c85b4674141ff9530f3a26d828b7f.bptc.ctex"]
+dest_files=["res://.godot/imported/aracnochimpance_hitted_0.png-d12c85b4674141ff9530f3a26d828b7f.bptc.ctex", "res://.godot/imported/aracnochimpance_hitted_0.png-d12c85b4674141ff9530f3a26d828b7f.astc.ctex"]
 
 [params]
 

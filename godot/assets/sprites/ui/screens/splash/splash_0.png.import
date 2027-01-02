@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rehqdvn2fv5v"
 path.bptc="res://.godot/imported/splash_0.png-ed3a7a6b6b1eaa8172c889c8410f0ccc.bptc.ctex"
+path.astc="res://.godot/imported/splash_0.png-ed3a7a6b6b1eaa8172c889c8410f0ccc.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/splash/splash_0.png"
-dest_files=["res://.godot/imported/splash_0.png-ed3a7a6b6b1eaa8172c889c8410f0ccc.bptc.ctex"]
+dest_files=["res://.godot/imported/splash_0.png-ed3a7a6b6b1eaa8172c889c8410f0ccc.bptc.ctex", "res://.godot/imported/splash_0.png-ed3a7a6b6b1eaa8172c889c8410f0ccc.astc.ctex"]
 
 [params]
 

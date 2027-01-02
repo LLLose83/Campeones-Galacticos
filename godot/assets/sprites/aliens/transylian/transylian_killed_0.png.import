@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://xiftjf4jcghk"
 path.bptc="res://.godot/imported/transylian_killed_0.png-8da3c709661903de3b6b6794029ad264.bptc.ctex"
+path.astc="res://.godot/imported/transylian_killed_0.png-8da3c709661903de3b6b6794029ad264.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/transylian/transylian_killed_0.png"
-dest_files=["res://.godot/imported/transylian_killed_0.png-8da3c709661903de3b6b6794029ad264.bptc.ctex"]
+dest_files=["res://.godot/imported/transylian_killed_0.png-8da3c709661903de3b6b6794029ad264.bptc.ctex", "res://.godot/imported/transylian_killed_0.png-8da3c709661903de3b6b6794029ad264.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7nia4ka0wj6d"
 path.bptc="res://.godot/imported/gourmand_defenseIdle_0.png-dfa5c1b790e7a2f2eae994f8345d6501.bptc.ctex"
+path.astc="res://.godot/imported/gourmand_defenseIdle_0.png-dfa5c1b790e7a2f2eae994f8345d6501.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/gourmand/gourmand_defenseIdle_0.png"
-dest_files=["res://.godot/imported/gourmand_defenseIdle_0.png-dfa5c1b790e7a2f2eae994f8345d6501.bptc.ctex"]
+dest_files=["res://.godot/imported/gourmand_defenseIdle_0.png-dfa5c1b790e7a2f2eae994f8345d6501.bptc.ctex", "res://.godot/imported/gourmand_defenseIdle_0.png-dfa5c1b790e7a2f2eae994f8345d6501.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyl88judnxhkg"
 path.bptc="res://.godot/imported/trainaliensscreen_0.png-fde3c08172706091968df1cd507e240c.bptc.ctex"
+path.astc="res://.godot/imported/trainaliensscreen_0.png-fde3c08172706091968df1cd507e240c.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/ui/screens/trainaliensscreen/trainaliensscreen_0.png"
-dest_files=["res://.godot/imported/trainaliensscreen_0.png-fde3c08172706091968df1cd507e240c.bptc.ctex"]
+dest_files=["res://.godot/imported/trainaliensscreen_0.png-fde3c08172706091968df1cd507e240c.bptc.ctex", "res://.godot/imported/trainaliensscreen_0.png-fde3c08172706091968df1cd507e240c.astc.ctex"]
 
 [params]
 

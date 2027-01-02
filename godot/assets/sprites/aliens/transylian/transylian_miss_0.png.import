@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c447n3dqw6e7n"
 path.bptc="res://.godot/imported/transylian_miss_0.png-8ec5322bea2447036658e659ad4063e0.bptc.ctex"
+path.astc="res://.godot/imported/transylian_miss_0.png-8ec5322bea2447036658e659ad4063e0.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/transylian/transylian_miss_0.png"
-dest_files=["res://.godot/imported/transylian_miss_0.png-8ec5322bea2447036658e659ad4063e0.bptc.ctex"]
+dest_files=["res://.godot/imported/transylian_miss_0.png-8ec5322bea2447036658e659ad4063e0.bptc.ctex", "res://.godot/imported/transylian_miss_0.png-8ec5322bea2447036658e659ad4063e0.astc.ctex"]
 
 [params]
 

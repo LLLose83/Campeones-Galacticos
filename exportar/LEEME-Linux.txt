@@ -1,0 +1,34 @@
+CAMPEONES GALÁCTICOS
+Port para Linux del remake en Godot del juego de Ben 10
+
+CÓMO JUGAR
+- Hace falta un Linux de 64 bits (x86_64) y unos 3 GB libres para descomprimirlo.
+- Extrae el archivo .tar.gz completo y abre «CampeonesGalacticos.x86_64» con doble clic.
+- Si al hacer doble clic no pasa nada, dale permiso para ejecutarse: clic derecho > Propiedades >
+  Permisos > «Permitir ejecutar el archivo como un programa». O desde una terminal, en la carpeta
+  del juego:
+      chmod +x CampeonesGalacticos.x86_64
+      ./CampeonesGalacticos.x86_64
+- Ratón: como en el original.
+- Teclado: las flechas mueven entre los botones, Enter acepta y Esc cancela o cierra el menú abierto.
+- Mando: la cruceta o el stick mueven, A acepta y B cancela.
+- Alt+Enter o F11: pantalla completa o ventana.
+
+PARTIDA
+- Se guarda sola, en los mismos momentos que el original, en ~/.local/share/CampeonesGalacticos/saves/
+- «Nuevo juego» empieza otra partida (pide confirmación si ya hay una).
+- Sirve la misma partida de Windows: copia «slot_1.json» de una carpeta a la otra con el juego cerrado.
+
+SI ALGO FALLA
+- El juego anota lo que pasa en ~/.local/share/CampeonesGalacticos/logs/godot.log. La línea «Equipo»
+  dice el sistema y los gráficos. El de la vez anterior queda en la misma carpeta, con la fecha.
+- En una máquina virtual, activa la aceleración 3D: sin ella el juego va muy lento.
+
+AVISO
+Remake no oficial, solo para uso personal. Usa el arte, los sonidos y los textos del juego
+original de Cartoon Network: no se debe publicar ni repartir.
+
+LICENCIAS (carpeta licencias)
+- Hecho con Godot Engine, licencia MIT: licencias/Godot.txt
+- Fuentes con licencia SIL Open Font License 1.1 (Archivo Black, Barlow, Barlow Condensed,
+  Liberation Sans, Russo One y Squada One): licencias/fuentes/

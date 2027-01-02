@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dntkxohbhma3b"
 path.bptc="res://.godot/imported/splixson_poisonHitted_0.png-8dd282943053691fd5de76ec7626887b.bptc.ctex"
+path.astc="res://.godot/imported/splixson_poisonHitted_0.png-8dd282943053691fd5de76ec7626887b.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/splixson/splixson_poisonHitted_0.png"
-dest_files=["res://.godot/imported/splixson_poisonHitted_0.png-8dd282943053691fd5de76ec7626887b.bptc.ctex"]
+dest_files=["res://.godot/imported/splixson_poisonHitted_0.png-8dd282943053691fd5de76ec7626887b.bptc.ctex", "res://.godot/imported/splixson_poisonHitted_0.png-8dd282943053691fd5de76ec7626887b.astc.ctex"]
 
 [params]
 

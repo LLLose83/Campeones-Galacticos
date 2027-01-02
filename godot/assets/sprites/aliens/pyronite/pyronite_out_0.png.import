@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://sy0fugunhwsb"
 path.bptc="res://.godot/imported/pyronite_out_0.png-ba1f93353c5a67b73dd96666b1be0b23.bptc.ctex"
+path.astc="res://.godot/imported/pyronite_out_0.png-ba1f93353c5a67b73dd96666b1be0b23.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/pyronite/pyronite_out_0.png"
-dest_files=["res://.godot/imported/pyronite_out_0.png-ba1f93353c5a67b73dd96666b1be0b23.bptc.ctex"]
+dest_files=["res://.godot/imported/pyronite_out_0.png-ba1f93353c5a67b73dd96666b1be0b23.bptc.ctex", "res://.godot/imported/pyronite_out_0.png-ba1f93353c5a67b73dd96666b1be0b23.astc.ctex"]
 
 [params]
 

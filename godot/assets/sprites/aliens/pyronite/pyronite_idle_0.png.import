@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ftofxtgptsgl"
 path.bptc="res://.godot/imported/pyronite_idle_0.png-e89dcfd2b65b54664bb1e1770da4de74.bptc.ctex"
+path.astc="res://.godot/imported/pyronite_idle_0.png-e89dcfd2b65b54664bb1e1770da4de74.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/pyronite/pyronite_idle_0.png"
-dest_files=["res://.godot/imported/pyronite_idle_0.png-e89dcfd2b65b54664bb1e1770da4de74.bptc.ctex"]
+dest_files=["res://.godot/imported/pyronite_idle_0.png-e89dcfd2b65b54664bb1e1770da4de74.bptc.ctex", "res://.godot/imported/pyronite_idle_0.png-e89dcfd2b65b54664bb1e1770da4de74.astc.ctex"]
 
 [params]
 

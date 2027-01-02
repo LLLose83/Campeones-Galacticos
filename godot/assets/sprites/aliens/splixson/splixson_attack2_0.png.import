@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://2akk88236sml"
 path.bptc="res://.godot/imported/splixson_attack2_0.png-12b9a426685018d3d77e897c3dba6a19.bptc.ctex"
+path.astc="res://.godot/imported/splixson_attack2_0.png-12b9a426685018d3d77e897c3dba6a19.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/splixson/splixson_attack2_0.png"
-dest_files=["res://.godot/imported/splixson_attack2_0.png-12b9a426685018d3d77e897c3dba6a19.bptc.ctex"]
+dest_files=["res://.godot/imported/splixson_attack2_0.png-12b9a426685018d3d77e897c3dba6a19.bptc.ctex", "res://.godot/imported/splixson_attack2_0.png-12b9a426685018d3d77e897c3dba6a19.astc.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn6sqmb8mfxvr"
 path.bptc="res://.godot/imported/transylian_idle_0.png-1b1f03cc5eef02e23930757d4c82c709.bptc.ctex"
+path.astc="res://.godot/imported/transylian_idle_0.png-1b1f03cc5eef02e23930757d4c82c709.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/sprites/aliens/transylian/transylian_idle_0.png"
-dest_files=["res://.godot/imported/transylian_idle_0.png-1b1f03cc5eef02e23930757d4c82c709.bptc.ctex"]
+dest_files=["res://.godot/imported/transylian_idle_0.png-1b1f03cc5eef02e23930757d4c82c709.bptc.ctex", "res://.godot/imported/transylian_idle_0.png-1b1f03cc5eef02e23930757d4c82c709.astc.ctex"]
 
 [params]
 
